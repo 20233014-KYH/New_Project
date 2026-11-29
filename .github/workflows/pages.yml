@@ -1,0 +1,50 @@
+# 화면(web/app)을 GitHub Pages에 배포. main에 web/app이 바뀌어 합쳐지면 자동으로, 또는 Actions 화면에서 직접 실행
+# 화면은 데이터(web/app/src/data)를 같이 묶어서 서버 없이도 모든 기능이 돌아가요(로컬 모드).
+# 처음 한 번: 저장소 주인이 Settings → Pages → Build and deployment → Source를 'GitHub Actions'로 골라야 해요.
+name: 화면 배포(GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/app/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/app/package-lock.json
+      - name: 빌드
+        working-directory: web/app
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
+        run: |
+          npm ci
+          npm run build
+          cp dist/index.html dist/404.html   # 새로고침·바로가기 주소(/tool/xxx)도 화면이 열리게
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/app/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

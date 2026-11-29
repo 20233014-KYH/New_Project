@@ -17,7 +17,7 @@ import HelpPage from './pages/HelpPage'
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <ServerBanner />
       <Nav />
       <Routes>
