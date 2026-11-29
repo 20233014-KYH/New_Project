@@ -40,12 +40,28 @@ def claude_version():
     return (r.stdout.strip().split(" ") or ["?"])[0]
 
 
+def remove_tree(path):
+    """윈도우에서는 .git 안 파일이 읽기 전용이라 그냥 지우면 반쯤 남는다 → 쓰기 가능으로 바꿔 지우고, 남으면 멈춘다"""
+    import stat
+
+    def onexc(func, p, exc):
+        os.chmod(p, stat.S_IWRITE)
+        func(p)
+    shutil.rmtree(path, onexc=onexc)
+    if os.path.exists(path):
+        sys.exit(f"예전에 받은 폴더를 다 못 지웠어요: {path}")
+
+
 def clone(repo, tid, tag):
     """저장소를 받아 둔다. 이미 받은 것이 다른 버전이면 다시 받는다. 돌려주는 값: (폴더, 커밋, 실제로 받은 버전 이름)"""
     dst = os.path.join(SANDBOX, "repos", tid)
     mark = os.path.join(SANDBOX, "repos", f".{tid}.tag")
+    if os.path.isdir(dst) and not os.path.exists(mark):   # 표시 파일이 없던 예전 폴더: 받은 태그를 직접 확인
+        have = subprocess.run(["git", "-C", dst, "describe", "--tags", "--exact-match"], capture_output=True, text=True).stdout.strip()
+        if have and have == str(tag):
+            open(mark, "w", encoding="utf-8").write(str(tag))
     if os.path.isdir(dst) and (not os.path.exists(mark) or open(mark, encoding="utf-8").read().strip() != str(tag)):
-        shutil.rmtree(dst, ignore_errors=True)   # 예전에 받은 버전과 최신 버전이 다르면 새로 받기
+        remove_tree(dst)   # 예전에 받은 버전과 최신 버전이 다르면 새로 받기
     if not os.path.isdir(os.path.join(dst, ".git")):
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         cmd = ["git", "clone", "--depth", "1"] + (["--branch", tag] if tag else []) + [f"https://github.com/{repo}.git", dst]
