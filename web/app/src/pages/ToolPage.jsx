@@ -83,7 +83,7 @@ export default function ToolPage() {
                   <p className="mute" lang="en" style={{ fontSize: 13, margin: 'var(--s1) 0 0' }}>저장소 원문: {tool.desc_en}</p>
                   <p className="mute" style={{ fontSize: 13, margin: 0 }}>
                     {tool.summary_draft
-                      ? '한국어 소개는 AI가 저장소 원문을 읽고 쓴 초안이에요(아직 사람이 확인하지 않았어요).'
+                      ? '한국어 소개는 처음 보는 사람도 알기 쉽게 AI가 저장소 원문을 보고 쓴 초안이에요(아직 사람이 확인하지 않았어요).'
                       : '한국어 소개는 저장소 원문을 쉬운 말로 옮긴 것이에요(팀원 확인 완료).'}
                   </p>
                 </>
