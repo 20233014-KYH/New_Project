@@ -15,7 +15,7 @@
     "hooks_total": 0,
     "hook_events": {}
    },
-   "처음 읽는 양(토큰)": 259,
+   "처음 읽는 양(토큰)": 256,
    "기능 목록": [
     "unslop-ui: Strip AI-generated UI copy, decorative chrome (eyebrows, 01/02/03 numbering, badges, dots,"
    ],
@@ -1390,11 +1390,35 @@
    ]
   },
   {
+   "id": "ponytail",
+   "분야": "기획·작업 방식",
+   "설명(원문)": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+   "한국어 소개": "작업에 꼭 필요한 만큼만 고치고 짧게 답하도록 에이전트를 이끌고, 코드 리뷰·감사 스킬도 함께 주는 ponytail 플러그인이에요.",
+   "이럴 때": "에이전트가 코드를 불필요하게 길게 짜거나 라이브러리를 마구 끌어오는 게 걱정될 때",
+   "역할 범위": {
+    "skills": 6,
+    "agents": 0,
+    "commands": 6,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 1103,
+   "기능 목록": [
+    "ponytail: Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy h",
+    "ponytail-audit: Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky co",
+    "ponytail-debt: List every `shortcut:` comment (and older `ponytail:` ones) as a debt ledger. One-shot rep",
+    "ponytail-gain: Show ponytail's measured savings (code, cost, speed) from the benchmark. One-shot display.",
+    "ponytail-help: Quick reference for ponytail levels, skills and commands. One-shot display. Use for /ponyt",
+    "ponytail-review: Quality review of a change: is the logic right, is it safe, does it hold under real load, "
+   ]
+  },
+  {
    "id": "floorplan",
    "분야": "코드 이해·검색",
    "설명(원문)": "See how your app actually fits together. An interactive, plain-English map of your codebase, drawn by Claude or Codex.",
-   "한국어 소개": "Claude나 Codex가 코드베이스를 읽고 각 부분과 연결을 쉬운 말로 이름 붙여 보여 주는, 눌러서 탐색하는 지도를 그려 주는 도구예요.",
-   "이럴 때": "AI와 함께 만든 앱이 어떻게 맞물려 돌아가는지 코드를 읽지 않고 한눈에 파악하고 싶을 때",
+   "한국어 소개": "Claude나 Codex가 코드베이스를 읽고 각 부분과 연결을 쉬운 영어 이름으로 보여 주는, 클릭해서 탐색하는 지도를 그려 줘요.",
+   "이럴 때": "내가 만든 앱이 어떻게 맞물려 돌아가는지 코드를 읽지 않고 한눈에 파악하고 싶을 때",
    "역할 범위": {
     "skills": 1,
     "agents": 0,
@@ -1403,7 +1427,7 @@
     "hooks_total": 0,
     "hook_events": {}
    },
-   "처음 읽는 양(토큰)": 305,
+   "처음 읽는 양(토큰)": 300,
    "기능 목록": [
     "floorplan: Draw a floorplan of an app's codebase (one repo or several side by side), an interactive n"
    ]
@@ -1594,6 +1618,11 @@
   {
    "a": "unslop-ui",
    "b": "claude-code-security-review",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "ponytail",
    "비슷한 기능 후보": "없음"
   },
   {

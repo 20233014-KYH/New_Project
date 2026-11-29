@@ -1,0 +1,15 @@
+{
+ "id": "codebase-memory-mcp",
+ "repo": "DeusData/codebase-memory-mcp",
+ "version": "pkg/go/v0.12.1",
+ "release_at": null,
+ "commit": "a7158ac",
+ "measured_at": "2026-11-30",
+ "install_how": [],
+ "hooks": {},
+ "hook_commands": [],
+ "mcp_commands": [],
+ "status": "설치 형태를 못 찾음(플러그인·SKILL.md·.mcp.json 없음) → 토큰은 못 잼, 기능 목록은 README로만",
+ "needs_ok": false,
+ "tokens": null
+}

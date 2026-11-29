@@ -1,0 +1,48 @@
+{
+ "id": "pg-aiguide",
+ "repo": "timescale/pg-aiguide",
+ "version": "v0.6.1",
+ "release_at": "2026-09-04",
+ "commit": "acf4242",
+ "measured_at": "2026-11-30",
+ "install_how": [
+  "marketplace.json 플러그인 1개(전체 설치 기준)"
+ ],
+ "hooks": {},
+ "hook_commands": [],
+ "mcp_commands": [],
+ "status": "잼",
+ "needs_ok": false,
+ "tokens": 2749,
+ "claude_code": "2.1.318",
+ "baseline": [
+  32809,
+  32810
+ ],
+ "runs": [
+  35564,
+  35559
+ ],
+ "spread": 5,
+ "scope": {
+  "skills": 9,
+  "agents": 0,
+  "commands": 9,
+  "mcp": 0,
+  "hooks_total": 0,
+  "hook_events": {}
+ },
+ "mcp_servers": [],
+ "hooks_bad": [],
+ "features": {
+  "design-postgis-tables": "Comprehensive PostGIS spatial table design reference covering geometry types, coordinate systems, spatial indexing, and performance patterns for location-based applications",
+  "design-postgres-tables": "Use this skill for general PostgreSQL table design. **Trigger when user asks to:** - Design PostgreSQL tables, schemas, or data models when creating new tables and when modifying existing ones. - Choose data types, constraints, or indexes for PostgreSQL - Create user tables, order tables, reference tables, or JSONB schemas - Understand PostgreSQL best practices for normalization, constraints, or i",
+  "find-hypertable-candidates": "Use this skill to analyze an existing PostgreSQL database and identify which tables should be converted to Timescale/TimescaleDB hypertables. **Trigger when user asks to:** - Analyze database tables for hypertable conversion potential - Identify time-series or event tables in an existing schema - Evaluate if a table would benefit from Timescale/TimescaleDB - Audit PostgreSQL tables for migration t",
+  "migrate-postgres-tables-to-hypertables": "Use this skill to migrate identified PostgreSQL tables to Timescale/TimescaleDB hypertables with optimal configuration and validation. **Trigger when user asks to:** - Migrate or convert PostgreSQL tables to hypertables - Execute hypertable migration with minimal downtime - Plan blue-green migration for large tables - Validate hypertable migration success - Configure compression after migration **",
+  "pgvector-semantic-search": "Use this skill for setting up vector similarity search with pgvector for AI/ML embeddings, RAG applications, or semantic search. **Trigger when user asks to:** - Store or search vector embeddings in PostgreSQL - Set up semantic search, similarity search, or nearest neighbor search - Create HNSW or IVFFlat indexes for vectors - Implement RAG (Retrieval Augmented Generation) with PostgreSQL - Optimi",
+  "postgres": "Use this skill for any PostgreSQL database work — table design, indexing, data types, constraints, extensions (pgvector, PostGIS, TimescaleDB), search, and migrations. **Trigger when user asks to:** - Design or modify PostgreSQL tables, schemas, or data models - Choose data types, constraints, indexes, or partitioning strategies - Work with pgvector embeddings, semantic search, or RAG - Set up ful",
+  "postgres-database-migration": "Use this skill for planning, testing, and safely executing PostgreSQL schema migrations — especially when working with production data or shared databases. **Trigger when user asks to:** - Test a schema migration before applying it to production - Add, remove, or rename columns safely on a live table - Change a column's data type without downtime - Add or drop indexes, constraints, or foreign keys",
+  "postgres-hybrid-text-search": "Use this skill to implement hybrid search combining BM25 keyword search with semantic vector search using Reciprocal Rank Fusion (RRF). **Trigger when user asks to:** - Combine keyword and semantic search - Implement hybrid search or multi-modal retrieval - Use BM25/pg_textsearch with pgvector together - Implement RRF (Reciprocal Rank Fusion) for search - Build search that handles both exact terms",
+  "setup-timescaledb-hypertables": "Use this skill when creating database schemas or tables for Timescale, TimescaleDB, TigerData, or Tiger Cloud, especially for time-series, IoT, metrics, events, or log data. Use this to improve the performance of any insert-heavy table. **Trigger when user asks to:** - Create or design SQL schemas/tables AND Timescale/TimescaleDB/TigerData/Tiger Cloud is available - Set up hypertables, compression"
+ }
+}

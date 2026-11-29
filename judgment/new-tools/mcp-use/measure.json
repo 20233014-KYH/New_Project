@@ -1,0 +1,19 @@
+{
+ "id": "mcp-use",
+ "repo": "mcp-use/mcp-use",
+ "version": "@mcp-use/cli@5.4.1",
+ "release_at": null,
+ "commit": "bc8fb6f",
+ "measured_at": "2026-11-30",
+ "install_how": [
+  "marketplace.json 플러그인 5개(전체 설치 기준)"
+ ],
+ "hooks": {},
+ "hook_commands": [],
+ "mcp_commands": [
+  "MCP mcp-use-docs: 원격 주소 https://docs.mcp-use.com/mcp"
+ ],
+ "status": "켜면 실행되는 명령(훅·MCP)이 있어 재기 전에 멈춤: 명령을 읽고 괜찮으면 --run-hooks로 다시 돌리세요",
+ "needs_ok": true,
+ "tokens": null
+}
