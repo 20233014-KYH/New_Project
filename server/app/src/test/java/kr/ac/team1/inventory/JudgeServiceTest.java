@@ -65,6 +65,35 @@ class JudgeServiceTest {
         assertThat(rec.remove().get(0).reason()).contains("1,904").contains("1,642");
     }
 
+    @Autowired
+    kr.ac.team1.inventory.repo.ToolRepository toolRepo;
+
+    @Autowired
+    kr.ac.team1.inventory.ai.AiJudgeService ai;
+
+    @Test
+    @org.springframework.transaction.annotation.Transactional   // 끝나면 넣은 가짜 도구를 되돌림
+    void 안_잰_새_도구는_같은_일_묶음에서_남길_도구로_뽑히지_않는다() {
+        toolRepo.save(new kr.ac.team1.inventory.domain.Tool("new-graph", "new-graph", "x/new-graph", 3, "a new code graph", null, null,
+                null, null, null, null, null, null, "아직 재지 않음", null, 99));
+        for (String o : List.of("graphify", "codegraph", "understand-anything")) {
+            pairRepo.save(new kr.ac.team1.inventory.domain.ToolPair("new-graph", o, "situational", "ai_estimate", "같은 일", "[]", "2026-11-29", true));
+        }
+        RecommendResult rec = judge.recommend(List.of("graphify", "codegraph", "understand-anything", "new-graph"), NONE);
+        assertThat(rec.remove()).extracting(r -> r.tool()).containsExactly("codegraph", "understand-anything");
+        assertThat(rec.remove()).allMatch(r -> r.keep().equals("graphify") && !r.group().contains("new-graph"));
+    }
+
+    @Test
+    void 기존_도구는_새로_넣음_표시가_없고_서버_AI는_기능_목록을_받는다() {
+        ToolDto t = tools.detail("graphify").tool();
+        assertThat(t.reviewPending()).isFalse();
+        assertThat(t.summaryDraft()).isFalse();
+        assertThat(t.addedAt()).isNull();
+        assertThat(ai.featureList("Graphify-Labs/graphify")).contains("graphify");
+        assertThat(ai.model()).isEqualTo("claude-haiku-5-5");
+    }
+
     @Test
     void 같은_일_둘만_있으면_묶음_빼기는_없다() {
         assertThat(judge.recommend(List.of("graphify", "codegraph"), NONE).remove()).isEmpty();

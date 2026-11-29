@@ -1,5 +1,5 @@
 """새 오픈소스 후보 찾기: GitHub에서 Claude Code 관련 주제(topic)의 인기 저장소 중 카탈로그에 없는 것을 모아
-후보 목록(candidates_날짜.csv)으로 낸다. 자동으로 카탈로그에 넣지 않는다(사람이 고른 뒤 add_tool.py).
+후보 목록(candidates_날짜.csv)으로 낸다. 자동으로 카탈로그에 넣지 않는다(사람이 고른 뒤 new_tool.py).
 - 분야는 설명 낱말로 '추정'만 적는다(사람이 확인).
 사용: python data/update/discover.py [--min-stars 1000] [--days 90]
 """

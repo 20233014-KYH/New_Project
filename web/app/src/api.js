@@ -35,6 +35,10 @@ function normalizeEntry(e) {
     checked_at: e.checked_at || null,
     latest_release: e.auto?.latest_release || null,
     refreshed_at: e.auto?.refreshed_at || null,
+    // 새 도구(data/update/new_tool.py): 넣은 날, 사람 검토 전인지, 한국어 소개가 AI 초안인지
+    summary_draft: !!cardsRaw.cards?.[e.id]?.draft,
+    added_at: e.added_at || null,
+    review_pending: !!e.review_pending,
   }
 }
 
@@ -69,7 +73,8 @@ function getLocalData() {
 // --- 로컬 판정·추천 로직 (logic.js 포팅) ---
 
 const KO = { overlap: '겹침', situational: '상황따라', complement: '보완', none: '관계 없음' }
-const RS = { tested: '직접 시험', human_review: '사람 검토', ai_estimate: 'AI 추정' }
+// ai_single = 서버 AI가 한 번만 판정(두 AI 교차 전). 로컬 파일 판정에는 없고 서버 DB에만 생긴다
+const RS = { tested: '직접 시험', human_review: '사람 검토', ai_estimate: 'AI 추정', ai_single: 'AI 한 번 추정' }
 
 function pairKey(a, b) { return [a, b].sort().join('|') }
 
@@ -128,7 +133,7 @@ function recommendLocal(ids, answers, byId, pairMap, testedMap) {
   const remove = []
   js.filter(p => p.relation === 'overlap').forEach(p => {
     const a = byId[p.a], b = byId[p.b]
-    if (!a || !b) return
+    if (!a || !b || a.tokens == null || b.tokens == null) return   // 안 잰 도구는 빼기 계산에 넣지 않음(0으로 세면 '남길 도구'로 뽑힘)
     const big = (a.tokens || 0) >= (b.tokens || 0) ? a : b
     const keep = big === a ? b : a
     if (!remove.find(r => r.tool === big.id))
@@ -138,7 +143,8 @@ function recommendLocal(ids, answers, byId, pairMap, testedMap) {
   // 같은 일 묶음(3개 이상): 가장 큰 것을 남겨도 아끼는 양(합 - 최댓값)이 기준 이상이면 하나만 남긴다.
   // 남길 도구 = 아직 안 뺀 것 중 처음 읽는 양이 가장 작은 것(같으면 도구함 앞쪽) — 빼기 규칙과 같은 임시 규칙
   const tok = id => byId[id]?.tokens || 0
-  roleGroups(ids, pairMap).forEach(g => {
+  // 안 잰 도구(tokens 없음)는 묶음에서 뺀다: 0으로 세면 가장 작아서 '남길 도구'로 뽑히고 아끼는 양도 틀어진다
+  roleGroups(ids.filter(id => byId[id]?.tokens != null), pairMap).forEach(g => {
     const saving = g.reduce((s, id) => s + tok(id), 0) - Math.max(...g.map(tok))
     if (saving < OVERLAP_MIN) return
     const free = g.filter(id => !remove.find(r => r.tool === id))
@@ -438,3 +444,6 @@ export async function getCategoryName(id) {
 
 // 숫자 포맷 (한국어 천 단위)
 export const fmt = n => n != null ? new Intl.NumberFormat('ko-KR').format(n) : '—'
+
+// 시험용: 카탈로그에 없는 경우(안 잰 새 도구 등)를 만들어 로컬 규칙을 직접 확인할 때만 쓴다
+export const _internal = { getLocalData, buildIndex, normalizePair, recommendLocal }

@@ -1,41 +1,122 @@
-"""사람 검수표(검수_맞음/틀림/모름 · 검수_고친판정 · 검수_이유·출처)를 카탈로그 판정(compat.json 두 벌)에 넣는다.
-- 맞음: 판정은 그대로, 검토 상태만 '사람 검토'로 바꾸고 검수 이유를 덧붙임
-- 틀림: 고친 판정으로 바꾸고 이유를 검수 이유로 바꿈(원래 AI 이유는 근거 칸에 남김)
-- 모름·빈칸: 건드리지 않음. 직접 시험한 쌍(tested)도 건드리지 않음
+"""사람 검수표(검수_맞음/틀림/모름 · 검수_고친판정 · 검수_이유·출처)를 카탈로그에 넣는다. 몰아서 한 번에 검토한 뒤 돌린다.
+- 판정(종류 칸이 없거나 '판정'): compat.json 두 벌
+  - 맞음: 판정은 그대로, 검토 상태만 '사람 검토'로 바꾸고 검수 이유를 덧붙임
+  - 틀림: 고친 판정으로 바꾸고 이유를 검수 이유로 바꿈(원래 AI 이유는 근거 칸에 남김)
+  - 모름·빈칸: 건드리지 않음. 직접 시험한 쌍(tested)도 건드리지 않음
+- 소개: cards_ko.json. 맞음이면 'AI 초안' 표시를 떼고, 틀림이면 검수_고친판정 칸의 글로 바꾼 뒤 표시를 뗌
+- 디자인: tool_traits.json의 tested 칸에 '사람 확인'을 적음(틀림이면 고칠 곳을 알려 주고 그대로 둠)
+- 검토 대기 목록(judgment/review/검토대기.csv)을 넣으면 반영한 줄에 '반영일'을 적고,
+  남은 검토 줄이 없는 새 도구는 '사람 검토 전' 표시(review_pending)를 뗀다.
 처음 쓴 곳: 다른 분야 540쌍 중 확인필요 158줄을 김용현이 검수(PR #30, judgment/review/2026-11-22-cross-ai-review/검수표_v0.csv)
-사용: python apply_review.py <검수표.csv> <출처 표시> [--write]
+사용: python apply_review.py <검수표.csv> <출처 표시> [--date YYYY-MM-DD] [--write]   (날짜를 안 주면 오늘)
 """
-import csv, json, os, sys
+import csv, datetime, json, os, sys
 
 sys.stdout.reconfigure(encoding="utf-8")
-NP = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-COMPATS = [os.path.join(NP, "web", "app", "src", "data", "compat.json"), os.path.join(NP, "server", "sample-data", "compat.json")]
-REL = {"겹침": "overlap", "상황따라": "situational", "보완": "complement", "관계 없음": "none"}
-SRC, WRITE = sys.argv[2], "--write" in sys.argv
-rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8-sig")))
+HERE = os.path.dirname(os.path.abspath(__file__))
+NP = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, HERE)
+import review_queue as RQ
 
-for path in COMPATS:
-    d = json.load(open(path, encoding="utf-8"))
-    pm = {frozenset([p["a"], p["b"]]): p for p in d["pairs"]}
-    stat = {"맞음": 0, "틀림": 0, "건너뜀": 0}
-    for r in rows:
-        ok, why = r["검수_맞음/틀림/모름"].strip(), r["검수_이유·출처"].strip()
-        p = pm.get(frozenset([r["도구A"], r["도구B"]]))
-        if p is None or ok not in ("맞음", "틀림") or p.get("review_state") == "tested":
-            stat["건너뜀"] += 1
+D = os.path.join(NP, "web", "app", "src", "data")
+COMPATS = [os.path.join(D, "compat.json"), os.path.join(NP, "server", "sample-data", "compat.json")]
+ENTRIES = [os.path.join(D, "entries.json"), os.path.join(NP, "server", "sample-data", "entries.json")]
+REL = {"겹침": "overlap", "상황따라": "situational", "보완": "complement", "관계 없음": "none"}
+
+
+def load(p):
+    return json.load(open(p, encoding="utf-8"))
+
+
+def save(p, d):
+    json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def main():
+    src_csv, SRC, WRITE = sys.argv[1], sys.argv[2], "--write" in sys.argv
+    DATE = sys.argv[sys.argv.index("--date") + 1] if "--date" in sys.argv else datetime.date.today().isoformat()
+    is_queue = os.path.abspath(src_csv) == os.path.abspath(RQ.PATH)
+    rows = list(csv.DictReader(open(src_csv, encoding="utf-8-sig")))
+    todo = {i for i, r in enumerate(rows) if not r.get("반영일") and (r.get("검수_맞음/틀림/모름") or "").strip() in ("맞음", "틀림")}
+    applied = set()
+
+    # 1) 판정
+    for path in COMPATS:
+        d = load(path)
+        pm = {frozenset([p["a"], p["b"]]): p for p in d["pairs"]}
+        stat = {"맞음": 0, "틀림": 0, "건너뜀": 0}
+        for i, r in enumerate(rows):
+            if i not in todo or (r.get("종류") or "판정") != "판정":
+                continue
+            ok, why = r["검수_맞음/틀림/모름"].strip(), (r.get("검수_이유·출처") or "").strip()
+            p = pm.get(frozenset([r["도구A"], r["도구B"]]))
+            if p is None or p.get("review_state") == "tested":
+                stat["건너뜀"] += 1
+                continue
+            if ok == "틀림":
+                fixed = (r.get("검수_고친판정") or "").strip()
+                if fixed not in REL:
+                    print(f"  건너뜀(고친 판정 칸이 비었거나 낯선 말 '{fixed}'): {r['도구A']} / {r['도구B']}")
+                    stat["건너뜀"] += 1
+                    continue
+                first = (p.get("evidence") or [{}])[0]
+                p["evidence"].append({"claim": f"AI 판정(고치기 전 {p['relation']}): {p['reason_ko']}"[:600], "type": "ai",
+                                      "source": first.get("source", "AI 판정"), "checked_at": first.get("checked_at") or p.get("judged_at")})
+                p["relation"], p["reason_ko"] = REL[fixed], why
+            else:
+                p["reason_ko"] = p["reason_ko"] + f" / 사람 검토: {why}"
+            p["evidence"].append({"claim": why, "type": "review", "source": SRC, "checked_at": DATE})
+            p["review_state"], p["judged_at"] = "human_review", DATE
+            stat[ok] += 1
+            applied.add(i)
+        print("판정", os.path.relpath(path, NP), stat)
+        if WRITE:
+            save(path, d)
+
+    # 2) 소개·디자인
+    kp, tp = os.path.join(D, "cards_ko.json"), os.path.join(D, "tool_traits.json")
+    cards, traits = load(kp), load(tp)
+    for i, r in enumerate(rows):
+        kind = r.get("종류") or "판정"
+        if i not in todo or kind == "판정":
             continue
-        date = "2026-11-22"
-        if ok == "틀림":
-            new = REL[r["검수_고친판정"].strip()]
-            p["evidence"].append({"claim": f"AI 판정(고치기 전 {p['relation']}): {p['reason_ko']}"[:600], "type": "ai",
-                                  "source": "judgment/2026-11-21-cross-ai", "checked_at": "2026-11-21"})
-            p["relation"], p["reason_ko"] = new, why
-        else:
-            p["reason_ko"] = p["reason_ko"] + f" / 사람 검토: {why}"
-        p["evidence"].append({"claim": why, "type": "review", "source": SRC, "checked_at": date})
-        p["review_state"], p["judged_at"] = "human_review", date
-        stat[ok] += 1
-    print(os.path.relpath(path, NP), stat)
+        ok, tid = r["검수_맞음/틀림/모름"].strip(), r["도구A"]
+        if kind == "소개" and tid in cards["cards"]:
+            c = cards["cards"][tid]
+            if ok == "틀림" and (r.get("검수_고친판정") or "").strip():
+                c["summary_ko"] = r["검수_고친판정"].strip()
+            elif ok == "틀림":
+                print(f"  소개 틀림인데 고친 글이 없어 그대로 둠: {tid}")
+                continue
+            c.pop("draft", None)
+            applied.add(i)
+            print(f"소개 {tid}: {ok} → AI 초안 표시 뗌")
+        elif kind == "디자인" and tid in traits.get("traits", {}):
+            if ok == "틀림":
+                print(f"  디자인 {tid}: 틀림 → tool_traits.json을 손으로 고쳐 주세요({r.get('검수_이유·출처')})")
+                continue
+            traits["traits"][tid]["tested"] = traits["traits"][tid].get("tested", "") + f" · 사람 확인 {DATE}"
+            applied.add(i)
+            print(f"디자인 {tid}: 사람 확인")
     if WRITE:
-        json.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("저장함" if WRITE else "미리보기(--write 없음)")
+        save(kp, cards)
+        save(tp, traits)
+
+    # 3) 검토 대기 목록 표시 + '사람 검토 전' 떼기
+    if WRITE and is_queue:
+        for i in applied:
+            rows[i]["반영일"] = DATE
+        RQ.save(rows)
+    if WRITE:
+        for path in ENTRIES:
+            d = load(path)
+            for e in d["entries"]:
+                if e.get("review_pending") and not RQ.pending(e["id"]):
+                    e.pop("review_pending")
+                    print(f"{e['id']}: 남은 검토 줄이 없어 '사람 검토 전' 표시를 뗌 ({os.path.relpath(path, NP)})")
+            save(path, d)
+    print(f"반영 {len(applied)}줄 · 날짜 {DATE} · " + ("저장함" if WRITE else "미리보기(--write 없음)"))
+
+
+if __name__ == "__main__":
+    main()

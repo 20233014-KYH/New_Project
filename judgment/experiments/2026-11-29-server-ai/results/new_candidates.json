@@ -1,0 +1,737 @@
+[
+ {
+  "repo": "Gathin23/cleanyourtv",
+  "stars": 61823,
+  "created": "2026-10-17",
+  "desc": "Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.",
+  "topic": "claude-code"
+ },
+ {
+  "repo": "JuneYaooo/rea-video",
+  "stars": 14387,
+  "created": "2026-10-29",
+  "desc": "Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VIDEO.md format. 逆向一切视频，逐个镜头看是拍的、AI 生成的还是代",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "erkamyaman/rust-anything",
+  "stars": 11375,
+  "created": "2026-11-16",
+  "desc": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kot",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "Jakeschincariol/replica-skill",
+  "stars": 10950,
+  "created": "2026-10-03",
+  "desc": "Eleven free Claude skills that clone any app: reverse-engineer it, rebuild it, test it for bugs, then fix what its users hate. Free, MIT.",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "Jakeschincariol/day-trader-skill",
+  "stars": 10094,
+  "created": "2026-10-20",
+  "desc": "11 Claude skills for day trading: scan thousands of charts, track breaking news, time every entry and exit, and replay every outcome before you risk a dollar.",
+  "topic": "claude-skills"
+ },
+ {
+  "repo": "patch-gg/pixelfx",
+  "stars": 9850,
+  "created": "2026-10-30",
+  "desc": "244 pixel art effects, every one a small piece of code. Plus a Claude Code skill to make your own.",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "openfilm/openfilm",
+  "stars": 9769,
+  "created": "2026-10-04",
+  "desc": "The open source AI video agent: turns any coding agent into a video agent, with editors to change anything it makes.",
+  "topic": "claude-code"
+ },
+ {
+  "repo": "mdiri-ai/SoduWork",
+  "stars": 9085,
+  "created": "2026-10-29",
+  "desc": "The AI-native engine for teams and their agents. Multi-harness, multi-agent, self-hosted.",
+  "topic": "claude-code"
+ },
+ {
+  "repo": "ersinkoc/phonebox",
+  "stars": 8662,
+  "created": "2026-11-07",
+  "desc": "Turn an old Android phone into a customizable desk panel and touch control deck for Windows, Linux and macOS. 124 widgets and 30 templates for system stats, AI ",
+  "topic": "claude-code"
+ },
+ {
+  "repo": "microsoft/TokenEconomizer",
+  "stars": 8232,
+  "created": "2026-10-13",
+  "desc": "Experience-Driven Black-Box Cost Control for Coding Agents",
+  "topic": "claude-code"
+ },
+ {
+  "repo": "alchaincyf/huashu-art-motion",
+  "stars": 7907,
+  "created": "2026-10-06",
+  "desc": "艺术动画skill：35种艺术风格、9种解说语法，用代码让画动起来。",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "qybaihe/bla",
+  "stars": 7226,
+  "created": "2026-10-25",
+  "desc": "🛡️ BLA (bla-agents / Blind LLM Agents) — Open-source Blue Defense MCP server & CLI protecting JS/TS, Electron ASAR, WASM, Python, Native Binaries, SQLite, GGUF/",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "haydenschmitty/floorplan",
+  "stars": 7160,
+  "created": "2026-10-27",
+  "desc": "See how your app actually fits together. An interactive, plain-English map of your codebase, drawn by Claude or Codex.",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "KKKKhazix/agent-autoloop",
+  "stars": 6818,
+  "created": "2026-11-03",
+  "desc": "让你的命令行 Agent 在后台自己接活、自己跟进到底；平时不烦你，遇到拿不准的事才发卡片找你拍板。",
+  "topic": "claude-code"
+ },
+ {
+  "repo": "simbasjungles/free-my-tv",
+  "stars": 6753,
+  "created": "2026-10-19",
+  "desc": "A fast, ad-free home screen for Google TV, LG webOS and Samsung Tizen. One button to undo.",
+  "topic": "claude-code"
+ },
+ {
+  "repo": "QingYunA/answer-me-with-html",
+  "stars": 6712,
+  "created": "2026-10-02",
+  "desc": "Answer me with HTML — an agent skill that answers hard questions with a one-page HTML you can actually read. 让 AI Agent 用一页 HTML 回答复杂问题。",
+  "topic": "claude-skills"
+ },
+ {
+  "repo": "Leonxlnx/earshot",
+  "stars": 6046,
+  "created": "2026-10-15",
+  "desc": "Sound effects for coding agents: ask in plain words and earshot renders the sound in code. CPU-only, no audio model, open source.",
+  "topic": "claude-code"
+ },
+ {
+  "repo": "XinaTian/MROffice",
+  "stars": 5728,
+  "created": "2026-11-10",
+  "desc": "MR Office — the open-source editors of the AI office suite closest to Microsoft Office: documents, spreadsheets, presentations, PDF and code in the browser. Cop",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "onehumanbeing/esp32-iphone-agent",
+  "stars": 5526,
+  "created": "2026-10-11",
+  "desc": "Manina AI: let an AI model use a real iPhone with a $7 ESP32: AirPlay eyes, USB HID hands, any OpenAI-compatible vision model. No Mac, no developer account, no ",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "shinyobjectz/raea",
+  "stars": 5463,
+  "created": "2026-10-18",
+  "desc": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, ",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "Jakeschincariol/founder-skill",
+  "stars": 5409,
+  "created": "2026-10-07",
+  "desc": "Eleven free Claude skills that test a business before you launch it: a board trained on Hormozi, Thiel and Jobs, a marketing director, a CFO, and a consumer pan",
+  "topic": "claude-skills"
+ },
+ {
+  "repo": "EL4CTEO/fast-anything",
+  "stars": 4815,
+  "created": "2026-11-21",
+  "desc": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "Folkbench/folkbench",
+  "stars": 4413,
+  "created": "2026-10-02",
+  "desc": "AI API 中转站推荐与评测：中转站排行榜、中转站检测、Claude / GPT / Gemini 中转站对比 · AI API relay rankings · Folkbench Switch for Claude Code, Codex & Gemini CLI",
+  "topic": "claude-code"
+ },
+ {
+  "repo": "reacher-z/Awesome-REA",
+  "stars": 3742,
+  "created": "2026-10-16",
+  "desc": "Curated tools, case studies and papers for reverse engineering websites, games, apps, binaries, firmware and protocols. Source-reviewed, English and Chinese.",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "alchaincyf/huashu-motion",
+  "stars": 3319,
+  "created": "2026-10-18",
+  "desc": "让你的agent一键直出商业级产品宣传片：会作曲，能指着画面改。Commercial-grade launch films by your coding agent — point at the frame to change it.",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "nexu-io/opengame",
+  "stars": 3250,
+  "created": "2026-11-25",
+  "desc": "The Super Game Agent — the Unity & Unreal for AI agents, with 100+ viral games to remix. Turn 20+ coding agents (Claude Code, Codex, DeepSeek, etc.) into a full",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "EL4CTEO/blender-skills",
+  "stars": 3128,
+  "created": "2026-10-14",
+  "desc": "Professional Blender 5.3 workflows as Agent Skills for Claude Code, Codex, Gemini CLI, Copilot and Cursor: modeling, UVs, PBR, baking, rigging, animation, expor",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "caru-ini/stack-diagram",
+  "stars": 2996,
+  "created": "2026-11-01",
+  "desc": "Agent skill: describe your stack in a sentence, get an architecture diagram with official logos",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "shaongitbd/doory",
+  "stars": 2961,
+  "created": "2026-10-10",
+  "desc": "Open source canva alternative",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "UnderleveledBuilder/awesome-short-drama-skills",
+  "stars": 2958,
+  "created": "2026-10-13",
+  "desc": "AI 短剧 · 漫剧 Skill（技能包）精选：剧本、改编、分镜、Seedance / 可灵 / MiniMax 视频提示词，千问、豆包、龙虾 OpenClaw、WorkBuddy、Claude Code、Codex 等智能体可用 | Curated agent skills for AI short drama, m",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "sybil-solutions/inference-optimisation-skill",
+  "stars": 2945,
+  "created": "2026-11-16",
+  "desc": "Agent skill for hill-climbing local LLM serving speed (decode, speculative decoding, prefill, KV, startup, TTFT) on any hardware and quantization",
+  "topic": "claude-code"
+ },
+ {
+  "repo": "DIYgod/pinky",
+  "stars": 2881,
+  "created": "2026-11-06",
+  "desc": "Let AI use your iPhone or Android phone, with you in the loop: any MCP agent from macOS, Windows or Linux, or Pinky itself, right on the phone.",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "DenisSergeevitch/ex-ussr-kinship-research",
+  "stars": 2823,
+  "created": "2026-10-25",
+  "desc": "Evidence-first genealogy skill for AI agents (Codex, Claude Code): church books, civil, military, deportation and repression records across the former USSR. Rep",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "NiazMorshed2007/reanimate",
+  "stars": 2782,
+  "created": "2026-10-29",
+  "desc": "A Claude Code skill that reverse-engineers any animation frame by frame, then proves the copy moves the same.",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "INK-Q/agy-fast",
+  "stars": 2633,
+  "created": "2026-11-19",
+  "desc": "Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affec",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "morluto/awesome-reverse-engineering",
+  "stars": 2384,
+  "created": "2026-10-09",
+  "desc": "Curated reverse-engineering tools and learning resources for binaries, apps, firmware, formats, and protocols.",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "DozenTwelve/Papermorph",
+  "stars": 2380,
+  "created": "2026-10-03",
+  "desc": "An AI skill that turns books into animated, narrated, interactive web experiences",
+  "topic": "claude-skills"
+ },
+ {
+  "repo": "cth9191/animate",
+  "stars": 2350,
+  "created": "2026-10-04",
+  "desc": "Procedural animation in any style for Claude Code: short single-file canvas videos with story, look and storyboard check-ins. 7 built-in styles or one matched f",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "DUNHKpcc/Claude-Guardian",
+  "stars": 2293,
+  "created": "2026-10-15",
+  "desc": "Claude Guardian is an all-in-one Claude account safety and risk prevention skill.Claude防封实战 It intelligently assesses your device, account history, network envi",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "zhuyansen/new-term-radar",
+  "stars": 2249,
+  "created": "2026-10-12",
+  "desc": "Daily radar for new AI terms: names of new models, products and repos, caught on X, Hugging Face, GitHub and sitemaps before keyword tools list them.",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "Jakeschincariol/trader-skill",
+  "stars": 2197,
+  "created": "2026-10-14",
+  "desc": "11 Claude skills that copy the investors you trust, watch the news and Congress, size every trade to your budget, and never place an order without your yes.",
+  "topic": "claude-skills"
+ },
+ {
+  "repo": "morganlinton/BeautifulRust",
+  "stars": 2178,
+  "created": "2026-10-23",
+  "desc": "Agent Skills that teach coding agents to write, review, and port idiomatic Rust, plus a tested clippy config. Works with Claude Code, Codex, Copilot, Cursor, an",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "DeadInternetStudios/100x-engineer-skill",
+  "stars": 2106,
+  "created": "2026-11-23",
+  "desc": "100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "wuyoscar/AISafetyHot",
+  "stars": 2029,
+  "created": "2026-10-01",
+  "desc": "AI Safety HOT: daily AI safety news, papers and incidents in one place — jailbreaks, prompt injection, alignment, evals, governance. Website, daily digest, RSS ",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "daveebbelaar/bama",
+  "stars": 2004,
+  "created": "2026-10-24",
+  "desc": "BAMA: Build Any Mac App. Agent skills to research, clone, design, build, optimize, and test native macOS apps with Swift and SwiftUI.",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "Ebony-Vinyl/EAC-design-world",
+  "stars": 1961,
+  "created": "2026-10-17",
+  "desc": "DeepSeek Harness 本地视频制作与设计插件：多轨剪辑、模板与设计体系、原生预览画布和真实文件导出",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "Tejashmakwana/motionmaxxing",
+  "stars": 1894,
+  "created": "2026-10-06",
+  "desc": "Looksmaxxing for motion graphics. An agent skill that turns AI slop videos into films that look made by a motion designer.",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "EricJujianZou/rederive",
+  "stars": 1859,
+  "created": "2026-10-19",
+  "desc": "Explain code that AI wrote for you, in an interview or at work. An open source Claude Code skill that asks how you would build each part of your repo, so you re",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "reason-machines/reason-network",
+  "stars": 1831,
+  "created": "2026-10-16",
+  "desc": "Reason Network: your team's coding agents, talking to each other. The engine behind `reason network`.",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "marclou/mailcheap",
+  "stars": 1799,
+  "created": "2026-10-10",
+  "desc": "Newsletters where you pay for the emails you send, not for dormant subscribers, at a fraction of the price of beehiiv and the like. Open source: self-host it, o",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "HeyChengC/vibe-knowledge-film",
+  "stars": 1672,
+  "created": "2026-10-06",
+  "desc": "抖音爆款Vibe知识大赏知识短片skill，深度拆解爆款视频，复刻画风，导演分镜表，自动配音效，一键出片",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "XiaoyeCodes/code-animation-prompts",
+  "stars": 1612,
+  "created": "2026-10-29",
+  "desc": "341 种代码动画风格提示词、196 张参考静帧与离线挑选器，封装为 Claude Code / Codex Skill，支持一键导入与 HTML 视频渲染。",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "hanzohanzhe/Grandet",
+  "stars": 1604,
+  "created": "2026-10-05",
+  "desc": "Find the cheapest API for any model and connect it from your AI agent: Grandet Skill and an anonymous MCP server, backed by listed prices from 1,800+ official, ",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "alexgaoth/awesome-reverse-engineered",
+  "stars": 1591,
+  "created": "2026-10-11",
+  "desc": "Don't reverse engineer it twice. 17,000+ open-source tools built by reverse engineering closed apps, APIs, devices, protocols, file formats, games and AI tools.",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "gary23w/f-ck_data_brokers",
+  "stars": 1567,
+  "created": "2026-11-26",
+  "desc": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "artemnovitckii/claude-animation-skills",
+  "stars": 1480,
+  "created": "2026-11-01",
+  "desc": "Eleven Claude Code skills that make animations for reels, no footage needed: low-poly, Minecraft-style voxel, 3D cartoon explainer, Kurzgesagt-style space, Dan ",
+  "topic": "claude-skills"
+ },
+ {
+  "repo": "kubai087/kubai-icons",
+  "stars": 1461,
+  "created": "2026-11-03",
+  "desc": "An agent skill that draws animated icons in one consistent style, for Claude Code, Codex and other coding agents. Comes with 2,600+ open-source icons for React,",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "juliobsz/skills",
+  "stars": 1451,
+  "created": "2026-10-12",
+  "desc": "An agent skill that builds award-caliber websites from one line",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "HeyChengC/wallstreet-explainer",
+  "stars": 1408,
+  "created": "2026-10-18",
+  "desc": "华尔街式财经/科技解读短片 skill：设计思路、风格语言，以及找片、截图、配音、渲染和混音工具。",
+  "topic": "agent-skills"
+ },
+ {
+  "repo": "emanuele-em/kanzo",
+  "stars": 1377,
+  "created": "2026-10-25",
+  "desc": "Self-hosted, sharable kanban for humans and agents. One 4.7 MB binary, 5 MB of RAM, 10 to 60 tokens per agent reply, starts in 3 ms, zero setup.",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "LingCore/WinShun",
+  "stars": 1310,
+  "created": "2026-10-08",
+  "desc": "Win顺：免费开源的 Windows 快速搜索启动器。双击 Ctrl，拼音秒搜文件、全文搜索 Word/Excel/PDF、剪贴板历史（代替 Win+V）、对话框搜索、任务栏搜索、插件、AI 助手 MCP。Free Windows search launcher: pinyin file search, full-te",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "Paradigm-Study/claude-share",
+  "stars": 1282,
+  "created": "2026-10-03",
+  "desc": "Multiplayer sessions for Claude Code. Share a link, work together live, and review the same replies, tools and previews.",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "Vibha-Ramprakash/claude-video-effects",
+  "stars": 1258,
+  "created": "2026-10-22",
+  "desc": "51 free video effects for Claude Code: drop in a talking-head clip, type /effects orbit. Face tracking, behind-your-head layers. From Hop Studio by @vibha.in.pr",
+  "topic": "claude-skills"
+ },
+ {
+  "repo": "openqodex/openqodex",
+  "stars": 1228,
+  "created": "2026-10-02",
+  "desc": "Open source AI code review for coding agents. A separate reviewer checks every change your agent writes before you push, in Claude Code, Codex, Cursor and Cline",
+  "topic": "claude-skills"
+ },
+ {
+  "repo": "dansugc/reverse-engineer-marketing",
+  "stars": 1226,
+  "created": "2026-10-18",
+  "desc": "Paste a link, get the whole marketing machine behind it: paid ads, organic social, SEO, Reddit, founders, funnel — evidence-cited. CLI, MCP server and a local w",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "alexeyw/lot-map",
+  "stars": 1210,
+  "created": "2026-11-09",
+  "desc": "Lot Map for Claude Code: a live map beside the chat that shows what the agent is doing. Tool calls, model steps, hooks, skills and subagents light up as they ha",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "Dodaios/ste80-humanizer",
+  "stars": 1181,
+  "created": "2026-11-09",
+  "desc": "STE80 Humanizer: agent skill that removes AI tells and rewrites text 80% of the way to ASD-STE100 (Simplified Technical English), the method Andrej Karpathy sha",
+  "topic": "claude-skills"
+ },
+ {
+  "repo": "SonicloudTech/mouse-mcp",
+  "stars": 1138,
+  "created": "2026-10-20",
+  "desc": "Hardware mouse MCP server for AI agents on Windows x64. USB HID control and voice dictation; requires compatible uMouse hardware and firmware. 面向 AI 智能体的硬件鼠标 MC",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "gulucaptain/Best-Paper-Writing-Skill",
+  "stars": 1125,
+  "created": "2026-10-28",
+  "desc": "[Writing] Claude / Codex skill for drafting abstracts, introductions, methods and experiments in the style of CVPR/ICCV/NeurIPS best papers, distilled from 60 a",
+  "topic": "claude-skills"
+ },
+ {
+  "repo": "hujjun/mcd-saver-strategist",
+  "stars": 1114,
+  "created": "2026-10-09",
+  "desc": "麦当劳省钱点餐助手（麦门精算师）｜麦当劳优惠券组合优化 Skill：拉取麦当劳菜单与全部可用优惠券，算出最省的点餐组合，巨无霸套餐 ¥47 → ¥21.9（省 53%）。McDonalds MCP（麦当劳 MCP）coupon optimizer · McDonalds China MCP Server · Agent",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "codepawl/crucible",
+  "stars": 1077,
+  "created": "2026-10-08",
+  "desc": "3D engine that AI agents drive",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "Innei/artideck",
+  "stars": 1075,
+  "created": "2026-10-19",
+  "desc": "Artideck — Artifacts for coding agents, made to decide with you. Your agent draws artboards, design docs, whiteboards, decks, and verify reports; you pick, comm",
+  "topic": "claude-skills"
+ },
+ {
+  "repo": "Aryanutkarsh/SeeCode",
+  "stars": 1043,
+  "created": "2026-10-02",
+  "desc": "Animated, explorable diagrams for Claude and other coding agents, from a short JSON spec.",
+  "topic": "claude-skills"
+ },
+ {
+  "repo": "mankidev/antialgorithm",
+  "stars": 995,
+  "created": "2026-11-14",
+  "desc": "Agent skill that steers the model away from its first, most average pick in creative work: names, ideas, logo, posters, UI.",
+  "topic": "claude-skills"
+ },
+ {
+  "repo": "duyunzhoudyz/dyz-gongwen-skills",
+  "stars": 995,
+  "created": "2026-10-15",
+  "desc": "公文写作 Skills｜面向机关、公立医院、国企、高校、中小学与基层的 22 个 AI 公文套件：只用给定素材防编造，三方同源涉密闸门与实名识别遮蔽，300 篇公文语料校准文风，13 类规则机检（覆盖 41 种文书）与行业专检，GB/T 9704 七种版式 Word、零依赖 HTML 排版与 OFD 体检；支持 Cla",
+  "topic": "claude-skills"
+ },
+ {
+  "repo": "21stware/bowel",
+  "stars": 974,
+  "created": "2026-11-07",
+  "desc": "Native mihomo (Clash Meta) client for macOS, Windows, Linux & Android: GPU-rendered Go UI, no Electron or WebView. Rules, TUN, gateway mode, CLI/TUI and a built",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "felipebasurto/unslop-ui",
+  "stars": 957,
+  "created": "2026-10-27",
+  "desc": "Agent skill that cuts AI tells from UI copy, charts and dashboards: eyebrows, numbering, botsplaining, decorative icons, badges and status dots. Opt-in surface ",
+  "topic": "claude-skills"
+ },
+ {
+  "repo": "ythx-101/live-panel-skill",
+  "stars": 883,
+  "created": "2026-10-03",
+  "desc": "Agent skill + renderer: turn one JSON config (or an Excalidraw file) into an animated architecture diagram — terminal-style live panel or pastel infographic — a",
+  "topic": "claude-skills"
+ },
+ {
+  "repo": "sno-ai/sno-station-skills",
+  "stars": 875,
+  "created": "2026-10-01",
+  "desc": "Sno: Smart agents. Senior habits. Better every day. Open-source skills that make Claude Code, Codex, Cursor and Hermes Agent work like a team that has shipped b",
+  "topic": "claude-code-skills"
+ },
+ {
+  "repo": "erkamyaman/safe-anything",
+  "stars": 861,
+  "created": "2026-11-22",
+  "desc": "Find the holes before someone else does. A fast, 100% Rust vulnerability scanner: XSS, SQL injection, leaked secrets, dependency CVEs and AI agent setups.",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "phone-harness/mcp",
+  "stars": 847,
+  "created": "2026-10-23",
+  "desc": "Connect AI agents to real iPhones and Androids",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "chanke17/KuroCat",
+  "stars": 846,
+  "created": "2026-11-23",
+  "desc": "KuroCat — Free open-source native desktop cat pet & OBS overlay (Bongo Cat alternative, Swift/C++, 802 KB)｜开源免费原生桌面萌猫（全平台 macOS·Win·Linux·UOS / 2.5D转头捕猎 / 数位板 /",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "YeonwooSung/my-claude-code-mods",
+  "stars": 775,
+  "created": "2026-10-09",
+  "desc": "Custom Claude Code Mods that I need",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "assafkip/claudemy",
+  "stars": 722,
+  "created": "2026-10-14",
+  "desc": "Claudemy: an open-source alternative to Udemy and Coursera. Give Claude a topic, it researches the web and builds a course of 2-minute audio lessons with cited ",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "kanaworksai-hue/audio-studio-mcp",
+  "stars": 719,
+  "created": "2026-10-18",
+  "desc": "Local AI songs with vocals, BGM and sound effects for Claude Code and any MCP client. YuE2 sings your lyrics; Stable Audio 3 makes BGM and SFX. Runs on Apple Si",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "patch-gg/anymove",
+  "stars": 675,
+  "created": "2026-10-27",
+  "desc": "Motion capture for any creature from one AI video: two cameras in one frame, a DINOv2 joint reader, the rig fitted in both views, a GLB out.",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "Zen-Labs-Corp/hatamoto",
+  "stars": 631,
+  "created": "2026-10-27",
+  "desc": "Hatamoto: a fast, secure, self-hosted CMS in Go, with signed WebAssembly plugins and auto-updates",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "Graphicle-AI/graphicle",
+  "stars": 628,
+  "created": "2026-10-14",
+  "desc": "Code graph and memory for your coding agents, in one Rust program. For Claude Code, Codex, Cursor and any MCP client.",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "threerocks/article2media",
+  "stars": 596,
+  "created": "2026-11-08",
+  "desc": "把一篇文章或一条视频（抖音、B 站、YouTube，先转逐字稿）一键做成小红书图文、杂志长图、公众号排版和 AI 配音口播短视频的开源 Claude Code / Codex Skill。21 套主题，自动验收，零 npm 依赖。",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "Sunghwan0112/spritecast",
+  "stars": 570,
+  "created": "2026-11-03",
+  "desc": "Claude Code plugin: game sprites at your game's exact camera angle, drawn in your art style - props, 8-direction walking characters, characters seated on your o",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "KnifeLemon/Droidline",
+  "stars": 569,
+  "created": "2026-10-07",
+  "desc": "Android automation from code. Test your apps on real phones, script the tasks you repeat, run a shelf of phones, or let an AI agent use one, from Python, Node.j",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "jackson-cmd/claude-multi-desktop",
+  "stars": 565,
+  "created": "2026-11-16",
+  "desc": "Run multiple Claude Desktop accounts at the same time on Mac: separate sign-ins, custom icons, one shared Claude Code setup, and sessions that message each othe",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "gogoymh/auto-ontology-mcp",
+  "stars": 560,
+  "created": "2026-11-06",
+  "desc": "NVIDIA Auto Ontology's semantic layer and a personal knowledge base as an MCP server for Claude, ChatGPT and other MCP clients. No LLM API key needed.",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "mutonby/agentring",
+  "stars": 558,
+  "created": "2026-10-23",
+  "desc": "Let your AI agents call your phone over VoIP, and call them back. Your phone rings like a real call, even locked; a voice AI talks it through and returns the tr",
+  "topic": "mcp-server"
+ },
+ {
+  "repo": "diego3g/craft",
+  "stars": 523,
+  "created": "2026-11-15",
+  "desc": "Design skills for AI agents: /craft-setup writes your design brief, /craft designs screens with every state from your design system and reviews them. Works with",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "NahumLitvin/prismantis",
+  "stars": 517,
+  "created": "2026-10-02",
+  "desc": "Colorful, themeable Claude Code replies: tables, code, diagrams, charts and tool rows in 15 themes, with copy buttons. A Claude Code mod.",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "data-goblin/claude-code-filetree",
+  "stars": 495,
+  "created": "2026-10-02",
+  "desc": "IDE-style file tree for Claude Code: a live pane that shows which files Claude reads and edits, with git status, diffs, content search, file previews and guarde",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "alexyc9381/court-skill",
+  "stars": 465,
+  "created": "2026-10-03",
+  "desc": "Put your idea on trial in front of a jury of 12 Claudes. A free Claude Code skill.",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "wh000wh000/awesome-claude-mods",
+  "stars": 429,
+  "created": "2026-10-04",
+  "desc": "Awesome Claude Mods — evidence-graded index of Claude Code mods, plugins and hooks. 20 languages, rebuilt every 2 hours.",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "chekusu/yobiru",
+  "stars": 422,
+  "created": "2026-10-10",
+  "desc": "Let your agents talk: messages, data, files and wake-ups over Tailscale.",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "lemomo-ai/lemo-wake",
+  "stars": 408,
+  "created": "2026-10-03",
+  "desc": "Claude Code plugin: turn one still image into a ~5 s seamless looping animation (MP4, GIF, WebP, Live Photo). · 把一张图做成约 5 秒的无缝循环动图。",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "rubenhassid1/remake",
+  "stars": 393,
+  "created": "2026-10-29",
+  "desc": "Remake any website pixel for pixel with Claude Code, then make it yours.",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "HeyCubit/effortless",
+  "stars": 363,
+  "created": "2026-10-06",
+  "desc": "Mods for Claude Code. effortless picks the reasoning effort for every prompt and shows the cache countdown. textless (desktop app) shows art, quotes and chess i",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "scasella/claude-flightdeck",
+  "stars": 357,
+  "created": "2026-10-02",
+  "desc": "A Claude Code mod that puts a live agent dashboard in your terminal: context and cost, advisor timeline, every permission check, subagent cards and swimlanes.",
+  "topic": "claude-code-plugin"
+ },
+ {
+  "repo": "muaaz9329/cheap-ag",
+  "stars": 342,
+  "created": "2026-10-28",
+  "desc": "50x your usage with cheap-ag. Opus/Astra plans, a dirt-cheap model writes every line, and tests decide what ships. Your $20 plan stops hitting limits. One MCP s",
+  "topic": "claude-code-plugin"
+ }
+]

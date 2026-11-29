@@ -19,7 +19,11 @@ D = os.path.join(NP, "web", "app", "src", "data")
 entries = json.load(open(os.path.join(D, "entries.json"), encoding="utf-8"))["entries"]
 desc = json.load(open(os.path.join(D, "desc_en.json"), encoding="utf-8"))["desc"]
 cards = json.load(open(os.path.join(D, "cards_ko.json"), encoding="utf-8"))["cards"]
-feats_all = json.load(open(os.path.join(NP, "judgment", "review", "2026-10-18-measure36", "features.json"), encoding="utf-8"))
+# 기능 목록 원본: data/features.json (10/18 실측 features.json을 옮기고, 새 도구는 data/update/measure_one.py가 더함)
+_FEATS = os.path.join(NP, "data", "features.json")
+if not os.path.exists(_FEATS):
+    _FEATS = os.path.join(NP, "judgment", "review", "2026-10-18-measure36", "features.json")
+feats_all = json.load(open(_FEATS, encoding="utf-8"))
 CATS = {1: "기획·작업 방식", 2: "토큰·컨텍스트", 3: "코드 이해·검색", 4: "디자인·프론트엔드", 5: "백엔드·인프라", 6: "테스트·보안·리뷰"}
 
 STOP = set("the a an and or of to for in on with your you that this it is are be as by from at into any all can use using more not has have one its their via per than when before after skill skills tool tools mcp server claude code user users file files run".split())

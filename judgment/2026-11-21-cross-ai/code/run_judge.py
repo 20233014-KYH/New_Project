@@ -22,9 +22,9 @@ def parse(text, b):
         raise ValueError(f"빠진 쌍 {len(want - got)}개: {sorted(want - got)[:3]}")
     return [x for x in arr if (x["a"], x["b"]) in want]
 
-def run_claude(p):
+def run_claude(p, model="sonnet"):
     env = dict(os.environ, CLAUDE_CONFIG_DIR=os.path.expanduser("~/.claude-clean"))
-    r = subprocess.run([CLAUDE, "-p", "--model", "sonnet", "--output-format", "json", "--setting-sources", "project",
+    r = subprocess.run([CLAUDE, "-p", "--model", model, "--output-format", "json", "--setting-sources", "project",
                         "--settings", "{}", "--strict-mcp-config",
                         "--disallowedTools", "Bash,Edit,Write,Read,Glob,Grep,WebFetch,WebSearch,Task,NotebookEdit"],
                        input=p, cwd=WORK, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1200)

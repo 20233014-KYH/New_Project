@@ -128,7 +128,7 @@ public class ToolService {
         return new ToolDto(t.getId(), t.getName(), t.getRepo(), t.getCategory(), t.getDescEn(), t.getSummaryKo(),
                 t.getWhenKo(), t.getVersion(), t.getLicense(), t.getStars(), t.getPushedAt(), t.getTokens(),
                 t.getScopeJson() == null ? null : mapper.readTree(t.getScopeJson()), t.getTokenNote(), t.getCheckedAt(),
-                t.getLatestRelease(), t.getRefreshedAt());
+                t.getLatestRelease(), t.getRefreshedAt(), t.isSummaryDraft(), t.getAddedAt(), t.isReviewPending());
     }
 
     private static boolean contains(String s, String lq) {
