@@ -110,21 +110,22 @@ describe('도구 목록', () => {
 })
 
 describe('판정 근거가 화면까지 전달됨', () => {
-  it('검수 상태를 그대로 유지: 기존 36개끼리 사람 검토 245쌍(다른 분야 158쌍 검수 포함), 직접 시험 4쌍, AI 추정 381쌍', async () => {
+  it('검수 상태를 그대로 유지: 파일의 판정 상태(직접 시험·사람 검토·AI 추정)가 화면에 같은 개수로 나오고, 새 도구 판정은 전부 AI 추정', async () => {
+    // 도구가 자동으로 넣고 빠져도(분야별 상위 10개) 깨지지 않게, 기대값을 숫자로 박지 않고 파일(compat.json)에서 센다
     const { getTool } = await import('./api.js')
+    const compat = (await import('./data/compat.json')).default
     const tools = await getTools()
-    const fresh = new Set(tools.filter(t => t.review_pending).map(t => t.id))   // 새로 넣고 아직 사람 검토 전인 도구
+    const ids = new Set(tools.map(t => t.id))
+    const fresh = new Set(tools.filter(t => t.review_pending).map(t => t.id))
+    const RS = { tested: '직접 시험', human_review: '사람 검토', ai_estimate: 'AI 추정' }
+    const want = {}
+    for (const p of compat.pairs) if (ids.has(p.a) && ids.has(p.b)) want[RS[p.review_state || 'ai_estimate']] = (want[RS[p.review_state || 'ai_estimate']] || 0) + 1
     const seen = new Map()
-    const freshSeen = []
-    for (const t of tools) for (const p of (await getTool(t.id)).pairs) {
-      if (fresh.has(p.a) || fresh.has(p.b)) freshSeen.push(p.review)
-      else seen.set([p.a, p.b].sort().join('|'), p.review)
-    }
-    const counts = [...seen.values()].reduce((m, r) => ({ ...m, [r]: (m[r] || 0) + 1 }), {})
-    expect(counts['사람 검토']).toBe(245)
-    expect(counts['직접 시험']).toBe(4)
-    expect(counts['AI 추정']).toBe(381)
-    expect(freshSeen.every(r => r === 'AI 추정')).toBe(true)   // 새 도구 판정은 몰아서 검토하기 전까지 전부 AI 추정
+    for (const t of tools) for (const p of (await getTool(t.id)).pairs) seen.set([p.a, p.b].sort().join('|'), p)
+    const counts = [...seen.values()].reduce((m, p) => ({ ...m, [p.review]: (m[p.review] || 0) + 1 }), {})
+    expect(counts).toEqual(want)
+    expect(counts['사람 검토']).toBeGreaterThanOrEqual(200)   // 11/22까지 사람이 검토한 판정이 사라지지 않았는지(처음 245)
+    expect([...seen.values()].filter(p => fresh.has(p.a) || fresh.has(p.b)).every(p => p.review === 'AI 추정')).toBe(true)
   })
 
   it('저장된 판정에는 이유·출처·확인일이 붙음', async () => {

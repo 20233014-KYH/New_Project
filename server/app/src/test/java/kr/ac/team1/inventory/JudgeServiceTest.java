@@ -33,10 +33,11 @@ class JudgeServiceTest {
     private static final Answers NONE = new Answers("", "", "", null, null, null);
 
     @Test
-    void 처음_데이터가_DB에_다_들어감() {
+    void 처음_데이터가_DB에_다_들어감() throws Exception {
         assertThat(tools.categories()).hasSize(6);
-        // 기존 36개 + 새로 넣고 사람 검토 전인 도구(data/update/new_tool.py)
-        assertThat(tools.list(null, null).stream().filter(t -> !t.reviewPending())).hasSize(36);
+        // 도구는 자동으로 넣고 빠지므로(분야별 상위 10개) 숫자를 박지 않고 처음 데이터 파일(seed/entries.json)과 비교
+        assertThat(tools.list(null, null)).hasSize(seedEntries());
+        assertThat(tools.list(null, null).size()).isBetween(36, kr.ac.team1.inventory.service.JudgeService.MAX_TOOLS);
     }
 
     @Test
@@ -136,22 +137,37 @@ class JudgeServiceTest {
     }
 
     @Test
-    void 검수_상태가_그대로_사람검토_245_직접시험_4_AI추정_381() {
+    void 검수_상태가_그대로_화면까지_전달되고_새_도구_판정은_AI_추정() throws Exception {
+        // 도구가 자동으로 넣고 빠져도 깨지지 않게, 기대값을 DB에 저장된 판정 상태에서 센다
+        Map<String, Long> want = new HashMap<>();
+        java.util.Set<String> ids = tools.list(null, null).stream().map(ToolDto::id).collect(java.util.stream.Collectors.toSet());
+        for (var p : pairRepo.findAll()) {
+            if (ids.contains(p.getA()) && ids.contains(p.getB())) {
+                want.merge(Map.of("tested", "직접 시험", "human_review", "사람 검토", "ai_estimate", "AI 추정", "ai_single", "AI 한 번 추정")
+                        .get(p.getReviewState()), 1L, Long::sum);
+            }
+        }
         Map<String, String> seen = new HashMap<>();
         java.util.Set<String> fresh = tools.list(null, null).stream().filter(ToolDto::reviewPending).map(ToolDto::id)
-                .collect(java.util.stream.Collectors.toSet());   // 새로 넣고 사람 검토 전인 도구는 따로 센다
+                .collect(java.util.stream.Collectors.toSet());   // 새로 넣고 사람 검토 전인 도구
         for (ToolDto t : tools.list(null, null)) {
             for (ToolPairDto p : tools.detail(t.id()).pairs()) {
                 if (fresh.contains(p.a()) || fresh.contains(p.b())) {
                     assertThat(p.review()).isEqualTo("AI 추정");
-                    continue;
                 }
                 seen.put(p.a().compareTo(p.b()) < 0 ? p.a() + "|" + p.b() : p.b() + "|" + p.a(), p.review());
             }
         }
-        assertThat(seen.values().stream().filter("사람 검토"::equals).count()).isEqualTo(245);
-        assertThat(seen.values().stream().filter("직접 시험"::equals).count()).isEqualTo(4);
-        assertThat(seen.values().stream().filter("AI 추정"::equals).count()).isEqualTo(381);
+        Map<String, Long> got = new HashMap<>();
+        seen.values().forEach(r -> got.merge(r, 1L, Long::sum));
+        assertThat(got).isEqualTo(want);
+        assertThat(got.get("사람 검토")).isGreaterThanOrEqualTo(200L);   // 11/22까지 사람이 검토한 판정이 사라지지 않았는지(처음 245)
+    }
+
+    private int seedEntries() throws Exception {
+        try (var in = new org.springframework.core.io.ClassPathResource("seed/entries.json").getInputStream()) {
+            return new tools.jackson.databind.ObjectMapper().readTree(in).path("entries").size();
+        }
     }
 
     @Test

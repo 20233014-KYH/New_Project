@@ -140,29 +140,46 @@ def install_basis(how):
     return "전체 설치" if mm and int(mm.group(1)) > 1 else None
 
 
-def add(repo, cat, tid=None, run_hooks=False, write=False, keep_pairs=None, extra=None, quiet=False):
+def pick_id(info, entries, want=None):
+    """도구 id: 저장소 이름. 같은 id가 이미 다른 저장소 것이면 '주인-이름'으로(다른 도구를 덮어쓰지 않게)"""
+    full = info["full_name"].lower()
+    for cand in ([want] if want else [info["name"].lower(), full.replace("/", "-")]):
+        same = next((e for e in entries if e["id"] == cand), None)
+        if same is None or same["repo"].lower() == full:
+            return cand
+    raise Skip(f"id '{want or info['name'].lower()}'가 이미 다른 저장소({same['repo']}) 것이에요")
+
+
+def add(repo, cat, tid=None, run_hooks=False, write=False, keep_pairs=None, extra=None, quiet=False, restore=None):
     """새 도구 하나를 넣는다. 돌려주는 값: 결과 dict. 자동으로 넣으면 안 되는 도구는 Skip을 던진다.
     keep_pairs: 보관했다가 다시 넣는 도구의 사람 검토·직접 시험 판정(같은 짝이면 AI 판정 대신 이걸 씀)
+    restore: 보관 기록(auto_top.archive). 사람이 확인한 한국어 소개가 있으면 AI 초안 대신 그걸 되살림
     extra: entries에 더 적을 칸(auto_top.py가 순위 점수 등을 적음)"""
     say = (lambda *a: None) if quiet else print
     info = MO.gh(f"repos/{repo}")
     if not info:
         raise Skip(f"저장소를 못 읽었어요: {repo}")
-    tid = tid or info["name"].lower()
     entries = load(os.path.join(D, "entries.json"))
+    tid = pick_id(info, entries["entries"], tid)
     old = next((e for e in entries["entries"] if e["id"] == tid or e["repo"].lower() == info["full_name"].lower()), None)
     if old and old.get("added_by") != "data/update/new_tool.py":
         raise Skip(f"이미 카탈로그에 있는 기존 도구예요: {old['id']}")
     out = os.path.join(ROOT, "judgment", "new-tools", tid)
+    fresh_dir = not os.path.isdir(out)
     os.makedirs(out, exist_ok=True)
 
     # 1) 재기
-    m = MO.measure(repo, tid, run_hooks)
-    say(f"[재기] {tid}: {m['status']} · 토큰 {m['tokens']} · 설치 {m['install_how']}")
-    if m.get("needs_ok"):
-        raise Skip("켜면 실행되는 명령(훅·MCP)이 있어 사람이 읽어 봐야 해요: " + " / ".join(m["hook_commands"] + m.get("mcp_commands", [])))
-    if not m.get("install_how"):
-        raise Skip("설치 형태(플러그인·SKILL.md·.mcp.json)를 못 찾았어요 → Claude Code 도구가 아닐 수 있어요")
+    try:
+        m = MO.measure(repo, tid, run_hooks)
+        say(f"[재기] {tid}: {m['status']} · 토큰 {m['tokens']} · 설치 {m['install_how']}")
+        if m.get("needs_ok"):
+            raise Skip("켜면 실행되는 명령(훅·MCP)이 있어 사람이 읽어 봐야 해요: " + " / ".join(m["hook_commands"] + m.get("mcp_commands", [])))
+        if not m.get("install_how"):
+            raise Skip("설치 형태(플러그인·SKILL.md·.mcp.json)를 못 찾았어요 → Claude Code 도구가 아닐 수 있어요")
+    except Skip:
+        if fresh_dir and not old:   # 못 넣은 후보의 기록 폴더는 남기지 않음(자동 PR에 섞이지 않게)
+            MO.remove_tree(out)
+        raise
     feats = m.get("features") or {}
     readme = MO.gh(f"repos/{repo}/readme", raw=True) or ""
     readme = re.sub(r"<[^>]+>|!\[[^\]]*\]\([^)]*\)", "", readme)
@@ -201,8 +218,11 @@ def add(repo, cat, tid=None, run_hooks=False, write=False, keep_pairs=None, extr
         tally = " / ".join(f"{KO[r]} {c}" for r, c in Counter(rels).most_common())
         if n == len(js):
             reason = f"[AI 추정·Claude {len(js)}번 같은 판정 {TODAY}] {main_j['reason_ko']}"
-        else:
+        elif n >= 2:
             reason = f"[AI 추정·Claude {len(js)}번 다수결({tally}) {TODAY}] {main_j['reason_ko']}"
+        else:   # 다수가 없음 → 보수 규칙으로 정함
+            reason = f"[AI 추정·Claude {len(js)}번 의견이 모두 갈려 보수적으로 정함({tally}) {TODAY}] " + \
+                     " / ".join(f"{KO[j['relation']]}: {j['reason_ko']}" for j in js)
         same_role = rel == "overlap"
         if rel == "overlap":
             ta, tb = m.get("tokens"), by_id[b].get("always_on_tokens_est")
@@ -225,9 +245,13 @@ def add(repo, cat, tid=None, run_hooks=False, write=False, keep_pairs=None, extr
                       "judged_at": TODAY, "criteria_version": f"v3-overlap-5pct-{limit}", "review_state": "ai_estimate",
                       **({"same_role": True} if same_role else {})})
 
-    # 3) 한국어 소개 초안
-    card = card_draft(info["name"], info.get("description") or "", readme, feats)
-    if card:
+    # 3) 한국어 소개: 보관했다 돌아오는 도구에 사람이 확인한 소개가 있으면 그걸 되살리고, 없으면 AI 초안
+    kept_card = (restore or {}).get("card")
+    if kept_card and not kept_card.get("draft"):
+        card, card_is_draft = {"summary_ko": kept_card.get("summary_ko"), "when_ko": kept_card.get("when_ko")}, False
+    else:
+        card, card_is_draft = card_draft(info["name"], info.get("description") or "", readme, feats), True
+    if card and card_is_draft:
         queue.append({"넣은날": TODAY, "종류": "소개", "도구A": tid, "지금 판정": card["summary_ko"], "판정1": card["when_ko"],
                       "판정1 이유": "AI(Claude sonnet)가 README·기능 목록으로 쓴 초안. 틀리면 검수_고친판정에 '소개 || 이럴 때'로"})
 
@@ -242,7 +266,9 @@ def add(repo, cat, tid=None, run_hooks=False, write=False, keep_pairs=None, extr
                       "license": (info.get("license") or {}).get("spdx_id"), "open_issues": info.get("open_issues_count"),
                       "archived": info.get("archived"), "latest_release": m.get("version"),
                       "latest_release_at": m.get("release_at"), "refreshed_at": TODAY},
-             "added_at": TODAY, "added_by": "data/update/new_tool.py", "review_pending": True, **(extra or {})}
+             "added_at": TODAY, "added_by": "data/update/new_tool.py", **(extra or {})}
+    if queue:   # 사람이 볼 줄이 있을 때만 '사람 검토 전'(돌아온 도구가 이미 다 검토된 경우는 안 붙음)
+        entry["review_pending"] = True
     save(os.path.join(out, "judge.json"), {"judged_at": TODAY, "judges": [f"Claude {JUDGE_MODEL}"] * len(ok),
                                            "runs": runs, "pairs": pairs, "card": card})
     save(os.path.join(out, "entry.json"), entry)
@@ -254,6 +280,7 @@ def add(repo, cat, tid=None, run_hooks=False, write=False, keep_pairs=None, extr
     say(f"[소개 초안] {card['summary_ko']} / {card['when_ko']}" if card else "[소개 초안] 못 받음(영어 원문으로 보여 줌)")
 
     if write:
+        RQ.append(queue)   # 검토 대기 목록을 먼저 씀: 엑셀에 열려 있어 못 쓰면 카탈로그를 바꾸기 전에 멈춤(반쯤 넣기 방지)
         for base in (D, S):
             ep = os.path.join(base, "entries.json")
             d = load(ep)
@@ -270,12 +297,11 @@ def add(repo, cat, tid=None, run_hooks=False, write=False, keep_pairs=None, extr
         if card:
             kp = os.path.join(D, "cards_ko.json")
             d = load(kp)
-            d["cards"][tid] = {**card, "draft": True}
+            d["cards"][tid] = {**card, **({"draft": True} if card_is_draft else {})}
             save(kp, d)
         if feats:
             MO.save_features(info["full_name"], feats)
-        RQ.append(queue)
-        say("카탈로그 두 벌·소개 초안·기능 목록·검토 대기 목록에 넣었어요")
+        say("카탈로그 두 벌·소개·기능 목록·검토 대기 목록에 넣었어요")
     return {"id": tid, "repo": info["full_name"], "category": cat, "tokens": m["tokens"], "status": m["status"],
             "pairs": len(pairs), "relations": dict(cnt), "queue": len(queue), "runs": len(ok), "card": bool(card)}
 
