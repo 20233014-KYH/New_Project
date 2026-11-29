@@ -1,0 +1,1689 @@
+{
+ "judged_at": "2026-11-30",
+ "judges": [
+  "Claude sonnet",
+  "Claude sonnet",
+  "Claude sonnet"
+ ],
+ "runs": [
+  {
+   "run": 1,
+   "pairs": [
+    {
+     "a": "cc-safety-net",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "cc-safety-net은 위험한 명령 실행 전 차단 가드이고, superpowers는 개발 절차 스킬 묶음이라 하는 일이 다릅니다. 겹치는 기능 이름이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "ecc",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "cc-safety-net의 위험 명령·비밀 파일 접근 차단(PreToolUse 훅)과 ecc의 security-review 및 PreToolUse 보안 훅이 일부 겹칩니다. ecc는 범위가 매우 넓어 실제로 얼마나 겹치는지는 문서만으로 확신하기 어렵습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "gstack",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "cc-safety-net의 위험 명령 차단과 gstack의 guard·careful(위험 작업 조심시키는 기능)이 일부 겹칩니다. 다만 gstack은 훅이 없어 하는 방식은 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "gsd-core",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "gsd-core는 단계별 프로젝트 진행 관리 도구이고 cc-safety-net은 위험 명령 차단 가드라서 역할이 다릅니다. gsd-core 기능 목록 중 겹치는 이름을 댈 수 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "계획을 파일로 남기는 도구와 위험 명령 차단 가드로 하는 일이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "제품 기획 스킬 모음과 명령 차단 가드로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "caveman",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "답변을 짧게 만드는 도구와 위험 명령 차단 도구로 서로 영향이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "rtk는 명령 출력을 줄이고 cc-safety-net은 위험 명령을 막아 목적이 다릅니다. 같은 PreToolUse 시점에 걸린다는 것만으로는 관계로 보지 않습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "입력 압축 도구와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "세션 기억 도구와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "상태 표시 도구와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "토큰·비용 조회 도구와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 지식 그래프 도구와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 구조 색인 도구와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 검색 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "최신 라이브러리 문서 도구와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 의미 검색·편집 도구와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 지식 그래프 도구와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "UI 디자인 스킬과 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "화면 디자인 스킬과 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "디자인 규칙 모음과 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Figma 배치 정보 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Figma 연결 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "shadcn/ui 컴포넌트 정보 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 연결 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "데이터베이스용 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Supabase 연결 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Kubernetes MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Kubernetes 관리 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다. 유사 후보로 나온 explain_resource는 리소스 설명 기능이라 겹치지 않습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Terraform 문서·레지스트리 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "브라우저 조작 MCP와 위험 명령 차단 도구로 하는 일이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Chrome 개발자 도구 MCP와 위험 명령 차단 도구로 하는 일이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "open-code-review는 코드 변경을 리뷰하고 cc-safety-net은 실행 전 위험 명령을 막아 시점과 대상이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "tdd-guard는 테스트 먼저 쓰기를 강제하고 cc-safety-net은 파괴적 명령을 막아 막는 대상이 다릅니다. 같은 PreToolUse 시점일 뿐입니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "trailofbits-skills는 취약점 감사·분석용 스킬 모음이고 cc-safety-net은 실행 전 명령 차단 가드입니다. 겹치는 기능 이름을 댈 수 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-code-security-review는 코드 변경의 보안 취약점을 리뷰하고 cc-safety-net은 실행 시점에 명령을 막아 서로 다른 단계입니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "최소 변경·짧은 답변을 유도하는 도구와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드베이스 지도를 그리는 도구와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "UI 문구 정리 스킬과 위험 명령 차단 도구로 서로 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "omniroute",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 위험 명령 차단 도구로 하는 일이 다릅니다. 유사 후보인 omni-cli-tools 등은 겹치는 기능이 아닙니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "pg-aiguide",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 설계 모범 사례 도구와 위험 명령 차단 도구로 서로 관련이 없습니다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 37815,
+    "cache_read": 17506,
+    "output": 3908
+   }
+  },
+  {
+   "run": 2,
+   "pairs": [
+    {
+     "a": "cc-safety-net",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "cc-safety-net은 위험한 명령을 실행 전에 막는 보안 가드이고, superpowers는 개발 절차 스킬 묶음이라 하는 일이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "ecc",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "cc-safety-net의 위험 명령·비밀 파일 접근 차단(PreToolUse 훅)과 ecc의 security-review 및 PreToolUse 보안 훅이 안전 검사 기능에서 일부 겹칩니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "gstack",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "cc-safety-net의 위험한 명령 차단과 gstack의 guard·careful(위험 작업 조심시키는 기능)이 같은 안전장치 역할을 해서 하나만 쓰이거나 둘 다 쓰일 수 있습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "gsd-core",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "gsd-core는 큰 프로젝트를 단계별로 진행하는 도구이고 cc-safety-net은 위험 명령 차단 도구라 서로 다른 일을 합니다. 같은 훅 시점에 걸리는 것만으로는 관계가 아닙니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "계획 파일 유지 도구와 위험 명령 차단 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "제품 기획 스킬 묶음과 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "caveman",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "답변을 짧게 만드는 도구와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "rtk는 명령 출력을 줄이는 프록시이고 cc-safety-net은 위험 명령을 막는 가드라 하는 일이 다릅니다. 둘 다 PreToolUse에 걸리는 것만으로는 충돌이 아닙니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "입력 압축 도구와 위험 명령 차단 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "세션 기억 도구와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "상태 표시 도구와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "사용량 집계 도구와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 지식 그래프 도구와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 구조 색인 도구와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 검색 MCP와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "라이브러리 문서 도구와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 의미 검색·편집 도구와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 이해용 지식 그래프와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "UI 디자인 스킬과 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "화면 디자인 스킬과 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "디자인 규칙 모음과 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Figma 정보 읽기 도구와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Figma 편집 MCP와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "shadcn/ui 컴포넌트 정보 도구와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 연결 MCP와 위험 명령 차단 도구라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB용 MCP 서버와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Supabase 연결 MCP와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Kubernetes MCP 서버와 위험 명령 차단 도구라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "Kubernetes MCP 도구들은 MCP 호출이고 cc-safety-net은 셸 명령과 파일 접근을 막는 도구라 겹치는 기능이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Terraform 문서 조회 MCP와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "브라우저 조작 MCP와 위험 명령 차단 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "브라우저 디버깅 MCP와 위험 명령 차단 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 변경을 리뷰하는 도구와 실행 전에 명령을 막는 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "tdd-guard는 테스트 먼저 쓰기를 강제하고 cc-safety-net은 위험 명령·비밀 접근을 막습니다. 둘 다 PreToolUse 가드지만 막는 대상이 달라 겹치는 기능은 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "trailofbits-skills는 코드 취약점을 감사하는 스킬 모음이고 cc-safety-net은 실행 직전에 위험 명령을 막는 가드라 하는 일이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 변경의 보안 취약점을 리뷰하는 도구와 실행 전 위험 명령을 막는 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "최소 변경과 짧은 답변을 이끄는 도구와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 구조 지도 도구와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "UI 문구 정리 스킬과 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "omniroute",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 모델 게이트웨이와 위험 명령 차단 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "pg-aiguide",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 설계 모범 사례 도구와 위험 명령 차단 도구라 관련이 없습니다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 37812,
+    "cache_read": 17506,
+    "output": 3725
+   }
+  },
+  {
+   "run": 3,
+   "pairs": [
+    {
+     "a": "cc-safety-net",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "cc-safety-net은 위험한 명령을 실행 전에 막는 보안 훅이고, superpowers는 계획·테스트·리뷰 절차를 정하는 스킬 묶음이라 겹치는 기능이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "ecc",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "cc-safety-net의 위험 명령·비밀 파일 접근 차단(PreToolUse)과 ecc의 보안 검사(security-review, PreToolUse 훅 10개)가 일부 겹칠 수 있다. 다만 ecc 안의 어느 훅이 같은 명령을 막는지는 목록만으로 확인되지 않는다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "gstack",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "cc-safety-net의 위험한 Git·파일 명령 차단과 gstack의 guard·careful(안전 가드)이 둘 다 위험한 명령을 막는 기능이라 일부 겹친다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "gsd-core",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "gsd-core는 단계별 프로젝트 진행 관리 도구이고 cc-safety-net은 위험 명령 차단 도구라 이름 있는 겹침 기능을 댈 수 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "계획 파일 유지 도구와 위험 명령 차단 도구라 하는 일이 다르다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "제품 기획용 스킬 모음과 명령 차단 보안 훅이라 서로 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "caveman",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "답변을 줄이는 도구와 위험 명령을 막는 도구라 겹치는 기능이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "둘 다 PreToolUse에 걸리지만 같은 시점일 뿐이다. rtk는 명령 출력을 줄이고 cc-safety-net은 위험 명령을 막아 하는 일이 다르다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "도구 출력을 압축하는 도구와 위험 명령 차단 도구라 하는 일이 다르다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "세션 기억 도구와 위험 명령 차단 도구라 서로 영향이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "화면 상태 표시 도구와 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "토큰·비용 집계 도구와 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 지식 그래프 도구와 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 구조 색인 도구와 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 검색 MCP와 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "최신 라이브러리 문서 도구와 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 의미 검색·편집 도구와 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 지식 그래프 탐색 도구와 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "UI 디자인 지식 스킬과 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "화면 디자인 개성 스킬과 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "디자인 규칙 모음과 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Figma 배치 정보 전달 도구와 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Figma 읽기·수정 MCP와 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "shadcn/ui 컴포넌트 정보 MCP와 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 연결 MCP와 셸·파일 명령 차단 도구라 다루는 대상이 다르다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "데이터베이스용 MCP 서버와 위험 명령 차단 도구라 다루는 대상이 다르다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Supabase 연결 MCP와 위험 명령 차단 도구라 다루는 대상이 다르다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Kubernetes 관리 MCP와 셸·파일 명령 차단 도구라 다루는 대상이 다르다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Kubernetes 관리 MCP와 위험 명령 차단 도구라 다루는 대상이 다르다. explain_resource는 이름만 비슷한 별개 기능이다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Terraform Registry 문서·검색 MCP와 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "브라우저 조작 MCP와 셸·파일 명령 차단 도구라 하는 일이 다르다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Chrome 개발자 도구 MCP와 셸·파일 명령 차단 도구라 하는 일이 다르다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "open-code-review는 코드 변경을 리뷰하는 도구이고 cc-safety-net은 실행 전에 명령을 막는 도구라 겹치는 기능이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "둘 다 PreToolUse 훅으로 막는 도구지만 tdd-guard는 테스트 없는 구현을, cc-safety-net은 위험 명령을 막아 대상이 다르다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "trailofbits-skills는 코드 취약점 감사 스킬 모음이고 cc-safety-net은 실행 전 위험 명령 차단 훅이라 같은 일이 아니다. fp-check는 이름만 비슷하다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-code-security-review는 코드 변경의 취약점을 검사하는 도구이고 cc-safety-net은 위험 명령을 막는 도구라 다르다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "최소한만 고치게 이끄는 작업 방식 도구와 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드베이스 지도 그리기 도구와 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "UI 문구 정리 스킬과 위험 명령 차단 도구라 관련이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "omniroute",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 모델 게이트웨이와 위험 명령 차단 도구라 겹치는 기능이 없다."
+    },
+    {
+     "a": "cc-safety-net",
+     "b": "pg-aiguide",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 설계 모범 사례 도구와 위험 명령 차단 도구라 관련이 없다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 37816,
+    "cache_read": 17506,
+    "output": 3733
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "a": "cc-safety-net",
+   "b": "superpowers",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cc-safety-net은 위험한 명령 실행 전 차단 가드이고, superpowers는 개발 절차 스킬 묶음이라 하는 일이 다릅니다. 겹치는 기능 이름이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cc-safety-net은 위험한 명령 실행 전 차단 가드이고, superpowers는 개발 절차 스킬 묶음이라 하는 일이 다릅니다. 겹치는 기능 이름이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v7.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "ecc",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cc-safety-net의 위험 명령·비밀 파일 접근 차단(PreToolUse 훅)과 ecc의 security-review 및 PreToolUse 보안 훅이 일부 겹칩니다. ecc는 범위가 매우 넓어 실제로 얼마나 겹치는지는 문서만으로 확신하기 어렵습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cc-safety-net의 위험 명령·비밀 파일 접근 차단(PreToolUse 훅)과 ecc의 security-review 및 PreToolUse 보안 훅이 일부 겹칩니다. ecc는 범위가 매우 넓어 실제로 얼마나 겹치는지는 문서만으로 확신하기 어렵습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v2.2.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "gstack",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cc-safety-net의 위험 명령 차단과 gstack의 guard·careful(위험 작업 조심시키는 기능)이 일부 겹칩니다. 다만 gstack은 훅이 없어 하는 방식은 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cc-safety-net의 위험 명령 차단과 gstack의 guard·careful(위험 작업 조심시키는 기능)이 일부 겹칩니다. 다만 gstack은 훅이 없어 하는 방식은 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "gsd-core",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] gsd-core는 단계별 프로젝트 진행 관리 도구이고 cc-safety-net은 위험 명령 차단 가드라서 역할이 다릅니다. gsd-core 기능 목록 중 겹치는 이름을 댈 수 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] gsd-core는 단계별 프로젝트 진행 관리 도구이고 cc-safety-net은 위험 명령 차단 가드라서 역할이 다릅니다. gsd-core 기능 목록 중 겹치는 이름을 댈 수 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.17.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "planning-with-files",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 계획을 파일로 남기는 도구와 위험 명령 차단 가드로 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 계획을 파일로 남기는 도구와 위험 명령 차단 가드로 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v3.24.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "pm-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 제품 기획 스킬 모음과 명령 차단 가드로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 제품 기획 스킬 모음과 명령 차단 가드로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v2.2.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "caveman",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 답변을 짧게 만드는 도구와 위험 명령 차단 도구로 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 답변을 짧게 만드는 도구와 위험 명령 차단 도구로 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v4.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "rtk",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] rtk는 명령 출력을 줄이고 cc-safety-net은 위험 명령을 막아 목적이 다릅니다. 같은 PreToolUse 시점에 걸린다는 것만으로는 관계로 보지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] rtk는 명령 출력을 줄이고 cc-safety-net은 위험 명령을 막아 목적이 다릅니다. 같은 PreToolUse 시점에 걸린다는 것만으로는 관계로 보지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "headroom",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 입력 압축 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 입력 압축 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v0.41.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "claude-mem",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 세션 기억 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 세션 기억 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v14.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "claude-hud",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 상태 표시 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 상태 표시 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v0.11.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "ccusage",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 토큰·비용 조회 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 토큰·비용 조회 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v20.0.35",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "graphify",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 지식 그래프 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 지식 그래프 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v0.9.92",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "codegraph",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 색인 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 색인 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.6.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "claude-context",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 검색 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 검색 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "context7",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 최신 라이브러리 문서 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 최신 라이브러리 문서 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "ctx7@0.8.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "serena",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 의미 검색·편집 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 의미 검색·편집 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "understand-anything",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 지식 그래프 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 지식 그래프 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "ui-ux-pro-max-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] UI 디자인 스킬과 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] UI 디자인 스킬과 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v2.15.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "taste-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 화면 디자인 스킬과 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 화면 디자인 스킬과 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "impeccable",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 디자인 규칙 모음과 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 디자인 규칙 모음과 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "cli-v4.6.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "figma-context-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Figma 배치 정보 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Figma 배치 정보 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v0.13.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "cursor-talk-to-figma-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Figma 연결 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Figma 연결 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "shadcn-ui-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] shadcn/ui 컴포넌트 정보 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] shadcn/ui 컴포넌트 정보 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v3.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "dbhub",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 연결 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 연결 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.5.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "mcp-toolbox",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 데이터베이스용 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 데이터베이스용 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "supabase-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Supabase 연결 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Supabase 연결 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "mcp-server-supabase-v0.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "kubernetes-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Kubernetes MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Kubernetes MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v0.0.67",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "mcp-server-kubernetes",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Kubernetes 관리 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다. 유사 후보로 나온 explain_resource는 리소스 설명 기능이라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Kubernetes 관리 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다. 유사 후보로 나온 explain_resource는 리소스 설명 기능이라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v4.1.9",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "terraform-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Terraform 문서·레지스트리 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Terraform 문서·레지스트리 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.3.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "playwright-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 브라우저 조작 MCP와 위험 명령 차단 도구로 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 브라우저 조작 MCP와 위험 명령 차단 도구로 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v0.0.83",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "chrome-devtools-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Chrome 개발자 도구 MCP와 위험 명령 차단 도구로 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Chrome 개발자 도구 MCP와 위험 명령 차단 도구로 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "chrome-devtools-mcp-v1.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "open-code-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] open-code-review는 코드 변경을 리뷰하고 cc-safety-net은 실행 전 위험 명령을 막아 시점과 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] open-code-review는 코드 변경을 리뷰하고 cc-safety-net은 실행 전 위험 명령을 막아 시점과 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.13.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "tdd-guard",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] tdd-guard는 테스트 먼저 쓰기를 강제하고 cc-safety-net은 파괴적 명령을 막아 막는 대상이 다릅니다. 같은 PreToolUse 시점일 뿐입니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] tdd-guard는 테스트 먼저 쓰기를 강제하고 cc-safety-net은 파괴적 명령을 막아 막는 대상이 다릅니다. 같은 PreToolUse 시점일 뿐입니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.7.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "trailofbits-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] trailofbits-skills는 취약점 감사·분석용 스킬 모음이고 cc-safety-net은 실행 전 명령 차단 가드입니다. 겹치는 기능 이름을 댈 수 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] trailofbits-skills는 취약점 감사·분석용 스킬 모음이고 cc-safety-net은 실행 전 명령 차단 가드입니다. 겹치는 기능 이름을 댈 수 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "claude-code-security-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-code-security-review는 코드 변경의 보안 취약점을 리뷰하고 cc-safety-net은 실행 시점에 명령을 막아 서로 다른 단계입니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-code-security-review는 코드 변경의 보안 취약점을 리뷰하고 cc-safety-net은 실행 시점에 명령을 막아 서로 다른 단계입니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "ponytail",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 최소 변경·짧은 답변을 유도하는 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 최소 변경·짧은 답변을 유도하는 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v5.3.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "floorplan",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드베이스 지도를 그리는 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드베이스 지도를 그리는 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "floorplan--v0.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "unslop-ui",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] UI 문구 정리 스킬과 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] UI 문구 정리 스킬과 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.0.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "omniroute",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] AI 게이트웨이와 위험 명령 차단 도구로 하는 일이 다릅니다. 유사 후보인 omni-cli-tools 등은 겹치는 기능이 아닙니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] AI 게이트웨이와 위험 명령 차단 도구로 하는 일이 다릅니다. 유사 후보인 omni-cli-tools 등은 겹치는 기능이 아닙니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v3.8.54",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "pg-aiguide",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 설계 모범 사례 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 설계 모범 사례 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v0.6.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  }
+ ],
+ "card": {
+  "summary_ko": "위험한 Git·파일 삭제 명령과 SSH 키, .env 같은 비밀 파일 접근을 실행되기 전에 막아 주는 도구예요.",
+  "when_ko": "AI 에이전트가 git reset --hard나 rm -rf 같은 위험한 명령을 실수로 실행하거나 비밀 파일을 건드리는 게 걱정될 때"
+ }
+}

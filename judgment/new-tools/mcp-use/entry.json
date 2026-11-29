@@ -1,0 +1,39 @@
+{
+ "id": "mcp-use",
+ "repo": "mcp-use/mcp-use",
+ "aliases": [],
+ "name": "mcp-use",
+ "category": 5,
+ "summary_ko": null,
+ "role_summary": null,
+ "install_basis": "전체 설치",
+ "version": "@mcp-use/cli@5.4.1",
+ "checked_at": "2026-11-30",
+ "scope": {
+  "skills": 6,
+  "agents": 0,
+  "commands": 6,
+  "mcp": 3,
+  "hooks_total": 0,
+  "hook_events": {}
+ },
+ "always_on_tokens_est": 1311,
+ "token_effect": null,
+ "token_note": "첫 응답 기준 실측(2026-11-30, Claude Code 2.1.318, 도구 없음 대비)",
+ "install": null,
+ "cautions": null,
+ "reviews": [],
+ "auto": {
+  "stars": 11017,
+  "pushed_at": "2026-11-28T00:28:59Z",
+  "license": "MIT",
+  "open_issues": 144,
+  "archived": false,
+  "latest_release": "@mcp-use/cli@5.4.1",
+  "latest_release_at": null,
+  "refreshed_at": "2026-11-30"
+ },
+ "added_at": "2026-11-30",
+ "added_by": "data/update/new_tool.py",
+ "review_pending": true
+}

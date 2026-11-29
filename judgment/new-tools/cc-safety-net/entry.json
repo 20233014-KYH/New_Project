@@ -1,0 +1,41 @@
+{
+ "id": "cc-safety-net",
+ "repo": "kenryu42/cc-safety-net",
+ "aliases": [],
+ "name": "cc-safety-net",
+ "category": 6,
+ "summary_ko": null,
+ "role_summary": null,
+ "install_basis": null,
+ "version": "v2.9.0",
+ "checked_at": "2026-11-30",
+ "scope": {
+  "skills": 1,
+  "agents": 0,
+  "commands": 1,
+  "mcp": 0,
+  "hooks_total": 1,
+  "hook_events": {
+   "PreToolUse": 1
+  }
+ },
+ "always_on_tokens_est": 0,
+ "token_effect": null,
+ "token_note": "켜니 오히려 빈 세션보다 482토큰 줄었어요(2026-11-30, Claude Code 2.1.318). tdd-guard와 같은 현상(둘 다 명령 실행 전 훅만 있음)인데 원인은 확인 안 함 → 0으로 둠",
+ "install": null,
+ "cautions": null,
+ "reviews": [],
+ "auto": {
+  "stars": 2120,
+  "pushed_at": "2026-11-29T11:57:02Z",
+  "license": "MIT",
+  "open_issues": 2,
+  "archived": false,
+  "latest_release": "v2.9.0",
+  "latest_release_at": "2026-11-28",
+  "refreshed_at": "2026-11-30"
+ },
+ "added_at": "2026-11-30",
+ "added_by": "data/update/new_tool.py",
+ "review_pending": true
+}

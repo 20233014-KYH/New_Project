@@ -174,6 +174,21 @@
    "summary_ko": "Postgres 테이블 설계·인덱스·마이그레이션 같은 모범 사례를 스킬과 MCP 서버로 AI에게 알려 주는 플러그인이에요.",
    "when_ko": "AI가 만든 PostgreSQL 스키마에 제약조건이나 인덱스가 빠지거나 오래된 방식이 섞여 있을 때",
    "draft": true
+  },
+  "cc-safety-net": {
+   "summary_ko": "위험한 Git·파일 삭제 명령과 SSH 키, .env 같은 비밀 파일 접근을 실행되기 전에 막아 주는 도구예요.",
+   "when_ko": "AI 에이전트가 git reset --hard나 rm -rf 같은 위험한 명령을 실수로 실행하거나 비밀 파일을 건드리는 게 걱정될 때",
+   "draft": true
+  },
+  "context-mode": {
+   "summary_ko": "도구 출력을 로컬 샌드박스와 SQLite 검색에 두고, 에이전트가 요청한 부분만 컨텍스트에 넣어 주는 무료 플러그인이에요.",
+   "when_ko": "파일 읽기·명령 실행·웹 페이지 결과가 길어서 컨텍스트 창이 금방 차오를 때",
+   "draft": true
+  },
+  "mcp-use": {
+   "summary_ko": "MCP 서버와 ChatGPT·Claude에서 쓰는 MCP 앱을 TypeScript로 만들고, 테스트하고, 배포하게 도와주는 프레임워크예요.",
+   "when_ko": "AI 에이전트나 ChatGPT·Claude에 붙일 MCP 서버·앱을 TypeScript로 직접 만들어 배포하고 싶을 때",
+   "draft": true
   }
  }
 }
