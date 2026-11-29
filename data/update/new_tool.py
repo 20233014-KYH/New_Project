@@ -170,6 +170,10 @@ def add(repo, cat, tid=None, run_hooks=False, write=False, keep_pairs=None, extr
 
     # 2) 판정 (새 도구 × 기존 도구 전부, 한 묶음, Claude 3번)
     others = [e for e in entries["entries"] if e["id"] != tid]
+    # 기능 목록은 build_input을 불러올 때 한 번 읽혀서, 같은 실행 중에 새로 넣은 도구(auto_top이 여러 개 넣을 때)는 빠져 있음 → 다시 읽기
+    fresh = load(MO.FEATURES) if os.path.exists(MO.FEATURES) else {}
+    for e in others:
+        BI.feats[e["id"]] = fresh.get(e["repo"]) or BI.feats.get(e["id"]) or {}
     sim = similar(tid, feats, others)
     new_profile = {"id": tid, "분야": BI.CATS[cat], "설명(원문)": info.get("description"), "한국어 소개": None, "이럴 때": None,
                    "역할 범위": m.get("scope"), "처음 읽는 양(토큰)": m.get("tokens"), "기능 목록": flist(feats),

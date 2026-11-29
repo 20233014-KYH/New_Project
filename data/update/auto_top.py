@@ -14,6 +14,7 @@
 사용: python data/update/auto_top.py            # 미리보기: 계획과 보고서만(재기·카탈로그 변경 없음)
       python data/update/auto_top.py --apply    # 실제로 넣고 빼기
       python data/update/auto_top.py --apply --pr   # 그리고 브랜치·커밋·PR
+      --max N 을 붙이면 이번만 넣는 수 상한을 바꿈
 """
 import datetime, json, os, re, subprocess, sys
 
@@ -240,6 +241,9 @@ def report(pl, done, skipped, state, cands, apply):
         plans = [f"넣기 {c['repo']}" for c in p["adds"]] + [f"{c['repo']} 넣고 {low['id']} 보관" for c, low in p["swaps"]]
         L += ["", "계획: " + (" · ".join(plans) if plans else "바꿀 것 없음"), ""]
     path = os.path.join(HERE, f"top_report_{TODAY}.md")
+    n = 2
+    while apply and os.path.exists(path):   # 같은 날 두 번 돌리면 앞 보고서를 덮지 않게
+        path, n = os.path.join(HERE, f"top_report_{TODAY}_{n}.md"), n + 1
     open(path, "w", encoding="utf-8").write("\n".join(L))
     return path
 
@@ -253,7 +257,7 @@ def main():
     save(STATE, state)
     pins = pinned_ids(entries)
     pl = plan(entries, cands, state, pins, live_meta(entries))
-    done, skipped, budget = [], [], RULES["max_new_per_run"]
+    done, skipped, budget = [], [], int(sys.argv[sys.argv.index("--max") + 1]) if "--max" in sys.argv else RULES["max_new_per_run"]
     if apply:
         # 자리가 빈 분야를 먼저, 그다음 교체. 후보가 못 들어가면(훅·MCP 등) 같은 분야 다음 후보로
         # 분야를 돌아가며 하나씩(한 번에 3개를 넣을 때 한 분야에 몰리지 않게), 도구가 적은 분야부터
