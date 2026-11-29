@@ -46,8 +46,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class JudgeService {
 
-    /** 한 번에 받을 도구 수 상한(기획안 6-3: 요청당 도구 수 제한) */
-    public static final int MAX_TOOLS = 40;
+    /** 한 번에 받을 도구 수 상한(기획안 6-3: 요청당 도구 수 제한).
+     *  카탈로그는 분야마다 최대 10개 × 6분야 = 60개(data/update/top_rules.json)라 전부 담아도 되게 60 */
+    public static final int MAX_TOOLS = 60;
 
     private final ToolRepository tools;
     private final ToolPairRepository pairs;

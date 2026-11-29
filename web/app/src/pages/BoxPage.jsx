@@ -20,6 +20,7 @@ export default function BoxPage() {
   const [byId, setById] = useState({})
   const [categories, setCategories] = useState([])
   const [pairs, setPairs] = useState([])
+  const [archived, setArchived] = useState([])   // 카탈로그에서 보관돼서 도구함에서 뺀 도구
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -27,6 +28,15 @@ export default function BoxPage() {
       const map = {}
       tools.forEach(t => { map[t.id] = t })
       setById(map)
+      // 분야별 상위 10개 유지(auto_top.py)로 보관된 도구가 예전 도구함에 남아 있으면 도구함에서 빼고 한 번 알려 줌
+      const cur = getBox()
+      const gone = cur.filter(id => !map[id])
+      if (gone.length) {
+        const kept = cur.filter(id => map[id])
+        saveBox(kept)
+        setBox(kept)
+        setArchived(gone)
+      }
     })
     getCategories().then(setCategories)
   }, [])
@@ -88,6 +98,7 @@ export default function BoxPage() {
           <span>도구함 <b className="n">{box.length}</b>개</span>
           <span className="n">같이 켜면 최대 +{fmt(totalTokens)}토큰{unmeasured > 0 && <span className="mute"> (못 잰 도구 {unmeasured}개 빼고)</span>}</span>
           {overlapCount > 0 && <span style={{ color: 'var(--accent)', fontWeight: 600 }}>겹침 {overlapCount}쌍</span>}
+          {archived.length > 0 && <span className="mute">{archived.join(', ')}은(는) 카탈로그에서 보관돼서 도구함에서 뺐어요</span>}
         </div>
 
         <div className="split">
