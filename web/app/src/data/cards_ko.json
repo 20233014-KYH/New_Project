@@ -149,6 +149,16 @@
   "claude-code-security-review": {
    "summary_ko": "Claude로 코드 변경의 보안 문제를 검사하는 GitHub Action이에요(Claude Code용 명령 파일도 함께 있어요).",
    "when_ko": "팀 저장소의 모든 PR에 보안 리뷰 코멘트를 자동으로 달고 싶을 때(Claude Code 명령만 필요하면 기본 /security-review로 충분)"
+  },
+  "floorplan": {
+   "summary_ko": "Claude나 Codex가 코드베이스를 읽고 각 부분과 연결을 쉬운 말로 이름 붙여 보여 주는, 눌러서 탐색하는 지도를 그려 주는 도구예요.",
+   "when_ko": "AI와 함께 만든 앱이 어떻게 맞물려 돌아가는지 코드를 읽지 않고 한눈에 파악하고 싶을 때",
+   "draft": true
+  },
+  "unslop-ui": {
+   "summary_ko": "UI 문구와 차트·대시보드에서 AI가 습관처럼 붙이는 장식(작은 라벨, 01/02 번호, 배지, 상태 점 등)을 지워 주는 스킬이에요.",
+   "when_ko": "에이전트가 만든 화면이나 차트에 군더더기 문구와 장식이 가득해서 깔끔하게 정리하고 싶을 때",
+   "draft": true
   }
  }
 }

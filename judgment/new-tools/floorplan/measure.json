@@ -1,0 +1,40 @@
+{
+ "id": "floorplan",
+ "repo": "haydenschmitty/floorplan",
+ "version": "floorplan--v0.11.0",
+ "release_at": "2026-11-18",
+ "commit": "94f81b4",
+ "measured_at": "2026-11-29",
+ "install_how": [
+  "marketplace.json 플러그인 1개(전체 설치 기준)"
+ ],
+ "hooks": {},
+ "hook_commands": [],
+ "mcp_commands": [],
+ "status": "잼",
+ "needs_ok": false,
+ "tokens": 305,
+ "claude_code": "2.1.318",
+ "baseline": [
+  32808,
+  32808
+ ],
+ "runs": [
+  33108,
+  33113
+ ],
+ "spread": 5,
+ "scope": {
+  "skills": 1,
+  "agents": 0,
+  "commands": 1,
+  "mcp": 0,
+  "hooks_total": 0,
+  "hook_events": {}
+ },
+ "mcp_servers": [],
+ "hooks_bad": [],
+ "features": {
+  "floorplan": "Draw a floorplan of an app's codebase (one repo or several side by side), an interactive node-graph map where every subsystem, module, file and HTTP route has a human-readable name and a one-line description, connected by the imports and HTTP calls between them, at several zoom levels. It is saved as a self-contained floorplan/index.html in the codebase. Use whenever the user wants to visualize, m"
+ }
+}
