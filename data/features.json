@@ -1136,5 +1136,11 @@
  },
  "anthropics/claude-code-security-review": {
   "security-review": "Complete a security review of the pending changes on the current branch"
+ },
+ "haydenschmitty/floorplan": {
+  "floorplan": "Draw a floorplan of an app's codebase (one repo or several side by side), an interactive node-graph map where every subsystem, module, file and HTTP route has a human-readable name and a one-line description, connected by the imports and HTTP calls between them, at several zoom levels. It is saved as a self-contained floorplan/index.html in the codebase. Use whenever the user wants to visualize, m"
+ },
+ "felipebasurto/unslop-ui": {
+  "unslop-ui": "Strip AI-generated UI copy, decorative chrome (eyebrows, 01/02/03 numbering, badges, dots, arrows, edge stripes) and chart clutter (titles, legends, gridlines) from web pages, apps, dashboards and charts. Use when asked to clean up, tighten, polish, declutter, unslop or humanize interface copy and visual surface (gradients, spacing, motion, edge alignment), cut filler or em dashes, when a screen l"
  }
 }

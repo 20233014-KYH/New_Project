@@ -36,6 +36,8 @@
   "open-code-review": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
   "tdd-guard": "Automated TDD enforcement for Claude Code",
   "trailofbits-skills": "Trail of Bits skills for security research, vulnerability detection, and audit workflows",
-  "claude-code-security-review": "An AI-powered security review GitHub Action using Claude to analyze code changes for security vulnerabilities."
+  "claude-code-security-review": "An AI-powered security review GitHub Action using Claude to analyze code changes for security vulnerabilities.",
+  "floorplan": "See how your app actually fits together. An interactive, plain-English map of your codebase, drawn by Claude or Codex.",
+  "unslop-ui": "Agent skill that cuts AI tells from UI copy, charts and dashboards: eyebrows, numbering, botsplaining, decorative icons, badges and status dots. Opt-in surface rules."
  }
 }
