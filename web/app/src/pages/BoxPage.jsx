@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getTools, getCategories, judgeBox, fmt } from '../api.js'
 import Steps from '../components/Steps.jsx'
-import Reason from '../components/Reason.jsx'
+import Reason, { PLAIN, evidenceWord } from '../components/Reason.jsx'
 
 const KO = { overlap: 'ov', situational: 'si', complement: 'co', none: 'no', no_info: 'no' }
 const KO_LABEL = { overlap: '겹침', situational: '상황따라', complement: '보완', none: '관계 없음', no_info: '확인된 정보 없음' }
@@ -10,18 +10,12 @@ const DEMO_IDS = ['superpowers', 'ecc', 'caveman']
 // 펼쳐 둘 판정(꼭 알아야 할 것): 겹침(하나만 켜도 됨)·보완(같이 쓰면 좋음). 상황따라·관계 없음·정보 없음은 접어 둔다
 const IMPORTANT = ['overlap', 'complement']
 
-// 사람이 확인한 판정은 '확인 날짜', AI만 본 판정은 '판정 날짜'(ToolPage와 같음)
-function dateLabel(p) {
-  if (!p.judged_at) return ''
-  return ['ai_estimate', 'ai_single'].includes(p.review_state) ? ` · 판정 ${p.judged_at}` : ` · 확인 ${p.judged_at}`
-}
-
 function PairRow({ p, byId }) {
   return (
     <div className="pair">
       <div>
         {byId[p.a]?.name || p.a} × {byId[p.b]?.name || p.b}
-        <small>{p.review}{dateLabel(p)}</small>
+        <small>{PLAIN[p.state === 'no_info' ? 'no_info' : p.relation] || ''} · {evidenceWord(p)}</small>
         <Reason p={p} />
       </div>
       <span className={`tag ${KO[p.relation] || 'no'}`}>{KO_LABEL[p.relation] || p.label}</span>
