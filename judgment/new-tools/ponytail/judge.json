@@ -1,0 +1,1570 @@
+{
+ "judged_at": "2026-11-30",
+ "judges": [
+  "Claude sonnet",
+  "Claude sonnet",
+  "Claude sonnet"
+ ],
+ "runs": [
+  {
+   "run": 1,
+   "pairs": [
+    {
+     "a": "ponytail",
+     "b": "superpowers",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "ponytail의 ponytail-review(변경 리뷰)와 superpowers의 requesting-code-review(코드 리뷰 요청)가 둘 다 변경 내용을 점검하는 기능이라 겹칩니다. 또 ponytail의 최소 변경 방침과 superpowers의 brainstorming→writing-plans 절차는 작업 진행 방식이 서로 달라 어느 쪽을 따를지 갈릴 수 있습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "ecc",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "ponytail의 ponytail-review는 ecc의 review-pr과, ponytail-audit는 ecc의 production-audit과 같은 종류의 점검 기능이라 부분적으로 겹칩니다. 하는 일에 따라 어느 한쪽만 쓰이거나 둘 다 쓰입니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "gstack",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "ponytail의 ponytail-review(변경 리뷰)와 gstack의 review(PR 리뷰)가 같은 종류의 기능이라 겹칩니다. 둘 다 켜면 리뷰할 때 어느 쪽을 쓸지 갈릴 수 있습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "gsd-core",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "ponytail의 ponytail-review·ponytail-audit와 gsd-core의 gsd-code-review가 둘 다 코드 변경을 점검하는 기능이라 겹칩니다. 리뷰를 시킬 때 어느 쪽이 쓰일지 갈릴 수 있습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 변경을 작게 하는 작업 습관과 리뷰를 다루고, planning-with-files는 계획을 파일로 남겨 /clear 뒤에도 잇는 일을 합니다. 겹치는 기능이 없고 서로 영향도 없습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작성·리뷰용이고 pm-skills는 제품 기획(PRD·전략)용이라 다루는 대상이 다릅니다. 기능 이름이 겹치지 않습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "caveman",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "ponytail-review와 caveman-review가 둘 다 코드 리뷰 기능이라 겹칩니다. 또 ponytail은 답변을 짧게 하는 방침이고 caveman도 답변을 줄이는 도구라, 함께 쓰면 말투 지시가 겹칩니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식 스킬이고 rtk는 명령 출력을 줄이는 도구라 서로 하는 일이 다릅니다. 특별히 같이 쓸 이유도 없습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식 스킬이고 headroom은 도구 출력을 압축하는 도구라 하는 일이 다릅니다. 서로 영향이 없습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "claude-mem에도 build·make-plan 같은 흐름이 있으나 주 기능은 세션 기억입니다. ponytail은 작게 고치는 방침 중심이라 겹치는 기능이 뚜렷하지 않습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식, claude-hud는 상태 표시 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식 스킬이고 ccusage는 사용량을 보여 주는 명령줄 도구라 서로 영향이 없습니다. ponytail-gain도 자체 벤치마크 수치만 보여 줍니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식, graphify는 코드 지식그래프 도구라 다루는 일이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식 스킬이고 codegraph는 코드 구조 색인 도구라 겹치지 않습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식 스킬이고 claude-context는 코드 검색 서버라 서로 영향이 없습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식 스킬이고 context7은 라이브러리 최신 문서를 가져오는 도구라 겹치지 않습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식 스킬이고 serena는 코드 의미 검색·편집 도구라 겹치지 않습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식 스킬이고 understand-anything은 코드 지식 그래프 탐색 도구라 겹치지 않습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고 ui-ux-pro-max-skill은 화면 디자인 지식이라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고 taste-skill은 화면 디자인 스킬이라 겹치지 않습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고 impeccable은 디자인 규칙이라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고 figma-context-mcp는 Figma 배치 정보를 읽어 오는 서버라 겹치지 않습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고 cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 서버라 겹치지 않습니다. ponytail-audit와 delete_node는 이름만 비슷합니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식이고 shadcn-ui-mcp-server는 shadcn/ui 컴포넌트 정보를 주는 서버라 겹치지 않습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고 dbhub는 DB 연결 서버라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고 mcp-toolbox는 DB용 MCP 서버라 겹치지 않습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고 supabase-mcp는 Supabase 연결 서버라 겹치지 않습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고 kubernetes-mcp-server는 클러스터를 다루는 서버라 겹치지 않습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고 mcp-server-kubernetes는 클러스터 명령 서버라 겹치지 않습니다. ponytail-audit와 kubectl_delete는 이름만 비슷합니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고 terraform-mcp-server는 Terraform Registry 정보를 주는 서버라 겹치지 않습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고 playwright-mcp는 브라우저 조작 서버라 겹치지 않습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고 chrome-devtools-mcp는 브라우저 분석 서버라 겹치지 않습니다. lighthouse_audit와 ponytail-audit는 이름만 비슷합니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "open-code-review",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "ponytail의 ponytail-review(변경 리뷰)와 open-code-review의 review(줄 단위 코드 리뷰)가 둘 다 코드 변경 리뷰라 겹칩니다. 리뷰를 시킬 때 어느 쪽을 쓸지 갈릴 수 있습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "둘 다 테스트와 관련은 있지만 ponytail은 최소 변경 방침이고 tdd-guard는 TDD 순서를 훅으로 막는 도구입니다. 이름 있는 겹치는 기능이 없습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "trailofbits-skills",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "ponytail의 ponytail-audit(저장소 전체 점검)와 trailofbits-skills의 audit(보안 감사), ponytail-review와 diff-review가 같은 종류의 기능이라 겹칩니다. 일반 점검이면 ponytail, 보안 전문 감사면 trailofbits가 쓰입니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "claude-code-security-review",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "ponytail-review는 보안 점검도 포함하고, claude-code-security-review의 security-review도 변경분 보안 점검이라 일부 겹칩니다. 다만 ponytail은 보안 전용이 아닙니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고 floorplan은 코드베이스 지도를 그리는 도구라 겹치지 않습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고 unslop-ui는 UI 문구·장식을 정리하는 스킬이라 다루는 대상이 다릅니다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 35892,
+    "cache_read": 17506,
+    "output": 4313
+   }
+  },
+  {
+   "run": 2,
+   "pairs": [
+    {
+     "a": "ponytail",
+     "b": "superpowers",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "ponytail(작은 변경 위주 작업 방식, ponytail-review)과 superpowers(brainstorming·writing-plans·test-driven-development·requesting-code-review)는 둘 다 에이전트가 일하는 절차를 정하는 스킬 묶음이라, 같이 켜면 작업 방식 지침이 서로 갈립니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "ecc",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "ponytail의 ponytail-review와 ecc의 review-pr(코드 리뷰), ponytail-audit와 production-audit(저장소 점검)이 겹칩니다. 리뷰·감사를 시키는 작업에서만 어느 쪽을 쓸지 갈립니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "gstack",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "ponytail의 ponytail-review와 gstack의 review(변경 코드 리뷰)가 겹칩니다. 리뷰를 시킬 때만 어느 쪽을 쓸지 갈립니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "gsd-core",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "ponytail의 ponytail-review·ponytail-audit와 gsd-core의 gsd-code-review(코드 리뷰)가 겹칩니다. 리뷰 작업에서만 어느 쪽을 쓸지 갈립니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작게 고치는 작업 방식이고, planning-with-files는 계획을 파일로 남겨 /clear 뒤에도 이어 가는 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작성·리뷰 방식이고, pm-skills는 PRD·전략 같은 제품 기획 도구라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "caveman",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "ponytail의 ponytail-review와 caveman의 caveman-review(코드 리뷰), ponytail-help와 caveman-help(사용법 안내)가 겹칩니다. 리뷰를 시킬 때만 어느 쪽을 쓸지 갈립니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작성 방식이고, rtk는 명령 출력을 줄이는 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작성 방식이고, headroom은 도구 출력을 압축하는 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드를 작게 쓰는 방식이고, claude-mem은 세션 기억 도구입니다. build·make-plan 같은 작업 절차 스킬이 있어도 ponytail의 어떤 기능과 겹치는지 특정할 수 없습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작성 방식이고, claude-hud는 컨텍스트 사용량을 보여 주는 화면 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작성 방식이고, ccusage는 토큰·비용 기록을 보여 주는 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작게 고치는 작업 방식이고, graphify는 코드 지식 그래프 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식이고, codegraph는 코드 구조를 색인해 찾는 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식이고, claude-context는 코드 검색 MCP라 하는 일이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식이고, context7은 라이브러리 최신 문서를 가져오는 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식이고, serena는 코드를 의미 단위로 찾고 고치는 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식이고, understand-anything은 코드를 지식 그래프로 보여 주는 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작성 방식이고, ui-ux-pro-max-skill은 UI 디자인 지식이라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작성 방식이고, taste-skill은 화면 디자인 개성을 주는 스킬이라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작성 방식이고, impeccable은 디자인 규칙이라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식이고, figma-context-mcp는 Figma 정보를 가져오는 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고, cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 도구라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작업 방식이고, shadcn-ui-mcp-server는 shadcn 컴포넌트 정보를 주는 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고, dbhub는 DB 연결 도구라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고, mcp-toolbox는 DB용 MCP 서버라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고, supabase-mcp는 Supabase 연결 도구라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고, kubernetes-mcp-server는 클러스터를 다루는 도구라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고, mcp-server-kubernetes는 Kubernetes 관리 도구라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고, terraform-mcp-server는 Terraform 레지스트리 정보를 주는 도구라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고, playwright-mcp는 브라우저를 조작하는 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고, chrome-devtools-mcp는 브라우저 분석 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "open-code-review",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "ponytail의 ponytail-review와 open-code-review의 review(변경 코드 리뷰)가 겹칩니다. 리뷰를 시킬 때만 어느 쪽을 쓸지 갈립니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 작게 쓰는 방식이고, tdd-guard는 테스트 먼저 쓰기를 강제하는 도구입니다. 둘 다 테스트와 관련은 있지만 같은 기능이 겹치지는 않습니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "trailofbits-skills",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "ponytail의 ponytail-audit·ponytail-review와 trailofbits-skills의 audit·differential-review(변경 코드 감사)가 겹칩니다. 보안 감사를 시킬 때만 어느 쪽을 쓸지 갈립니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "claude-code-security-review",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "ponytail의 ponytail-review(보안 점검 포함)와 claude-code-security-review의 security-review(변경 코드 보안 검사)가 겹칩니다. 보안 리뷰를 시킬 때만 어느 쪽을 쓸지 갈립니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고, floorplan은 코드베이스 지도를 그려 주는 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "ponytail",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작업 방식이고, unslop-ui는 UI 문구의 군더더기를 지우는 도구라 다루는 대상이 다릅니다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 35889,
+    "cache_read": 17506,
+    "output": 4103
+   }
+  },
+  {
+   "run": 3,
+   "pairs": [
+    {
+     "a": "ponytail",
+     "b": "superpowers",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "둘 다 에이전트의 작업 방식을 정하는 스킬 묶음이에요. ponytail의 리뷰·감사 흐름과 superpowers의 requesting-code-review·verification-before-completion이 같은 일을 하고, 작업 전반 지침이 서로 달라 에이전트가 어느 쪽을 따를지 갈려요."
+    },
+    {
+     "a": "ponytail",
+     "b": "ecc",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "ecc는 코딩 표준·리뷰·보안 검사·검증 절차를 모은 큰 작업 환경이라, ponytail의 ponytail-review·ponytail-audit와 ecc의 코드 리뷰·audit 스킬이 같은 일을 해요. 작업 방식 지침도 둘 다 주입해서 에이전트가 갈려요."
+    },
+    {
+     "a": "ponytail",
+     "b": "gstack",
+     "relation": "overlap",
+     "confidence": "low",
+     "reason_ko": "ponytail-review와 gstack의 review, ponytail-audit와 gstack의 cso(보안 점검)가 모두 변경·저장소 품질 리뷰를 해요. 둘 다 작업 방식 지침 묶음이라 에이전트가 어느 쪽을 쓸지 갈릴 수 있어요."
+    },
+    {
+     "a": "ponytail",
+     "b": "gsd-core",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "둘 다 작업 진행 방식을 정하는 스킬 묶음이에요. ponytail-review와 gsd-code-review, ponytail-audit와 gsd-audit-fix가 같은 일을 하고, 작업 지침이 서로 달라 에이전트가 갈려요."
+    },
+    {
+     "a": "ponytail",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 최소 변경으로 코드를 짜게 하는 방식이고, planning-with-files는 계획을 파일로 남겨 /clear 뒤에도 잇는 도구라 하는 일이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "pm-skills",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "ponytail의 ponytail-review ↔ pm-skills의 code-review(코드 리뷰)가 겹쳐요. 다만 pm-skills는 대부분 제품 기획용이라 코드 리뷰를 할 때만 겹쳐요."
+    },
+    {
+     "a": "ponytail",
+     "b": "caveman",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "ponytail-review ↔ caveman-review(코드 리뷰), ponytail-help ↔ caveman-help(사용법 안내)가 겹쳐요. 둘 다 짧은 답변을 지향해 리뷰를 할 때 어느 쪽을 쓸지 갈려요."
+    },
+    {
+     "a": "ponytail",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드를 적게 쓰게 하는 작업 방식이고, rtk는 명령 출력을 줄이는 프록시라 하는 일이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 작성 방식을 정하고, headroom은 도구 출력을 압축해 넘기는 도구라 서로 영향이 없어요."
+    },
+    {
+     "a": "ponytail",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드를 적게 쓰는 작업 방식이고, claude-mem은 세션 기억을 이어 주는 도구라 하는 일이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, claude-hud는 컨텍스트 사용량을 화면에 보여 주는 도구라 서로 영향이 없어요."
+    },
+    {
+     "a": "ponytail",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, ccusage는 토큰·비용 기록을 보여 주는 명령줄 도구라 서로 영향이 없어요. ponytail-gain은 ponytail 자체의 벤치마크 절감 수치만 보여 줘요."
+    },
+    {
+     "a": "ponytail",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, graphify는 코드를 지식 그래프로 만들어 질문하게 하는 도구라 하는 일이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, codegraph는 코드 구조를 색인해 질문에 답하는 도구라 하는 일이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, claude-context는 코드 검색 MCP라 하는 일이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, context7은 라이브러리 최신 문서를 가져오는 도구라 하는 일이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, serena는 코드를 의미 단위로 찾고 고치는 MCP 도구라 하는 일이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, understand-anything은 코드를 대화형 그래프로 보여 주는 도구라 하는 일이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, ui-ux-pro-max-skill은 UI·UX 디자인 지식을 주는 스킬이라 다루는 대상이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, taste-skill은 화면 디자인 개성을 주는 스킬이라 다루는 대상이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, impeccable은 디자인 규칙 모음이라 다루는 대상이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, figma-context-mcp는 Figma 배치 정보를 넘기는 MCP라 하는 일이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 MCP라 다루는 대상이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, shadcn-ui-mcp-server는 shadcn/ui 컴포넌트 정보를 주는 MCP라 하는 일이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, dbhub는 DB 연결 MCP라 다루는 대상이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, mcp-toolbox는 DB용 MCP 서버라 다루는 대상이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, supabase-mcp는 Supabase 백엔드 연결 MCP라 다루는 대상이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, kubernetes-mcp-server는 쿠버네티스 조작 MCP라 다루는 대상이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, mcp-server-kubernetes는 쿠버네티스 관리 MCP라 다루는 대상이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, terraform-mcp-server는 Terraform 인프라 코드용 MCP라 다루는 대상이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, playwright-mcp는 브라우저를 조작하는 MCP라 하는 일이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, chrome-devtools-mcp는 브라우저 디버깅 MCP라 하는 일이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "open-code-review",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "ponytail의 ponytail-review ↔ open-code-review의 review(변경 코드 리뷰)가 겹쳐요. 코드 리뷰를 할 때 어느 쪽을 쓸지 갈릴 수 있어요."
+    },
+    {
+     "a": "ponytail",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 최소 변경 지침이고, tdd-guard는 테스트 먼저 쓰기를 강제하는 훅이라 하는 일이 달라요. 테스트를 강제한다는 일반적인 이유는 관계로 보지 않아요."
+    },
+    {
+     "a": "ponytail",
+     "b": "trailofbits-skills",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "ponytail의 ponytail-audit(저장소 보안·품질 감사) ↔ trailofbits-skills의 audit·audit-context-building, ponytail-review ↔ differential-review(변경 리뷰)가 겹쳐요. 감사나 리뷰를 할 때 어느 쪽을 쓸지 갈릴 수 있어요."
+    },
+    {
+     "a": "ponytail",
+     "b": "claude-code-security-review",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "ponytail의 ponytail-review(보안 포함 변경 리뷰) ↔ claude-code-security-review의 security-review(변경 보안 검사)가 겹쳐요. 변경분 보안 점검을 할 때 둘 다 쓸 수 있어요."
+    },
+    {
+     "a": "ponytail",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, floorplan은 코드베이스 지도를 그려 주는 도구라 하는 일이 달라요."
+    },
+    {
+     "a": "ponytail",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코딩 방식 지침이고, unslop-ui는 UI 문구의 AI 장식을 지우는 스킬이라 다루는 대상이 달라요."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 35893,
+    "cache_read": 17506,
+    "output": 4305
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "a": "ponytail",
+   "b": "superpowers",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(겹침 2 / 상황따라 1) 2026-11-30] ponytail(작은 변경 위주 작업 방식, ponytail-review)과 superpowers(brainstorming·writing-plans·test-driven-development·requesting-code-review)는 둘 다 에이전트가 일하는 절차를 정하는 스킬 묶음이라, 같이 켜면 작업 방식 지침이 서로 갈립니다. [겹침 기준 적용: 켜 두면 드는 토큰 ponytail 1103, superpowers 2185] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(겹침 2 / 상황따라 1) 2026-11-30] ponytail(작은 변경 위주 작업 방식, ponytail-review)과 superpowers(brainstorming·writing-plans·test-driven-development·requesting-code-review)는 둘 다 에이전트가 일하는 절차를 정하는 스킬 묶음이라, 같이 켜면 작업 방식 지침이 서로 갈립니다. [겹침 기준 적용: 켜 두면 드는 토큰 ponytail 1103, superpowers 2185] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v7.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate",
+   "same_role": true
+  },
+  {
+   "a": "ponytail",
+   "b": "ecc",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 겹침 1) 2026-11-30] ponytail의 ponytail-review는 ecc의 review-pr과, ponytail-audit는 ecc의 production-audit과 같은 종류의 점검 기능이라 부분적으로 겹칩니다. 하는 일에 따라 어느 한쪽만 쓰이거나 둘 다 쓰입니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 겹침 1) 2026-11-30] ponytail의 ponytail-review는 ecc의 review-pr과, ponytail-audit는 ecc의 production-audit과 같은 종류의 점검 기능이라 부분적으로 겹칩니다. 하는 일에 따라 어느 한쪽만 쓰이거나 둘 다 쓰입니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v2.2.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "gstack",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 겹침 1) 2026-11-30] ponytail의 ponytail-review(변경 리뷰)와 gstack의 review(PR 리뷰)가 같은 종류의 기능이라 겹칩니다. 둘 다 켜면 리뷰할 때 어느 쪽을 쓸지 갈릴 수 있습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 겹침 1) 2026-11-30] ponytail의 ponytail-review(변경 리뷰)와 gstack의 review(PR 리뷰)가 같은 종류의 기능이라 겹칩니다. 둘 다 켜면 리뷰할 때 어느 쪽을 쓸지 갈릴 수 있습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "gsd-core",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 겹침 1) 2026-11-30] ponytail의 ponytail-review·ponytail-audit와 gsd-core의 gsd-code-review가 둘 다 코드 변경을 점검하는 기능이라 겹칩니다. 리뷰를 시킬 때 어느 쪽이 쓰일지 갈릴 수 있습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 겹침 1) 2026-11-30] ponytail의 ponytail-review·ponytail-audit와 gsd-core의 gsd-code-review가 둘 다 코드 변경을 점검하는 기능이라 겹칩니다. 리뷰를 시킬 때 어느 쪽이 쓰일지 갈릴 수 있습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v1.17.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "planning-with-files",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 변경을 작게 하는 작업 습관과 리뷰를 다루고, planning-with-files는 계획을 파일로 남겨 /clear 뒤에도 잇는 일을 합니다. 겹치는 기능이 없고 서로 영향도 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 변경을 작게 하는 작업 습관과 리뷰를 다루고, planning-with-files는 계획을 파일로 남겨 /clear 뒤에도 잇는 일을 합니다. 겹치는 기능이 없고 서로 영향도 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v3.24.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "pm-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] ponytail은 코드 작성·리뷰용이고 pm-skills는 제품 기획(PRD·전략)용이라 다루는 대상이 다릅니다. 기능 이름이 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] ponytail은 코드 작성·리뷰용이고 pm-skills는 제품 기획(PRD·전략)용이라 다루는 대상이 다릅니다. 기능 이름이 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v2.2.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "caveman",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail-review와 caveman-review가 둘 다 코드 리뷰 기능이라 겹칩니다. 또 ponytail은 답변을 짧게 하는 방침이고 caveman도 답변을 줄이는 도구라, 함께 쓰면 말투 지시가 겹칩니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail-review와 caveman-review가 둘 다 코드 리뷰 기능이라 겹칩니다. 또 ponytail은 답변을 짧게 하는 방침이고 caveman도 답변을 줄이는 도구라, 함께 쓰면 말투 지시가 겹칩니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v4.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "rtk",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식 스킬이고 rtk는 명령 출력을 줄이는 도구라 서로 하는 일이 다릅니다. 특별히 같이 쓸 이유도 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식 스킬이고 rtk는 명령 출력을 줄이는 도구라 서로 하는 일이 다릅니다. 특별히 같이 쓸 이유도 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v1.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "headroom",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식 스킬이고 headroom은 도구 출력을 압축하는 도구라 하는 일이 다릅니다. 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식 스킬이고 headroom은 도구 출력을 압축하는 도구라 하는 일이 다릅니다. 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v0.41.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "claude-mem",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-mem에도 build·make-plan 같은 흐름이 있으나 주 기능은 세션 기억입니다. ponytail은 작게 고치는 방침 중심이라 겹치는 기능이 뚜렷하지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-mem에도 build·make-plan 같은 흐름이 있으나 주 기능은 세션 기억입니다. ponytail은 작게 고치는 방침 중심이라 겹치는 기능이 뚜렷하지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v14.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "claude-hud",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식, claude-hud는 상태 표시 도구라 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식, claude-hud는 상태 표시 도구라 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v0.11.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "ccusage",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식 스킬이고 ccusage는 사용량을 보여 주는 명령줄 도구라 서로 영향이 없습니다. ponytail-gain도 자체 벤치마크 수치만 보여 줍니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식 스킬이고 ccusage는 사용량을 보여 주는 명령줄 도구라 서로 영향이 없습니다. ponytail-gain도 자체 벤치마크 수치만 보여 줍니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v20.0.35",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "graphify",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식, graphify는 코드 지식그래프 도구라 다루는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식, graphify는 코드 지식그래프 도구라 다루는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v0.9.92",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "codegraph",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식 스킬이고 codegraph는 코드 구조 색인 도구라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식 스킬이고 codegraph는 코드 구조 색인 도구라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v1.6.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "claude-context",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식 스킬이고 claude-context는 코드 검색 서버라 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식 스킬이고 claude-context는 코드 검색 서버라 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "context7",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식 스킬이고 context7은 라이브러리 최신 문서를 가져오는 도구라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식 스킬이고 context7은 라이브러리 최신 문서를 가져오는 도구라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "ctx7@0.8.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "serena",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식 스킬이고 serena는 코드 의미 검색·편집 도구라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식 스킬이고 serena는 코드 의미 검색·편집 도구라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "understand-anything",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식 스킬이고 understand-anything은 코드 지식 그래프 탐색 도구라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식 스킬이고 understand-anything은 코드 지식 그래프 탐색 도구라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "ui-ux-pro-max-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 ui-ux-pro-max-skill은 화면 디자인 지식이라 다루는 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 ui-ux-pro-max-skill은 화면 디자인 지식이라 다루는 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v2.15.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "taste-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 taste-skill은 화면 디자인 스킬이라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 taste-skill은 화면 디자인 스킬이라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "impeccable",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 impeccable은 디자인 규칙이라 다루는 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 impeccable은 디자인 규칙이라 다루는 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "cli-v4.6.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "figma-context-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 figma-context-mcp는 Figma 배치 정보를 읽어 오는 서버라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 figma-context-mcp는 Figma 배치 정보를 읽어 오는 서버라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v0.13.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "cursor-talk-to-figma-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 서버라 겹치지 않습니다. ponytail-audit와 delete_node는 이름만 비슷합니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 서버라 겹치지 않습니다. ponytail-audit와 delete_node는 이름만 비슷합니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "shadcn-ui-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식이고 shadcn-ui-mcp-server는 shadcn/ui 컴포넌트 정보를 주는 서버라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 작업 방식이고 shadcn-ui-mcp-server는 shadcn/ui 컴포넌트 정보를 주는 서버라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v3.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "dbhub",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 dbhub는 DB 연결 서버라 다루는 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 dbhub는 DB 연결 서버라 다루는 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v1.5.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "mcp-toolbox",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 mcp-toolbox는 DB용 MCP 서버라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 mcp-toolbox는 DB용 MCP 서버라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v1.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "supabase-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 supabase-mcp는 Supabase 연결 서버라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 supabase-mcp는 Supabase 연결 서버라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "mcp-server-supabase-v0.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "kubernetes-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 kubernetes-mcp-server는 클러스터를 다루는 서버라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 kubernetes-mcp-server는 클러스터를 다루는 서버라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v0.0.67",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "mcp-server-kubernetes",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 mcp-server-kubernetes는 클러스터 명령 서버라 겹치지 않습니다. ponytail-audit와 kubectl_delete는 이름만 비슷합니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 mcp-server-kubernetes는 클러스터 명령 서버라 겹치지 않습니다. ponytail-audit와 kubectl_delete는 이름만 비슷합니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v4.1.9",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "terraform-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 terraform-mcp-server는 Terraform Registry 정보를 주는 서버라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 terraform-mcp-server는 Terraform Registry 정보를 주는 서버라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v1.3.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "playwright-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 playwright-mcp는 브라우저 조작 서버라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 playwright-mcp는 브라우저 조작 서버라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v0.0.83",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "chrome-devtools-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 chrome-devtools-mcp는 브라우저 분석 서버라 겹치지 않습니다. lighthouse_audit와 ponytail-audit는 이름만 비슷합니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 chrome-devtools-mcp는 브라우저 분석 서버라 겹치지 않습니다. lighthouse_audit와 ponytail-audit는 이름만 비슷합니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "chrome-devtools-mcp-v1.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "open-code-review",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail의 ponytail-review(변경 리뷰)와 open-code-review의 review(줄 단위 코드 리뷰)가 둘 다 코드 변경 리뷰라 겹칩니다. 리뷰를 시킬 때 어느 쪽을 쓸지 갈릴 수 있습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail의 ponytail-review(변경 리뷰)와 open-code-review의 review(줄 단위 코드 리뷰)가 둘 다 코드 변경 리뷰라 겹칩니다. 리뷰를 시킬 때 어느 쪽을 쓸지 갈릴 수 있습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v1.13.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "tdd-guard",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 둘 다 테스트와 관련은 있지만 ponytail은 최소 변경 방침이고 tdd-guard는 TDD 순서를 훅으로 막는 도구입니다. 이름 있는 겹치는 기능이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 둘 다 테스트와 관련은 있지만 ponytail은 최소 변경 방침이고 tdd-guard는 TDD 순서를 훅으로 막는 도구입니다. 이름 있는 겹치는 기능이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v1.7.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "trailofbits-skills",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail의 ponytail-audit(저장소 전체 점검)와 trailofbits-skills의 audit(보안 감사), ponytail-review와 diff-review가 같은 종류의 기능이라 겹칩니다. 일반 점검이면 ponytail, 보안 전문 감사면 trailofbits가 쓰입니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail의 ponytail-audit(저장소 전체 점검)와 trailofbits-skills의 audit(보안 감사), ponytail-review와 diff-review가 같은 종류의 기능이라 겹칩니다. 일반 점검이면 ponytail, 보안 전문 감사면 trailofbits가 쓰입니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "claude-code-security-review",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail-review는 보안 점검도 포함하고, claude-code-security-review의 security-review도 변경분 보안 점검이라 일부 겹칩니다. 다만 ponytail은 보안 전용이 아닙니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail-review는 보안 점검도 포함하고, claude-code-security-review의 security-review도 변경분 보안 점검이라 일부 겹칩니다. 다만 ponytail은 보안 전용이 아닙니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "floorplan",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 floorplan은 코드베이스 지도를 그리는 도구라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 floorplan은 코드베이스 지도를 그리는 도구라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "floorplan--v0.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "ponytail",
+   "b": "unslop-ui",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 unslop-ui는 UI 문구·장식을 정리하는 스킬이라 다루는 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드 작업 방식이고 unslop-ui는 UI 문구·장식을 정리하는 스킬이라 다루는 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v5.3.3",
+   "b_version": "v1.0.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  }
+ ],
+ "card": {
+  "summary_ko": "작업에 꼭 필요한 만큼만 고치고 짧게 답하도록 에이전트를 이끌고, 코드 리뷰·감사 스킬도 함께 주는 ponytail 플러그인이에요.",
+  "when_ko": "에이전트가 코드를 불필요하게 길게 짜거나 라이브러리를 마구 끌어오는 게 걱정될 때"
+ }
+}

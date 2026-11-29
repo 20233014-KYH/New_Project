@@ -38,6 +38,9 @@
   "trailofbits-skills": "Trail of Bits skills for security research, vulnerability detection, and audit workflows",
   "claude-code-security-review": "An AI-powered security review GitHub Action using Claude to analyze code changes for security vulnerabilities.",
   "floorplan": "See how your app actually fits together. An interactive, plain-English map of your codebase, drawn by Claude or Codex.",
-  "unslop-ui": "Agent skill that cuts AI tells from UI copy, charts and dashboards: eyebrows, numbering, botsplaining, decorative icons, badges and status dots. Opt-in surface rules."
+  "unslop-ui": "Agent skill that cuts AI tells from UI copy, charts and dashboards: eyebrows, numbering, botsplaining, decorative icons, badges and status dots. Opt-in surface rules.",
+  "ponytail": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+  "omniroute": "Never stop coding. Free MIT AI gateway: one endpoint, 375 providers (150+ free), 1,400+ models Kimi, Claude, GPT, Gemini, GLM, DeepSeek, MiniMax. Works with Claude Code, Codex, Cursor, OpenCode, Cline & Copilot. Quota-aware auto-fallback, RTK+Caveman compression saves 15-95% tokens, MCP/A2A, Desktop/PWA. Built by 900+ contributors",
+  "pg-aiguide": "MCP server and Claude plugin for Postgres skills and documentation. Helps AI coding tools generate better PostgreSQL code."
  }
 }
