@@ -1,0 +1,1609 @@
+{
+ "judged_at": "2026-11-30",
+ "judges": [
+  "Claude sonnet",
+  "Claude sonnet",
+  "Claude sonnet"
+ ],
+ "runs": [
+  {
+   "run": 1,
+   "pairs": [
+    {
+     "a": "omniroute",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 여러 AI 제공자를 하나로 묶는 게이트웨이이고, superpowers는 개발 절차 스킬 묶음이라 다루는 일이 다르고 서로 영향이 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "ecc",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "omniroute의 cli-cost-usage(비용·사용량 확인)와 ecc의 cost-tracking(비용 추적)이 둘 다 토큰·비용 집계를 다룬다. 비용을 어디서 볼지는 쓰는 방식에 따라 갈린다."
+    },
+    {
+     "a": "omniroute",
+     "b": "gstack",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 제공자 게이트웨이이고 gstack은 CEO·QA·배포 같은 역할별 명령 모음이라 하는 일이 다르다. health 같은 이름이 비슷할 뿐 실제 기능은 겹치지 않는다."
+    },
+    {
+     "a": "omniroute",
+     "b": "gsd-core",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 프로젝트 단계 관리 도구라 대상이 다르다. health·eval 이름만 비슷하고 하는 일은 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 제공자 라우팅 게이트웨이와 계획 파일 유지 도구라 서로 영향이 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 제품 기획 스킬 묶음이라 겹치는 기능이 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "caveman",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "omniroute의 omni-compression(RTK+Caveman 압축)과 caveman의 caveman-compress(문서를 caveman 형식으로 압축)가 같은 계열의 토큰 압축을 한다. 같이 켜면 압축이 두 번 걸릴 수 있어 어느 쪽을 쓸지 정해야 한다."
+    },
+    {
+     "a": "omniroute",
+     "b": "rtk",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "omniroute의 omni-context-rtk(RTK 컨텍스트 압축)와 rtk의 명령 출력 압축이 같은 일을 한다. omniroute가 RTK를 내장하고 있어 같이 켜면 같은 출력에 압축이 중복될 수 있다."
+    },
+    {
+     "a": "omniroute",
+     "b": "headroom",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "omniroute의 omni-compression(요청 압축)과 headroom의 도구 출력·로그 압축이 둘 다 LLM에 넘기기 전 입력을 줄인다. 압축하는 위치가 달라 쓰는 방식에 따라 겹치거나 따로 쓰인다."
+    },
+    {
+     "a": "omniroute",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "omniroute는 제공자 라우팅이고 claude-mem은 세션 기억 도구다. omni-sync-cloud와 cloud-sync는 이름만 비슷하고 동기화하는 대상이 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "claude-hud",
+     "relation": "complement",
+     "confidence": "low",
+     "reason_ko": "omniroute만 쓰면 작업 중 컨텍스트가 얼마나 찼는지 화면에서 바로 보기 어려운데 claude-hud가 상태줄에 보여 준다."
+    },
+    {
+     "a": "omniroute",
+     "b": "ccusage",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "omniroute의 cli-cost-usage(비용·사용량 확인)와 ccusage의 날짜·세션별 토큰·비용 보고가 같은 종류의 정보를 보여 준다. ccusage는 Claude Code 기록 기준이고 omniroute는 게이트웨이 기준이라 둘 다 쓰일 수 있다."
+    },
+    {
+     "a": "omniroute",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 코드 지식그래프 도구라 서로 영향이 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 코드 구조 색인 도구라 서로 영향이 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 코드 검색 MCP라 하는 일이 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 라이브러리 문서 제공 도구라 서로 영향이 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 코드 의미 검색·편집 도구라 겹치지 않는다."
+    },
+    {
+     "a": "omniroute",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 코드 지식그래프 탐색 도구라 겹치지 않는다. chat·dashboard 이름만 비슷하고 대상이 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 UI 디자인 스킬이라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 프론트 디자인 스킬이라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 디자인 규칙 모음이라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 Figma 정보 MCP라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 Figma 편집 MCP라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 shadcn 컴포넌트 정보 MCP라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 DB 연결 MCP라 다루는 대상이 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 DB용 MCP 서버라 다루는 대상이 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 Supabase 연결 MCP라 다루는 대상이 다르다. 로그·키 관련 이름만 비슷하다."
+    },
+    {
+     "a": "omniroute",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 Kubernetes 관리 MCP라 대상이 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 Kubernetes 관리 MCP라 대상이 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 Terraform 문서·레지스트리 MCP라 대상이 다르다. provider라는 단어만 같고 뜻이 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 브라우저 조작 MCP라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 Chrome 개발자 도구 MCP라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 코드 리뷰 도구라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 TDD 강제 도구라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 보안 감사 스킬 모음이라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 보안 리뷰 GitHub Action이라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "ponytail",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "omniroute의 기능 목록에 ponytail이 들어 있어 같은 이름의 스킬이 두 곳에서 잡힌다. 둘 다 켜면 같은 ponytail 설명을 두 번 읽고 어느 쪽을 쓸지 갈릴 수 있다."
+    },
+    {
+     "a": "omniroute",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 코드베이스 지도 도구라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 UI 문구 정리 스킬이라 관계가 없다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 37459,
+    "cache_read": 17506,
+    "output": 3586
+   }
+  },
+  {
+   "run": 2,
+   "pairs": [
+    {
+     "a": "omniroute",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 여러 AI 제공자를 한 주소로 묶는 게이트웨이고, superpowers는 개발 절차 스킬 묶음이라 하는 일이 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "ecc",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "omniroute의 cli-cost-usage(비용·사용량 확인)와 ecc의 cost-tracking(비용 추적)이 비슷한 일을 한다. 비용을 어느 쪽에서 볼지는 작업에 따라 갈린다."
+    },
+    {
+     "a": "omniroute",
+     "b": "gstack",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "omniroute의 cli-health(상태 점검)와 gstack의 health(상태 점검)가 이름과 역할이 비슷하다. 다만 점검 대상이 게이트웨이와 코드 상태로 달라 일부만 겹친다."
+    },
+    {
+     "a": "omniroute",
+     "b": "gsd-core",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 제공자 연결·라우팅 도구이고 gsd-core는 프로젝트 진행 관리 도구라 겹치는 기능이 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 모델 게이트웨이이고 planning-with-files는 계획 파일 유지 도구라 서로 영향이 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 pm-skills는 제품 기획 스킬 묶음이라 다루는 대상이 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "caveman",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "omniroute의 omni-compression(Caveman 압축 포함)과 caveman의 caveman-compress/ultracave(토큰 압축)가 같은 압축 방식을 다룬다. 압축을 어느 쪽에서 걸지에 따라 하나만 쓰이거나 둘 다 쓰인다."
+    },
+    {
+     "a": "omniroute",
+     "b": "rtk",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "omniroute의 omni-context-rtk(RTK 압축)와 rtk의 명령 출력 줄이기가 같은 RTK 방식이라 일부 겹친다. 둘 다 켜면 같은 출력을 이중으로 줄이려 할 수 있다."
+    },
+    {
+     "a": "omniroute",
+     "b": "headroom",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "omniroute의 omni-compression(컨텍스트 압축)과 headroom의 도구 출력·로그 압축이 모두 LLM에 넘기기 전 입력을 줄인다. 다만 headroom은 기능 목록이 없어 겹치는 범위가 확실하지 않다."
+    },
+    {
+     "a": "omniroute",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "omniroute의 omni-sync-cloud(설정 동기화)와 claude-mem의 cloud-sync(세션 기억 동기화)는 이름만 비슷하고 동기화하는 대상이 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 모델 게이트웨이이고 claude-hud는 상태 표시줄이라 서로 영향이 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "ccusage",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "omniroute의 cli-cost-usage/omni-usage-logs(사용량·비용 기록)와 ccusage(토큰·비용 보고)가 모두 사용량을 보여 준다. 다만 omniroute는 게이트웨이를 지난 요청만, ccusage는 Claude Code 기록을 읽는다."
+    },
+    {
+     "a": "omniroute",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 모델 게이트웨이이고 graphify는 코드 지식 그래프라 다루는 일이 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 모델 게이트웨이이고 codegraph는 코드 구조 색인이라 서로 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 모델 게이트웨이이고 claude-context는 코드 검색 MCP라 하는 일이 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 제공자 라우팅 도구이고 context7은 라이브러리 문서 도구라 서로 영향이 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 모델 게이트웨이이고 serena는 코드 의미 검색·편집 도구라 겹치지 않는다."
+    },
+    {
+     "a": "omniroute",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 모델 게이트웨이이고 understand-anything은 코드 지식 그래프 도구라 하는 일이 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 ui-ux-pro-max-skill은 UI 디자인 스킬이라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 taste-skill은 화면 디자인 스킬이라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 impeccable은 디자인 규칙 모음이라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 figma-context-mcp는 Figma 정보 전달 도구라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 cursor-talk-to-figma-mcp는 Figma 편집 도구라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 shadcn-ui-mcp-server는 컴포넌트 정보 도구라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 dbhub는 데이터베이스 연결 도구라 다루는 대상이 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 mcp-toolbox는 데이터베이스 MCP 서버라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 supabase-mcp는 Supabase 백엔드 연결 도구라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 kubernetes-mcp-server는 클러스터 관리 도구라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 mcp-server-kubernetes는 클러스터 관리 도구라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute의 provider는 AI 제공자이고 terraform의 provider는 인프라 제공자라 이름만 같고 다른 일이다."
+    },
+    {
+     "a": "omniroute",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 playwright-mcp는 브라우저 조작 도구라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 chrome-devtools-mcp는 브라우저 디버깅 도구라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 open-code-review는 코드 리뷰 도구라 하는 일이 다르다."
+    },
+    {
+     "a": "omniroute",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 tdd-guard는 TDD 강제 도구라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 trailofbits-skills는 보안 감사 스킬이라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 claude-code-security-review는 보안 리뷰 도구라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute의 기능 목록에 ponytail 스킬이 들어 있어 이름은 같지만, 이는 별개 도구와의 관계일 뿐 판정할 만한 기능 겹침은 확인되지 않는다."
+    },
+    {
+     "a": "omniroute",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 floorplan은 코드 구조 지도 도구라 관계가 없다."
+    },
+    {
+     "a": "omniroute",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이이고 unslop-ui는 UI 문구 정리 스킬이라 관계가 없다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 37459,
+    "cache_read": 17506,
+    "output": 3931
+   }
+  },
+  {
+   "run": 3,
+   "pairs": [
+    {
+     "a": "omniroute",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 여러 AI 제공자를 하나로 묶는 게이트웨이이고, superpowers는 개발 절차 스킬 묶음이라 하는 일이 다릅니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "ecc",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "omniroute의 cli-cost-usage(비용·사용량 확인)와 ecc의 cost-tracking(비용 추적)이 비슷한 일을 합니다. 비용을 어느 쪽으로 볼지는 작업에 따라 갈립니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "gstack",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 역할별 작업 명령 모음이라 서로 겹치거나 메우는 기능이 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "gsd-core",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 제공자 라우팅 게이트웨이와 단계별 프로젝트 진행 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "모델 라우팅 게이트웨이와 계획 파일 유지 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 제품 기획 스킬 모음이라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "caveman",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "omniroute의 omni-compression/cli-compression과 caveman의 caveman 압축 모드가 모두 토큰을 줄이는 일을 합니다. omniroute 설명에도 Caveman 압축이 들어 있어 같이 켜면 압축 방식이 겹칩니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "rtk",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "omniroute의 omni-context-rtk(RTK 압축)가 rtk의 명령 출력 압축과 같은 일을 합니다. 둘을 같이 켜면 출력 압축이 겹칩니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "headroom",
+     "relation": "overlap",
+     "confidence": "low",
+     "reason_ko": "omniroute의 omni-compression과 headroom의 도구 출력·로그 압축이 모두 모델에 들어가는 입력 토큰을 줄이는 일을 합니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "게이트웨이와 세션 기억 도구라 하는 일이 다릅니다. cloud-sync와 omni-sync-cloud는 이름만 비슷하고 동기화 대상이 다릅니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "claude-hud",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "omniroute의 omni-usage-logs/cli-cost-usage(사용량 확인)와 claude-hud의 컨텍스트·사용 한도 표시가 사용량을 보여 주는 점에서 일부 겹칩니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "ccusage",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "omniroute의 cli-cost-usage(비용·사용량 확인)와 ccusage의 날짜·세션별 토큰·비용 보고가 겹칩니다. omniroute는 게이트웨이를 거친 요청, ccusage는 Claude Code 기록 기준입니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 코드 지식그래프 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 코드 구조 색인 도구라 서로 관계가 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 코드 검색 MCP라 하는 일이 다릅니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 라이브러리 문서 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 코드 의미 검색·편집 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 코드 지식그래프 도구라 겹치지 않습니다. cli-chat과 understand-chat은 이름만 비슷합니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 UI 디자인 스킬이라 다루는 분야가 다릅니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 프론트엔드 디자인 스킬이라 관계가 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 디자인 규칙 모음이라 관계가 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 Figma 정보 MCP라 관계가 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 Figma 편집 MCP라 관계가 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 shadcn 컴포넌트 정보 MCP라 관계가 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 DB 연결 MCP라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 DB용 MCP 서버라 관계가 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 Supabase MCP라 다루는 대상이 다릅니다. 로그·키 관련 이름은 대상이 서로 다릅니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 Kubernetes MCP라 관계가 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 Kubernetes 관리 MCP라 관계가 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 Terraform 문서 MCP라 관계가 없습니다. providers는 서로 다른 뜻입니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 브라우저 조작 MCP라 관계가 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 Chrome 개발자 도구 MCP라 관계가 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 코드 리뷰 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 TDD 강제 도구라 관계가 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 보안 감사 스킬 모음이라 관계가 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 보안 리뷰 GitHub Action이라 관계가 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "ponytail",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "omniroute의 기능 목록에 ponytail 스킬이 들어 있어 ponytail 플러그인의 ponytail 스킬과 같은 이름·같은 일이 겹칩니다. 둘을 같이 켜면 같은 스킬 설명을 두 번 읽습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 코드베이스 지도 도구라 관계가 없습니다."
+    },
+    {
+     "a": "omniroute",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 UI 문구 정리 스킬이라 관계가 없습니다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 37460,
+    "cache_read": 17506,
+    "output": 3555
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "a": "omniroute",
+   "b": "superpowers",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] omniroute는 여러 AI 제공자를 하나로 묶는 게이트웨이이고, superpowers는 개발 절차 스킬 묶음이라 다루는 일이 다르고 서로 영향이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] omniroute는 여러 AI 제공자를 하나로 묶는 게이트웨이이고, superpowers는 개발 절차 스킬 묶음이라 다루는 일이 다르고 서로 영향이 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v7.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "ecc",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] omniroute의 cli-cost-usage(비용·사용량 확인)와 ecc의 cost-tracking(비용 추적)이 둘 다 토큰·비용 집계를 다룬다. 비용을 어디서 볼지는 쓰는 방식에 따라 갈린다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] omniroute의 cli-cost-usage(비용·사용량 확인)와 ecc의 cost-tracking(비용 추적)이 둘 다 토큰·비용 집계를 다룬다. 비용을 어디서 볼지는 쓰는 방식에 따라 갈린다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v2.2.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "gstack",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] omniroute는 AI 제공자 게이트웨이이고 gstack은 CEO·QA·배포 같은 역할별 명령 모음이라 하는 일이 다르다. health 같은 이름이 비슷할 뿐 실제 기능은 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] omniroute는 AI 제공자 게이트웨이이고 gstack은 CEO·QA·배포 같은 역할별 명령 모음이라 하는 일이 다르다. health 같은 이름이 비슷할 뿐 실제 기능은 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "gsd-core",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 프로젝트 단계 관리 도구라 대상이 다르다. health·eval 이름만 비슷하고 하는 일은 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 프로젝트 단계 관리 도구라 대상이 다르다. health·eval 이름만 비슷하고 하는 일은 다르다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v1.17.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "planning-with-files",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] AI 제공자 라우팅 게이트웨이와 계획 파일 유지 도구라 서로 영향이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] AI 제공자 라우팅 게이트웨이와 계획 파일 유지 도구라 서로 영향이 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v3.24.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "pm-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] AI 게이트웨이와 제품 기획 스킬 묶음이라 겹치는 기능이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] AI 게이트웨이와 제품 기획 스킬 묶음이라 겹치는 기능이 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v2.2.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "caveman",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 겹침 1) 2026-11-30] omniroute의 omni-compression(RTK+Caveman 압축)과 caveman의 caveman-compress(문서를 caveman 형식으로 압축)가 같은 계열의 토큰 압축을 한다. 같이 켜면 압축이 두 번 걸릴 수 있어 어느 쪽을 쓸지 정해야 한다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 겹침 1) 2026-11-30] omniroute의 omni-compression(RTK+Caveman 압축)과 caveman의 caveman-compress(문서를 caveman 형식으로 압축)가 같은 계열의 토큰 압축을 한다. 같이 켜면 압축이 두 번 걸릴 수 있어 어느 쪽을 쓸지 정해야 한다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v4.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "rtk",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 겹침 1) 2026-11-30] omniroute의 omni-context-rtk(RTK 컨텍스트 압축)와 rtk의 명령 출력 압축이 같은 일을 한다. omniroute가 RTK를 내장하고 있어 같이 켜면 같은 출력에 압축이 중복될 수 있다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 겹침 1) 2026-11-30] omniroute의 omni-context-rtk(RTK 컨텍스트 압축)와 rtk의 명령 출력 압축이 같은 일을 한다. omniroute가 RTK를 내장하고 있어 같이 켜면 같은 출력에 압축이 중복될 수 있다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v1.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "headroom",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 겹침 1) 2026-11-30] omniroute의 omni-compression(요청 압축)과 headroom의 도구 출력·로그 압축이 둘 다 LLM에 넘기기 전 입력을 줄인다. 압축하는 위치가 달라 쓰는 방식에 따라 겹치거나 따로 쓰인다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 겹침 1) 2026-11-30] omniroute의 omni-compression(요청 압축)과 headroom의 도구 출력·로그 압축이 둘 다 LLM에 넘기기 전 입력을 줄인다. 압축하는 위치가 달라 쓰는 방식에 따라 겹치거나 따로 쓰인다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v0.41.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "claude-mem",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] omniroute는 제공자 라우팅이고 claude-mem은 세션 기억 도구다. omni-sync-cloud와 cloud-sync는 이름만 비슷하고 동기화하는 대상이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] omniroute는 제공자 라우팅이고 claude-mem은 세션 기억 도구다. omni-sync-cloud와 cloud-sync는 이름만 비슷하고 동기화하는 대상이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v14.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "claude-hud",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(보완 1 / 관계 없음 1 / 상황따라 1) 2026-11-30] omniroute의 omni-usage-logs/cli-cost-usage(사용량 확인)와 claude-hud의 컨텍스트·사용 한도 표시가 사용량을 보여 주는 점에서 일부 겹칩니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(보완 1 / 관계 없음 1 / 상황따라 1) 2026-11-30] omniroute의 omni-usage-logs/cli-cost-usage(사용량 확인)와 claude-hud의 컨텍스트·사용 한도 표시가 사용량을 보여 주는 점에서 일부 겹칩니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v0.11.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "ccusage",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] omniroute의 cli-cost-usage(비용·사용량 확인)와 ccusage의 날짜·세션별 토큰·비용 보고가 같은 종류의 정보를 보여 준다. ccusage는 Claude Code 기록 기준이고 omniroute는 게이트웨이 기준이라 둘 다 쓰일 수 있다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] omniroute의 cli-cost-usage(비용·사용량 확인)와 ccusage의 날짜·세션별 토큰·비용 보고가 같은 종류의 정보를 보여 준다. ccusage는 Claude Code 기록 기준이고 omniroute는 게이트웨이 기준이라 둘 다 쓰일 수 있다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v20.0.35",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "graphify",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 코드 지식그래프 도구라 서로 영향이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 코드 지식그래프 도구라 서로 영향이 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v0.9.92",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "codegraph",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 코드 구조 색인 도구라 서로 영향이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 코드 구조 색인 도구라 서로 영향이 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v1.6.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "claude-context",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 코드 검색 MCP라 하는 일이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 코드 검색 MCP라 하는 일이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "context7",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 라이브러리 문서 제공 도구라 서로 영향이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 라이브러리 문서 제공 도구라 서로 영향이 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "ctx7@0.8.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "serena",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 코드 의미 검색·편집 도구라 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 코드 의미 검색·편집 도구라 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "understand-anything",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 코드 지식그래프 탐색 도구라 겹치지 않는다. chat·dashboard 이름만 비슷하고 대상이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 코드 지식그래프 탐색 도구라 겹치지 않는다. chat·dashboard 이름만 비슷하고 대상이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "ui-ux-pro-max-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 UI 디자인 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 UI 디자인 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v2.15.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "taste-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 프론트 디자인 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 프론트 디자인 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "impeccable",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 디자인 규칙 모음이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 디자인 규칙 모음이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "cli-v4.6.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "figma-context-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 Figma 정보 MCP라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 Figma 정보 MCP라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v0.13.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "cursor-talk-to-figma-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 Figma 편집 MCP라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 Figma 편집 MCP라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "shadcn-ui-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 shadcn 컴포넌트 정보 MCP라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 shadcn 컴포넌트 정보 MCP라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v3.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "dbhub",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 DB 연결 MCP라 다루는 대상이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 DB 연결 MCP라 다루는 대상이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v1.5.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "mcp-toolbox",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 DB용 MCP 서버라 다루는 대상이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 DB용 MCP 서버라 다루는 대상이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v1.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "supabase-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 Supabase 연결 MCP라 다루는 대상이 다르다. 로그·키 관련 이름만 비슷하다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 Supabase 연결 MCP라 다루는 대상이 다르다. 로그·키 관련 이름만 비슷하다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "mcp-server-supabase-v0.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "kubernetes-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] AI 게이트웨이와 Kubernetes 관리 MCP라 대상이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] AI 게이트웨이와 Kubernetes 관리 MCP라 대상이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v0.0.67",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "mcp-server-kubernetes",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] AI 게이트웨이와 Kubernetes 관리 MCP라 대상이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] AI 게이트웨이와 Kubernetes 관리 MCP라 대상이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v4.1.9",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "terraform-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] AI 게이트웨이와 Terraform 문서·레지스트리 MCP라 대상이 다르다. provider라는 단어만 같고 뜻이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] AI 게이트웨이와 Terraform 문서·레지스트리 MCP라 대상이 다르다. provider라는 단어만 같고 뜻이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v1.3.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "playwright-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 브라우저 조작 MCP라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 브라우저 조작 MCP라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v0.0.83",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "chrome-devtools-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 Chrome 개발자 도구 MCP라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 Chrome 개발자 도구 MCP라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "chrome-devtools-mcp-v1.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "open-code-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 코드 리뷰 도구라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 코드 리뷰 도구라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v1.13.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "tdd-guard",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 TDD 강제 도구라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 TDD 강제 도구라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v1.7.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "trailofbits-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 보안 감사 스킬 모음이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 보안 감사 스킬 모음이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "claude-code-security-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 보안 리뷰 GitHub Action이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 보안 리뷰 GitHub Action이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "ponytail",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] omniroute의 기능 목록에 ponytail이 들어 있어 같은 이름의 스킬이 두 곳에서 잡힌다. 둘 다 켜면 같은 ponytail 설명을 두 번 읽고 어느 쪽을 쓸지 갈릴 수 있다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] omniroute의 기능 목록에 ponytail이 들어 있어 같은 이름의 스킬이 두 곳에서 잡힌다. 둘 다 켜면 같은 ponytail 설명을 두 번 읽고 어느 쪽을 쓸지 갈릴 수 있다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v5.3.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "floorplan",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 코드베이스 지도 도구라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 코드베이스 지도 도구라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "floorplan--v0.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "omniroute",
+   "b": "unslop-ui",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 UI 문구 정리 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 게이트웨이와 UI 문구 정리 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.8.54",
+   "b_version": "v1.0.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  }
+ ],
+ "card": {
+  "summary_ko": "하나의 주소로 여러 AI 제공사·모델을 연결해 주고, 한도가 차면 다른 곳으로 자동 전환해 주는 무료 MIT AI 게이트웨이예요.",
+  "when_ko": "Claude Code 같은 코딩 도구에서 여러 AI 무료 한도를 한곳에 모아 끊김 없이 쓰고 싶을 때"
+ }
+}

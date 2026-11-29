@@ -1,591 +1,898 @@
 {
- "judged_at": "2026-11-29",
+ "judged_at": "2026-11-30",
  "judges": [
-  "Claude",
-  "Claude haiku"
+  "Claude sonnet",
+  "Claude sonnet",
+  "Claude sonnet"
  ],
- "notes": [
-  "Codex를 못 써서(RuntimeError('Codex 답 없음: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 11:55 PM.')) Claude haiku로 대신 판정"
- ],
- "usage": {
-  "claude": {
-   "input": 2,
-   "cache_create": 34168,
-   "cache_read": 17506,
-   "output": 3520
+ "runs": [
+  {
+   "run": 1,
+   "pairs": [
+    {
+     "a": "floorplan",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드베이스 지도를 그리는 도구이고, superpowers는 계획·구현·테스트 절차를 정하는 스킬 묶음이라 하는 일이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "ecc",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "ecc의 codebase-onboarding·code-tour(코드베이스 둘러보기 안내)와 floorplan의 코드베이스 지도 그리기가 신규 코드 파악 용도에서 일부 겹친다."
+    },
+    {
+     "a": "floorplan",
+     "b": "gstack",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "gstack의 diagram(구조 그림 그리기)과 floorplan의 코드베이스 지도 그리기가 구조를 그림으로 보여 주는 점에서 일부 겹친다."
+    },
+    {
+     "a": "floorplan",
+     "b": "gsd-core",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "gsd-core의 gsd-map-codebase(코드베이스 구조 파악)와 floorplan의 코드베이스 지도 그리기가 앱 구조를 정리한다는 점에서 겹친다. 다만 결과물이 문서냐 대화형 지도냐가 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드 구조 지도를, planning-with-files는 작업 계획 파일 유지를 맡아 서로 다른 일이다."
+    },
+    {
+     "a": "floorplan",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드 구조를 그리는 도구이고 pm-skills는 제품 기획 문서용 스킬이라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "caveman",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "caveman의 caveman-explore(저장소 탐색)와 floorplan의 코드베이스 지도 그리기가 저장소 구조 파악에서 일부 겹친다."
+    },
+    {
+     "a": "floorplan",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "rtk는 명령 출력을 줄이는 도구이고 floorplan은 코드 지도를 그리는 도구라 영향이 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "headroom은 입력 압축 도구이고 floorplan은 코드 지도 도구라 서로 하는 일이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "claude-mem",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "claude-mem의 pathfinder(코드를 기능별 흐름도로 정리)와 floorplan의 코드베이스 지도 그리기가 구조를 그림으로 정리하는 점에서 겹친다."
+    },
+    {
+     "a": "floorplan",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-hud는 컨텍스트 사용량을 화면에 보여 주는 도구이고 floorplan은 코드 지도라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ccusage는 토큰·비용 기록을 보여 주고 floorplan은 코드 지도를 그려서 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "graphify",
+     "relation": "overlap",
+     "confidence": "low",
+     "reason_ko": "floorplan의 코드베이스 지도 그리기와 graphify의 코드 지식 그래프 만들기는 모두 코드 구조를 그래프 형태로 정리해 물어보게 하는 같은 일이다."
+    },
+    {
+     "a": "floorplan",
+     "b": "codegraph",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "codegraph의 codegraph_explore(구조 탐색)와 floorplan의 코드베이스 지도 그리기가 코드 연결 관계를 보여 주는 점에서 겹친다. 하나는 AI용 색인이고 하나는 사람이 보는 지도라 쓰임은 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "claude-context",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "claude-context의 index_codebase·search_code(코드 색인과 뜻 검색)와 floorplan의 코드베이스 지도 그리기가 코드 파악에서 일부 겹친다. 검색이냐 사람용 지도냐는 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "context7은 외부 라이브러리 최신 문서를 가져오고 floorplan은 내 앱의 구조를 그려서 대상이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "serena",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "serena의 의미 기반 코드 검색과 floorplan의 코드베이스 지도 그리기가 코드 구조 파악에서 일부 겹친다. serena는 수정까지 하는 점이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "understand-anything",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "floorplan의 대화형 코드 지도와 understand-anything의 understand-dashboard(대화형 지식 그래프)는 코드를 둘러볼 수 있는 시각 지도를 만드는 같은 일이라 어느 쪽을 쓸지 갈린다."
+    },
+    {
+     "a": "floorplan",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드 구조 지도이고 ui-ux-pro-max-skill은 화면 디자인 지식을 주므로 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 구조 지도와 화면 디자인 개성 스킬로 하는 일이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드 구조 지도이고 impeccable은 디자인 규칙이라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드 지도, figma-context-mcp는 Figma 배치 정보 전달이라 대상이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 구조 지도와 Figma 디자인 편집이라 대상이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 앱 구조 지도이고 shadcn-ui-mcp-server는 컴포넌트 문서 제공이라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 구조 지도와 DB 연결 도구라 대상이 달라 서로 영향이 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 구조 지도와 DB용 MCP 서버라 대상이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 구조 지도와 Supabase 연결 도구라 하는 일이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 구조 지도와 Kubernetes 조작 도구라 대상이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 구조 지도와 Kubernetes 관리 도구라 대상이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 구조 지도와 Terraform 문서·모듈 조회 도구라 대상이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드 지도를 그리고 playwright-mcp는 브라우저를 조작해서 하는 일이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 구조 지도와 브라우저 디버깅 도구라 하는 일이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 구조 지도이고 open-code-review는 변경분 리뷰 도구라 하는 일이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 구조 지도와 테스트 먼저 쓰기 강제라 서로 영향이 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "trailofbits-skills",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "trailofbits-skills의 diagramming-code(코드 다이어그램 그리기)와 floorplan의 코드베이스 지도 그리기가 코드 구조를 그림으로 보여 주는 점에서 일부 겹친다."
+    },
+    {
+     "a": "floorplan",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드 구조 지도이고 claude-code-security-review는 변경분 보안 검사라 관계가 없다. floorplan의 보안 점검(health check)은 지도 기능의 일부이고 PR 자동 리뷰와는 쓰임이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 구조 지도와 UI 문구 장식 제거 스킬이라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드 지도이고 ponytail은 최소 변경·짧은 답변 방식이라 하는 일이 다르다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 35194,
+    "cache_read": 17506,
+    "output": 3711
+   }
   },
-  "claude-haiku": {
-   "input": 2,
-   "cache_create": 34996,
-   "cache_read": 17506,
-   "output": 8831
+  {
+   "run": 2,
+   "pairs": [
+    {
+     "a": "floorplan",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드베이스 구조를 지도로 그려 주고, superpowers는 계획·구현·테스트 작업 절차를 정해 줍니다. 하는 일이 달라 서로 영향이 없습니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "ecc",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "ecc는 언어별 규칙·리뷰·보안 검사를 묶은 큰 작업 환경이고, 목록에 코드베이스 지도를 그리는 기능은 보이지 않습니다. floorplan과 겹치는 이름 있는 기능을 댈 수 없습니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "gstack",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "gstack의 diagram(다이어그램 그리기)과 floorplan의 코드베이스 지도 그리기가 모두 구조를 그림으로 보여 줍니다. 앱 전체를 읽어 지도로 만들 때는 floorplan, 특정 흐름을 그릴 때는 diagram이 쓰입니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "gsd-core",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "gsd-core의 gsd-map-codebase(코드베이스 파악)와 floorplan의 코드베이스 지도 그리기가 모두 저장소 구조를 정리합니다. gsd는 작업용 파일 기록을, floorplan은 눈으로 보는 지도를 만듭니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "planning-with-files는 작업 계획을 마크다운 파일로 보존하고, floorplan은 코드 구조 지도를 그립니다. 서로 영향이 없습니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pm-skills는 제품 기획 문서·전략용이고 floorplan은 코드 구조 지도용입니다. 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "caveman",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "caveman의 caveman-explore(저장소 탐색)와 floorplan의 코드베이스 지도 그리기가 모두 저장소 구조를 파악하는 일입니다. 짧게 훑을 때는 explore, 시각 지도가 필요할 때는 floorplan이 쓰입니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "rtk는 명령 출력을 줄이는 프록시이고 floorplan은 코드 지도를 그립니다. 서로 영향이 없습니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "headroom은 도구 출력과 파일을 압축하는 도구이고 floorplan은 코드 지도를 그립니다. 하는 일이 다릅니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "claude-mem",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "claude-mem의 pathfinder(코드베이스를 기능별 흐름도로 정리)와 floorplan의 코드베이스 지도 그리기가 비슷합니다. claude-mem은 세션 기억이 주 기능이라 일부만 겹칩니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-hud는 컨텍스트 사용량을 화면에 보여 주고 floorplan은 코드 구조 지도를 그립니다. 서로 관계가 없습니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ccusage는 토큰·비용 기록을 보여 주고 floorplan은 코드 구조를 그립니다. 서로 관계가 없습니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "graphify",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "둘 다 코드베이스를 읽어 구조와 관계를 그래프 형태로 만들어 구조 질문에 답하게 해 줍니다. 같이 켜면 코드 구조를 묻는 요청에서 어느 쪽을 쓸지 갈립니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "codegraph",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "codegraph의 codegraph_explore(코드 구조 그래프 탐색)와 floorplan의 코드베이스 지도 그리기가 모두 구조 파악용입니다. codegraph는 Claude가 질문에 답할 때 쓰고, floorplan은 사람이 보는 지도를 만듭니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "claude-context",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "claude-context의 search_code(의미 기반 코드 검색)와 floorplan의 코드베이스 지도 그리기가 모두 코드 전체를 파악하게 해 줍니다. 특정 코드를 찾을 때는 검색, 전체 그림이 필요할 때는 지도가 쓰입니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "context7은 외부 라이브러리의 최신 문서를 가져오고 floorplan은 내 코드의 구조를 그립니다. 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "serena는 코드 의미 검색과 편집 도구이고 floorplan은 사람이 보는 구조 지도입니다. 목록에서 겹치는 이름 있는 기능을 찾기 어렵습니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "understand-anything",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "둘 다 코드베이스를 대화형으로 둘러보는 지도·그래프로 만들어 구조를 익히게 합니다. understand-dashboard도 floorplan의 지도와 같은 용도라 같이 켜면 어느 쪽을 쓸지 갈립니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "UI 디자인 지식 도구와 코드 구조 지도 도구로, 서로 영향이 없습니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "화면 디자인 개성 도구와 코드 구조 지도 도구로, 서로 관계가 없습니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "디자인 규칙 도구와 코드 구조 지도 도구로, 서로 관계가 없습니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Figma 배치 정보를 가져오는 도구와 코드 구조 지도 도구로, 대상이 다릅니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Figma 디자인을 읽고 고치는 도구와 코드 구조 지도 도구로, 대상이 다릅니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "shadcn/ui 컴포넌트 정보 도구와 코드 구조 지도 도구로, 서로 관계가 없습니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 연결 도구와 코드 구조 지도 도구로, 대상이 다릅니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB용 MCP 서버와 코드 구조 지도 도구로, 대상이 다릅니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Supabase 연결 도구와 코드 구조 지도 도구로, 대상이 다릅니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Kubernetes 관리 도구와 코드 구조 지도 도구로, 대상이 다릅니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Kubernetes 관리 도구와 코드 구조 지도 도구로, 대상이 다릅니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Terraform 문서·모듈 도구와 코드 구조 지도 도구로, 대상이 다릅니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "브라우저 조작 도구와 코드 구조 지도 도구로, 하는 일이 다릅니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "브라우저 디버깅 도구와 코드 구조 지도 도구로, 하는 일이 다릅니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "줄 단위 코드 리뷰 도구와 코드 구조 지도 도구로, 하는 일이 다릅니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "TDD 강제 도구와 코드 구조 지도 도구로, 서로 관계가 없습니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "trailofbits-skills에는 diagramming-code 같은 그림 기능이 있지만 보안 감사용입니다. floorplan의 앱 전체 지도와 같은 일이라 보기 어렵습니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "변경 코드의 보안 검사 도구와 코드 구조 지도 도구로, 하는 일이 다릅니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "UI 문구·장식 정리 도구와 코드 구조 지도 도구로, 서로 관계가 없습니다."
+    },
+    {
+     "a": "floorplan",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드를 최소로 고치게 하는 작업 방식 도구와 코드 구조 지도 도구로, 서로 관계가 없습니다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 35190,
+    "cache_read": 17506,
+    "output": 3929
+   }
+  },
+  {
+   "run": 3,
+   "pairs": [
+    {
+     "a": "floorplan",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드베이스 구조를 지도로 그리는 도구이고, superpowers는 계획·구현·테스트 절차를 정하는 스킬 묶음이라 하는 일이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "ecc",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "ecc는 언어별 패턴·보안·메모리를 묶은 큰 작업 환경이고, 코드 구조 지도를 그리는 floorplan과 같은 일을 하는 기능은 목록에서 확인되지 않는다."
+    },
+    {
+     "a": "floorplan",
+     "b": "gstack",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "gstack은 CEO·QA·배포 역할 명령 모음이고, floorplan은 앱 구조 지도 도구라 서로 영향이 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "gsd-core",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "floorplan의 코드베이스 지도 그리기와 gsd-core의 gsd-map-codebase(코드베이스 파악)가 둘 다 저장소 구조를 정리해 보여 주는 기능이라 일부 겹친다."
+    },
+    {
+     "a": "floorplan",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "planning-with-files는 작업 계획을 마크다운 파일로 유지하는 도구이고, floorplan은 코드 구조 지도라 다루는 대상이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pm-skills는 제품 기획(PRD·전략)용이고 floorplan은 코드 구조 시각화용이라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "caveman",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "floorplan의 코드베이스 지도 그리기와 caveman의 caveman-explore(저장소 탐색)가 모두 저장소 구조를 파악하는 일이라 일부 겹친다."
+    },
+    {
+     "a": "floorplan",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "rtk는 명령 출력을 줄이는 CLI 프록시이고 floorplan은 코드 지도 도구라 서로 영향이 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "headroom은 도구 출력·로그를 압축하는 도구이고 floorplan은 코드 구조 지도 도구라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "claude-mem",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "floorplan의 코드베이스 지도 그리기와 claude-mem의 pathfinder(코드베이스를 기능별 흐름도로 정리)가 둘 다 코드 구조를 도식화하는 기능이라 일부 겹친다."
+    },
+    {
+     "a": "floorplan",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-hud는 컨텍스트 사용량·진행 상황 표시 도구이고 floorplan은 코드 구조 지도라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ccusage는 토큰·비용 사용 기록을 보여 주고 floorplan은 코드 구조를 그려서 서로 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "graphify",
+     "relation": "overlap",
+     "confidence": "low",
+     "reason_ko": "둘 다 코드베이스를 읽어 구조와 연결 관계를 시각적으로 보여 주는 지도·그래프를 만들어 같은 일을 한다. 다만 graphify는 문서·SQL·PDF까지 질의하는 쪽이 강하다."
+    },
+    {
+     "a": "floorplan",
+     "b": "codegraph",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "floorplan의 코드 구조 지도와 codegraph의 codegraph_explore(구조 질문 탐색)가 코드 간 연결을 파악하는 점은 겹치지만, 하나는 사람이 보는 지도이고 다른 하나는 에이전트가 쓰는 색인이다."
+    },
+    {
+     "a": "floorplan",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "claude-context는 뜻으로 코드를 검색하는 MCP이고 floorplan은 구조 지도를 그리는 도구라 이름 있는 겹치는 기능이 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "context7은 라이브러리 최신 문서를 가져오는 도구이고 floorplan은 내 앱의 구조 지도 도구라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "serena는 코드의 의미 기반 검색·편집 도구이고 floorplan은 구조 지도를 그리는 도구라 하는 일이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "understand-anything",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "floorplan의 코드 지도와 understand-anything의 understand/understand-dashboard가 둘 다 코드베이스를 탐색 가능한 대화형 그래프로 만들어 구조를 익히게 해 주는 같은 일이다."
+    },
+    {
+     "a": "floorplan",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ui-ux-pro-max-skill은 화면 디자인 지식을 주는 스킬이고 floorplan은 코드 구조 지도라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "taste-skill은 화면 디자인 개성을 위한 스킬이고 floorplan은 코드 구조 지도라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "impeccable은 디자인 규칙 점검 도구이고 floorplan은 코드 구조 지도라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "figma-context-mcp는 Figma 배치 정보를 넘기는 도구이고 floorplan은 코드 구조 지도라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Figma 디자인을 읽고 고치는 도구와 코드 구조 지도 도구라 다루는 대상이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "shadcn-ui-mcp-server는 컴포넌트 문서를 알려 주는 도구이고 floorplan은 코드 구조 지도라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "dbhub는 DB 연결·SQL 도구이고 floorplan은 코드 구조 지도 도구라 다루는 대상이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-toolbox는 DB용 MCP 서버이고 floorplan은 코드 구조 지도 도구라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "supabase-mcp는 Supabase 백엔드를 다루는 도구이고 floorplan은 코드 구조 지도 도구라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Kubernetes 클러스터 관리 도구와 코드 구조 지도 도구라 다루는 대상이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Kubernetes 관리 명령 도구와 코드 구조 지도 도구라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Terraform 인프라 코드 문서 도구와 앱 구조 지도 도구라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "playwright-mcp는 브라우저 조작 도구이고 floorplan은 코드 구조 지도 도구라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "chrome-devtools-mcp는 브라우저 디버깅 도구이고 floorplan은 코드 구조 지도 도구라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "open-code-review는 줄 단위 코드 리뷰 도구이고 floorplan은 구조 지도 도구라 하는 일이 다르다."
+    },
+    {
+     "a": "floorplan",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "tdd-guard는 테스트 먼저 쓰기를 강제하는 도구이고 floorplan은 코드 구조 지도 도구라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "trailofbits-skills에는 diagramming-code 같은 도식화 스킬이 있지만 중심은 보안 감사라, 앱 전체 지도를 그리는 floorplan과 같은 일이라 보기 어렵다."
+    },
+    {
+     "a": "floorplan",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-code-security-review는 변경분의 보안 검사 도구이고 floorplan은 코드 구조 지도 도구라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "unslop-ui는 UI 문구의 AI 장식을 지우는 스킬이고 floorplan은 코드 구조 지도 도구라 관계가 없다."
+    },
+    {
+     "a": "floorplan",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 최소한만 고치도록 이끄는 작업 방식 도구이고 floorplan은 코드 구조 지도 도구라 관계가 없다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 35190,
+    "cache_read": 17506,
+    "output": 3864
+   }
   }
- },
- "raw": {
-  "claude": [
-   {
-    "a": "floorplan",
-    "b": "superpowers",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "floorplan은 코드베이스 구조 지도를 그리는 도구이고, superpowers는 개발 절차 스킬 묶음이라 하는 일이 다르고 서로 영향이 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "ecc",
-    "relation": "none",
-    "confidence": "low",
-    "reason_ko": "ecc는 규칙·보안·메모리를 묶은 큰 작업 환경이고, 기능 목록에서 floorplan처럼 코드 지도를 그리는 기능은 확인되지 않아요."
-   },
-   {
-    "a": "floorplan",
-    "b": "gstack",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "gstack은 CEO·QA·배포 같은 역할별 명령 모음이고, floorplan의 코드 구조 지도 그리기와 겹치는 기능이 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "gsd-core",
-    "relation": "situational",
-    "confidence": "low",
-    "reason_ko": "floorplan의 코드베이스 지도 그리기와 gsd-core의 gsd-map-codebase(코드베이스 구조 파악)가 비슷한 일을 해요. 지도를 어느 쪽으로 만들지는 작업에 따라 갈려요."
-   },
-   {
-    "a": "floorplan",
-    "b": "planning-with-files",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "planning-with-files는 계획을 파일로 남기는 도구라 코드 구조 지도를 그리는 floorplan과 하는 일이 달라요."
-   },
-   {
-    "a": "floorplan",
-    "b": "pm-skills",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "pm-skills는 제품 기획 문서·전략용이고 floorplan은 코드 구조 지도용이라 서로 상관이 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "caveman",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "caveman은 답변을 짧게 만드는 도구이고, floorplan과 겹치는 기능이 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "rtk",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "rtk는 명령 출력을 줄이는 도구라 floorplan의 코드 지도 그리기와 관계가 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "headroom",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "headroom은 도구 출력을 압축하는 도구라 floorplan의 코드 지도 그리기와 관계가 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "claude-mem",
-    "relation": "situational",
-    "confidence": "low",
-    "reason_ko": "floorplan의 코드베이스 지도 그리기와 claude-mem의 pathfinder(코드베이스를 기능별 순서도로 정리)가 비슷한 일을 해요. 어느 쪽 결과를 볼지는 작업에 따라 갈려요."
-   },
-   {
-    "a": "floorplan",
-    "b": "claude-hud",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "claude-hud는 컨텍스트 사용량을 화면에 보여 주는 도구라 floorplan과 하는 일이 달라요."
-   },
-   {
-    "a": "floorplan",
-    "b": "ccusage",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "ccusage는 토큰·비용 기록을 보여 주는 도구라 floorplan과 관계가 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "graphify",
-    "relation": "overlap",
-    "confidence": "low",
-    "reason_ko": "둘 다 코드베이스 전체를 그래프·지도로 만들어 구조를 파악하게 해 줘요. 구조 질문이 오면 에이전트가 어느 쪽을 쓸지 갈려요."
-   },
-   {
-    "a": "floorplan",
-    "b": "codegraph",
-    "relation": "situational",
-    "confidence": "low",
-    "reason_ko": "floorplan의 코드 구조 지도 그리기와 codegraph의 codegraph_explore(구조 탐색)가 코드 구조를 보여 준다는 점에서 겹쳐요. floorplan은 사람이 보는 지도, codegraph는 에이전트용 색인이라 쓰임이 갈려요."
-   },
-   {
-    "a": "floorplan",
-    "b": "claude-context",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "claude-context는 뜻으로 코드를 찾는 검색 도구이고 floorplan은 구조 지도를 그리는 도구라, 목적이 달라 서로 영향이 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "context7",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "context7은 라이브러리 최신 문서를 가져오는 도구라 floorplan의 코드 지도 그리기와 관계가 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "serena",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "serena는 코드 의미 검색과 편집 도구이고 floorplan은 구조 지도 그리기라 하는 일이 달라요."
-   },
-   {
-    "a": "floorplan",
-    "b": "understand-anything",
-    "relation": "overlap",
-    "confidence": "high",
-    "reason_ko": "둘 다 코드를 대화형 그래프로 보여 주는 도구예요. floorplan의 지도 그리기와 understand-anything의 understand·understand-dashboard가 같은 일을 해요."
-   },
-   {
-    "a": "floorplan",
-    "b": "ui-ux-pro-max-skill",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "ui-ux-pro-max-skill은 화면 디자인 지식을 주는 스킬이라 floorplan과 관계가 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "taste-skill",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "taste-skill은 화면 디자인 개성을 주는 스킬이라 floorplan과 관계가 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "impeccable",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "impeccable은 디자인 점검·다듬기용이라 floorplan의 코드 지도 그리기와 관계가 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "figma-context-mcp",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "figma-context-mcp는 Figma 디자인 정보를 가져오는 도구라 다루는 대상이 달라요."
-   },
-   {
-    "a": "floorplan",
-    "b": "cursor-talk-to-figma-mcp",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 도구라 다루는 대상이 달라요."
-   },
-   {
-    "a": "floorplan",
-    "b": "shadcn-ui-mcp-server",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "shadcn-ui-mcp-server는 shadcn/ui 컴포넌트 정보를 주는 도구라 floorplan과 관계가 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "dbhub",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "dbhub는 DB를 연결해 SQL을 돌리는 도구라 코드 지도를 그리는 floorplan과 다루는 대상이 달라요."
-   },
-   {
-    "a": "floorplan",
-    "b": "mcp-toolbox",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "mcp-toolbox는 DB용 MCP 서버라 floorplan과 다루는 대상이 달라요."
-   },
-   {
-    "a": "floorplan",
-    "b": "supabase-mcp",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "supabase-mcp는 Supabase 백엔드를 다루는 도구라 floorplan의 코드 지도와 관계가 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "kubernetes-mcp-server",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "kubernetes-mcp-server는 클러스터를 다루는 도구라 floorplan과 다루는 대상이 달라요."
-   },
-   {
-    "a": "floorplan",
-    "b": "mcp-server-kubernetes",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "mcp-server-kubernetes는 쿠버네티스 관리 도구라 floorplan과 다루는 대상이 달라요."
-   },
-   {
-    "a": "floorplan",
-    "b": "terraform-mcp-server",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "terraform-mcp-server는 Terraform 인프라 코드 작업용이라 floorplan과 관계가 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "playwright-mcp",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "playwright-mcp는 브라우저를 조작하는 도구라 floorplan의 코드 지도 그리기와 관계가 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "chrome-devtools-mcp",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "chrome-devtools-mcp는 브라우저 디버깅 도구라 floorplan과 관계가 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "open-code-review",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "open-code-review는 줄 단위 코드 리뷰 도구라 코드 구조 지도를 그리는 floorplan과 하는 일이 달라요."
-   },
-   {
-    "a": "floorplan",
-    "b": "tdd-guard",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "tdd-guard는 테스트 먼저 쓰기를 강제하는 도구라 floorplan과 관계가 없어요."
-   },
-   {
-    "a": "floorplan",
-    "b": "trailofbits-skills",
-    "relation": "none",
-    "confidence": "low",
-    "reason_ko": "trailofbits-skills는 보안 감사용 스킬 묶음이고, diagramming-code 같은 기능이 있어도 floorplan의 앱 전체 지도와 같은 일이라고 보기엔 근거가 약해요."
-   },
-   {
-    "a": "floorplan",
-    "b": "claude-code-security-review",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "claude-code-security-review는 변경 코드의 보안 검사 도구라 floorplan과 관계가 없어요."
-   }
-  ],
-  "claude-haiku": [
-   {
-    "a": "floorplan",
-    "b": "superpowers",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "floorplan은 앱 구조 지도를 그리고 superpowers는 요구 정리·구현·테스트 절차 스킬을 묶는 도구라 하는 일이 다르다. 같이 켜도 서로 기능이 겹치지 않는다."
-   },
-   {
-    "a": "floorplan",
-    "b": "ecc",
-    "relation": "situational",
-    "confidence": "low",
-    "reason_ko": "floorplan의 코드베이스 지도 그리기는 ECC의 code-tour, codebase-onboarding(코드 둘러보기·온보딩)과 코드 구조를 설명하는 데서 일부 겹친다. ECC 전체 기능 설명이 짧아 세부 동작은 확실하지 않다."
-   },
-   {
-    "a": "floorplan",
-    "b": "gstack",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "gstack은 CEO·디자이너·QA 역할의 명령 모음이고 floorplan은 코드 구조를 지도로 그리는 도구라 겹치는 기능이 없다."
-   },
-   {
-    "a": "floorplan",
-    "b": "gsd-core",
-    "relation": "situational",
-    "confidence": "low",
-    "reason_ko": "floorplan의 코드베이스 지도 그리기와 gsd-core의 gsd-map-codebase(코드베이스 매핑)가 코드 구조를 파악하는 일에서 일부 겹친다. 다만 gsd-core는 주로 단계별 작업 진행 관리이므로 같은 작업에서 하나만 쓰일 수 있다."
-   },
-   {
-    "a": "floorplan",
-    "b": "planning-with-files",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "planning-with-files는 작업 계획을 마크다운 파일로 남기는 도구이고 floorplan은 코드 구조 지도 도구라 하는 일이 다르다."
-   },
-   {
-    "a": "floorplan",
-    "b": "pm-skills",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "pm-skills는 아이디어 검증·PRD·우선순위 같은 제품 기획 스킬이고 floorplan은 코드 구조를 그리는 도구라 겹치는 기능이 없다."
-   },
-   {
-    "a": "floorplan",
-    "b": "caveman",
-    "relation": "situational",
-    "confidence": "low",
-    "reason_ko": "floorplan의 코드베이스 지도 그리기와 caveman의 caveman-explore(저장소 처음 둘러보기)가 저장소 파악이라는 점에서 일부 겹친다. 전체 구조 지도가 필요하면 floorplan을, 특정 위치를 빨리 찾으려면 caveman-explore를 쓰는 식으로 상황에 따라 갈린다."
-   },
-   {
-    "a": "floorplan",
-    "b": "rtk",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "rtk는 명령 출력을 줄이는 CLI 프록시이고 floorplan은 코드 구조 지도를 그리는 도구라 기능이 겹치지 않는다."
-   },
-   {
-    "a": "floorplan",
-    "b": "headroom",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "headroom은 도구 출력과 로그를 압축해 토큰을 줄이는 도구이고 floorplan은 코드 구조 지도 도구라 하는 일이 다르다."
-   },
-   {
-    "a": "floorplan",
-    "b": "claude-mem",
-    "relation": "situational",
-    "confidence": "high",
-    "reason_ko": "floorplan의 코드베이스 지도 그리기와 claude-mem의 pathfinder(코드를 기능별 흐름도로 매핑)가 같은 목적으로 코드 구조를 그림으로 보여 준다. 구조 지도가 필요하면 둘 중 하나를, 지난 세션 기억이 필요하면 claude-mem의 기억 기능을 쓰는 식으로 상황에 따라 갈린다."
-   },
-   {
-    "a": "floorplan",
-    "b": "claude-hud",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "claude-hud는 컨텍스트 사용량과 할 일 진행 상황을 화면에 보여 주는 도구이고 floorplan은 코드 구조 지도 도구라 겹치는 기능이 없다."
-   },
-   {
-    "a": "floorplan",
-    "b": "ccusage",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "ccusage는 토큰과 비용 사용 기록을 집계하는 도구이고 floorplan은 코드 구조를 그리는 도구라 하는 일이 다르다."
-   },
-   {
-    "a": "floorplan",
-    "b": "graphify",
-    "relation": "overlap",
-    "confidence": "high",
-    "reason_ko": "floorplan은 앱 구조를 대화형 지도로 그리고 graphify는 코드를 질문 가능한 지식 그래프로 만들어 구조와 파일 관계를 설명한다. 둘 다 코드 구조를 그림·그래프로 만들어 이해하게 하는 같은 일을 해서 에이전트가 어느 쪽을 쓸지 갈린다."
-   },
-   {
-    "a": "floorplan",
-    "b": "codegraph",
-    "relation": "situational",
-    "confidence": "high",
-    "reason_ko": "floorplan의 코드 구조 지도 그리기와 codegraph의 codegraph_explore(X가 Y까지 가는 구조 탐색)가 코드 구조 파악에서 겹친다. floorplan은 사람이 보는 지도이고 codegraph는 에이전트가 구조 질문에 빨리 답하는 색인이라, 보는 용도에 따라 하나만 쓰이거나 둘 다 쓰인다."
-   },
-   {
-    "a": "floorplan",
-    "b": "claude-context",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "claude-context는 뜻으로 코드를 찾는 검색 MCP이고 floorplan은 구조를 지도로 그리는 도구라, 검색과 시각화라는 서로 다른 일을 한다."
-   },
-   {
-    "a": "floorplan",
-    "b": "context7",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "context7은 라이브러리 최신 문서를 가져오는 도구이고 floorplan은 내 앱의 구조를 그리는 도구라 다루는 대상과 일이 다르다."
-   },
-   {
-    "a": "floorplan",
-    "b": "serena",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "serena는 코드 의미를 기준으로 찾고 여러 파일에 걸쳐 고치는 MCP이고 floorplan은 구조를 지도로 보여 주는 도구라 하는 일이 다르다."
-   },
-   {
-    "a": "floorplan",
-    "b": "understand-anything",
-    "relation": "overlap",
-    "confidence": "high",
-    "reason_ko": "floorplan은 앱을 대화형 지도로 보여 주고 understand-anything은 코드를 탐색·검색·질문할 수 있는 대화형 지식 그래프로 바꾼다. 둘 다 사람이 코드 구조를 그래프로 둘러보며 이해하는 같은 일을 해서 같이 켜면 어느 쪽을 쓸지 갈린다."
-   },
-   {
-    "a": "floorplan",
-    "b": "ui-ux-pro-max-skill",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "ui-ux-pro-max-skill은 색·글꼴·화면 구조 같은 디자인 지식을 주는 스킬이고 floorplan은 코드 구조를 그리는 도구라 하는 일이 다르다."
-   },
-   {
-    "a": "floorplan",
-    "b": "taste-skill",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "taste-skill은 화면의 분위기와 개성을 잡아 주는 디자인 스킬이고 floorplan은 코드 구조 지도 도구라 겹치는 기능이 없다."
-   },
-   {
-    "a": "floorplan",
-    "b": "impeccable",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "impeccable은 화면 간격·접근성 같은 디자인 품질을 다듬는 규칙 모음이고 floorplan은 코드 구조를 그리는 도구라 하는 일이 다르다."
-   },
-   {
-    "a": "floorplan",
-    "b": "figma-context-mcp",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "figma-context-mcp는 Figma 화면 배치 정보를 넘기는 MCP이고 floorplan은 코드 구조 지도 도구라 다루는 대상이 다르다."
-   },
-   {
-    "a": "floorplan",
-    "b": "cursor-talk-to-figma-mcp",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 MCP이고 floorplan은 코드 구조를 그리는 도구라 다루는 대상과 일이 다르다."
-   },
-   {
-    "a": "floorplan",
-    "b": "shadcn-ui-mcp-server",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "shadcn-ui-mcp-server는 shadcn/ui 컴포넌트 문서를 알려 주는 MCP이고 floorplan은 앱 구조 지도를 그리는 도구라 겹치는 기능이 없다."
-   },
-   {
-    "a": "floorplan",
-    "b": "dbhub",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "dbhub는 데이터베이스 표 구조를 보고 SQL을 돌리는 도구이고 floorplan은 코드와 연결 구조를 그리는 도구라 다루는 대상이 달라 따로 쓰인다."
-   },
-   {
-    "a": "floorplan",
-    "b": "mcp-toolbox",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "mcp-toolbox는 Google Cloud 데이터베이스에 정해진 쿼리를 허용하는 MCP이고 floorplan은 코드 구조 지도 도구라 다루는 대상이 다르다."
-   },
-   {
-    "a": "floorplan",
-    "b": "supabase-mcp",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "supabase-mcp는 Supabase 데이터베이스와 Edge Function을 다루는 MCP이고 floorplan은 코드 구조를 그리는 도구라 다루는 대상이 달라 따로 쓰인다."
-   },
-   {
-    "a": "floorplan",
-    "b": "kubernetes-mcp-server",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "kubernetes-mcp-server는 쿠버네티스 클러스터를 다루는 MCP이고 floorplan은 앱 코드 구조를 그리는 도구라 다루는 대상이 다르다."
-   },
-   {
-    "a": "floorplan",
-    "b": "mcp-server-kubernetes",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "mcp-server-kubernetes는 kubectl 명령으로 클러스터를 관리하는 MCP이고 floorplan은 코드 구조 지도 도구라 다루는 대상이 다르다."
-   },
-   {
-    "a": "floorplan",
-    "b": "terraform-mcp-server",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "terraform-mcp-server는 Terraform 프로바이더와 모듈의 최신 문서를 찾아 주는 MCP이고 floorplan은 앱 구조 지도 도구라 하는 일이 다르다."
-   },
-   {
-    "a": "floorplan",
-    "b": "playwright-mcp",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "playwright-mcp는 실제 브라우저를 조작해 흐름을 확인하는 MCP이고 floorplan은 코드 구조를 그리는 도구라 하는 일이 다르다."
-   },
-   {
-    "a": "floorplan",
-    "b": "chrome-devtools-mcp",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "chrome-devtools-mcp는 페이지 성능과 네트워크 요청을 분석하는 MCP이고 floorplan은 코드 구조를 그리는 도구라 하는 일이 다르다."
-   },
-   {
-    "a": "floorplan",
-    "b": "open-code-review",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "open-code-review는 코드 변경을 줄 단위로 리뷰하는 도구이고 floorplan은 앱 구조를 지도로 그리는 도구라 하는 일이 다르다."
-   },
-   {
-    "a": "floorplan",
-    "b": "tdd-guard",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "tdd-guard는 테스트 먼저 쓰기를 강제하는 도구이고 floorplan은 코드 구조 지도 도구라 겹치는 기능이 없다."
-   },
-   {
-    "a": "floorplan",
-    "b": "trailofbits-skills",
-    "relation": "none",
-    "confidence": "low",
-    "reason_ko": "trailofbits-skills는 보안 감사와 취약점 탐지 스킬 묶음이고 floorplan은 구조를 지도로 보여 주는 도구라 목적이 다르다. trailmark-structural의 세부 기능은 확인하지 못해 확신은 낮다."
-   },
-   {
-    "a": "floorplan",
-    "b": "claude-code-security-review",
-    "relation": "none",
-    "confidence": "high",
-    "reason_ko": "claude-code-security-review는 변경 사항의 보안 문제를 검사하는 명령이고 floorplan은 앱 구조 지도를 그리는 도구라 하는 일이 다르다."
-   }
-  ]
- },
+ ],
  "pairs": [
   {
    "a": "floorplan",
    "b": "superpowers",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] floorplan은 코드베이스 구조 지도를 그리는 도구이고, superpowers는 개발 절차 스킬 묶음이라 하는 일이 다르고 서로 영향이 없어요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드베이스 지도를 그리는 도구이고, superpowers는 계획·구현·테스트 절차를 정하는 스킬 묶음이라 하는 일이 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] floorplan은 코드베이스 구조 지도를 그리는 도구이고, superpowers는 개발 절차 스킬 묶음이라 하는 일이 다르고 서로 영향이 없어요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드베이스 지도를 그리는 도구이고, superpowers는 계획·구현·테스트 절차를 정하는 스킬 묶음이라 하는 일이 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v7.0.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
   {
    "a": "floorplan",
    "b": "ecc",
-   "relation": "situational",
-   "reason_ko": "[AI 추정·두 AI 의견 다름 2026-11-29: Claude 관계 없음 / Claude haiku 상황따라] Claude: ecc는 규칙·보안·메모리를 묶은 큰 작업 환경이고, 기능 목록에서 floorplan처럼 코드 지도를 그리는 기능은 확인되지 않아요. / Claude haiku: floorplan의 코드베이스 지도 그리기는 ECC의 code-tour, codebase-onboarding(코드 둘러보기·온보딩)과 코드 구조를 설명하는 데서 일부 겹친다. ECC 전체 기능 설명이 짧아 세부 동작은 확실하지 않다.",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] ecc는 언어별 규칙·리뷰·보안 검사를 묶은 큰 작업 환경이고, 목록에 코드베이스 지도를 그리는 기능은 보이지 않습니다. floorplan과 겹치는 이름 있는 기능을 댈 수 없습니다.",
    "evidence": [
     {
-     "claim": "[AI 추정·두 AI 의견 다름 2026-11-29: Claude 관계 없음 / Claude haiku 상황따라] Claude: ecc는 규칙·보안·메모리를 묶은 큰 작업 환경이고, 기능 목록에서 floorplan처럼 코드 지도를 그리는 기능은 확인되지 않아요. / Claude haiku: floorplan의 코드베이스 지도 그리기는 ECC의 code-tour, codebase-onboarding(코드 둘러보기·온보딩)과 코드 구조를 설명하는 데서 일부 겹친다. ECC 전체 기능 설명이 짧아 세부 동작은 확실하지 않다.",
+     "claim": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] ecc는 언어별 규칙·리뷰·보안 검사를 묶은 큰 작업 환경이고, 목록에 코드베이스 지도를 그리는 기능은 보이지 않습니다. floorplan과 겹치는 이름 있는 기능을 댈 수 없습니다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v2.2.3",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
   {
    "a": "floorplan",
    "b": "gstack",
-   "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] gstack은 CEO·QA·배포 같은 역할별 명령 모음이고, floorplan의 코드 구조 지도 그리기와 겹치는 기능이 없어요.",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] gstack의 diagram(구조 그림 그리기)과 floorplan의 코드베이스 지도 그리기가 구조를 그림으로 보여 주는 점에서 일부 겹친다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] gstack은 CEO·QA·배포 같은 역할별 명령 모음이고, floorplan의 코드 구조 지도 그리기와 겹치는 기능이 없어요.",
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] gstack의 diagram(구조 그림 그리기)과 floorplan의 코드베이스 지도 그리기가 구조를 그림으로 보여 주는 점에서 일부 겹친다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": null,
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -593,18 +900,18 @@
    "a": "floorplan",
    "b": "gsd-core",
    "relation": "situational",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] floorplan의 코드베이스 지도 그리기와 gsd-core의 gsd-map-codebase(코드베이스 구조 파악)가 비슷한 일을 해요. 지도를 어느 쪽으로 만들지는 작업에 따라 갈려요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] gsd-core의 gsd-map-codebase(코드베이스 구조 파악)와 floorplan의 코드베이스 지도 그리기가 앱 구조를 정리한다는 점에서 겹친다. 다만 결과물이 문서냐 대화형 지도냐가 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] floorplan의 코드베이스 지도 그리기와 gsd-core의 gsd-map-codebase(코드베이스 구조 파악)가 비슷한 일을 해요. 지도를 어느 쪽으로 만들지는 작업에 따라 갈려요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] gsd-core의 gsd-map-codebase(코드베이스 구조 파악)와 floorplan의 코드베이스 지도 그리기가 앱 구조를 정리한다는 점에서 겹친다. 다만 결과물이 문서냐 대화형 지도냐가 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v1.17.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -612,18 +919,18 @@
    "a": "floorplan",
    "b": "planning-with-files",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] planning-with-files는 계획을 파일로 남기는 도구라 코드 구조 지도를 그리는 floorplan과 하는 일이 달라요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드 구조 지도를, planning-with-files는 작업 계획 파일 유지를 맡아 서로 다른 일이다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] planning-with-files는 계획을 파일로 남기는 도구라 코드 구조 지도를 그리는 floorplan과 하는 일이 달라요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드 구조 지도를, planning-with-files는 작업 계획 파일 유지를 맡아 서로 다른 일이다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v3.24.3",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -631,18 +938,18 @@
    "a": "floorplan",
    "b": "pm-skills",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] pm-skills는 제품 기획 문서·전략용이고 floorplan은 코드 구조 지도용이라 서로 상관이 없어요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드 구조를 그리는 도구이고 pm-skills는 제품 기획 문서용 스킬이라 관계가 없다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] pm-skills는 제품 기획 문서·전략용이고 floorplan은 코드 구조 지도용이라 서로 상관이 없어요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드 구조를 그리는 도구이고 pm-skills는 제품 기획 문서용 스킬이라 관계가 없다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v2.2.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -650,18 +957,18 @@
    "a": "floorplan",
    "b": "caveman",
    "relation": "situational",
-   "reason_ko": "[AI 추정·두 AI 의견 다름 2026-11-29: Claude 관계 없음 / Claude haiku 상황따라] Claude: caveman은 답변을 짧게 만드는 도구이고, floorplan과 겹치는 기능이 없어요. / Claude haiku: floorplan의 코드베이스 지도 그리기와 caveman의 caveman-explore(저장소 처음 둘러보기)가 저장소 파악이라는 점에서 일부 겹친다. 전체 구조 지도가 필요하면 floorplan을, 특정 위치를 빨리 찾으려면 caveman-explore를 쓰는 식으로 상황에 따라 갈린다.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] caveman의 caveman-explore(저장소 탐색)와 floorplan의 코드베이스 지도 그리기가 저장소 구조 파악에서 일부 겹친다.",
    "evidence": [
     {
-     "claim": "[AI 추정·두 AI 의견 다름 2026-11-29: Claude 관계 없음 / Claude haiku 상황따라] Claude: caveman은 답변을 짧게 만드는 도구이고, floorplan과 겹치는 기능이 없어요. / Claude haiku: floorplan의 코드베이스 지도 그리기와 caveman의 caveman-explore(저장소 처음 둘러보기)가 저장소 파악이라는 점에서 일부 겹친다. 전체 구조 지도가 필요하면 floorplan을, 특정 위치를 빨리 찾으려면 caveman-explore를 쓰는 식으로 상황에 따라 갈린다.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] caveman의 caveman-explore(저장소 탐색)와 floorplan의 코드베이스 지도 그리기가 저장소 구조 파악에서 일부 겹친다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v4.0.1",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -669,18 +976,18 @@
    "a": "floorplan",
    "b": "rtk",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] rtk는 명령 출력을 줄이는 도구라 floorplan의 코드 지도 그리기와 관계가 없어요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] rtk는 명령 출력을 줄이는 도구이고 floorplan은 코드 지도를 그리는 도구라 영향이 없다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] rtk는 명령 출력을 줄이는 도구라 floorplan의 코드 지도 그리기와 관계가 없어요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] rtk는 명령 출력을 줄이는 도구이고 floorplan은 코드 지도를 그리는 도구라 영향이 없다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v1.0.1",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -688,18 +995,18 @@
    "a": "floorplan",
    "b": "headroom",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] headroom은 도구 출력을 압축하는 도구라 floorplan의 코드 지도 그리기와 관계가 없어요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] headroom은 입력 압축 도구이고 floorplan은 코드 지도 도구라 서로 하는 일이 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] headroom은 도구 출력을 압축하는 도구라 floorplan의 코드 지도 그리기와 관계가 없어요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] headroom은 입력 압축 도구이고 floorplan은 코드 지도 도구라 서로 하는 일이 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v0.41.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -707,18 +1014,18 @@
    "a": "floorplan",
    "b": "claude-mem",
    "relation": "situational",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] floorplan의 코드베이스 지도 그리기와 claude-mem의 pathfinder(코드베이스를 기능별 순서도로 정리)가 비슷한 일을 해요. 어느 쪽 결과를 볼지는 작업에 따라 갈려요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-mem의 pathfinder(코드를 기능별 흐름도로 정리)와 floorplan의 코드베이스 지도 그리기가 구조를 그림으로 정리하는 점에서 겹친다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] floorplan의 코드베이스 지도 그리기와 claude-mem의 pathfinder(코드베이스를 기능별 순서도로 정리)가 비슷한 일을 해요. 어느 쪽 결과를 볼지는 작업에 따라 갈려요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-mem의 pathfinder(코드를 기능별 흐름도로 정리)와 floorplan의 코드베이스 지도 그리기가 구조를 그림으로 정리하는 점에서 겹친다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v14.0.1",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -726,18 +1033,18 @@
    "a": "floorplan",
    "b": "claude-hud",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] claude-hud는 컨텍스트 사용량을 화면에 보여 주는 도구라 floorplan과 하는 일이 달라요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-hud는 컨텍스트 사용량을 화면에 보여 주는 도구이고 floorplan은 코드 지도라 관계가 없다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] claude-hud는 컨텍스트 사용량을 화면에 보여 주는 도구라 floorplan과 하는 일이 달라요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-hud는 컨텍스트 사용량을 화면에 보여 주는 도구이고 floorplan은 코드 지도라 관계가 없다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v0.11.3",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -745,18 +1052,18 @@
    "a": "floorplan",
    "b": "ccusage",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] ccusage는 토큰·비용 기록을 보여 주는 도구라 floorplan과 관계가 없어요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ccusage는 토큰·비용 기록을 보여 주고 floorplan은 코드 지도를 그려서 관계가 없다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] ccusage는 토큰·비용 기록을 보여 주는 도구라 floorplan과 관계가 없어요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ccusage는 토큰·비용 기록을 보여 주고 floorplan은 코드 지도를 그려서 관계가 없다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v20.0.35",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -764,18 +1071,18 @@
    "a": "floorplan",
    "b": "graphify",
    "relation": "situational",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] 둘 다 코드베이스 전체를 그래프·지도로 만들어 구조를 파악하게 해 줘요. 구조 질문이 오면 에이전트가 어느 쪽을 쓸지 갈려요. [겹침 기준 적용: 켜 두면 드는 토큰 floorplan 305, graphify 795] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan의 코드베이스 지도 그리기와 graphify의 코드 지식 그래프 만들기는 모두 코드 구조를 그래프 형태로 정리해 물어보게 하는 같은 일이다. [겹침 기준 적용: 켜 두면 드는 토큰 floorplan 300, graphify 795] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] 둘 다 코드베이스 전체를 그래프·지도로 만들어 구조를 파악하게 해 줘요. 구조 질문이 오면 에이전트가 어느 쪽을 쓸지 갈려요. [겹침 기준 적용: 켜 두면 드는 토큰 floorplan 305, graphify 795] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan의 코드베이스 지도 그리기와 graphify의 코드 지식 그래프 만들기는 모두 코드 구조를 그래프 형태로 정리해 물어보게 하는 같은 일이다. [겹침 기준 적용: 켜 두면 드는 토큰 floorplan 300, graphify 795] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v0.9.92",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate",
    "same_role": true
@@ -784,37 +1091,37 @@
    "a": "floorplan",
    "b": "codegraph",
    "relation": "situational",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] floorplan의 코드 구조 지도 그리기와 codegraph의 codegraph_explore(구조 탐색)가 코드 구조를 보여 준다는 점에서 겹쳐요. floorplan은 사람이 보는 지도, codegraph는 에이전트용 색인이라 쓰임이 갈려요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] codegraph의 codegraph_explore(구조 탐색)와 floorplan의 코드베이스 지도 그리기가 코드 연결 관계를 보여 주는 점에서 겹친다. 하나는 AI용 색인이고 하나는 사람이 보는 지도라 쓰임은 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] floorplan의 코드 구조 지도 그리기와 codegraph의 codegraph_explore(구조 탐색)가 코드 구조를 보여 준다는 점에서 겹쳐요. floorplan은 사람이 보는 지도, codegraph는 에이전트용 색인이라 쓰임이 갈려요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] codegraph의 codegraph_explore(구조 탐색)와 floorplan의 코드베이스 지도 그리기가 코드 연결 관계를 보여 주는 점에서 겹친다. 하나는 AI용 색인이고 하나는 사람이 보는 지도라 쓰임은 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v1.6.2",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
   {
    "a": "floorplan",
    "b": "claude-context",
-   "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] claude-context는 뜻으로 코드를 찾는 검색 도구이고 floorplan은 구조 지도를 그리는 도구라, 목적이 달라 서로 영향이 없어요.",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] claude-context의 index_codebase·search_code(코드 색인과 뜻 검색)와 floorplan의 코드베이스 지도 그리기가 코드 파악에서 일부 겹친다. 검색이냐 사람용 지도냐는 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] claude-context는 뜻으로 코드를 찾는 검색 도구이고 floorplan은 구조 지도를 그리는 도구라, 목적이 달라 서로 영향이 없어요.",
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] claude-context의 index_codebase·search_code(코드 색인과 뜻 검색)와 floorplan의 코드베이스 지도 그리기가 코드 파악에서 일부 겹친다. 검색이냐 사람용 지도냐는 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": null,
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -822,18 +1129,18 @@
    "a": "floorplan",
    "b": "context7",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] context7은 라이브러리 최신 문서를 가져오는 도구라 floorplan의 코드 지도 그리기와 관계가 없어요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context7은 외부 라이브러리 최신 문서를 가져오고 floorplan은 내 앱의 구조를 그려서 대상이 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] context7은 라이브러리 최신 문서를 가져오는 도구라 floorplan의 코드 지도 그리기와 관계가 없어요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context7은 외부 라이브러리 최신 문서를 가져오고 floorplan은 내 앱의 구조를 그려서 대상이 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "ctx7@0.8.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -841,18 +1148,18 @@
    "a": "floorplan",
    "b": "serena",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] serena는 코드 의미 검색과 편집 도구이고 floorplan은 구조 지도 그리기라 하는 일이 달라요.",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] serena는 코드 의미 검색과 편집 도구이고 floorplan은 사람이 보는 구조 지도입니다. 목록에서 겹치는 이름 있는 기능을 찾기 어렵습니다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] serena는 코드 의미 검색과 편집 도구이고 floorplan은 구조 지도 그리기라 하는 일이 달라요.",
+     "claim": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] serena는 코드 의미 검색과 편집 도구이고 floorplan은 사람이 보는 구조 지도입니다. 목록에서 겹치는 이름 있는 기능을 찾기 어렵습니다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v2.0.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -860,18 +1167,18 @@
    "a": "floorplan",
    "b": "understand-anything",
    "relation": "situational",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] 둘 다 코드를 대화형 그래프로 보여 주는 도구예요. floorplan의 지도 그리기와 understand-anything의 understand·understand-dashboard가 같은 일을 해요. [겹침 기준 적용: 켜 두면 드는 토큰 floorplan 305, understand-anything 1355] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan의 대화형 코드 지도와 understand-anything의 understand-dashboard(대화형 지식 그래프)는 코드를 둘러볼 수 있는 시각 지도를 만드는 같은 일이라 어느 쪽을 쓸지 갈린다. [겹침 기준 적용: 켜 두면 드는 토큰 floorplan 300, understand-anything 1355] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] 둘 다 코드를 대화형 그래프로 보여 주는 도구예요. floorplan의 지도 그리기와 understand-anything의 understand·understand-dashboard가 같은 일을 해요. [겹침 기준 적용: 켜 두면 드는 토큰 floorplan 305, understand-anything 1355] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan의 대화형 코드 지도와 understand-anything의 understand-dashboard(대화형 지식 그래프)는 코드를 둘러볼 수 있는 시각 지도를 만드는 같은 일이라 어느 쪽을 쓸지 갈린다. [겹침 기준 적용: 켜 두면 드는 토큰 floorplan 300, understand-anything 1355] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v2.9.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate",
    "same_role": true
@@ -880,18 +1187,18 @@
    "a": "floorplan",
    "b": "ui-ux-pro-max-skill",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] ui-ux-pro-max-skill은 화면 디자인 지식을 주는 스킬이라 floorplan과 관계가 없어요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드 구조 지도이고 ui-ux-pro-max-skill은 화면 디자인 지식을 주므로 관계가 없다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] ui-ux-pro-max-skill은 화면 디자인 지식을 주는 스킬이라 floorplan과 관계가 없어요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드 구조 지도이고 ui-ux-pro-max-skill은 화면 디자인 지식을 주므로 관계가 없다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v2.15.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -899,18 +1206,18 @@
    "a": "floorplan",
    "b": "taste-skill",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] taste-skill은 화면 디자인 개성을 주는 스킬이라 floorplan과 관계가 없어요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 화면 디자인 개성 스킬로 하는 일이 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] taste-skill은 화면 디자인 개성을 주는 스킬이라 floorplan과 관계가 없어요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 화면 디자인 개성 스킬로 하는 일이 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v2.0.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -918,18 +1225,18 @@
    "a": "floorplan",
    "b": "impeccable",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] impeccable은 디자인 점검·다듬기용이라 floorplan의 코드 지도 그리기와 관계가 없어요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드 구조 지도이고 impeccable은 디자인 규칙이라 관계가 없다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] impeccable은 디자인 점검·다듬기용이라 floorplan의 코드 지도 그리기와 관계가 없어요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드 구조 지도이고 impeccable은 디자인 규칙이라 관계가 없다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "cli-v4.6.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -937,18 +1244,18 @@
    "a": "floorplan",
    "b": "figma-context-mcp",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] figma-context-mcp는 Figma 디자인 정보를 가져오는 도구라 다루는 대상이 달라요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드 지도, figma-context-mcp는 Figma 배치 정보 전달이라 대상이 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] figma-context-mcp는 Figma 디자인 정보를 가져오는 도구라 다루는 대상이 달라요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드 지도, figma-context-mcp는 Figma 배치 정보 전달이라 대상이 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v0.13.2",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -956,18 +1263,18 @@
    "a": "floorplan",
    "b": "cursor-talk-to-figma-mcp",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 도구라 다루는 대상이 달라요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 Figma 디자인 편집이라 대상이 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 도구라 다루는 대상이 달라요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 Figma 디자인 편집이라 대상이 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": null,
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -975,18 +1282,18 @@
    "a": "floorplan",
    "b": "shadcn-ui-mcp-server",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] shadcn-ui-mcp-server는 shadcn/ui 컴포넌트 정보를 주는 도구라 floorplan과 관계가 없어요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 앱 구조 지도이고 shadcn-ui-mcp-server는 컴포넌트 문서 제공이라 관계가 없다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] shadcn-ui-mcp-server는 shadcn/ui 컴포넌트 정보를 주는 도구라 floorplan과 관계가 없어요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 앱 구조 지도이고 shadcn-ui-mcp-server는 컴포넌트 문서 제공이라 관계가 없다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v3.0.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -994,18 +1301,18 @@
    "a": "floorplan",
    "b": "dbhub",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] dbhub는 DB를 연결해 SQL을 돌리는 도구라 코드 지도를 그리는 floorplan과 다루는 대상이 달라요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 DB 연결 도구라 대상이 달라 서로 영향이 없다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] dbhub는 DB를 연결해 SQL을 돌리는 도구라 코드 지도를 그리는 floorplan과 다루는 대상이 달라요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 DB 연결 도구라 대상이 달라 서로 영향이 없다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v1.5.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -1013,18 +1320,18 @@
    "a": "floorplan",
    "b": "mcp-toolbox",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] mcp-toolbox는 DB용 MCP 서버라 floorplan과 다루는 대상이 달라요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 DB용 MCP 서버라 대상이 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] mcp-toolbox는 DB용 MCP 서버라 floorplan과 다루는 대상이 달라요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 DB용 MCP 서버라 대상이 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v1.14.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -1032,18 +1339,18 @@
    "a": "floorplan",
    "b": "supabase-mcp",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] supabase-mcp는 Supabase 백엔드를 다루는 도구라 floorplan의 코드 지도와 관계가 없어요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 Supabase 연결 도구라 하는 일이 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] supabase-mcp는 Supabase 백엔드를 다루는 도구라 floorplan의 코드 지도와 관계가 없어요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 Supabase 연결 도구라 하는 일이 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "mcp-server-supabase-v0.14.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -1051,18 +1358,18 @@
    "a": "floorplan",
    "b": "kubernetes-mcp-server",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] kubernetes-mcp-server는 클러스터를 다루는 도구라 floorplan과 다루는 대상이 달라요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 Kubernetes 조작 도구라 대상이 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] kubernetes-mcp-server는 클러스터를 다루는 도구라 floorplan과 다루는 대상이 달라요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 Kubernetes 조작 도구라 대상이 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v0.0.67",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -1070,18 +1377,18 @@
    "a": "floorplan",
    "b": "mcp-server-kubernetes",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] mcp-server-kubernetes는 쿠버네티스 관리 도구라 floorplan과 다루는 대상이 달라요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 Kubernetes 관리 도구라 대상이 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] mcp-server-kubernetes는 쿠버네티스 관리 도구라 floorplan과 다루는 대상이 달라요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 Kubernetes 관리 도구라 대상이 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v4.1.9",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -1089,18 +1396,18 @@
    "a": "floorplan",
    "b": "terraform-mcp-server",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] terraform-mcp-server는 Terraform 인프라 코드 작업용이라 floorplan과 관계가 없어요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 Terraform 문서·모듈 조회 도구라 대상이 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] terraform-mcp-server는 Terraform 인프라 코드 작업용이라 floorplan과 관계가 없어요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 Terraform 문서·모듈 조회 도구라 대상이 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v1.3.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -1108,18 +1415,18 @@
    "a": "floorplan",
    "b": "playwright-mcp",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] playwright-mcp는 브라우저를 조작하는 도구라 floorplan의 코드 지도 그리기와 관계가 없어요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드 지도를 그리고 playwright-mcp는 브라우저를 조작해서 하는 일이 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] playwright-mcp는 브라우저를 조작하는 도구라 floorplan의 코드 지도 그리기와 관계가 없어요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드 지도를 그리고 playwright-mcp는 브라우저를 조작해서 하는 일이 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v0.0.83",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -1127,18 +1434,18 @@
    "a": "floorplan",
    "b": "chrome-devtools-mcp",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] chrome-devtools-mcp는 브라우저 디버깅 도구라 floorplan과 관계가 없어요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 브라우저 디버깅 도구라 하는 일이 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] chrome-devtools-mcp는 브라우저 디버깅 도구라 floorplan과 관계가 없어요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 브라우저 디버깅 도구라 하는 일이 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "chrome-devtools-mcp-v1.11.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -1146,18 +1453,18 @@
    "a": "floorplan",
    "b": "open-code-review",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] open-code-review는 줄 단위 코드 리뷰 도구라 코드 구조 지도를 그리는 floorplan과 하는 일이 달라요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 구조 지도이고 open-code-review는 변경분 리뷰 도구라 하는 일이 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] open-code-review는 줄 단위 코드 리뷰 도구라 코드 구조 지도를 그리는 floorplan과 하는 일이 달라요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 구조 지도이고 open-code-review는 변경분 리뷰 도구라 하는 일이 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v1.13.1",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -1165,18 +1472,18 @@
    "a": "floorplan",
    "b": "tdd-guard",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] tdd-guard는 테스트 먼저 쓰기를 강제하는 도구라 floorplan과 관계가 없어요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 테스트 먼저 쓰기 강제라 서로 영향이 없다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] tdd-guard는 테스트 먼저 쓰기를 강제하는 도구라 floorplan과 관계가 없어요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 테스트 먼저 쓰기 강제라 서로 영향이 없다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v1.7.0",
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -1184,18 +1491,18 @@
    "a": "floorplan",
    "b": "trailofbits-skills",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] trailofbits-skills는 보안 감사용 스킬 묶음이고, diagramming-code 같은 기능이 있어도 floorplan의 앱 전체 지도와 같은 일이라고 보기엔 근거가 약해요.",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] trailofbits-skills에는 diagramming-code 같은 그림 기능이 있지만 보안 감사용입니다. floorplan의 앱 전체 지도와 같은 일이라 보기 어렵습니다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] trailofbits-skills는 보안 감사용 스킬 묶음이고, diagramming-code 같은 기능이 있어도 floorplan의 앱 전체 지도와 같은 일이라고 보기엔 근거가 약해요.",
+     "claim": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] trailofbits-skills에는 diagramming-code 같은 그림 기능이 있지만 보안 감사용입니다. floorplan의 앱 전체 지도와 같은 일이라 보기 어렵습니다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": null,
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   },
@@ -1203,24 +1510,62 @@
    "a": "floorplan",
    "b": "claude-code-security-review",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] claude-code-security-review는 변경 코드의 보안 검사 도구라 floorplan과 관계가 없어요.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드 구조 지도이고 claude-code-security-review는 변경분 보안 검사라 관계가 없다. floorplan의 보안 점검(health check)은 지도 기능의 일부이고 PR 자동 리뷰와는 쓰임이 다르다.",
    "evidence": [
     {
-     "claim": "[AI 추정·Claude 두 모델(sonnet·haiku) 같은 판정 2026-11-29] claude-code-security-review는 변경 코드의 보안 검사 도구라 floorplan과 관계가 없어요.",
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드 구조 지도이고 claude-code-security-review는 변경분 보안 검사라 관계가 없다. floorplan의 보안 점검(health check)은 지도 기능의 일부이고 PR 자동 리뷰와는 쓰임이 다르다.",
      "type": "ai",
-     "checked_at": "2026-11-29",
-     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude 두 모델(sonnet·haiku) 교차, data/update/new_tool.py)"
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": null,
-   "judged_at": "2026-11-29",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "floorplan",
+   "b": "unslop-ui",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 UI 문구 장식 제거 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 지도와 UI 문구 장식 제거 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "floorplan--v0.11.0",
+   "b_version": "v1.0.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "floorplan",
+   "b": "ponytail",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드 지도이고 ponytail은 최소 변경·짧은 답변 방식이라 하는 일이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드 지도이고 ponytail은 최소 변경·짧은 답변 방식이라 하는 일이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "floorplan--v0.11.0",
+   "b_version": "v5.3.3",
+   "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
   }
  ],
  "card": {
-  "summary_ko": "Claude나 Codex가 코드베이스를 읽고 각 부분과 연결을 쉬운 말로 이름 붙여 보여 주는, 눌러서 탐색하는 지도를 그려 주는 도구예요.",
-  "when_ko": "AI와 함께 만든 앱이 어떻게 맞물려 돌아가는지 코드를 읽지 않고 한눈에 파악하고 싶을 때"
+  "summary_ko": "Claude나 Codex가 코드베이스를 읽고 각 부분과 연결을 쉬운 영어 이름으로 보여 주는, 클릭해서 탐색하는 지도를 그려 줘요.",
+  "when_ko": "내가 만든 앱이 어떻게 맞물려 돌아가는지 코드를 읽지 않고 한눈에 파악하고 싶을 때"
  }
 }

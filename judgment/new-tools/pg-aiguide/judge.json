@@ -1,0 +1,1649 @@
+{
+ "judged_at": "2026-11-30",
+ "judges": [
+  "Claude sonnet",
+  "Claude sonnet",
+  "Claude sonnet"
+ ],
+ "runs": [
+  {
+   "run": 1,
+   "pairs": [
+    {
+     "a": "pg-aiguide",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pg-aiguide는 PostgreSQL 설계 지식을 주고, superpowers는 개발 절차(계획·TDD·리뷰)를 정해서 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "ecc",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "pg-aiguide의 postgres-database-migration과 ecc의 database-migrations, 또 pg-aiguide의 design-postgres-tables와 ecc의 postgres-patterns가 모두 Postgres 스키마·마이그레이션 지침을 줍니다. DB 작업을 할 때 두 지침을 함께 읽게 됩니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "gstack",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 전문 지식과 제품·QA·배포 역할 명령 모음으로 하는 일이 달라 서로 영향이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "gsd-core",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 설계 지식과 프로젝트 단계 관리 도구라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 계획 파일 유지 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 코드 설계와 제품 기획 스킬은 다루는 영역이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "caveman",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "caveman의 migration 스킬은 범용 전환 구현 방식이고 pg-aiguide는 Postgres 전용 지식이라 같은 일이 아닙니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 명령 출력 압축 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 입력 압축 도구라 서로 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 세션 기억 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 상태 표시 화면이라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 사용량 집계 도구라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 설계 지식과 코드 지식 그래프라 서로 영향이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 코드 구조 색인이라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pgvector-semantic-search는 DB 벡터 검색 설정법이고 search_code는 코드베이스 검색이라 이름만 비슷합니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "context7",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "pg-aiguide의 postgres 스킬(PG 매뉴얼 기반 지식)과 context7의 라이브러리 최신 문서 조회가 모두 최신 문서 근거를 주는 기능이지만, 대상이 PG 전용이냐 일반 라이브러리냐로 나뉩니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 코드 의미 검색·편집 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 코드 지식 그래프 도구라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 설계와 UI 디자인이라 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 설계와 화면 디자인이라 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 설계와 디자인 규칙이라 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 설계와 Figma 배치 정보라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 설계와 Figma 편집이라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 설계와 UI 컴포넌트 문서라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "dbhub",
+     "relation": "complement",
+     "confidence": "high",
+     "reason_ko": "pg-aiguide만 쓰면 실제 DB의 현재 표 구조를 볼 수 없는데 dbhub의 explore가 스키마를 보여 주고, dbhub만 쓰면 좋은 설계 기준이 모자란데 pg-aiguide가 채웁니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "mcp-toolbox",
+     "relation": "complement",
+     "confidence": "low",
+     "reason_ko": "pg-aiguide는 Postgres 설계 지식만 주고 실제 DB에 연결하지 못하는데, mcp-toolbox가 DB 접속·쿼리를 맡아 채웁니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "supabase-mcp",
+     "relation": "complement",
+     "confidence": "high",
+     "reason_ko": "pg-aiguide만 쓰면 실제 Supabase DB를 보거나 실행할 수 없는데 supabase-mcp의 list_tables·execute_sql이 채우고, 반대로 설계 기준은 pg-aiguide가 줍니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 쿠버네티스 조작이라 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 쿠버네티스 조작이라 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 설계와 Terraform 문서 조회라 대상이 다르고 search 이름만 비슷합니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 브라우저 조작이라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 브라우저 디버깅이라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 코드 리뷰 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 TDD 강제 도구라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "vector-forge는 보안 감사용이고 pgvector 검색 설정과 다른 일이라 이름만 비슷합니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 설계 지식과 PR 보안 검사라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 최소 변경 습관 도구라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 코드베이스 지도라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 UI 문구 정리라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "omniroute",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 모델 라우팅·CLI 도구 모음이라 관계가 없고 비슷한 이름은 우연입니다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 35839,
+    "cache_read": 19126,
+    "output": 3554
+   }
+  },
+  {
+   "run": 2,
+   "pairs": [
+    {
+     "a": "pg-aiguide",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pg-aiguide는 PostgreSQL 설계 지식을 주고, superpowers는 개발 절차(계획·TDD·리뷰)를 정해 줘서 하는 일이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "ecc",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "pg-aiguide의 postgres-database-migration과 ecc의 database-migrations, pg-aiguide의 design-postgres-tables와 ecc의 postgres-patterns가 모두 Postgres 스키마·마이그레이션 지침을 줍니다. Postgres 작업을 할 때는 둘 중 어느 쪽 지침을 따를지 갈릴 수 있습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "gstack",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 전문 지식 도구와 제품·배포 역할 명령 모음이라 서로 겹치는 기능이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "gsd-core",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 단계별 프로젝트 진행 관리 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 설계 지식과 계획 파일 유지 도구로 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 기술 지식과 제품 기획용 스킬이라 겹치는 일이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "caveman",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pg-aiguide의 마이그레이션 스킬은 Postgres 전용이고, caveman의 migration은 일반 코드 전환 절차라 이름만 비슷합니다. 서로 직접 겹치지 않습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 명령 출력 축소 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 입력 압축 도구라 겹치는 기능이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 세션 기억 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 상태 표시 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 사용량 조회 도구라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 설계 지식과 코드 지식 그래프 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 코드 구조 색인 도구라 겹치지 않습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pgvector-semantic-search는 Postgres에서 벡터 검색을 구현하는 방법을 알려 주고, claude-context의 search_code는 코드베이스를 검색합니다. 이름만 비슷하고 하는 일이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "context7",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "pg-aiguide의 PostgreSQL 공식 매뉴얼 검색과 context7의 라이브러리 최신 문서 가져오기가 둘 다 '최신 문서 주입'입니다. 다만 pg-aiguide는 Postgres 한정이라 겹치는 범위가 좁습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 코드 의미 검색·편집 도구라 겹치지 않습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 코드 그래프 탐색 도구라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 설계 지식과 UI 디자인 지식이라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 설계 지식과 화면 디자인 스킬이라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 설계 지식과 디자인 규칙이라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 설계와 Figma 배치 정보 전달이라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 설계 지식과 Figma 편집 도구라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 설계 지식과 UI 컴포넌트 문서 도구라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "dbhub",
+     "relation": "complement",
+     "confidence": "low",
+     "reason_ko": "pg-aiguide만 쓰면 실제 DB의 표 구조를 볼 수 없고, dbhub만 쓰면 Postgres 설계 기준이 모자랍니다. dbhub의 explore로 스키마를 보고 pg-aiguide 지침으로 개선하는 흐름으로 함께 쓸 수 있습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "mcp-toolbox",
+     "relation": "complement",
+     "confidence": "low",
+     "reason_ko": "pg-aiguide는 Postgres 설계 지식만 주고 실제 DB에 연결하지 못하는데, mcp-toolbox가 DB 접속을 채웁니다. 다만 Google Cloud DB 중심이라 확신은 낮습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "supabase-mcp",
+     "relation": "complement",
+     "confidence": "low",
+     "reason_ko": "pg-aiguide만 쓰면 실제 Supabase(Postgres) 프로젝트의 표를 볼 수 없는데, supabase-mcp의 list_tables·execute_sql이 채웁니다. 반대로 supabase-mcp만 쓰면 좋은 스키마 설계 기준이 모자라 pg-aiguide가 채웁니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 Kubernetes 관리 도구라 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 Kubernetes 관리 도구라 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 Terraform 문서 도구라 대상이 다릅니다. search라는 이름만 비슷합니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 브라우저 조작 도구라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 브라우저 디버깅 도구라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 코드 리뷰 도구라 겹치는 기능이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 TDD 강제 도구라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 설계 지식과 보안 감사 스킬이라 겹치는 기능이 없습니다. vector라는 이름만 비슷합니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 보안 리뷰 도구라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 코드량 절제 도구라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 코드베이스 지도 도구라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 UI 문구 정리 도구라 관계가 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "omniroute",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 모델 라우팅·CLI 관리 도구라 겹치는 기능이 없습니다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 35831,
+    "cache_read": 19126,
+    "output": 3817
+   }
+  },
+  {
+   "run": 3,
+   "pairs": [
+    {
+     "a": "pg-aiguide",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pg-aiguide는 PostgreSQL 설계 지식이고 superpowers는 개발 절차 스킬 묶음이라 다루는 대상이 달라 서로 영향이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "ecc",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "pg-aiguide의 postgres-database-migration(스키마 마이그레이션)과 ecc의 database-migrations, pg-aiguide의 postgres와 ecc의 postgres-patterns가 모두 Postgres 설계·마이그레이션 지침을 줍니다. DB 작업을 할 때는 어느 쪽 스킬을 읽을지 갈릴 수 있습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "gstack",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 전문 지식과 역할별 작업 명령 모음이라 겹치는 기능이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "gsd-core",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 단계별 프로젝트 진행 관리 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 계획 파일 유지는 서로 다른 일입니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 설계 지식과 제품 기획 스킬이라 다루는 분야가 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "caveman",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "caveman의 migration 스킬은 일반적인 호환 안전 전환 절차이고 pg-aiguide는 Postgres 전용 지식이라 같은 일로 보기 어렵습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 명령 출력 압축 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 입력 압축 도구라 겹치는 기능이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 세션 기억 도구라 서로 다른 일을 합니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 상태 표시 화면은 관련이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식 도구와 사용량 조회 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 설계 지식과 코드 지식 그래프라 하는 일이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 코드 구조 색인은 서로 다른 일입니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-context는 내 코드베이스를 검색하고 pg-aiguide의 pgvector 스킬은 벡터 검색 DB 설계법을 알려 주는 것이라 이름만 비슷하고 하는 일이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "context7",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "pg-aiguide는 Postgres 매뉴얼 문서를 검색해 주고 context7은 라이브러리 최신 문서를 가져다줘서, Postgres 관련 문서 조회 부분이 일부 겹칠 수 있습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 코드 의미 검색·편집 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 코드 지식 그래프 도구라 겹치지 않습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 설계 지식과 화면 디자인 지식이라 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 설계 지식과 화면 디자인 스킬이라 관련이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 설계 지식과 디자인 규칙이라 관련이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 Figma 배치 정보 전달은 서로 다른 분야입니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 Figma 편집 도구라 관련이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 UI 컴포넌트 정보라 관련이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "dbhub",
+     "relation": "complement",
+     "confidence": "high",
+     "reason_ko": "pg-aiguide만 쓰면 내 실제 DB의 표 구조를 볼 수 없는데 dbhub의 explore가 스키마를 보여 주고 SQL도 돌려 줍니다. 반대로 dbhub만 쓰면 좋은 설계·마이그레이션 요령을 모르는데 pg-aiguide가 채웁니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "mcp-toolbox",
+     "relation": "complement",
+     "confidence": "low",
+     "reason_ko": "mcp-toolbox는 DB에 연결해 쿼리를 실행하는 서버이고 pg-aiguide는 Postgres 설계 지식이라, 연결만 있고 설계 지식이 모자란 부분을 pg-aiguide가 채웁니다. 다만 mcp-toolbox의 기능 정보가 부족해 확신은 낮습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "supabase-mcp",
+     "relation": "complement",
+     "confidence": "high",
+     "reason_ko": "supabase-mcp는 list_tables, execute_sql로 Supabase DB를 조회·실행하지만 좋은 테이블 설계 기준은 주지 않습니다. pg-aiguide의 design-postgres-tables가 그 설계 지식을 채웁니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 Kubernetes 관리 도구라 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 Kubernetes 관리 도구라 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 설계 지식과 Terraform 레지스트리 문서 도구라 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 브라우저 조작 도구라 관련이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 Chrome 개발자 도구라 관련이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 코드 리뷰 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 TDD 강제 도구라 관련이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pgvector 스킬과 vector-forge는 이름만 비슷할 뿐 하는 일이 다르고, 보안 감사 스킬과 Postgres 지식은 대상이 다릅니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 보안 리뷰 도구라 겹치지 않습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 최소 수정 작업 방식 도구라 관련이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 코드 지도 그리기 도구라 관련이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 UI 문구 정리 도구라 관련이 없습니다."
+    },
+    {
+     "a": "pg-aiguide",
+     "b": "omniroute",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 지식과 모델 라우팅·CLI 관리 스킬 묶음이라 하는 일이 다릅니다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 35836,
+    "cache_read": 19126,
+    "output": 3692
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "a": "pg-aiguide",
+   "b": "superpowers",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] pg-aiguide는 PostgreSQL 설계 지식을 주고, superpowers는 개발 절차(계획·TDD·리뷰)를 정해서 다루는 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] pg-aiguide는 PostgreSQL 설계 지식을 주고, superpowers는 개발 절차(계획·TDD·리뷰)를 정해서 다루는 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v7.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "ecc",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] pg-aiguide의 postgres-database-migration과 ecc의 database-migrations, 또 pg-aiguide의 design-postgres-tables와 ecc의 postgres-patterns가 모두 Postgres 스키마·마이그레이션 지침을 줍니다. DB 작업을 할 때 두 지침을 함께 읽게 됩니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] pg-aiguide의 postgres-database-migration과 ecc의 database-migrations, 또 pg-aiguide의 design-postgres-tables와 ecc의 postgres-patterns가 모두 Postgres 스키마·마이그레이션 지침을 줍니다. DB 작업을 할 때 두 지침을 함께 읽게 됩니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v2.2.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "gstack",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 전문 지식과 제품·QA·배포 역할 명령 모음으로 하는 일이 달라 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 전문 지식과 제품·QA·배포 역할 명령 모음으로 하는 일이 달라 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "gsd-core",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 설계 지식과 프로젝트 단계 관리 도구라 다루는 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 설계 지식과 프로젝트 단계 관리 도구라 다루는 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v1.17.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "planning-with-files",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식 도구와 계획 파일 유지 도구라 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식 도구와 계획 파일 유지 도구라 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v3.24.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "pm-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 코드 설계와 제품 기획 스킬은 다루는 영역이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 코드 설계와 제품 기획 스킬은 다루는 영역이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v2.2.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "caveman",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] caveman의 migration 스킬은 범용 전환 구현 방식이고 pg-aiguide는 Postgres 전용 지식이라 같은 일이 아닙니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] caveman의 migration 스킬은 범용 전환 구현 방식이고 pg-aiguide는 Postgres 전용 지식이라 같은 일이 아닙니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v4.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "rtk",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 명령 출력 압축 도구라 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 명령 출력 압축 도구라 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v1.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "headroom",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 입력 압축 도구라 서로 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 입력 압축 도구라 서로 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v0.41.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "claude-mem",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식 도구와 세션 기억 도구라 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식 도구와 세션 기억 도구라 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v14.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "claude-hud",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 상태 표시 화면이라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 상태 표시 화면이라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v0.11.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "ccusage",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 사용량 집계 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 사용량 집계 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v20.0.35",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "graphify",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 설계 지식과 코드 지식 그래프라 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 설계 지식과 코드 지식 그래프라 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v0.9.92",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "codegraph",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 코드 구조 색인이라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 코드 구조 색인이라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v1.6.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "claude-context",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] pgvector-semantic-search는 DB 벡터 검색 설정법이고 search_code는 코드베이스 검색이라 이름만 비슷합니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] pgvector-semantic-search는 DB 벡터 검색 설정법이고 search_code는 코드베이스 검색이라 이름만 비슷합니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "context7",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] pg-aiguide의 postgres 스킬(PG 매뉴얼 기반 지식)과 context7의 라이브러리 최신 문서 조회가 모두 최신 문서 근거를 주는 기능이지만, 대상이 PG 전용이냐 일반 라이브러리냐로 나뉩니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] pg-aiguide의 postgres 스킬(PG 매뉴얼 기반 지식)과 context7의 라이브러리 최신 문서 조회가 모두 최신 문서 근거를 주는 기능이지만, 대상이 PG 전용이냐 일반 라이브러리냐로 나뉩니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "ctx7@0.8.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "serena",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 코드 의미 검색·편집 도구라 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 코드 의미 검색·편집 도구라 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "understand-anything",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 코드 지식 그래프 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 코드 지식 그래프 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "ui-ux-pro-max-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 설계와 UI 디자인이라 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 설계와 UI 디자인이라 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v2.15.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "taste-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 설계와 화면 디자인이라 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 설계와 화면 디자인이라 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "impeccable",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 설계와 디자인 규칙이라 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 설계와 디자인 규칙이라 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "cli-v4.6.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "figma-context-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 설계와 Figma 배치 정보라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 설계와 Figma 배치 정보라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v0.13.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "cursor-talk-to-figma-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 설계와 Figma 편집이라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 설계와 Figma 편집이라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "shadcn-ui-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 설계와 UI 컴포넌트 문서라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 설계와 UI 컴포넌트 문서라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v3.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "dbhub",
+   "relation": "complement",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] pg-aiguide만 쓰면 실제 DB의 현재 표 구조를 볼 수 없는데 dbhub의 explore가 스키마를 보여 주고, dbhub만 쓰면 좋은 설계 기준이 모자란데 pg-aiguide가 채웁니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] pg-aiguide만 쓰면 실제 DB의 현재 표 구조를 볼 수 없는데 dbhub의 explore가 스키마를 보여 주고, dbhub만 쓰면 좋은 설계 기준이 모자란데 pg-aiguide가 채웁니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v1.5.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "mcp-toolbox",
+   "relation": "complement",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] pg-aiguide는 Postgres 설계 지식만 주고 실제 DB에 연결하지 못하는데, mcp-toolbox가 DB 접속·쿼리를 맡아 채웁니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] pg-aiguide는 Postgres 설계 지식만 주고 실제 DB에 연결하지 못하는데, mcp-toolbox가 DB 접속·쿼리를 맡아 채웁니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v1.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "supabase-mcp",
+   "relation": "complement",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] pg-aiguide만 쓰면 실제 Supabase DB를 보거나 실행할 수 없는데 supabase-mcp의 list_tables·execute_sql이 채우고, 반대로 설계 기준은 pg-aiguide가 줍니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] pg-aiguide만 쓰면 실제 Supabase DB를 보거나 실행할 수 없는데 supabase-mcp의 list_tables·execute_sql이 채우고, 반대로 설계 기준은 pg-aiguide가 줍니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "mcp-server-supabase-v0.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "kubernetes-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 쿠버네티스 조작이라 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 쿠버네티스 조작이라 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v0.0.67",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "mcp-server-kubernetes",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 쿠버네티스 조작이라 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 쿠버네티스 조작이라 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v4.1.9",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "terraform-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 설계와 Terraform 문서 조회라 대상이 다르고 search 이름만 비슷합니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 설계와 Terraform 문서 조회라 대상이 다르고 search 이름만 비슷합니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v1.3.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "playwright-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 브라우저 조작이라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 브라우저 조작이라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v0.0.83",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "chrome-devtools-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 브라우저 디버깅이라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 브라우저 디버깅이라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "chrome-devtools-mcp-v1.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "open-code-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 코드 리뷰 도구라 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 코드 리뷰 도구라 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v1.13.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "tdd-guard",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 TDD 강제 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 TDD 강제 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v1.7.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "trailofbits-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] vector-forge는 보안 감사용이고 pgvector 검색 설정과 다른 일이라 이름만 비슷합니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] vector-forge는 보안 감사용이고 pgvector 검색 설정과 다른 일이라 이름만 비슷합니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "claude-code-security-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 설계 지식과 PR 보안 검사라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 설계 지식과 PR 보안 검사라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "ponytail",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 최소 변경 습관 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 최소 변경 습관 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v5.3.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "floorplan",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 코드베이스 지도라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 코드베이스 지도라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "floorplan--v0.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "unslop-ui",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 UI 문구 정리라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 UI 문구 정리라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v1.0.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "pg-aiguide",
+   "b": "omniroute",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 모델 라우팅·CLI 도구 모음이라 관계가 없고 비슷한 이름은 우연입니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 지식과 모델 라우팅·CLI 도구 모음이라 관계가 없고 비슷한 이름은 우연입니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v0.6.1",
+   "b_version": "v3.8.54",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  }
+ ],
+ "card": {
+  "summary_ko": "Postgres 테이블 설계·인덱스·마이그레이션 같은 모범 사례를 스킬과 MCP 서버로 AI에게 알려 주는 플러그인이에요.",
+  "when_ko": "AI가 만든 PostgreSQL 스키마에 제약조건이나 인덱스가 빠지거나 오래된 방식이 섞여 있을 때"
+ }
+}
