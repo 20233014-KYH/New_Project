@@ -59,8 +59,23 @@ public class Tool {
     private String latestRelease;
     private String refreshedAt;
 
+    /** 새 도구(data/update/new_tool.py): 넣은 날, 사람 검토 전인지, 한국어 소개가 AI 초안인지 */
+    private String addedAt;
+    private boolean reviewPending;
+    private boolean summaryDraft;
+
     protected Tool() {
     }
+
+    public void setNewTool(String addedAt, boolean reviewPending, boolean summaryDraft) {
+        this.addedAt = addedAt;
+        this.reviewPending = reviewPending;
+        this.summaryDraft = summaryDraft;
+    }
+
+    public String getAddedAt() { return addedAt; }
+    public boolean isReviewPending() { return reviewPending; }
+    public boolean isSummaryDraft() { return summaryDraft; }
 
     public void setLatest(String latestRelease, String refreshedAt) {
         this.latestRelease = latestRelease;

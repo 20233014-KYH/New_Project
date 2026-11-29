@@ -1,5 +1,25 @@
 import { describe, it, expect } from 'vitest'
-import { judgeBox, getRecommend, getTools } from './api.js'
+import { judgeBox, getRecommend, getTools, getTool, _internal } from './api.js'
+
+describe('새 도구(data/update/new_tool.py)', () => {
+  it('안 잰 새 도구는 같은 일 묶음에서 빠져서 "남길 도구"로 뽑히지 않는다(0토큰으로 세지 않음)', () => {
+    const { tools, pairs } = _internal.getLocalData()
+    const fake = { id: 'new-graph', name: 'new-graph', category: 3, tokens: null }
+    const extra = ['graphify', 'codegraph', 'understand-anything'].map(o =>
+      _internal.normalizePair({ a: 'new-graph', b: o, relation: 'situational', same_role: true, review_state: 'ai_estimate' }))
+    const { byId, pairMap } = _internal.buildIndex([...tools, fake], [...pairs, ...extra])
+    const rec = _internal.recommendLocal(['graphify', 'codegraph', 'understand-anything', 'new-graph'], { work: '', shell: '', logs: '' }, byId, pairMap, {})
+    expect(rec.remove.map(r => r.tool)).toEqual(['codegraph', 'understand-anything'])
+    expect(rec.remove.every(r => r.keep === 'graphify' && !r.group.includes('new-graph'))).toBe(true)
+  })
+
+  it('기존 도구는 "새로 넣음·검토 전" 표시와 AI 초안 표시가 없다', async () => {
+    const t = await getTool('graphify')
+    expect(t.review_pending).toBe(false)
+    expect(t.summary_draft).toBe(false)
+    expect(t.added_at).toBe(null)
+  })
+})
 
 describe('로컬 모드 판정', () => {
   it('[superpowers, ecc, caveman] → 겹침 1쌍(superpowers×ecc), 빼기 후보 ecc(처음 읽는 양 9,169)', async () => {
@@ -82,15 +102,21 @@ describe('도구 목록', () => {
 })
 
 describe('판정 근거가 화면까지 전달됨', () => {
-  it('검수 상태를 그대로 유지: 사람 검토 245쌍(다른 분야 158쌍 검수 포함), 직접 시험 4쌍, AI 추정 381쌍', async () => {
+  it('검수 상태를 그대로 유지: 기존 36개끼리 사람 검토 245쌍(다른 분야 158쌍 검수 포함), 직접 시험 4쌍, AI 추정 381쌍', async () => {
     const { getTool } = await import('./api.js')
-    const ids = (await getTools()).map(t => t.id)
+    const tools = await getTools()
+    const fresh = new Set(tools.filter(t => t.review_pending).map(t => t.id))   // 새로 넣고 아직 사람 검토 전인 도구
     const seen = new Map()
-    for (const id of ids) for (const p of (await getTool(id)).pairs) seen.set([p.a, p.b].sort().join('|'), p.review)
+    const freshSeen = []
+    for (const t of tools) for (const p of (await getTool(t.id)).pairs) {
+      if (fresh.has(p.a) || fresh.has(p.b)) freshSeen.push(p.review)
+      else seen.set([p.a, p.b].sort().join('|'), p.review)
+    }
     const counts = [...seen.values()].reduce((m, r) => ({ ...m, [r]: (m[r] || 0) + 1 }), {})
     expect(counts['사람 검토']).toBe(245)
     expect(counts['직접 시험']).toBe(4)
     expect(counts['AI 추정']).toBe(381)
+    expect(freshSeen.every(r => r === 'AI 추정')).toBe(true)   // 새 도구 판정은 몰아서 검토하기 전까지 전부 AI 추정
   })
 
   it('저장된 판정에는 이유·출처·확인일이 붙음', async () => {

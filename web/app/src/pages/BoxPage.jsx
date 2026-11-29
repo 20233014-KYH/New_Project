@@ -53,6 +53,7 @@ export default function BoxPage() {
   }
 
   const totalTokens = box.reduce((s, id) => s + (byId[id]?.tokens || 0), 0)
+  const unmeasured = box.filter(id => byId[id] && byId[id].tokens == null).length   // 안 잰 도구는 합계에서 빠짐
   const overlapCount = pairs.filter(p => p.relation === 'overlap').length
 
   if (!box.length) {
@@ -85,7 +86,7 @@ export default function BoxPage() {
 
         <div className="status">
           <span>도구함 <b className="n">{box.length}</b>개</span>
-          <span className="n">같이 켜면 최대 +{fmt(totalTokens)}토큰</span>
+          <span className="n">같이 켜면 최대 +{fmt(totalTokens)}토큰{unmeasured > 0 && <span className="mute"> (못 잰 도구 {unmeasured}개 빼고)</span>}</span>
           {overlapCount > 0 && <span style={{ color: 'var(--accent)', fontWeight: 600 }}>겹침 {overlapCount}쌍</span>}
         </div>
 

@@ -45,6 +45,11 @@ processResources {
 		include '판정지시문.md'
 		into 'seed'
 	}
+	// 기능 목록(스킬·명령·MCP 도구 이름과 설명): 서버 AI 판정에도 미리 판정 때와 같은 정보를 주려고
+	from('../../data') {
+		include 'features.json'
+		into 'seed'
+	}
 	from('../../web/app/src/data') {
 		include 'tested.json', 'tool_traits.json', 'desc_en.json', 'cards_ko.json', 'situation_rules.csv', 'situation_priority.csv', 'situation_goals.csv'
 		into 'seed'

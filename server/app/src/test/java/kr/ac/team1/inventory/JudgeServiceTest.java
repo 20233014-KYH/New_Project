@@ -35,7 +35,8 @@ class JudgeServiceTest {
     @Test
     void 처음_데이터가_DB에_다_들어감() {
         assertThat(tools.categories()).hasSize(6);
-        assertThat(tools.list(null, null)).hasSize(36);
+        // 기존 36개 + 새로 넣고 사람 검토 전인 도구(data/update/new_tool.py)
+        assertThat(tools.list(null, null).stream().filter(t -> !t.reviewPending())).hasSize(36);
     }
 
     @Test
@@ -63,6 +64,38 @@ class JudgeServiceTest {
         assertThat(rec.remove()).extracting(r -> r.tool()).containsExactly("codegraph", "understand-anything");
         assertThat(rec.remove()).allMatch(r -> r.keep().equals("graphify") && r.group().equals(box));
         assertThat(rec.remove().get(0).reason()).contains("1,904").contains("1,642");
+    }
+
+    @Autowired
+    kr.ac.team1.inventory.repo.ToolRepository toolRepo;
+
+    @Autowired
+    kr.ac.team1.inventory.ai.AiJudgeService ai;
+
+    @Test
+    @org.springframework.transaction.annotation.Transactional   // 끝나면 넣은 가짜 도구를 되돌림
+    void 안_잰_새_도구는_같은_일_묶음에서_남길_도구로_뽑히지_않는다() {
+        toolRepo.save(new kr.ac.team1.inventory.domain.Tool("new-graph", "new-graph", "x/new-graph", 3, "a new code graph", null, null,
+                null, null, null, null, null, null, "아직 재지 않음", null, 99));
+        for (String o : List.of("graphify", "codegraph", "understand-anything")) {
+            pairRepo.save(new kr.ac.team1.inventory.domain.ToolPair("new-graph", o, "situational", "ai_estimate", "같은 일", "[]", "2026-11-29", true));
+        }
+        RecommendResult rec = judge.recommend(List.of("graphify", "codegraph", "understand-anything", "new-graph"), NONE);
+        assertThat(rec.remove()).extracting(r -> r.tool()).containsExactly("codegraph", "understand-anything");
+        assertThat(rec.remove()).allMatch(r -> r.keep().equals("graphify") && !r.group().contains("new-graph"));
+    }
+
+    @Test
+    void 기존_도구는_새로_넣음_표시가_없고_서버_AI는_기능_목록을_받는다() {
+        ToolDto t = tools.detail("graphify").tool();
+        assertThat(t.reviewPending()).isFalse();
+        assertThat(t.summaryDraft()).isFalse();
+        assertThat(t.addedAt()).isNull();
+        assertThat(ai.featureList("Graphify-Labs/graphify")).contains("graphify");
+        assertThat(ai.model()).isEqualTo("claude-haiku-5-5");
+        // Haiku 5.5는 서버 쪽 fallback이 없어서 fallbacks를 보내면 400 → haiku일 땐 안 붙인다
+        assertThat(kr.ac.team1.inventory.ai.AiJudgeService.supportsServerFallback("claude-haiku-5-5")).isFalse();
+        assertThat(kr.ac.team1.inventory.ai.AiJudgeService.supportsServerFallback("claude-opus-5-5")).isTrue();
     }
 
     @Test
@@ -105,8 +138,14 @@ class JudgeServiceTest {
     @Test
     void 검수_상태가_그대로_사람검토_245_직접시험_4_AI추정_381() {
         Map<String, String> seen = new HashMap<>();
+        java.util.Set<String> fresh = tools.list(null, null).stream().filter(ToolDto::reviewPending).map(ToolDto::id)
+                .collect(java.util.stream.Collectors.toSet());   // 새로 넣고 사람 검토 전인 도구는 따로 센다
         for (ToolDto t : tools.list(null, null)) {
             for (ToolPairDto p : tools.detail(t.id()).pairs()) {
+                if (fresh.contains(p.a()) || fresh.contains(p.b())) {
+                    assertThat(p.review()).isEqualTo("AI 추정");
+                    continue;
+                }
                 seen.put(p.a().compareTo(p.b()) < 0 ? p.a() + "|" + p.b() : p.b() + "|" + p.a(), p.review());
             }
         }

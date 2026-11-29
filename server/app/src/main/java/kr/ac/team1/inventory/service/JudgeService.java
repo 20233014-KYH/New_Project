@@ -112,8 +112,8 @@ public class JudgeService {
             }
             Tool a = byId.get(p.a());
             Tool b = byId.get(p.b());
-            if (a == null || b == null) {
-                continue;
+            if (a == null || b == null || a.getTokens() == null || b.getTokens() == null) {
+                continue;   // 안 잰 도구는 빼기 계산에 넣지 않음(0으로 세면 '남길 도구'로 뽑힘)
             }
             Tool big = tokens(a) >= tokens(b) ? a : b;
             Tool keep = big == a ? b : a;
@@ -124,7 +124,9 @@ public class JudgeService {
 
         // 같은 일 묶음(3개 이상): 가장 큰 것을 남겨도 아끼는 양(합 - 최댓값)이 기준 이상이면 하나만 남긴다.
         // 남길 도구 = 아직 안 뺀 것 중 처음 읽는 양이 가장 작은 것(같으면 도구함 앞쪽) — 빼기 규칙과 같은 임시 규칙
-        for (List<String> g : roleGroups(ids, pairMap)) {
+        // 안 잰 도구(토큰 없음)는 묶음에서 뺀다: 0으로 세면 가장 작아서 '남길 도구'로 뽑히고 아끼는 양도 틀어진다
+        List<String> measured = ids.stream().filter(id -> byId.get(id) != null && byId.get(id).getTokens() != null).toList();
+        for (List<String> g : roleGroups(measured, pairMap)) {
             int sum = g.stream().mapToInt(id -> tokens(byId.get(id))).sum();
             int max = g.stream().mapToInt(id -> tokens(byId.get(id))).max().orElse(0);
             int saving = sum - max;
