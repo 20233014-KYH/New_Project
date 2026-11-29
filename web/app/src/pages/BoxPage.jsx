@@ -54,6 +54,8 @@ export default function BoxPage() {
 
   const totalTokens = box.reduce((s, id) => s + (byId[id]?.tokens || 0), 0)
   const unmeasured = box.filter(id => byId[id] && byId[id].tokens == null).length   // 안 잰 도구는 합계에서 빠짐
+  // 분야별 상위 10개 유지(auto_top.py)로 보관된 도구가 예전 도구함에 남아 있으면 판정에서 빠졌다고 알려 줌
+  const archived = Object.keys(byId).length ? box.filter(id => !byId[id]) : []
   const overlapCount = pairs.filter(p => p.relation === 'overlap').length
 
   if (!box.length) {
@@ -88,6 +90,7 @@ export default function BoxPage() {
           <span>도구함 <b className="n">{box.length}</b>개</span>
           <span className="n">같이 켜면 최대 +{fmt(totalTokens)}토큰{unmeasured > 0 && <span className="mute"> (못 잰 도구 {unmeasured}개 빼고)</span>}</span>
           {overlapCount > 0 && <span style={{ color: 'var(--accent)', fontWeight: 600 }}>겹침 {overlapCount}쌍</span>}
+          {archived.length > 0 && <span className="mute">{archived.join(', ')}은(는) 카탈로그에서 보관돼서 판정에서 뺐어요</span>}
         </div>
 
         <div className="split">

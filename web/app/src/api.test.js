@@ -13,6 +13,14 @@ describe('새 도구(data/update/new_tool.py)', () => {
     expect(rec.remove.every(r => r.keep === 'graphify' && !r.group.includes('new-graph'))).toBe(true)
   })
 
+  it('보관돼서 카탈로그에 없는 도구가 예전 도구함에 남아 있어도 판정·추천에서 빠지고 멈추지 않는다', async () => {
+    const pairs = await judgeBox(['graphify', 'codegraph', 'gone-tool'])
+    expect(pairs).toHaveLength(1)
+    expect(pairs.some(p => p.a === 'gone-tool' || p.b === 'gone-tool')).toBe(false)
+    const rec = await getRecommend(['graphify', 'gone-tool'], { work: '', shell: '', logs: '' })
+    expect(rec.remove).toHaveLength(0)
+  })
+
   it('기존 도구는 "새로 넣음·검토 전" 표시와 AI 초안 표시가 없다', async () => {
     const t = await getTool('graphify')
     expect(t.review_pending).toBe(false)

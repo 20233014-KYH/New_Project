@@ -251,7 +251,14 @@ export async function getTool(id) {
 }
 
 // 4. 도구함 쌍 판정 (저장된 판정만, no_info 포함)
+// 카탈로그에서 빠진(보관된) 도구가 예전 도구함에 남아 있으면 판정·추천에서 뺀다(서버는 없는 도구를 거절함)
+async function knownIds(ids) {
+  const have = new Set((await getTools()).map(t => t.id))
+  return ids.filter(id => have.has(id))
+}
+
 export async function judgeBox(ids) {
+  ids = await knownIds(ids)
   if (BASE) {
     const res = await apiFetch(`${BASE}/judge`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids }) })
     return res.json()
@@ -264,6 +271,7 @@ export async function judgeBox(ids) {
 // 5. 추천 (조건 포함)
 // answers: { work: 'bugfix'|'feature'|'unknown', shell: 'bash'|'powershell'|'unknown', logs: 'big_logs'|'small'|'unknown' }
 export async function getRecommend(ids, answers) {
+  ids = await knownIds(ids)
   if (BASE) {
     const res = await apiFetch(`${BASE}/recommend`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids, answers }) })
     return res.json()
