@@ -17385,6 +17385,2402 @@
    "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "superpowers",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cc-safety-net은 위험한 명령 실행 전 차단 가드이고, superpowers는 개발 절차 스킬 묶음이라 하는 일이 다릅니다. 겹치는 기능 이름이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cc-safety-net은 위험한 명령 실행 전 차단 가드이고, superpowers는 개발 절차 스킬 묶음이라 하는 일이 다릅니다. 겹치는 기능 이름이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v7.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "ecc",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cc-safety-net의 위험 명령·비밀 파일 접근 차단(PreToolUse 훅)과 ecc의 security-review 및 PreToolUse 보안 훅이 일부 겹칩니다. ecc는 범위가 매우 넓어 실제로 얼마나 겹치는지는 문서만으로 확신하기 어렵습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cc-safety-net의 위험 명령·비밀 파일 접근 차단(PreToolUse 훅)과 ecc의 security-review 및 PreToolUse 보안 훅이 일부 겹칩니다. ecc는 범위가 매우 넓어 실제로 얼마나 겹치는지는 문서만으로 확신하기 어렵습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v2.2.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "gstack",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cc-safety-net의 위험 명령 차단과 gstack의 guard·careful(위험 작업 조심시키는 기능)이 일부 겹칩니다. 다만 gstack은 훅이 없어 하는 방식은 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cc-safety-net의 위험 명령 차단과 gstack의 guard·careful(위험 작업 조심시키는 기능)이 일부 겹칩니다. 다만 gstack은 훅이 없어 하는 방식은 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "gsd-core",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] gsd-core는 단계별 프로젝트 진행 관리 도구이고 cc-safety-net은 위험 명령 차단 가드라서 역할이 다릅니다. gsd-core 기능 목록 중 겹치는 이름을 댈 수 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] gsd-core는 단계별 프로젝트 진행 관리 도구이고 cc-safety-net은 위험 명령 차단 가드라서 역할이 다릅니다. gsd-core 기능 목록 중 겹치는 이름을 댈 수 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.17.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "planning-with-files",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 계획을 파일로 남기는 도구와 위험 명령 차단 가드로 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 계획을 파일로 남기는 도구와 위험 명령 차단 가드로 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v3.24.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "pm-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 제품 기획 스킬 모음과 명령 차단 가드로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 제품 기획 스킬 모음과 명령 차단 가드로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v2.2.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "caveman",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 답변을 짧게 만드는 도구와 위험 명령 차단 도구로 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 답변을 짧게 만드는 도구와 위험 명령 차단 도구로 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v4.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "rtk",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] rtk는 명령 출력을 줄이고 cc-safety-net은 위험 명령을 막아 목적이 다릅니다. 같은 PreToolUse 시점에 걸린다는 것만으로는 관계로 보지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] rtk는 명령 출력을 줄이고 cc-safety-net은 위험 명령을 막아 목적이 다릅니다. 같은 PreToolUse 시점에 걸린다는 것만으로는 관계로 보지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "headroom",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 입력 압축 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 입력 압축 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v0.41.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "claude-mem",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 세션 기억 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 세션 기억 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v14.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "claude-hud",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 상태 표시 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 상태 표시 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v0.11.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "ccusage",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 토큰·비용 조회 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 토큰·비용 조회 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v20.0.35",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "graphify",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 지식 그래프 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 지식 그래프 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v0.9.92",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "codegraph",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 색인 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 구조 색인 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.6.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "claude-context",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 검색 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 검색 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "context7",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 최신 라이브러리 문서 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 최신 라이브러리 문서 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "ctx7@0.8.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "serena",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 의미 검색·편집 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 의미 검색·편집 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "understand-anything",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 지식 그래프 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 지식 그래프 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "ui-ux-pro-max-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] UI 디자인 스킬과 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] UI 디자인 스킬과 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v2.15.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "taste-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 화면 디자인 스킬과 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 화면 디자인 스킬과 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "impeccable",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 디자인 규칙 모음과 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 디자인 규칙 모음과 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "cli-v4.6.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "figma-context-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Figma 배치 정보 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Figma 배치 정보 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v0.13.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "cursor-talk-to-figma-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Figma 연결 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Figma 연결 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "shadcn-ui-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] shadcn/ui 컴포넌트 정보 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] shadcn/ui 컴포넌트 정보 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v3.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "dbhub",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 연결 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 연결 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.5.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "mcp-toolbox",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 데이터베이스용 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 데이터베이스용 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "supabase-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Supabase 연결 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Supabase 연결 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "mcp-server-supabase-v0.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "kubernetes-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Kubernetes MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Kubernetes MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v0.0.67",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "mcp-server-kubernetes",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Kubernetes 관리 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다. 유사 후보로 나온 explain_resource는 리소스 설명 기능이라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Kubernetes 관리 MCP와 위험 명령 차단 도구로 다루는 대상이 다릅니다. 유사 후보로 나온 explain_resource는 리소스 설명 기능이라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v4.1.9",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "terraform-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Terraform 문서·레지스트리 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Terraform 문서·레지스트리 MCP와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.3.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "playwright-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 브라우저 조작 MCP와 위험 명령 차단 도구로 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 브라우저 조작 MCP와 위험 명령 차단 도구로 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v0.0.83",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "chrome-devtools-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Chrome 개발자 도구 MCP와 위험 명령 차단 도구로 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Chrome 개발자 도구 MCP와 위험 명령 차단 도구로 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "chrome-devtools-mcp-v1.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "open-code-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] open-code-review는 코드 변경을 리뷰하고 cc-safety-net은 실행 전 위험 명령을 막아 시점과 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] open-code-review는 코드 변경을 리뷰하고 cc-safety-net은 실행 전 위험 명령을 막아 시점과 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.13.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "tdd-guard",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] tdd-guard는 테스트 먼저 쓰기를 강제하고 cc-safety-net은 파괴적 명령을 막아 막는 대상이 다릅니다. 같은 PreToolUse 시점일 뿐입니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] tdd-guard는 테스트 먼저 쓰기를 강제하고 cc-safety-net은 파괴적 명령을 막아 막는 대상이 다릅니다. 같은 PreToolUse 시점일 뿐입니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.7.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "trailofbits-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] trailofbits-skills는 취약점 감사·분석용 스킬 모음이고 cc-safety-net은 실행 전 명령 차단 가드입니다. 겹치는 기능 이름을 댈 수 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] trailofbits-skills는 취약점 감사·분석용 스킬 모음이고 cc-safety-net은 실행 전 명령 차단 가드입니다. 겹치는 기능 이름을 댈 수 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "claude-code-security-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-code-security-review는 코드 변경의 보안 취약점을 리뷰하고 cc-safety-net은 실행 시점에 명령을 막아 서로 다른 단계입니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-code-security-review는 코드 변경의 보안 취약점을 리뷰하고 cc-safety-net은 실행 시점에 명령을 막아 서로 다른 단계입니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "ponytail",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 최소 변경·짧은 답변을 유도하는 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 최소 변경·짧은 답변을 유도하는 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v5.3.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "floorplan",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드베이스 지도를 그리는 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드베이스 지도를 그리는 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "floorplan--v0.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "unslop-ui",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] UI 문구 정리 스킬과 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] UI 문구 정리 스킬과 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v1.0.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "omniroute",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] AI 게이트웨이와 위험 명령 차단 도구로 하는 일이 다릅니다. 유사 후보인 omni-cli-tools 등은 겹치는 기능이 아닙니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] AI 게이트웨이와 위험 명령 차단 도구로 하는 일이 다릅니다. 유사 후보인 omni-cli-tools 등은 겹치는 기능이 아닙니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v3.8.54",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "cc-safety-net",
+   "b": "pg-aiguide",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 설계 모범 사례 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 설계 모범 사례 도구와 위험 명령 차단 도구로 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.9.0",
+   "b_version": "v0.6.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "superpowers",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode는 도구 출력을 샌드박스에 보관해 컨텍스트를 줄이고, superpowers는 개발 절차 스킬 묶음이라 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode는 도구 출력을 샌드박스에 보관해 컨텍스트를 줄이고, superpowers는 개발 절차 스킬 묶음이라 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v7.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "ecc",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx_resume(세션 이어가기)과 ecc의 resume-session이 비슷한 일을 합니다. 세션을 이어 쓰는 작업에서만 겹칩니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx_resume(세션 이어가기)과 ecc의 resume-session이 비슷한 일을 합니다. 세션을 이어 쓰는 작업에서만 겹칩니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v2.2.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "gstack",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx_resume(세션 이어가기)과 gstack의 context-save/context-restore가 컨텍스트를 저장해 이어 쓰는 점에서 겹칩니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx_resume(세션 이어가기)과 gstack의 context-save/context-restore가 컨텍스트를 저장해 이어 쓰는 점에서 겹칩니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "gsd-core",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx_resume과 gsd-core의 gsd-pause-work/gsd-resume-work가 작업을 중단했다 이어 가는 점에서 겹칩니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx_resume과 gsd-core의 gsd-pause-work/gsd-resume-work가 작업을 중단했다 이어 가는 점에서 겹칩니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v1.17.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "planning-with-files",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx_resume(세션 이어가기)과 planning-with-files의 /clear·압축 뒤 세션 복구 기능이 겹칩니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx_resume(세션 이어가기)과 planning-with-files의 /clear·압축 뒤 세션 복구 기능이 겹칩니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v3.24.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "pm-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 컨텍스트 절약 도구와 제품 기획 스킬 묶음이라 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 컨텍스트 절약 도구와 제품 기획 스킬 묶음이라 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v2.2.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "caveman",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx-stats(절약량 보고서)와 caveman의 caveman-stats(세션 사용량 표시)가 둘 다 토큰 사용 현황을 보여 줍니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx-stats(절약량 보고서)와 caveman의 caveman-stats(세션 사용량 표시)가 둘 다 토큰 사용 현황을 보여 줍니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v4.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "rtk",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 둘 다 도구·명령 출력이 컨텍스트에 크게 들어가지 않게 줄이는 같은 일을 하고, 실행 전에 걸리는 훅으로 개입합니다. [겹침 기준 적용: 켜 두면 드는 토큰 context-mode 404, rtk 19] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 둘 다 도구·명령 출력이 컨텍스트에 크게 들어가지 않게 줄이는 같은 일을 하고, 실행 전에 걸리는 훅으로 개입합니다. [겹침 기준 적용: 켜 두면 드는 토큰 context-mode 404, rtk 19] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v1.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate",
+   "same_role": true
+  },
+  {
+   "a": "context-mode",
+   "b": "headroom",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 둘 다 로그·파일 같은 도구 출력을 Claude에게 넘기기 전에 줄이는 같은 일을 합니다. [겹침 기준 적용: 켜 두면 드는 토큰 context-mode 404, headroom 21] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 둘 다 로그·파일 같은 도구 출력을 Claude에게 넘기기 전에 줄이는 같은 일을 합니다. [겹침 기준 적용: 켜 두면 드는 토큰 context-mode 404, headroom 21] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v0.41.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate",
+   "same_role": true
+  },
+  {
+   "a": "context-mode",
+   "b": "claude-mem",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx_search/ctx_resume과 claude-mem의 mem-search/다음 세션 컨텍스트 주입이 모두 지난 내용을 색인해 다시 찾아 주는 기능입니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx_search/ctx_resume과 claude-mem의 mem-search/다음 세션 컨텍스트 주입이 모두 지난 내용을 색인해 다시 찾아 주는 기능입니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v14.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "claude-hud",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-hud는 컨텍스트 사용량을 화면에 보여 주는 표시 도구이고 context-mode는 출력을 줄이는 도구라 서로 특별히 의존하지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-hud는 컨텍스트 사용량을 화면에 보여 주는 표시 도구이고 context-mode는 출력을 줄이는 도구라 서로 특별히 의존하지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v0.11.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "ccusage",
+   "relation": "complement",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(보완 2 / 관계 없음 1) 2026-11-30] context-mode만 쓰면 날짜·세션·모델별 비용 기록은 못 보는데 ccusage가 사용 기록에서 토큰과 비용을 보여 줘 절약 효과를 확인할 수 있다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(보완 2 / 관계 없음 1) 2026-11-30] context-mode만 쓰면 날짜·세션·모델별 비용 기록은 못 보는데 ccusage가 사용 기록에서 토큰과 비용을 보여 줘 절약 효과를 확인할 수 있다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v20.0.35",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "graphify",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 출력 절약 도구와 코드 지식 그래프 스킬이라 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 출력 절약 도구와 코드 지식 그래프 스킬이라 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v0.9.92",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "codegraph",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 출력 절약 도구와 코드 구조 그래프 색인 도구라 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 출력 절약 도구와 코드 구조 그래프 색인 도구라 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v1.6.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "claude-context",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx_index/ctx_search와 claude-context의 index_codebase/search_code가 둘 다 색인을 만들어 검색하는 기능입니다. 코드 검색 작업에서는 어느 쪽을 쓸지 갈릴 수 있습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx_index/ctx_search와 claude-context의 index_codebase/search_code가 둘 다 색인을 만들어 검색하는 기능입니다. 코드 검색 작업에서는 어느 쪽을 쓸지 갈릴 수 있습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "context7",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 라이브러리 최신 문서 제공과 도구 출력 절약은 서로 다른 일입니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 라이브러리 최신 문서 제공과 도구 출력 절약은 서로 다른 일입니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "ctx7@0.8.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "serena",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 의미 기반 코드 탐색·편집 도구와 출력 절약 도구라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 의미 기반 코드 탐색·편집 도구와 출력 절약 도구라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "understand-anything",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 대화형 코드 지식 그래프 도구와 출력 절약 도구라 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 대화형 코드 지식 그래프 도구와 출력 절약 도구라 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "ui-ux-pro-max-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] UI 디자인 스킬과 컨텍스트 절약 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] UI 디자인 스킬과 컨텍스트 절약 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v2.15.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "taste-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 프론트 디자인 스킬과 컨텍스트 절약 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 프론트 디자인 스킬과 컨텍스트 절약 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "impeccable",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 디자인 규칙 모음과 컨텍스트 절약 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 디자인 규칙 모음과 컨텍스트 절약 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "cli-v4.6.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "figma-context-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Figma 배치 정보 제공과 출력 절약 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Figma 배치 정보 제공과 출력 절약 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v0.13.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "cursor-talk-to-figma-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Figma 읽기·수정 MCP와 컨텍스트 절약 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Figma 읽기·수정 MCP와 컨텍스트 절약 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "shadcn-ui-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] shadcn 컴포넌트 정보 제공과 출력 절약 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] shadcn 컴포넌트 정보 제공과 출력 절약 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v3.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "dbhub",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 연결 MCP와 출력 절약 도구라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] DB 연결 MCP와 출력 절약 도구라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v1.5.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "mcp-toolbox",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Google DB용 MCP 서버와 출력 절약 도구라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Google DB용 MCP 서버와 출력 절약 도구라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v1.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "supabase-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Supabase 연결 MCP와 출력 절약 도구라, ctx_execute와 execute_sql은 이름만 비슷하고 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Supabase 연결 MCP와 출력 절약 도구라, ctx_execute와 execute_sql은 이름만 비슷하고 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "mcp-server-supabase-v0.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "kubernetes-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Kubernetes 관리 MCP와 출력 절약 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Kubernetes 관리 MCP와 출력 절약 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v0.0.67",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "mcp-server-kubernetes",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Kubernetes 명령 MCP와 출력 절약 도구라 관계가 없습니다. upgrade 이름만 비슷합니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Kubernetes 명령 MCP와 출력 절약 도구라 관계가 없습니다. upgrade 이름만 비슷합니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v4.1.9",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "terraform-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Terraform Registry 검색 MCP와 출력 절약 도구라, search 이름만 비슷하고 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Terraform Registry 검색 MCP와 출력 절약 도구라, search 이름만 비슷하고 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v1.3.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "playwright-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 브라우저 조작 MCP와 출력 절약 도구라 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 브라우저 조작 MCP와 출력 절약 도구라 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v0.0.83",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "chrome-devtools-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Chrome 개발자 도구 MCP와 출력 절약 도구라 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Chrome 개발자 도구 MCP와 출력 절약 도구라 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "chrome-devtools-mcp-v1.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "open-code-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 리뷰 도구와 출력 절약 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드 리뷰 도구와 출력 절약 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v1.13.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "tdd-guard",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] TDD 강제 도구와 출력 절약 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] TDD 강제 도구와 출력 절약 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v1.7.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "trailofbits-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 보안 감사 스킬 모음과 출력 절약 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 보안 감사 스킬 모음과 출력 절약 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "claude-code-security-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 보안 리뷰 도구와 출력 절약 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 보안 리뷰 도구와 출력 절약 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "ponytail",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 최소 변경·짧은 답변을 유도하는 스킬과 도구 출력 절약 도구라 겹치는 기능이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 최소 변경·짧은 답변을 유도하는 스킬과 도구 출력 절약 도구라 겹치는 기능이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v5.3.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "floorplan",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드베이스 지도 그리기 스킬과 출력 절약 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 코드베이스 지도 그리기 스킬과 출력 절약 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "floorplan--v0.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "unslop-ui",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] UI 문구 정리 스킬과 출력 절약 도구라 관계가 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] UI 문구 정리 스킬과 출력 절약 도구라 관계가 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v1.0.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "omniroute",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 출력 샌드박스·ctx-stats와 omniroute의 omni-context-rtk/omni-compression(RTK+Caveman 압축)이 토큰 절약 기능에서 겹칩니다. omniroute를 게이트웨이로만 쓰면 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 출력 샌드박스·ctx-stats와 omniroute의 omni-context-rtk/omni-compression(RTK+Caveman 압축)이 토큰 절약 기능에서 겹칩니다. omniroute를 게이트웨이로만 쓰면 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v3.8.54",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "pg-aiguide",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 설계 가이드 스킬과 출력 절약 도구라 관계가 없습니다. search 이름만 비슷합니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Postgres 설계 가이드 스킬과 출력 절약 도구라 관계가 없습니다. search 이름만 비슷합니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v0.6.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "context-mode",
+   "b": "cc-safety-net",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 위험 명령 차단 도구와 출력 절약 도구라 같은 PreToolUse 훅 시점만 공유하고 하는 일은 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 위험 명령 차단 도구와 출력 절약 도구라 같은 PreToolUse 훅 시점만 공유하고 하는 일은 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v2.2.4",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "superpowers",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use는 MCP 서버를 만드는 프레임워크이고 superpowers는 개발 절차 스킬 묶음이라 하는 일이 다릅니다. 이름 있는 기능이 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use는 MCP 서버를 만드는 프레임워크이고 superpowers는 개발 절차 스킬 묶음이라 하는 일이 다릅니다. 이름 있는 기능이 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v7.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "ecc",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 mcp-builder(MCP 서버 제작 안내)와 ecc의 mcp-server-patterns가 둘 다 MCP 서버 만드는 방법을 안내하는 기능이라 MCP 서버를 만들 때 어느 쪽이 쓰일지 갈릴 수 있습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 mcp-builder(MCP 서버 제작 안내)와 ecc의 mcp-server-patterns가 둘 다 MCP 서버 만드는 방법을 안내하는 기능이라 MCP 서버를 만들 때 어느 쪽이 쓰일지 갈릴 수 있습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v2.2.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "gstack",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발 프레임워크와 역할별 명령 모음이라 겹치는 기능이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발 프레임워크와 역할별 명령 모음이라 겹치는 기능이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "gsd-core",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 단계별 프로젝트 진행 도구라 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 단계별 프로젝트 진행 도구라 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.17.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "planning-with-files",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작과 파일 기반 계획 유지는 서로 다른 일입니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작과 파일 기반 계획 유지는 서로 다른 일입니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v3.24.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "pm-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 제품 기획 스킬이라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 제품 기획 스킬이라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v2.2.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "caveman",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발 프레임워크와 답변 압축 스킬이라 같은 일을 하지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발 프레임워크와 답변 압축 스킬이라 같은 일을 하지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v4.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "rtk",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 명령 출력 압축 도구라 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 명령 출력 압축 도구라 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "headroom",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 입력 압축 도구라 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 입력 압축 도구라 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v0.41.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "claude-mem",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 문서 검색(search_mcp_use)은 mcp-use 자료만 찾고, claude-mem의 mem-search는 지난 세션 기록을 찾아 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 문서 검색(search_mcp_use)은 mcp-use 자료만 찾고, claude-mem의 mem-search는 지난 세션 기록을 찾아 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v14.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "claude-hud",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 상태 표시 플러그인이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 상태 표시 플러그인이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v0.11.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "ccusage",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 사용량 조회 도구라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 사용량 조회 도구라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v20.0.35",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "graphify",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 문서 조회는 mcp-use 문서 전용이고 graphify는 내 코드베이스 지식 그래프라 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 문서 조회는 mcp-use 문서 전용이고 graphify는 내 코드베이스 지식 그래프라 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v0.9.92",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "codegraph",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 프레임워크와 코드 구조 색인 도구라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 프레임워크와 코드 구조 색인 도구라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.6.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "claude-context",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 search_mcp_use는 mcp-use 문서만 검색하고, claude-context의 search_code는 내 코드베이스를 검색합니다. 이름만 비슷하고 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 search_mcp_use는 mcp-use 문서만 검색하고, claude-context의 search_code는 내 코드베이스를 검색합니다. 이름만 비슷하고 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "context7",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 문서 검색은 mcp-use 자체 문서 전용이라 context7의 범용 라이브러리 문서와 직접 겹친다고 보기 어렵습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 문서 검색은 mcp-use 자체 문서 전용이라 context7의 범용 라이브러리 문서와 직접 겹친다고 보기 어렵습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "ctx7@0.8.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "serena",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 프레임워크와 코드 의미 검색·편집 도구라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 프레임워크와 코드 의미 검색·편집 도구라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "understand-anything",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작과 코드 지식 그래프 탐색은 서로 다른 일입니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작과 코드 지식 그래프 탐색은 서로 다른 일입니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "ui-ux-pro-max-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 UI 디자인 지식이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 UI 디자인 지식이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v2.15.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "taste-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 화면 디자인 스킬이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 화면 디자인 스킬이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "impeccable",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 디자인 규칙 모음이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 디자인 규칙 모음이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "cli-v4.6.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "figma-context-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Figma 배치 정보 전달 서버라 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Figma 배치 정보 전달 서버라 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v0.13.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "cursor-talk-to-figma-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Figma 편집 서버라 겹치는 기능이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Figma 편집 서버라 겹치는 기능이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "shadcn-ui-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 shadcn/ui 정보 서버라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 shadcn/ui 정보 서버라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v3.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "dbhub",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use는 MCP 서버를 만드는 도구이고 dbhub는 DB를 연결하는 도구라 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use는 MCP 서버를 만드는 도구이고 dbhub는 DB를 연결하는 도구라 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.5.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "mcp-toolbox",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 프레임워크와 데이터베이스용 MCP 서버라 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 프레임워크와 데이터베이스용 MCP 서버라 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "supabase-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] search_mcp_use는 mcp-use 문서를, search_docs는 Supabase 문서를 찾아 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] search_mcp_use는 mcp-use 문서를, search_docs는 Supabase 문서를 찾아 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "mcp-server-supabase-v0.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "kubernetes-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Kubernetes 조작 서버라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Kubernetes 조작 서버라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v0.0.67",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "mcp-server-kubernetes",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Kubernetes 관리 서버라 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Kubernetes 관리 서버라 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v4.1.9",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "terraform-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] search_mcp_use는 mcp-use 문서를, search_providers 등은 Terraform Registry를 찾아 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] search_mcp_use는 mcp-use 문서를, search_providers 등은 Terraform Registry를 찾아 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.3.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "playwright-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 브라우저 조작 서버라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 브라우저 조작 서버라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v0.0.83",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "chrome-devtools-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Chrome 개발자 도구 서버라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Chrome 개발자 도구 서버라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "chrome-devtools-mcp-v1.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "open-code-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 코드 리뷰 도구라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 코드 리뷰 도구라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.13.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "tdd-guard",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 TDD 강제 도구라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 TDD 강제 도구라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.7.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "trailofbits-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 보안 감사 스킬이라 겹치는 기능이 없습니다. search_mcp_use와 burp-search는 이름만 비슷합니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 보안 감사 스킬이라 겹치는 기능이 없습니다. search_mcp_use와 burp-search는 이름만 비슷합니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "claude-code-security-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 보안 리뷰 명령이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 보안 리뷰 명령이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "ponytail",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 최소 변경 유도 스킬이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 최소 변경 유도 스킬이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v5.3.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "floorplan",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 코드베이스 지도 그리기라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 코드베이스 지도 그리기라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "floorplan--v0.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "unslop-ui",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 UI 문구 정리 스킬이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 UI 문구 정리 스킬이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.0.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "omniroute",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 manufact-cloud는 MCP 서버 배포이고 omniroute의 omni-sync-cloud는 설정 동기화라 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 manufact-cloud는 MCP 서버 배포이고 omniroute의 omni-sync-cloud는 설정 동기화라 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v3.8.54",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "pg-aiguide",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 PostgreSQL 설계 지침이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 PostgreSQL 설계 지침이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v0.6.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "cc-safety-net",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 위험 명령 차단 도구라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 위험 명령 차단 도구라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "context-mode",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 search_mcp_use는 mcp-use 문서 검색이고 context-mode의 ctx_search는 저장된 도구 출력 검색이라 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 search_mcp_use는 mcp-use 문서 검색이고 context-mode의 ctx_search는 저장된 도구 출력 검색이라 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v2.2.4",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
   }
  ],
  "criteria": {

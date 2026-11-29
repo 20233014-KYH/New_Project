@@ -1,16 +1,10 @@
 import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getTool, getTools, getCategories, fmt } from '../api.js'
-import Reason from '../components/Reason.jsx'
+import Reason, { PLAIN, evidenceWord } from '../components/Reason.jsx'
 
 const KO = { overlap: 'ov', situational: 'si', complement: 'co', none: 'no', no_info: 'no' }
 const KO_LABEL = { overlap: '겹침', situational: '상황따라', complement: '보완', none: '관계 없음', no_info: '확인된 정보 없음' }
-
-// 사람이 확인한 판정은 '확인 날짜', AI만 본 판정은 '판정 날짜'(확인했다고 읽히지 않게)
-function dateLabel(p) {
-  if (!p.judged_at) return ''
-  return ['ai_estimate', 'ai_single'].includes(p.review_state) ? ` · 판정 ${p.judged_at}` : ` · 확인 ${p.judged_at}`
-}
 
 function getBox() {
   try { return JSON.parse(sessionStorage.getItem('inv-box') || '[]') } catch { return [] }
@@ -83,7 +77,7 @@ export default function ToolPage() {
                   <p className="mute" lang="en" style={{ fontSize: 13, margin: 'var(--s1) 0 0' }}>저장소 원문: {tool.desc_en}</p>
                   <p className="mute" style={{ fontSize: 13, margin: 0 }}>
                     {tool.summary_draft
-                      ? '한국어 소개는 AI가 저장소 원문을 읽고 쓴 초안이에요(아직 사람이 확인하지 않았어요).'
+                      ? '한국어 소개는 처음 보는 사람도 알기 쉽게 AI가 저장소 원문을 보고 쓴 초안이에요(아직 사람이 확인하지 않았어요).'
                       : '한국어 소개는 저장소 원문을 쉬운 말로 옮긴 것이에요(팀원 확인 완료).'}
                   </p>
                 </>
@@ -113,7 +107,7 @@ export default function ToolPage() {
               <div key={p.otherId} className="pair">
                 <div>
                   <Link to={`/tool/${p.otherId}`}>{p.otherId}</Link>
-                  <small>{p.review}{dateLabel(p)}</small>
+                  <small>{PLAIN[p.relation] || ''} · {evidenceWord(p)}</small>
                   <Reason p={p} />
                 </div>
                 <span className={`tag ${KO[p.relation] || 'no'}`}>{KO_LABEL[p.relation] || p.label}</span>
@@ -124,7 +118,7 @@ export default function ToolPage() {
               <div key={p.otherId} className="pair">
                 <div>
                   <Link to={`/tool/${p.otherId}`}>{p.otherId}</Link>
-                  <small>{catName[catOf[p.otherId]] || ''} · {p.review}{dateLabel(p)}</small>
+                  <small>{catName[catOf[p.otherId]] || ''} · {PLAIN[p.relation] || ''} · {evidenceWord(p)}</small>
                   <Reason p={p} />
                 </div>
                 <span className={`tag ${KO[p.relation] || 'no'}`}>{KO_LABEL[p.relation] || p.label}</span>
@@ -132,7 +126,7 @@ export default function ToolPage() {
             ))}
             {otherNone > 0 && <p className="mute">나머지 다른 분야 도구 {otherNone}개와는 관계 없음으로 판정했어요.</p>}
             <p className="note">
-              다른 분야 짝은 AI 두 개(보통 Claude·Codex)가 도구 설명과 기능 목록을 읽고 따로 판정해 맞춰 본 추정이에요(직접 시험 아님). 어떤 AI가 판정했는지, 의견이 달랐는지는 이유에 적었어요.{' '}
+              다른 분야 짝은 대부분 AI가 도구 설명을 읽고 판정한 추정이에요(직접 써 본 결과가 아니에요).{' '}
               <Link to="/help">판정 낱말 풀이</Link>
             </p>
 
@@ -145,7 +139,7 @@ export default function ToolPage() {
                     {tool.traits.points.map((p, i) => <li key={i}>{p}</li>)}
                   </ul>
                   <p><b>대신</b> · {tool.traits.cost}</p>
-                  <p className="mute" style={{ fontSize: 13, marginBottom: 0 }}>{tool.traits.note} 근거: {tool.traits.tested}</p>
+                  <p className="mute" style={{ fontSize: 13, marginBottom: 0 }}>{tool.traits.note} 근거: {(tool.traits.tested || '').replace(/\s*·?\s*\d{4}-\d{2}-\d{2}/g, '').replace(/시험 \d+\s*·?\s*/g, '')}</p>
                 </div>
               </>
             )}
@@ -169,7 +163,7 @@ export default function ToolPage() {
                     ))}
                   </ul>
                 )}
-                <p className="mute" style={{ fontSize: 13, margin: 'var(--s2) 0 0' }}>근거: {s.evidence}</p>
+                <p className="mute" style={{ fontSize: 13, margin: 'var(--s2) 0 0' }}>근거: {(s.evidence || '').replace(/\s*\(.*\)\s*$/, '')}</p>
               </div>
             ))}
             <p className="mute" style={{ fontSize: 13 }}>설치 방법은 저장소({tool.repo}) README를 따라 주세요.</p>

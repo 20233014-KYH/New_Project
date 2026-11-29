@@ -35,6 +35,7 @@ export default function Nav() {
         </form>
 
         <div className="nav-links">
+          <NavLink to="/guide">추천받기</NavLink>
           <NavLink to="/start" aria-current={undefined}>처음이에요</NavLink>
           <NavLink to="/browse/1">둘러보기</NavLink>
           <Link to="/box" className="boxlink">

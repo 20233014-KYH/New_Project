@@ -87,10 +87,11 @@ class JudgeServiceTest {
     }
 
     @Test
-    void 기존_도구는_새로_넣음_표시가_없고_서버_AI는_기능_목록을_받는다() {
+    void 기존_도구는_새로_넣음_표시가_없고_서버_AI는_기능_목록을_받는다() throws Exception {
         ToolDto t = tools.detail("graphify").tool();
         assertThat(t.reviewPending()).isFalse();
-        assertThat(t.summaryDraft()).isFalse();
+        // 소개가 사람 확인 전 초안(11/30 쉬운 말로 다시 씀)인지는 cards_ko.json의 draft를 그대로 따른다
+        assertThat(t.summaryDraft()).isEqualTo(cardDraft("graphify"));
         assertThat(t.addedAt()).isNull();
         assertThat(ai.featureList("Graphify-Labs/graphify")).contains("graphify");
         assertThat(ai.model()).isEqualTo("claude-haiku-5-5");
@@ -162,6 +163,12 @@ class JudgeServiceTest {
         seen.values().forEach(r -> got.merge(r, 1L, Long::sum));
         assertThat(got).isEqualTo(want);
         assertThat(got.get("사람 검토")).isGreaterThanOrEqualTo(200L);   // 11/22까지 사람이 검토한 판정이 사라지지 않았는지(처음 245)
+    }
+
+    private boolean cardDraft(String id) throws Exception {
+        try (var in = new org.springframework.core.io.ClassPathResource("seed/cards_ko.json").getInputStream()) {
+            return new tools.jackson.databind.ObjectMapper().readTree(in).path("cards").path(id).path("draft").asBoolean(false);
+        }
     }
 
     private int seedEntries() throws Exception {

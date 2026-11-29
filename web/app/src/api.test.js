@@ -21,11 +21,12 @@ describe('새 도구(data/update/new_tool.py)', () => {
     expect(rec.remove).toHaveLength(0)
   })
 
-  it('기존 도구는 "새로 넣음·검토 전" 표시와 AI 초안 표시가 없다', async () => {
+  it('기존 도구는 "새로 넣음·검토 전" 표시가 없고, AI 초안 표시는 소개 파일(cards_ko.json)의 draft를 그대로 따른다', async () => {
+    const cards = (await import('./data/cards_ko.json')).default
     const t = await getTool('graphify')
     expect(t.review_pending).toBe(false)
-    expect(t.summary_draft).toBe(false)
     expect(t.added_at).toBe(null)
+    expect(t.summary_draft).toBe(!!cards.cards.graphify?.draft)   // 11/30 소개를 쉬운 말로 다시 써서 사람 확인 전엔 초안
   })
 })
 

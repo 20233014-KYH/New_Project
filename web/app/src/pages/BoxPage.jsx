@@ -2,11 +2,26 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getTools, getCategories, judgeBox, fmt } from '../api.js'
 import Steps from '../components/Steps.jsx'
-import Reason from '../components/Reason.jsx'
+import Reason, { PLAIN, evidenceWord } from '../components/Reason.jsx'
 
 const KO = { overlap: 'ov', situational: 'si', complement: 'co', none: 'no', no_info: 'no' }
 const KO_LABEL = { overlap: '겹침', situational: '상황따라', complement: '보완', none: '관계 없음', no_info: '확인된 정보 없음' }
 const DEMO_IDS = ['superpowers', 'ecc', 'caveman']
+// 펼쳐 둘 판정(꼭 알아야 할 것): 겹침(하나만 켜도 됨)·보완(같이 쓰면 좋음). 상황따라·관계 없음·정보 없음은 접어 둔다
+const IMPORTANT = ['overlap', 'complement']
+
+function PairRow({ p, byId }) {
+  return (
+    <div className="pair">
+      <div>
+        {byId[p.a]?.name || p.a} × {byId[p.b]?.name || p.b}
+        <small>{PLAIN[p.state === 'no_info' ? 'no_info' : p.relation] || ''} · {evidenceWord(p)}</small>
+        <Reason p={p} />
+      </div>
+      <span className={`tag ${KO[p.relation] || 'no'}`}>{KO_LABEL[p.relation] || p.label}</span>
+    </div>
+  )
+}
 
 function getBox() {
   try { return JSON.parse(sessionStorage.getItem('inv-box') || '[]') } catch { return [] }
@@ -138,19 +153,41 @@ export default function BoxPage() {
           </div>
 
           <div>
-            <h2>쌍마다 판정</h2>
+            <h2>같이 켜면 알아 둘 것</h2>
             {pairs.length === 0
               ? <p className="mute">도구가 하나라 비교할 쌍이 없어요.</p>
-              : pairs.map(p => (
-                  <div key={`${p.a}-${p.b}`} className="pair">
-                    <div>
-                      {byId[p.a]?.name || p.a} × {byId[p.b]?.name || p.b}
-                      <small>{p.review}{p.judged_at ? ` · 확인 ${p.judged_at}` : ''}</small>
-                      <Reason p={p} />
-                    </div>
-                    <span className={`tag ${KO[p.relation] || 'no'}`}>{KO_LABEL[p.relation] || p.label}</span>
-                  </div>
-                ))
+              : (() => {
+                  const rel = p => p.state === 'no_info' ? 'no_info' : p.relation
+                  const main = pairs.filter(p => IMPORTANT.includes(rel(p)))
+                    .sort((x, y) => IMPORTANT.indexOf(rel(x)) - IMPORTANT.indexOf(rel(y)))
+                  const situ = pairs.filter(p => rel(p) === 'situational')
+                  const rest = pairs.filter(p => !IMPORTANT.includes(rel(p)) && rel(p) !== 'situational')
+                  const count = k => pairs.filter(p => rel(p) === k).length
+                  return <>
+                    <p className="mute" style={{ fontSize: 14, margin: '0 0 var(--s3)' }}>
+                      담은 도구 {box.length}개를 둘씩 짝지은 {pairs.length}쌍 중 꼭 알아 둘 것만 펼쳐 둬요.
+                      <b> 겹침</b>은 같은 일을 해서 하나만 켜도 되는 쌍, <b>보완</b>은 같이 쓰면 서로 빈 곳을 채우는 쌍이에요.
+                    </p>
+                    <p className="n" style={{ fontSize: 14, margin: '0 0 var(--s3)' }}>
+                      겹침 {count('overlap')} · 보완 {count('complement')} · 상황따라 {count('situational')} · 관계 없음 {count('none')}
+                      {count('no_info') > 0 && ` · 확인된 정보 없음 ${count('no_info')}`}
+                    </p>
+                    {main.length === 0 && <p className="mute">겹치거나 같이 쓰면 좋은 쌍은 없어요.</p>}
+                    {main.map(p => <PairRow key={`${p.a}-${p.b}`} p={p} byId={byId} />)}
+                    {situ.length > 0 && (
+                      <details style={{ marginTop: 'var(--s3)' }}>
+                        <summary>상황따라 {situ.length}쌍 보기 (기능이 일부 겹쳐서, 하는 일에 따라 하나를 고르면 돼요)</summary>
+                        {situ.map(p => <PairRow key={`${p.a}-${p.b}`} p={p} byId={byId} />)}
+                      </details>
+                    )}
+                    {rest.length > 0 && (
+                      <details style={{ marginTop: 'var(--s3)' }}>
+                        <summary>나머지 {rest.length}쌍 보기 (관계 없음{count('no_info') > 0 ? '·확인된 정보 없음' : ''})</summary>
+                        {rest.map(p => <PairRow key={`${p.a}-${p.b}`} p={p} byId={byId} />)}
+                      </details>
+                    )}
+                  </>
+                })()
             }
             <p className="note" style={{ marginTop: 'var(--s4)' }}>
               "확인된 정보 없음"은 안전하다는 뜻이 아니에요. <Link to="/help">낱말 풀이</Link>

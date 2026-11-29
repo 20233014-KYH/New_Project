@@ -1215,5 +1215,35 @@
   "postgres-database-migration": "Use this skill for planning, testing, and safely executing PostgreSQL schema migrations — especially when working with production data or shared databases. **Trigger when user asks to:** - Test a schema migration before applying it to production - Add, remove, or rename columns safely on a live table - Change a column's data type without downtime - Add or drop indexes, constraints, or foreign keys",
   "postgres-hybrid-text-search": "Use this skill to implement hybrid search combining BM25 keyword search with semantic vector search using Reciprocal Rank Fusion (RRF). **Trigger when user asks to:** - Combine keyword and semantic search - Implement hybrid search or multi-modal retrieval - Use BM25/pg_textsearch with pgvector together - Implement RRF (Reciprocal Rank Fusion) for search - Build search that handles both exact terms",
   "setup-timescaledb-hypertables": "Use this skill when creating database schemas or tables for Timescale, TimescaleDB, TigerData, or Tiger Cloud, especially for time-series, IoT, metrics, events, or log data. Use this to improve the performance of any insert-heavy table. **Trigger when user asks to:** - Create or design SQL schemas/tables AND Timescale/TimescaleDB/TigerData/Tiger Cloud is available - Set up hypertables, compression"
+ },
+ "kenryu42/cc-safety-net": {
+  "cc-safety-net": "Operate CC Safety Net: explain why a command was blocked, triage false positives, configure custom rulebooks, manage agent CLI integrations, and diagnose protection."
+ },
+ "mksglu/context-mode": {
+  "ctx-doctor": "Check that context-mode is installed and working, as a table.",
+  "ctx-stats": "Show how much context context-mode saved, as a detailed report.",
+  "ctx-upgrade": "Update context-mode to the latest release.",
+  "mcp:ctx_batch": "",
+  "mcp:ctx_doctor": "",
+  "mcp:ctx_execute": "",
+  "mcp:ctx_index": "",
+  "mcp:ctx_purge": "",
+  "mcp:ctx_resume": "",
+  "mcp:ctx_search": "",
+  "mcp:ctx_stats": "",
+  "mcp:ctx_upgrade": ""
+ },
+ "mcp-use/mcp-use": {
+  "purchasing": "Create approved purchase orders with the create-purchase-order tool",
+  "refunds": "Check refund eligibility and use the refund-order tool safely",
+  "chatgpt-app-builder": "Build, modify, debug, migrate, review, or verify TypeScript MCP servers and MCP Apps with mcp-use. Use for tools, resources, prompts, middleware, Views, authentication, Skills over MCP, scaffolding, and advanced features.",
+  "manufact-analytics": "Query deployed MCP server usage, errors, latency, clients, and actors through the Manufact Cloud CLI using a live catalog and read-only SQL. Use for server analytics questions, not PostHog CLI adoption tracking or analytics configuration.",
+  "manufact-cloud": "Deploy and manage MCP servers on Manufact Cloud with the mcp-use CLI, including authentication, projects, environments, deployments, domains, organizations, publishing checks, YAML alerts, and YAML eval suites.",
+  "mcp-apps-builder": "Build, modify, debug, migrate, review, or verify TypeScript MCP servers and MCP Apps with mcp-use. Use for tools, resources, prompts, middleware, Views, authentication, Skills over MCP, scaffolding, and advanced features.",
+  "mcp-builder": "Build, modify, debug, migrate, review, or verify TypeScript MCP servers and MCP Apps with mcp-use. Use for tools, resources, prompts, middleware, Views, authentication, Skills over MCP, scaffolding, and advanced features.",
+  "openapi-to-mcp": "Build and deploy an MCP server from an OpenAPI / Swagger spec using the mcp-use TypeScript SDK. Use this skill whenever the user wants to \"turn this OpenAPI spec into an MCP server\", \"make this API usable from Claude/ChatGPT\", \"wrap this Swagger doc as MCP tools\", \"expose this REST API to an LLM\", \"generate MCP tools from a spec\", or pastes/attaches an `openapi.yaml`, `openapi.json`, or `swagger.j",
+  "mcp:query_docs_filesystem_mcp_use": "",
+  "mcp:search_mcp_use": "",
+  "mcp:submit_feedback": ""
  }
 }
