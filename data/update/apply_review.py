@@ -9,6 +9,8 @@
   남은 검토 줄이 없는 새 도구는 '사람 검토 전' 표시(review_pending)를 뗀다.
 처음 쓴 곳: 다른 분야 540쌍 중 확인필요 158줄을 김용현이 검수(PR #30, judgment/review/2026-11-22-cross-ai-review/검수표_v0.csv)
 사용: python apply_review.py <검수표.csv> <출처 표시> [--date YYYY-MM-DD] [--write]   (날짜를 안 주면 오늘)
+  예전 검수표를 다시 돌릴 땐 그때 날짜를 주세요(예: 검수표_v0.csv는 --date 2026-11-22).
+  '틀림' 줄의 원래 AI 이유는 그 판정의 첫 근거 출처와 함께 근거 칸에 남겨요.
 """
 import csv, datetime, json, os, sys
 
@@ -53,6 +55,10 @@ def main():
             if p is None or p.get("review_state") == "tested":
                 stat["건너뜀"] += 1
                 continue
+            if p.get("review_state") == "human_review" and why and why in (p.get("reason_ko") or ""):
+                stat["건너뜀"] += 1   # 이미 반영한 줄(같은 검수표를 두 번 돌려도 이유가 두 번 붙지 않게)
+                applied.add(i)
+                continue
             if ok == "틀림":
                 fixed = (r.get("검수_고친판정") or "").strip()
                 if fixed not in REL:
@@ -84,7 +90,11 @@ def main():
         if kind == "소개" and tid in cards["cards"]:
             c = cards["cards"][tid]
             if ok == "틀림" and (r.get("검수_고친판정") or "").strip():
-                c["summary_ko"] = r["검수_고친판정"].strip()
+                fixed = r["검수_고친판정"].strip()   # '소개 || 이럴 때'로 쓰면 둘 다 고침
+                summary, _, when = fixed.partition("||")
+                c["summary_ko"] = summary.strip()
+                if when.strip():
+                    c["when_ko"] = when.strip()
             elif ok == "틀림":
                 print(f"  소개 틀림인데 고친 글이 없어 그대로 둠: {tid}")
                 continue
@@ -95,7 +105,9 @@ def main():
             if ok == "틀림":
                 print(f"  디자인 {tid}: 틀림 → tool_traits.json을 손으로 고쳐 주세요({r.get('검수_이유·출처')})")
                 continue
-            traits["traits"][tid]["tested"] = traits["traits"][tid].get("tested", "") + f" · 사람 확인 {DATE}"
+            t = traits["traits"][tid].get("tested", "")
+            traits["traits"][tid]["tested"] = (t.replace("사람 검토 전", f"사람 확인 {DATE}") if "사람 검토 전" in t
+                                               else t + f" · 사람 확인 {DATE}")
             applied.add(i)
             print(f"디자인 {tid}: 사람 확인")
     if WRITE:
@@ -103,10 +115,15 @@ def main():
         save(tp, traits)
 
     # 3) 검토 대기 목록 표시 + '사람 검토 전' 떼기
-    if WRITE and is_queue:
-        for i in applied:
-            rows[i]["반영일"] = DATE
-        RQ.save(rows)
+    #    시트에서 내려받은 사본을 넣어도 원본 검토대기.csv의 같은 줄(종류·도구 짝)에 반영일을 적는다
+    if WRITE:
+        done = {RQ.key({**rows[i], "종류": rows[i].get("종류") or "판정"}) for i in applied}
+        queue = rows if is_queue else RQ.load()
+        for q in queue:
+            if not q.get("반영일") and RQ.key(q) in done:
+                q["반영일"] = DATE
+        if queue:
+            RQ.save(queue)
     if WRITE:
         for path in ENTRIES:
             d = load(path)

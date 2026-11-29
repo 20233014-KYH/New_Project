@@ -196,15 +196,23 @@ public class AiJudgeService {
         }
     }
 
+    /** Haiku 5.5는 서버 쪽 fallback이 없어서 fallbacks를 보내면 400(claude-api 문서 error-codes). 그 밖의 모델에만 붙인다 */
+    public static boolean supportsServerFallback(String model) {
+        return model != null && !model.contains("haiku");
+    }
+
     /** Claude에 묻고 구조화 출력(Judgments)으로 받는다 */
     List<Judgment> ask(String prompt) {
         AnthropicClient client = AnthropicOkHttpClient.builder().apiKey(apiKey).build();
-        StructuredMessageCreateParams<Judgments> params = MessageCreateParams.builder()
+        var builder = MessageCreateParams.builder()
                 .model(model)
-                .maxTokens(16000L)
-                // 거절(refusal)되면 서버가 다른 모델로 이어서 답하게 하는 옵션(server-side fallback)
-                .putAdditionalHeader("anthropic-beta", "server-side-fallback-2026-07-01")
-                .putAdditionalBodyProperty("fallbacks", JsonValue.from("default"))
+                .maxTokens(16000L);
+        if (supportsServerFallback(model)) {
+            // 거절(refusal)되면 서버가 다른 모델로 이어서 답하게 하는 옵션(server-side fallback)
+            builder.putAdditionalHeader("anthropic-beta", "server-side-fallback-2026-07-01")
+                    .putAdditionalBodyProperty("fallbacks", JsonValue.from("default"));
+        }
+        StructuredMessageCreateParams<Judgments> params = builder
                 .outputConfig(Judgments.class)
                 .addUserMessage(prompt)
                 .build();

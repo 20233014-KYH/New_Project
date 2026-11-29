@@ -35,7 +35,8 @@ class JudgeServiceTest {
     @Test
     void 처음_데이터가_DB에_다_들어감() {
         assertThat(tools.categories()).hasSize(6);
-        assertThat(tools.list(null, null)).hasSize(36);
+        // 기존 36개 + 새로 넣고 사람 검토 전인 도구(data/update/new_tool.py)
+        assertThat(tools.list(null, null).stream().filter(t -> !t.reviewPending())).hasSize(36);
     }
 
     @Test
@@ -92,6 +93,9 @@ class JudgeServiceTest {
         assertThat(t.addedAt()).isNull();
         assertThat(ai.featureList("Graphify-Labs/graphify")).contains("graphify");
         assertThat(ai.model()).isEqualTo("claude-haiku-5-5");
+        // Haiku 5.5는 서버 쪽 fallback이 없어서 fallbacks를 보내면 400 → haiku일 땐 안 붙인다
+        assertThat(kr.ac.team1.inventory.ai.AiJudgeService.supportsServerFallback("claude-haiku-5-5")).isFalse();
+        assertThat(kr.ac.team1.inventory.ai.AiJudgeService.supportsServerFallback("claude-opus-5-5")).isTrue();
     }
 
     @Test
@@ -134,8 +138,14 @@ class JudgeServiceTest {
     @Test
     void 검수_상태가_그대로_사람검토_245_직접시험_4_AI추정_381() {
         Map<String, String> seen = new HashMap<>();
+        java.util.Set<String> fresh = tools.list(null, null).stream().filter(ToolDto::reviewPending).map(ToolDto::id)
+                .collect(java.util.stream.Collectors.toSet());   // 새로 넣고 사람 검토 전인 도구는 따로 센다
         for (ToolDto t : tools.list(null, null)) {
             for (ToolPairDto p : tools.detail(t.id()).pairs()) {
+                if (fresh.contains(p.a()) || fresh.contains(p.b())) {
+                    assertThat(p.review()).isEqualTo("AI 추정");
+                    continue;
+                }
                 seen.put(p.a().compareTo(p.b()) < 0 ? p.a() + "|" + p.b() : p.b() + "|" + p.a(), p.review());
             }
         }

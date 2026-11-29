@@ -81,7 +81,11 @@ def judge_pair(prompt, batch):
                     text, usage = RJ.run_codex(prompt)
                 else:
                     text, usage = RJ.run_claude(prompt, "haiku" if name == "claude-haiku" else "sonnet")
-                return name, RJ.parse(text, batch), usage, None
+                got = RJ.parse(text, batch)
+                odd = [g for g in got if g.get("relation") not in KO]
+                if odd:   # 네 가지 밖의 판정이 오면 다시 묻는다
+                    raise ValueError(f"낯선 판정 {odd[0].get('relation')}")
+                return name, got, usage, None
             except Exception as ex:
                 err = repr(ex)[:300]
         return name, None, None, err
@@ -111,10 +115,16 @@ def card_draft(name, desc, readme, feats):
          "\"when_ko\": \"내 코드 말고 설계 문서·PDF·이미지까지 같이 연결해서 찾아야 할 때\"}\n"
          "JSON 하나만 출력(앞뒤 설명 금지).\n\n"
          f"## 도구\n이름: {name}\n설명: {desc}\n기능 목록: {json.dumps(flist(feats), ensure_ascii=False)}\nREADME 앞부분:\n{readme[:2500]}")
-    text, _ = RJ.run_claude(p, "sonnet")
-    s, e = text.find("{"), text.rfind("}")
-    d = json.loads(text[s:e + 1])
-    return {"summary_ko": d.get("summary_ko"), "when_ko": d.get("when_ko")}
+    for attempt in range(2):
+        try:
+            text, _ = RJ.run_claude(p, "sonnet")
+            s, e = text.find("{"), text.rfind("}")
+            d = json.loads(text[s:e + 1])
+            if d.get("summary_ko"):
+                return {"summary_ko": d.get("summary_ko"), "when_ko": d.get("when_ko")}
+        except Exception:
+            continue
+    return None   # 초안을 못 받으면 화면은 영어 원문을 보여 주고, 판정은 그대로 넣는다
 
 
 def install_basis(how):
@@ -141,10 +151,10 @@ def main():
     # 1) 재기
     m = MO.measure(repo, tid, "--run-hooks" in sys.argv)
     print(f"[재기] {m['status']} · 토큰 {m['tokens']} · 설치 {m['install_how']}")
-    if m["status"].startswith("훅이 있어"):
-        for h in m["hook_commands"]:
-            print("  훅", h)
-        sys.exit("훅을 읽어 보고 괜찮으면 --run-hooks를 붙여 다시 돌리세요")
+    if m.get("needs_ok"):
+        for h in m["hook_commands"] + m.get("mcp_commands", []):
+            print("  실행될 명령:", h)
+        sys.exit("켜면 위 명령이 내 컴퓨터에서 실행돼요. 읽어 보고 괜찮으면 --run-hooks를 붙여 다시 돌리세요")
     feats = m.get("features") or {}
     readme = MO.gh(f"repos/{repo}/readme", raw=True) or ""
     readme = re.sub(r"<[^>]+>|!\[[^\]]*\]\([^)]*\)", "", readme)
@@ -157,7 +167,9 @@ def main():
                    "역할 범위": m.get("scope"), "처음 읽는 양(토큰)": m.get("tokens"), "기능 목록": flist(feats),
                    "README 앞부분": readme}
     batch = {"batch": f"new_{tid}", "tools": [new_profile] + [BI.profile(e) for e in others],
-             "pairs": [{"a": tid, "b": e["id"], "비슷한 기능 후보": sim[e["id"]]} for e in others]}
+             # 같은 분야 쌍은 하는 일이 겹칠 가능성이 높아서 표시해 둔다(기존 같은 분야 90쌍은 사람이 전부 봄 → 검토 대기에도 전부 넣음)
+             "pairs": [{"a": tid, "b": e["id"], "비슷한 기능 후보": sim[e["id"]],
+                        **({"같은 분야": "예(하는 일이 겹치는지 기능 목록을 꼼꼼히 비교)"} if e["category"] == cat else {})} for e in others]}
     save(os.path.join(out, "batch.json"), batch)
     res, second, notes = judge_pair(RJ.prompt(batch), batch)
     for n in notes:
@@ -195,13 +207,14 @@ def main():
                       "evidence": [{"claim": reason, "type": "ai", "checked_at": TODAY,
                                     "source": f"judgment/2026-11-21-cross-ai/판정지시문.md ({who} 교차, data/update/new_tool.py)"}],
                       "a_version": m.get("version"), "b_version": by_id[b].get("version"),
-                      "judged_at": TODAY, "criteria_version": "v3-overlap-5pct", "review_state": "ai_estimate",
+                      "judged_at": TODAY, "criteria_version": f"v3-overlap-5pct-{limit}", "review_state": "ai_estimate",
                       **({"same_role": True} if same_role else {})})
 
     # 3) 한국어 소개 초안
     card = card_draft(info["name"], info.get("description") or "", readme, feats)
-    queue.append({"넣은날": TODAY, "종류": "소개", "도구A": tid, "지금 판정": card["summary_ko"], "판정1": card["when_ko"],
-                  "판정1 이유": "AI(Claude sonnet)가 README·기능 목록으로 쓴 초안"})
+    if card:
+        queue.append({"넣은날": TODAY, "종류": "소개", "도구A": tid, "지금 판정": card["summary_ko"], "판정1": card["when_ko"],
+                      "판정1 이유": "AI(Claude sonnet)가 README·기능 목록으로 쓴 초안. 틀리면 검수_고친판정에 '소개 || 이럴 때'로"})
 
     ok_measure = m["tokens"] is not None
     entry = {"id": tid, "repo": info["full_name"], "aliases": [], "name": info["name"], "category": cat,
@@ -224,7 +237,7 @@ def main():
     for p in pairs:
         if p["relation"] != "none":
             print(f"  - {p['b']}: {KO[p['relation']]}{' (같은 일)' if p.get('same_role') else ''}")
-    print(f"[소개 초안] {card['summary_ko']} / {card['when_ko']}")
+    print(f"[소개 초안] {card['summary_ko']} / {card['when_ko']}" if card else "[소개 초안] 못 받음(영어 원문으로 보여 줌)")
 
     if "--write" in sys.argv or "--pr" in sys.argv:
         for base in (D, S):
@@ -240,28 +253,47 @@ def main():
         d = load(dp)
         d["desc"][tid] = info.get("description") or ""
         save(dp, d)
-        kp = os.path.join(D, "cards_ko.json")
-        d = load(kp)
-        d["cards"][tid] = {**card, "draft": True}
-        save(kp, d)
+        if card:
+            kp = os.path.join(D, "cards_ko.json")
+            d = load(kp)
+            d["cards"][tid] = {**card, "draft": True}
+            save(kp, d)
         if feats:
             MO.save_features(info["full_name"], feats)
         RQ.append(queue)
         print("카탈로그 두 벌·소개 초안·기능 목록·검토 대기 목록에 넣었어요")
     if "--pr" in sys.argv:
-        branch = f"new-tool-{tid}"
-        paths = [os.path.join("web", "app", "src", "data"), os.path.join("server", "sample-data"), os.path.join("data", "features.json"),
-                 os.path.join("judgment", "new-tools", tid), os.path.join("judgment", "review", "검토대기.csv")]
-        run = lambda *a: subprocess.run(list(a), cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
-        run("git", "checkout", "-b", branch)
-        run("git", "add", *paths)
-        run("git", "commit", "-m", f"새 도구 넣기: {tid} (재기·두 AI 판정·소개 초안, 사람 검토 전)")
-        run("git", "push", "-u", "origin", branch)
+        make_pr(tid, repo, cat, m, pairs, cnt, n1, n2, queue)
+
+
+def make_pr(tid, repo, cat, m, pairs, cnt, n1, n2, queue):
+    """이 도구가 바꾼 파일만 새 브랜치에 커밋하고 PR을 연다. 한 단계라도 실패하면 멈추고, 끝나면 원래 브랜치로 돌아간다"""
+    run = lambda *a: subprocess.run(list(a), cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+    def must(r, what):
+        if r.returncode != 0:
+            sys.exit(f"{what} 실패: {(r.stderr or r.stdout)[-300:]}")
+        return r
+    start = must(run("git", "rev-parse", "--abbrev-ref", "HEAD"), "지금 브랜치 확인").stdout.strip()
+    branch = f"new-tool-{tid}"
+    if run("git", "rev-parse", "--verify", branch).returncode == 0:
+        sys.exit(f"브랜치 {branch}가 이미 있어요. 지우거나 이름을 바꾼 뒤 다시 돌리세요")
+    files = [f"web/app/src/data/{n}" for n in ("entries.json", "compat.json", "desc_en.json", "cards_ko.json")] + \
+            [f"server/sample-data/{n}" for n in ("entries.json", "compat.json")] + \
+            ["data/features.json", f"judgment/new-tools/{tid}", "judgment/review/검토대기.csv"]
+    files = [f for f in files if os.path.exists(os.path.join(ROOT, f))]
+    must(run("git", "checkout", "-b", branch), "브랜치 만들기")
+    try:
+        must(run("git", "add", "--", *files), "파일 담기")
+        must(run("git", "commit", "-m", f"새 도구 넣기: {tid} (재기·두 AI 판정·소개 초안, 사람 검토 전)", "--", *files), "커밋")
+        must(run("git", "push", "-u", "origin", branch), "올리기")
         body = (f"`data/update/new_tool.py {repo} {cat}`로 넣었어요.\n\n- 켜 두면 드는 토큰: {m['tokens']} ({m['status']})\n"
                 f"- 판정 {len(pairs)}쌍: {dict(cnt)} · 판정자 {n1}+{n2}\n- 검토 대기 {len(queue)}줄 → `judgment/review/검토대기.csv`(몰아서 검토)\n"
                 f"- 화면에는 '새로 넣음 · 사람 검토 전'으로 보여요.")
-        r = run("gh", "pr", "create", "--base", "main", "--head", branch, "--title", f"[새 도구] {tid}", "--body", body)
-        print(r.stdout or r.stderr)
+        r = must(run("gh", "pr", "create", "--base", "main", "--head", branch, "--title", f"[새 도구] {tid}", "--body", body), "PR 만들기")
+        print(r.stdout.strip())
+    finally:
+        run("git", "checkout", start)
 
 
 if __name__ == "__main__":

@@ -41,7 +41,11 @@ def claude_version():
 
 
 def clone(repo, tid, tag):
+    """저장소를 받아 둔다. 이미 받은 것이 다른 버전이면 다시 받는다. 돌려주는 값: (폴더, 커밋, 실제로 받은 버전 이름)"""
     dst = os.path.join(SANDBOX, "repos", tid)
+    mark = os.path.join(SANDBOX, "repos", f".{tid}.tag")
+    if os.path.isdir(dst) and (not os.path.exists(mark) or open(mark, encoding="utf-8").read().strip() != str(tag)):
+        shutil.rmtree(dst, ignore_errors=True)   # 예전에 받은 버전과 최신 버전이 다르면 새로 받기
     if not os.path.isdir(os.path.join(dst, ".git")):
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         cmd = ["git", "clone", "--depth", "1"] + (["--branch", tag] if tag else []) + [f"https://github.com/{repo}.git", dst]
@@ -50,8 +54,11 @@ def clone(repo, tid, tag):
             r = subprocess.run(cmd[:4] + cmd[6:], capture_output=True, text=True, encoding="utf-8", errors="replace")
         if r.returncode != 0:
             sys.exit(f"저장소를 못 받았어요: {r.stderr[-300:]}")
+        open(mark, "w", encoding="utf-8").write(str(tag))
     head = subprocess.run(["git", "-C", dst, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-    return dst, head
+    exact = subprocess.run(["git", "-C", dst, "describe", "--tags", "--exact-match"], capture_output=True, text=True).stdout.strip()
+    # 태그로 받았으면 그 태그, 기본 브랜치로 받았으면 커밋(화면의 '우리가 확인한 버전'이 실제 잰 코드와 같게)
+    return dst, head, exact or f"커밋 {head}"
 
 
 def detect(root):
@@ -70,8 +77,10 @@ def detect(root):
         found["plugins"].append(root)
         found["how"].append("plugin.json 플러그인 1개")
     if not found["plugins"]:
-        skills = [f for f in glob.glob(os.path.join(root, "**", "SKILL.md"), recursive=True) if "node_modules" not in f]
-        cmds = [f for f in glob.glob(os.path.join(root, "**", "commands", "*.md"), recursive=True) if "node_modules" not in f]
+        # 예제·문서·시험 폴더의 SKILL.md까지 설치하면 토큰이 부풀어서 뺀다
+        skip = re.compile(r"[\\/](node_modules|examples?|docs?|tests?|fixtures?|samples?)[\\/]", re.I)
+        skills = [f for f in glob.glob(os.path.join(root, "**", "SKILL.md"), recursive=True) if not skip.search(f[len(root):])]
+        cmds = [f for f in glob.glob(os.path.join(root, "**", "commands", "*.md"), recursive=True) if not skip.search(f[len(root):])]
         if skills:
             found["skill_files"] = skills
             found["how"].append(f"SKILL.md {len(skills)}개(프로젝트 .claude/skills에 둠)")
@@ -101,7 +110,40 @@ def plugin_mcp(d):
     out = {}
     for s in srcs:
         out.update(s)
+    # 플러그인 폴더 표시는 그 플러그인 자기 폴더로(마켓플레이스 하위 폴더 플러그인이면 저장소 뿌리가 아님, measure36과 같음)
+    return json.loads(json.dumps(out).replace("${CLAUDE_PLUGIN_ROOT}", d.replace("\\", "/"))) if out else out
+
+
+def mcp_commands(found):
+    """켜면 실행될 MCP 서버 명령(사람이 먼저 읽게 보여 줌)"""
+    servers = dict(found["mcp"])
+    for d in found["plugins"]:
+        servers.update(plugin_mcp(d))
+    out = []
+    for name, v in servers.items():
+        if isinstance(v, dict) and v.get("command"):
+            out.append(f"MCP {name}: {v['command']} {' '.join(map(str, v.get('args', [])))}".strip())
+        elif isinstance(v, dict) and v.get("url"):
+            out.append(f"MCP {name}: 원격 주소 {v['url']}")
     return out
+
+
+def own_names(found):
+    """이 도구 자신의 플러그인 이름과 스킬·명령 이름(다른 기본 스킬이 불린 것과 구별하려고)"""
+    names = set()
+    for d in found["plugins"]:
+        pj = os.path.join(d, ".claude-plugin", "plugin.json")
+        if os.path.exists(pj):
+            names.add(str(json.load(open(pj, encoding="utf-8")).get("name") or "").lower())
+    names |= {n.lower() for n in skill_descs(found["plugins"])}
+    names.discard("")
+    return names
+
+
+def is_own_skill(skill, own):
+    """Skill 호출 이름이 이 도구 것인가(예: 'unslop-ui:unslop-ui' → 앞이 플러그인 이름)"""
+    s = str(skill or "").lower()
+    return bool(s) and (s.split(":")[0] in own or s.split(":")[-1] in own)
 
 
 def fake_keys(mcp, root):
@@ -186,6 +228,11 @@ def baseline(ver):
     cwd = os.path.join(SANDBOX, "cwd", "_none")
     os.makedirs(cwd, exist_ok=True)
     runs = [run_once(cwd, [], {}, "_none", i) for i in (1, 2)]
+    # 기존 측정처럼 두 번 값이 거의 같아야 믿고 쓴다(10/18·11/21 모두 차이 몇 토큰). 실패하면 저장하지 않고 멈춘다
+    if not all(r["ok"] and r["context_in_tokens"] > 0 for r in runs):
+        sys.exit("빈 세션 재기 실패(Claude Code 응답 없음) → 잠시 뒤 다시 돌리세요")
+    if abs(runs[0]["context_in_tokens"] - runs[1]["context_in_tokens"]) > 20:
+        sys.exit(f"빈 세션 값이 두 번 다르게 나왔어요({runs[0]['context_in_tokens']} / {runs[1]['context_in_tokens']}) → 다시 돌리세요")
     os.makedirs(os.path.dirname(cache), exist_ok=True)
     json.dump(runs, open(cache, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return runs
@@ -215,17 +262,21 @@ def measure(repo, tid=None, run_hooks=False):
         sys.exit(f"저장소를 못 읽었어요: {repo}")
     tid = tid or info["name"].lower()
     tag, published = latest_tag(repo)
-    root, head = clone(repo, tid, tag)
+    root, head, version = clone(repo, tid, tag)
     found = detect(root)
     ev, hook_cmds = hooks_of(found["plugins"])
+    mcp_cmds = mcp_commands(found)
     out_dir = os.path.join(ROOT, "judgment", "new-tools", tid)
     os.makedirs(out_dir, exist_ok=True)
-    res = {"id": tid, "repo": info["full_name"], "version": tag, "release_at": published, "commit": head, "measured_at": TODAY,
-           "install_how": found["how"], "hooks": ev, "hook_commands": hook_cmds, "status": None, "tokens": None}
+    res = {"id": tid, "repo": info["full_name"], "version": version, "release_at": published if version == tag else None,
+           "commit": head, "measured_at": TODAY, "install_how": found["how"], "hooks": ev, "hook_commands": hook_cmds,
+           "mcp_commands": mcp_cmds, "status": None, "needs_ok": False, "tokens": None}
     if not found["how"]:
         res["status"] = "설치 형태를 못 찾음(플러그인·SKILL.md·.mcp.json 없음) → 토큰은 못 잼, 기능 목록은 README로만"
-    elif hook_cmds and not run_hooks:
-        res["status"] = "훅이 있어 재기 전에 멈춤: hook_commands를 읽고 괜찮으면 --run-hooks로 다시 돌리세요"
+    elif (hook_cmds or mcp_cmds) and not run_hooks:
+        # 훅과 MCP 서버(npx 등)는 켜는 순간 내 컴퓨터에서 실행되므로 사람이 먼저 읽는다
+        res["needs_ok"] = True
+        res["status"] = "켜면 실행되는 명령(훅·MCP)이 있어 재기 전에 멈춤: 명령을 읽고 괜찮으면 --run-hooks로 다시 돌리세요"
     if res["status"]:
         json.dump(res, open(os.path.join(out_dir, "measure.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return res
@@ -233,9 +284,12 @@ def measure(repo, tid=None, run_hooks=False):
     cwd = os.path.join(SANDBOX, "cwd", tid)
     shutil.rmtree(cwd, ignore_errors=True)
     os.makedirs(cwd, exist_ok=True)
-    for f in found["skill_files"]:   # 스킬 폴더를 통째로 프로젝트 범위에 둔다
+    for f in found["skill_files"]:   # 스킬 폴더를 통째로 프로젝트 범위에 둔다(이름이 겹치면 뒤에 번호)
         src = os.path.dirname(f)
-        shutil.copytree(src, os.path.join(cwd, ".claude", "skills", os.path.basename(src)), dirs_exist_ok=True)
+        name, n = os.path.basename(src), 2
+        while os.path.exists(os.path.join(cwd, ".claude", "skills", name)):
+            name, n = f"{os.path.basename(src)}-{n}", n + 1
+        shutil.copytree(src, os.path.join(cwd, ".claude", "skills", name))
     for f in found["command_files"]:
         os.makedirs(os.path.join(cwd, ".claude", "commands"), exist_ok=True)
         shutil.copy(f, os.path.join(cwd, ".claude", "commands", os.path.basename(f)))
@@ -272,6 +326,8 @@ def measure(repo, tid=None, run_hooks=False):
         res["status"] = "재기 실패(Claude Code 응답 없음)"
     elif bad:
         res["status"] = f"재긴 했지만 MCP 서버가 안 붙음({', '.join(bad)}) → 키·로그인이 필요할 수 있어 토큰·기능이 실제보다 적을 수 있음"
+    elif res["spread"] > 50:
+        res["status"] = f"재긴 했지만 두 번 값 차이가 큼({res['runs'][0]} / {res['runs'][1]}) → 다시 재 보세요"
     else:
         res["status"] = "잼"
     json.dump(res, open(os.path.join(out_dir, "measure.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -289,8 +345,8 @@ if __name__ == "__main__":
     tid = sys.argv[sys.argv.index("--id") + 1] if "--id" in sys.argv else None
     r = measure(repo, tid, "--run-hooks" in sys.argv)
     print(f"{r['id']}: {r['status']} · 토큰 {r['tokens']} · 설치 {r['install_how']} · 훅 {r['hooks']}")
-    for h in r["hook_commands"][:20]:
-        print("  훅", h)
+    for h in (r["hook_commands"] + r.get("mcp_commands", []))[:30]:
+        print("  실행될 명령:", h)
     if r.get("features") and "--write" in sys.argv:
         save_features(r["repo"], r["features"])
         print("기능 목록을 data/features.json 에 넣었어요")
