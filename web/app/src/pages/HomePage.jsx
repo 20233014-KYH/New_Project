@@ -2,10 +2,8 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { searchTools, getCategories, getGoals, fmt } from '../api.js'
 
-const HIGHLIGHT = {
-  a: 'superpowers', b: 'ecc',
-  text: '둘 다 켜도 결과는 같았지만 토큰은 약 1.9배, 시간은 약 1.5배 더 들었어요. ECC의 겹치는 기능은 한 번도 쓰이지 않았어요.',
-}
+// 'YYYY-MM-DD' → '2026년 11월 30일'
+const koDate = d => { if (!d) return ''; const [y, m, dd] = d.slice(0, 10).split('-'); return `${y}년 ${Number(m)}월 ${Number(dd)}일` }
 const DEMO_IDS = ['superpowers', 'ecc', 'caveman']
 
 function getBox() {
@@ -56,7 +54,10 @@ export default function HomePage() {
     navigate('/box')
   }
 
-  const measured = allTools.filter(t => t.tokens != null).length
+  // 목록을 마지막으로 고친 날(새 도구를 넣거나 별·버전을 다시 읽은 날 중 가장 늦은 날)과 그날 새로 들어온 도구
+  const lastUpdate = allTools.flatMap(t => [t.added_at, t.refreshed_at, t.checked_at]).filter(Boolean).sort().pop()
+  const lastAdded = allTools.map(t => t.added_at).filter(Boolean).sort().pop()
+  const recent = allTools.filter(t => lastAdded && t.added_at === lastAdded)
 
   return (
     <main>
@@ -134,22 +135,28 @@ export default function HomePage() {
           </div>
         </div>
 
-        <section className="fact">
+        {/* 1.9배 한 줄은 처음 보는 사람이 뜻을 알 수 없어서 빼고, 목록이 어떻게 새로 고쳐지는지 알려 준다(11/30 형원) */}
+        <section className="fact update" aria-labelledby="upd">
           <div>
-            <div className="mute" style={{ fontSize: 14 }}>직접 써 본 결과</div>
-            <div className="big n">약 1.9배</div>
-            <div className="mute" style={{ fontSize: 14 }}>둘 다 켰을 때 토큰</div>
+            <div className="mute" style={{ fontSize: 14 }}>목록을 마지막으로 고친 날</div>
+            <div className="big n" style={{ fontSize: 28 }}>{koDate(lastUpdate)}</div>
+            <div className="mute" style={{ fontSize: 14 }}>지금 도구 {toolCount}개 · 매주 월요일에 새 도구를 찾아요</div>
           </div>
           <div>
-            <h2>{HIGHLIGHT.a}와 {HIGHLIGHT.b}를 같이 켜면</h2>
-            <p className="mute" style={{ margin: 0 }}>{HIGHLIGHT.text}</p>
-            <p style={{ margin: 'var(--s4) 0 0' }}>
-              <Link to={`/tool/${HIGHLIGHT.b}`}>{HIGHLIGHT.b} 자세히 보기</Link>
-            </p>
-            <details style={{ marginTop: 'var(--s4)' }}>
-              <summary>"켜 두면 드는 토큰"이 뭐예요?</summary>
-              <p>도구를 켜 두면 Claude가 대화를 시작할 때마다 도구 설명을 먼저 읽어요. 그만큼 매번 토큰을 더 써요. 도구 하나만 켜고 늘어난 양을 쟀어요({measured}/{toolCount}개).</p>
-            </details>
+            <h2 id="upd" style={{ marginTop: 0 }}>도구 목록은 매주 새로 고쳐져요</h2>
+            <ol className="flow">
+              <li><b>새 도구 찾기</b> 매주 월요일, GitHub에서 Claude Code 도구 중 별이 500개 넘고 최근 3달 안에 고쳐진 것을 찾아요.</li>
+              <li><b>분야마다 10개만 남기기</b> AI가 어느 분야 도구인지 가르고, 분야마다 별이 많은 10개만 남겨요. 우리가 직접 써 본 도구는 빠지지 않아요.</li>
+              <li><b>토큰 재기</b> 새 도구도 다른 도구와 똑같은 방법으로 켜 두면 드는 토큰을 재요.</li>
+              <li><b>겹치는지 보기</b> 다른 도구와 같이 켜면 겹치는지 AI가 세 번 보고 많이 나온 답으로 정해요. 그래서 'AI 추정'으로 표시해요.</li>
+              <li><b>확인하고 올리기</b> 팀원이 결과를 확인한 뒤 사이트에 올려요.</li>
+            </ol>
+            {recent.length > 0 && (
+              <p style={{ margin: 'var(--s4) 0 0' }}>
+                {koDate(lastAdded)}에 새로 들어온 도구:{' '}
+                {recent.map((t, i) => <span key={t.id}>{i > 0 && ', '}<Link to={`/tool/${t.id}`}>{t.name}</Link></span>)}
+              </p>
+            )}
           </div>
         </section>
       </div>

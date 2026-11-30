@@ -4,7 +4,6 @@ import ServerBanner from './components/ServerBanner'
 import GuidePage from './pages/GuidePage.jsx'
 import HomePage from './pages/HomePage'
 import StartPage from './pages/StartPage'
-import BrowsePage from './pages/BrowsePage'
 import FindPage from './pages/FindPage'
 import ToolPage from './pages/ToolPage'
 import BoxPage from './pages/BoxPage'
@@ -25,7 +24,8 @@ export default function App() {
         <Route path="/home" element={<HomePage />} />
         <Route path="/guide" element={<GuidePage />} />
         <Route path="/start" element={<StartPage />} />
-        <Route path="/browse/:categoryId" element={<BrowsePage />} />
+        {/* 둘러보기는 도구함 화면 아래로 합침(11/30 형원). 예전 주소 /browse/3 은 그 분야를 펴서 보여 줌 */}
+        <Route path="/browse/:categoryId" element={<BoxPage />} />
         <Route path="/find" element={<FindPage />} />
         <Route path="/tool/:id" element={<ToolPage />} />
         <Route path="/box" element={<BoxPage />} />
