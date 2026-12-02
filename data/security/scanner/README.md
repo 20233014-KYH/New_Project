@@ -73,6 +73,13 @@ tools[] → cells[칸 이름] → {
 - 사실은 맞지만 오해하기 쉬운 문장은 `fixed_text` 칸에 고친 문장을 적어요. 화면 문장이 바뀌고, 프로그램이 만든 원래 문장은 `text_raw`에 남아요. (예: superpowers의 "토큰·키 환경변수를 읽음" → 자기 화면 서버 접속 키라고 분명히 함)
 - 다시 스캔하지 않고 검수만 반영할 때: `cd data/security/scanner && python3 apply_reviews.py ../results/2026-11-09`
 
+## 새 도구 8개 추가 (2026-12-02)
+
+- `TOOLS`에 자동 업데이트로 들어온 8개(번호 37~44)를 더했어요. 결과: [`../results/2026-12-02/`](../results/2026-12-02/)
+- R2 훅: `plugin.json`의 `"hooks"`가 파일 목록(배열)이어도 읽어요. 다른 에이전트용 시점(`OTHER_AGENT_EVENTS`: `BeforeTool`·`AfterTool` 등)은 세지 않아요. 하위 폴더의 `.claude/` 설정과 테스트 폴더의 훅 설정은 참고로만 둬요.
+- `build_access.py`: `repos_dir`에 있는 저장소만 표에 넣어요. 일부 도구만 다시 스캔할 수 있어요. MCP 서버 4개를 `MCP_UNSCANNED`에 더하고, README·코드로 확인한 사실 17줄을 `MANUAL`에 더했어요.
+- 2026-11-09의 36개 결과는 이 변경으로 다시 만들지 않았어요.
+
 ## v4에서 바뀐 것 (2026-11-09, 36개로 확대)
 
 - `scanner.py`의 `TOOLS`에 24개를 더해 36개 전체를 스캔합니다. 결과: [`../results/2026-11-09/`](../results/2026-11-09/)
