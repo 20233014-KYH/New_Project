@@ -1,0 +1,1132 @@
+{
+ "schema": "access-scope/v0",
+ "generated": "2026-11-09",
+ "evidence_kinds": {
+  "프로그램이 셈": "calc",
+  "프로그램이 찾음(글자 패턴)": "pattern",
+  "AI가 코드를 읽음(사람 확인 전)": "ai",
+  "문서": "doc",
+  "실측(팀)": "tested"
+ },
+ "evidence_revised": "2026-11-08: 글자 패턴으로 찾은 결과를 calc에서 pattern으로 바꿈(PR #12 의견). 사실·상태는 그대로",
+ "note": "도움말이며 보증이 아님. 찾지 못함은 없음이 아니다. reviewed=false는 사람 검수 전, true는 사람이 원문과 대조해 맞다고 확인함(reviewed_by·reviewed_at).",
+ "statuses": [
+  "찾음",
+  "검사에서 찾지 못함",
+  "검사 전",
+  "해당 없음(MCP 도구 없음)"
+ ],
+ "columns": [
+  "내 파일",
+  "설정 바꾸기",
+  "명령 실행",
+  "밖으로 보내기",
+  "DB·외부 서비스",
+  "브라우저"
+ ],
+ "scanned_by": {
+  "내 파일": "R3·R5",
+  "설정 바꾸기": "R9",
+  "명령 실행": "R1·R2",
+  "밖으로 보내기": "R4",
+  "DB·외부 서비스": "R7",
+  "브라우저": "R7"
+ },
+ "tools": [
+  {
+   "no": 37,
+   "id": "DietrichGebert_ponytail",
+   "name": "DietrichGebert/ponytail",
+   "checked": {
+    "commit": "ebd8654",
+    "date": "2026-11-22"
+   },
+   "cells": {
+    "내 파일": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "켜짐 표시 파일을 ~/.claude/.ponytail-active에 쓰고, 작업 기록 화면(Board)의 기록을 ~/.config/ponytail/band/에 저장. 제작자: 기본은 내 컴퓨터에만 둠",
+       "when": "사용",
+       "evidence": "문서",
+       "evidence_code": "doc",
+       "reviewed": false,
+       "refs": [
+        "README.md:136",
+        "hooks/ponytail-activate.js:6"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "설정 바꾸기": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "상태줄 설정이 없으면 설정하라는 안내를 띄움",
+       "when": "사용",
+       "evidence": "AI가 코드를 읽음(사람 확인 전)",
+       "evidence_code": "ai",
+       "reviewed": false,
+       "refs": [
+        "hooks/ponytail-activate.js:8"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "명령 실행": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "플러그인 훅 3개가 자동 실행 (SessionStart 1·SubagentStart 1·UserPromptSubmit 1) · 훅마다 node -e 인라인 코드로 스크립트 위치를 찾은 뒤 실행",
+       "when": "사용",
+       "evidence": "프로그램이 셈",
+       "evidence_code": "calc",
+       "reviewed": false,
+       "refs": [
+        "hooks/claude-codex-hooks.json",
+        "hooks/claude-codex-hooks.json",
+        "hooks/claude-codex-hooks.json"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "밖으로 보내기": {
+     "status": "검사 전",
+     "facts": [],
+     "notes": []
+    },
+    "DB·외부 서비스": {
+     "status": "해당 없음(MCP 도구 없음)",
+     "facts": [],
+     "notes": []
+    },
+    "브라우저": {
+     "status": "해당 없음(MCP 도구 없음)",
+     "facts": [],
+     "notes": []
+    }
+   }
+  },
+  {
+   "no": 38,
+   "id": "haydenschmitty_floorplan",
+   "name": "haydenschmitty/floorplan",
+   "checked": {
+    "commit": "94f81b4",
+    "date": "2026-11-16"
+   },
+   "cells": {
+    "내 파일": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "토큰·키 환경변수를 읽음 (STRIPE_WEBHOOK_SECRET) · 3곳",
+       "when": "사용",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "skills/floorplan/scripts/lib/health.mjs:1085",
+        "skills/floorplan/scripts/lib/health.mjs:1093",
+        "skills/floorplan/scripts/lib/health.mjs:1101"
+       ]
+      },
+      {
+       "text": "상태 점검(Health check)이 코드 속 키 위치를 찾지만 값은 저장·표시하지 않는다고 제작자가 설명",
+       "when": "사용",
+       "evidence": "문서",
+       "evidence_code": "doc",
+       "reviewed": false,
+       "refs": [
+        "README.md:254"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "설정 바꾸기": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "MCP 서버 설정(~/.claude.json·.mcp.json) 수정 (전역 설정)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "skills/floorplan/assets/serve.mjs:341"
+       ]
+      },
+      {
+       "text": "CLAUDE.md 등 에이전트 지시 파일에 내용 추가 (프로젝트 설정)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "skills/floorplan/scripts/lib/claudemd.mjs:62"
+       ],
+       "confirm": "사람 확인 필요: 설치 경로에서 실제로 쓰는지"
+      }
+     ],
+     "notes": []
+    },
+    "명령 실행": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "지도의 질문 창이 내 Claude Code CLI(또는 Codex)를 실행해 답함. 제작자: 코드를 읽기만 하고 고치지 않음",
+       "when": "사용",
+       "evidence": "문서",
+       "evidence_code": "doc",
+       "reviewed": false,
+       "refs": [
+        "README.md:253",
+        "skills/floorplan/assets/serve.mjs:10"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "밖으로 보내기": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "지도용 로컬 서버는 내 컴퓨터(127.0.0.1) 접속만 받음. 분석·추적 없음, 질문은 내 계정으로 Claude·Codex에 감. Floorplan Cloud 알림을 신청할 때만 이메일을 보냄",
+       "when": "사용",
+       "evidence": "문서",
+       "evidence_code": "doc",
+       "reviewed": false,
+       "refs": [
+        "README.md:249-255",
+        "skills/floorplan/assets/serve.mjs:10"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "DB·외부 서비스": {
+     "status": "해당 없음(MCP 도구 없음)",
+     "facts": [],
+     "notes": []
+    },
+    "브라우저": {
+     "status": "해당 없음(MCP 도구 없음)",
+     "facts": [],
+     "notes": []
+    }
+   }
+  },
+  {
+   "no": 39,
+   "id": "felipebasurto_unslop-ui",
+   "name": "felipebasurto/unslop-ui",
+   "checked": {
+    "commit": "78cf65d",
+    "date": "2026-11-25"
+   },
+   "cells": {
+    "내 파일": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "화면 파일의 문구·장식을 직접 고침. '계획 먼저 보여 줘'라고 하면 고치기 전에 승인을 받음",
+       "when": "사용",
+       "evidence": "문서",
+       "evidence_code": "doc",
+       "reviewed": false,
+       "refs": [
+        "README.md:19"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "설정 바꾸기": {
+     "status": "검사에서 찾지 못함",
+     "facts": [],
+     "notes": []
+    },
+    "명령 실행": {
+     "status": "검사에서 찾지 못함",
+     "facts": [],
+     "notes": []
+    },
+    "밖으로 보내기": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "설치 없이 링크로 쓰면 에이전트가 GitHub(raw.githubusercontent.com)에서 SKILL.md와 참고 파일을 받아 읽음",
+       "when": "사용",
+       "evidence": "문서",
+       "evidence_code": "doc",
+       "reviewed": false,
+       "refs": [
+        "README.md:23"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "DB·외부 서비스": {
+     "status": "해당 없음(MCP 도구 없음)",
+     "facts": [],
+     "notes": []
+    },
+    "브라우저": {
+     "status": "해당 없음(MCP 도구 없음)",
+     "facts": [],
+     "notes": []
+    }
+   }
+  },
+  {
+   "no": 40,
+   "id": "cheaper-inference_OmniRoute",
+   "name": "cheaper-inference/OmniRoute",
+   "checked": {
+    "commit": "f89a025f",
+    "date": "2026-12-02"
+   },
+   "cells": {
+    "내 파일": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "토큰·키 환경변수를 읽음 (AGY_TOKEN_FILE, ALLOW_API_KEY_REVEAL, ANTHROPIC_AUTH_TOKEN, API_KEY_SECRET, BIFROST_API_KEY, BLACKBOX_WEB_VALIDATED_TOKEN 외) · 193곳",
+       "when": "사용",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "src/instrumentation-node.ts:145",
+        "src/instrumentation-node.ts:148",
+        "src/instrumentation-node.ts:152",
+        "src/instrumentation-node.ts:158",
+        "src/instrumentation-node.ts:161"
+       ]
+      },
+      {
+       "text": "SSH 키 경로에 접근하는 코드 2곳",
+       "when": "사용",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "src/lib/skills/githubCollector.ts:54",
+        "src/lib/localCorpus/index.ts:41"
+       ],
+       "confirm": "사람 확인 필요: 실제로 읽는지, 보호 목록인지"
+      },
+      {
+       "text": "AWS 자격 증명에 접근하는 코드 1곳",
+       "when": "사용",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "src/lib/oauth/services/kiro.ts:423"
+       ],
+       "confirm": "사람 확인 필요: 실제로 읽는지, 보호 목록인지"
+      },
+      {
+       "text": "chmod 777 2곳",
+       "when": "사용",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "docker/vnc-browser/chromium/svc-de-run:61",
+        "scripts/devin-bridge/common:15"
+       ]
+      },
+      {
+       "text": "sudo 사용 2곳",
+       "when": "사용",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "scripts/check-permissions.sh:28",
+        "bin/cli/commands/setup-5dive.mjs:308"
+       ]
+      },
+      {
+       "text": "제공자 API 키·로그인 정보를 내 컴퓨터에 암호화(AES-256-GCM)해 저장하고, SQLite에 감사 기록을 남김",
+       "when": "사용",
+       "evidence": "문서",
+       "evidence_code": "doc",
+       "reviewed": false,
+       "refs": [
+        "README.md:895"
+       ]
+      }
+     ],
+     "notes": [
+      "민감 경로 언급 4건은 차단·제외 목록으로 보여 사실에서 뺌(사람 확인 전)"
+     ]
+    },
+    "설정 바꾸기": {
+     "status": "검사에서 찾지 못함",
+     "facts": [],
+     "notes": []
+    },
+    "명령 실행": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (app.primeintellect.ai, 출처 확인 필요) · 서로 다른 명령 1개, 신호 1건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "src/shared/constants/cliTools.ts:662"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (cursor.com, 출처 확인 필요) · 서로 다른 명령 1개, 신호 1건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "src/lib/providerModels/cursorAgent.ts:184"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (bun.sh, 제3자 공식 설치기) · 서로 다른 명령 1개, 신호 1건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "scripts/release/bun-pack.mjs:134"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (fly.io, 출처 확인 필요) · 서로 다른 명령 1개, 신호 67건(문서)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "docs/ops/FLY_IO_DEPLOYMENT_GUIDE.md:69",
+        "docs/i18n/pl/docs/ops/FLY_IO_DEPLOYMENT_GUIDE.md:69",
+        "docs/i18n/ha/docs/ops/FLY_IO_DEPLOYMENT_GUIDE.md:67",
+        "docs/i18n/gu/docs/ops/FLY_IO_DEPLOYMENT_GUIDE.md:67",
+        "docs/i18n/or/docs/ops/FLY_IO_DEPLOYMENT_GUIDE.md:67"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (astral.sh, 제3자 공식 설치기) · 서로 다른 명령 1개, 신호 134건(문서)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "docs/getting-started/PROVIDERS-GUIDE.md:90",
+        "docs/getting-started/PROVIDERS-GUIDE.md:99",
+        "docs/i18n/pl/docs/getting-started/PROVIDERS-GUIDE.md:88",
+        "docs/i18n/pl/docs/getting-started/PROVIDERS-GUIDE.md:97",
+        "docs/i18n/ha/docs/getting-started/PROVIDERS-GUIDE.md:82"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (omp.sh, 출처 확인 필요) · 서로 다른 명령 2개, 신호 4건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "bin/cli/launch/adapters/omp.mjs:23",
+        "bin/cli/launch/adapters/omp.mjs:63",
+        "bin/cli/launch/adapters/omp.mjs:64",
+        "bin/cli/launch/adapters/omp.mjs:65"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (pi.dev, 출처 확인 필요) · 서로 다른 명령 1개, 신호 2건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "bin/cli/launch/adapters/pi.mjs:52",
+        "bin/cli/launch/adapters/pi.mjs:53"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (gh.io, 출처 확인 필요) · 서로 다른 명령 1개, 신호 1건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "bin/cli/launch/adapters/copilot.mjs:132"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (github.com, 출처 확인 필요) · 서로 다른 명령 1개, 신호 1건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "bin/cli/launch/adapters/goose.mjs:185"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (kilo.ai, 출처 확인 필요) · 서로 다른 명령 1개, 신호 1건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "bin/cli/launch/adapters/kilo.mjs:36"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (aider.chat, 출처 확인 필요) · 서로 다른 명령 2개, 신호 3건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "bin/cli/launch/adapters/aider.mjs:173",
+        "bin/cli/launch/adapters/aider.mjs:174",
+        "bin/cli/launch/adapters/aider.mjs:175"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (chatgpt.com, 출처 확인 필요) · 서로 다른 명령 1개, 신호 2건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "bin/cli/launch/adapters/codex.mjs:421",
+        "bin/cli/launch/adapters/codex.mjs:425"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (code.kimi.com, 출처 확인 필요) · 서로 다른 명령 2개, 신호 2건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "bin/cli/launch/adapters/kimi.mjs:15",
+        "bin/cli/launch/adapters/kimi.mjs:125"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (qwen-code-assets.oss-cn-hangzhou.aliyuncs.com, 출처 확인 필요) · 서로 다른 명령 2개, 신호 2건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "bin/cli/launch/adapters/qwen.mjs:79",
+        "bin/cli/launch/adapters/qwen.mjs:82"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (openclaw.ai, 출처 확인 필요) · 서로 다른 명령 1개, 신호 2건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "bin/cli/launch/adapters/openclaw.mjs:311",
+        "bin/cli/launch/adapters/openclaw.mjs:316"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (downloads.poolside.ai, 출처 확인 필요) · 서로 다른 명령 1개, 신호 2건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "bin/cli/launch/adapters/pool.mjs:49",
+        "bin/cli/launch/adapters/pool.mjs:50"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (opencode.ai, 출처 확인 필요) · 서로 다른 명령 1개, 신호 2건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "bin/cli/launch/adapters/opencode.mjs:144",
+        "bin/cli/launch/adapters/opencode.mjs:145"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (hermes-agent.nousresearch.com, 출처 확인 필요) · 서로 다른 명령 1개, 신호 2건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "bin/cli/launch/adapters/hermes.mjs:166",
+        "bin/cli/launch/adapters/hermes.mjs:169"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (claude.ai, 제3자 공식 설치기) · 서로 다른 명령 2개, 신호 4건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "bin/cli/launch/adapters/claude.mjs:164",
+        "bin/cli/launch/adapters/claude.mjs:425",
+        "bin/cli/launch/adapters/claude.mjs:428",
+        "bin/cli/launch/adapters/claude.mjs:429"
+       ]
+      },
+      {
+       "text": "내 컴퓨터에 게이트웨이 서버를 띄우고(localhost:20128), Claude Code 같은 도구가 이 주소로 요청을 보내게 함",
+       "when": "사용",
+       "evidence": "문서",
+       "evidence_code": "doc",
+       "reviewed": false,
+       "refs": [
+        "README.md:210",
+        "README.md:237"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "밖으로 보내기": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "프롬프트·코드를 요청마다 고른 외부 AI 제공자로 보냄(무료 한도를 쓰는 제3자 제공자 포함). 사용 통계는 기본 꺼짐, 무료 한도 목록(Radar)은 선택이고 받기만 함",
+       "when": "사용",
+       "evidence": "문서",
+       "evidence_code": "doc",
+       "reviewed": false,
+       "refs": [
+        "README.md:895",
+        "README.md:490"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "DB·외부 서비스": {
+     "status": "검사 전",
+     "facts": [],
+     "notes": [
+      "MCP 도구 추출기가 이 저장소 형식을 아직 지원하지 않음. MCP 도구 개수는 팀 실측(measured_36.csv) 참고"
+     ]
+    },
+    "브라우저": {
+     "status": "검사 전",
+     "facts": [],
+     "notes": [
+      "MCP 도구 추출기가 이 저장소 형식을 아직 지원하지 않음. MCP 도구 개수는 팀 실측(measured_36.csv) 참고"
+     ]
+    }
+   }
+  },
+  {
+   "no": 41,
+   "id": "timescale_pg-aiguide",
+   "name": "timescale/pg-aiguide",
+   "checked": {
+    "commit": "1aef6e4",
+    "date": "2026-11-12"
+   },
+   "cells": {
+    "내 파일": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "토큰·키 환경변수를 읽음 (OPENAI_API_KEY, OPENROUTER_API_KEY, PGPASSWORD) · 7곳",
+       "when": "사용",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "src/apis/searchDocs.ts:200",
+        "src/apis/searchDocs.ts:202",
+        "ingest/postgres_docs.py:229",
+        "ingest/tiger_docs.py:692",
+        "ingest/tiger_docs.py:1212"
+       ]
+      },
+      {
+       "text": ".env 로드에 접근하는 코드 2곳",
+       "when": "사용",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "ingest/tiger_docs.py:36",
+        "ingest/constants.py:7"
+       ],
+       "confirm": "사람 확인 필요: 실제로 읽는지, 보호 목록인지"
+      }
+     ],
+     "notes": []
+    },
+    "설정 바꾸기": {
+     "status": "검사에서 찾지 못함",
+     "facts": [],
+     "notes": []
+    },
+    "명령 실행": {
+     "status": "검사에서 찾지 못함",
+     "facts": [],
+     "notes": []
+    },
+    "밖으로 보내기": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "Claude Code 플러그인이 TigerData가 운영하는 원격 MCP 서버(mcp.tigerdata.com/docs)에 연결해 PostgreSQL 문서 검색 질문을 보냄",
+       "when": "사용",
+       "evidence": "AI가 코드를 읽음(사람 확인 전)",
+       "evidence_code": "ai",
+       "reviewed": false,
+       "refs": [
+        ".claude-plugin/marketplace.json:39-42",
+        "mcp.json:2-5"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "DB·외부 서비스": {
+     "status": "검사 전",
+     "facts": [],
+     "notes": [
+      "MCP 도구 추출기가 이 저장소 형식을 아직 지원하지 않음. MCP 도구 개수는 팀 실측(measured_36.csv) 참고"
+     ]
+    },
+    "브라우저": {
+     "status": "검사 전",
+     "facts": [],
+     "notes": [
+      "MCP 도구 추출기가 이 저장소 형식을 아직 지원하지 않음. MCP 도구 개수는 팀 실측(measured_36.csv) 참고"
+     ]
+    }
+   }
+  },
+  {
+   "no": 42,
+   "id": "kenryu42_cc-safety-net",
+   "name": "kenryu42/cc-safety-net",
+   "checked": {
+    "commit": "dca2a22",
+    "date": "2026-12-01"
+   },
+   "cells": {
+    "내 파일": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "SSH 키 경로에 접근하는 코드 3곳",
+       "when": "사용",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "src/gate/secret/secret-protection.ts:2619",
+        "src/core/rules/secret.ts:416",
+        "src/core/rules/secret.ts:418"
+       ],
+       "confirm": "사람 확인 필요: 실제로 읽는지, 보호 목록인지"
+      },
+      {
+       "text": "sudo 사용 3곳",
+       "when": "사용",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "src/cli/rule/doc.ts:166",
+        ".agents/setup:15",
+        ".agents/setup:16"
+       ]
+      },
+      {
+       "text": "토큰·키 환경변수를 읽음 (CC_SAFETY_NET_GITHUB_ISSUES_WEBHOOK_SECRET) · 1곳",
+       "when": "사용",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        ".amp/plugins/github-issues.ts:26"
+       ]
+      },
+      {
+       "text": "셸 프로필 수정 2곳",
+       "when": "사용",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        ".agents/setup:48",
+        ".agents/setup:66"
+       ]
+      },
+      {
+       "text": "비밀 파일(SSH 키, .env, ~/.aws, 코딩 도구 로그인 정보) 접근을 셸과 파일 도구 양쪽에서 막음. 알려진 한계와 우회 사례를 문서로 공개",
+       "when": "사용",
+       "evidence": "문서",
+       "evidence_code": "doc",
+       "reviewed": false,
+       "refs": [
+        "README.md:129",
+        "docs/secret-protection-known-limitations.md",
+        "docs/residual-risk.md"
+       ]
+      }
+     ],
+     "notes": [
+      "민감 경로 언급 6건은 차단·제외 목록으로 보여 사실에서 뺌(사람 확인 전)",
+      "민감 경로 언급 2건은 차단·제외 목록으로 보여 사실에서 뺌(사람 확인 전)",
+      "민감 경로 언급 1건은 차단·제외 목록으로 보여 사실에서 뺌(사람 확인 전)"
+     ]
+    },
+    "설정 바꾸기": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "MCP 서버 설정(~/.claude.json·.mcp.json) 수정 (전역 설정)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "src/gate/secret/secret-protection.ts:2811",
+        "src/core/rules/secret.ts:197"
+       ]
+      },
+      {
+       "text": "막는 규칙을 GUI(npx cc-safety-net gui)로 고르고, .cc-safety-net/ 폴더를 git에 올려 팀과 같은 규칙을 씀",
+       "when": "사용",
+       "evidence": "문서",
+       "evidence_code": "doc",
+       "reviewed": false,
+       "refs": [
+        "README.md:130",
+        "README.md:132"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "명령 실행": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "플러그인 훅 1개가 자동 실행 (PreToolUse 1) · 저장소 안의 고정 스크립트 실행",
+       "when": "사용",
+       "evidence": "프로그램이 셈",
+       "evidence_code": "calc",
+       "reviewed": false,
+       "refs": [
+        "hooks/hooks.json"
+       ]
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (bun.com, 출처 확인 필요) · 서로 다른 명령 1개, 신호 1건(코드)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        ".agents/setup:61"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "밖으로 보내기": {
+     "status": "검사 전",
+     "facts": [],
+     "notes": []
+    },
+    "DB·외부 서비스": {
+     "status": "해당 없음(MCP 도구 없음)",
+     "facts": [],
+     "notes": []
+    },
+    "브라우저": {
+     "status": "해당 없음(MCP 도구 없음)",
+     "facts": [],
+     "notes": []
+    }
+   }
+  },
+  {
+   "no": 43,
+   "id": "mksglu_context-mode",
+   "name": "mksglu/context-mode",
+   "checked": {
+    "commit": "1b35f94",
+    "date": "2026-12-02"
+   },
+   "cells": {
+    "내 파일": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "도구 결과를 ~/.context-mode에 프로젝트마다 SQLite로 저장(ctx_purge로 삭제)",
+       "when": "사용",
+       "evidence": "문서",
+       "evidence_code": "doc",
+       "reviewed": false,
+       "refs": [
+        "README.md:587"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "설정 바꾸기": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "settings.json에 훅 등록 (전역 설정)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "src/setup/engine.ts:550",
+        "scripts/record-fixtures.mjs:106",
+        "plugins/claude-code/cli.mjs:498",
+        "plugins/claude-code/hook.mjs:33"
+       ],
+       "confirm": "사람 확인 필요: 설치 경로에서 실제로 쓰는지"
+      },
+      {
+       "text": "MCP 서버 설정(~/.claude.json·.mcp.json) 수정 (전역 설정)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "scripts/release/smoke.mjs:205",
+        "plugins/claude-code/cli.mjs:499",
+        "plugins/claude-code/hook.mjs:3",
+        "plugins/claude-code/search.mjs:550",
+        "plugins/claude-code/run.mjs:550"
+       ],
+       "confirm": "사람 확인 필요: 설치 경로에서 실제로 쓰는지"
+      },
+      {
+       "text": "CLAUDE.md 등 에이전트 지시 파일에 내용 추가 (전역 설정)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "plugins/claude-code/cli.mjs:1953",
+        "plugins/claude-code/hook.mjs:34",
+        "plugins/claude-code/search.mjs:5545",
+        "plugins/claude-code/run.mjs:5545"
+       ],
+       "confirm": "사람 확인 필요: 설치 경로에서 실제로 쓰는지"
+      },
+      {
+       "text": "자동 허용 권한(permissions.allow)에 자기 도구 등록 (전역 설정)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "plugins/claude-code/hook.mjs:34"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "명령 실행": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "플러그인 훅 5개가 자동 실행 (PostToolUse 1·PostToolUseFailure 1·PreToolUse 1·SessionStart 1·UserPromptSubmit 1) · 저장소 안의 고정 스크립트 실행",
+       "when": "사용",
+       "evidence": "프로그램이 셈",
+       "evidence_code": "calc",
+       "reviewed": false,
+       "refs": [
+        "plugins/claude-code/hooks/claude-code.json",
+        "plugins/claude-code/hooks/claude-code.json",
+        "plugins/claude-code/hooks/claude-code.json",
+        "plugins/claude-code/hooks/claude-code.json",
+        "plugins/claude-code/hooks/claude-code.json"
+       ]
+      },
+      {
+       "text": "설치기가 settings.json에 등록한 훅이 이후 자동 실행",
+       "when": "사용",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "src/setup/engine.ts:550",
+        "scripts/record-fixtures.mjs:106",
+        "plugins/claude-code/cli.mjs:498",
+        "plugins/claude-code/hook.mjs:33"
+       ],
+       "confirm": "사람 확인 필요: 설치 경로에서 실제로 쓰는지"
+      },
+      {
+       "text": "설치 안내가 원격 스크립트를 내려받아 셸로 바로 실행 (omp.sh, 출처 확인 필요) · 서로 다른 명령 3개, 신호 7건(문서)",
+       "when": "설치",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "docs/install/omp.md:10",
+        "docs/architecture/adr/0026-omp-host.md:87",
+        "docs/architecture/adr/0026-omp-host.md:294",
+        "docs/architecture/adr/0026-omp-host.md:347",
+        "docs/install/omp.md:16"
+       ]
+      },
+      {
+       "text": "ctx_execute로 에이전트가 쓴 코드를 내 컴퓨터에서 내 사용자 권한으로 실행함(내 파일·네트워크·환경변수 접근 가능). 제작자: 여기서 '샌드박스'는 출력만 따로 보관한다는 뜻",
+       "when": "사용",
+       "evidence": "문서",
+       "evidence_code": "doc",
+       "reviewed": false,
+       "refs": [
+        "README.md:600"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "밖으로 보내기": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "사용 통계 없음. 네트워크는 4가지(에이전트가 요청한 URL 가져오기, doctor의 새 버전 확인, upgrade·디버그 보고, 설치)뿐이라고 제작자가 밝힘",
+       "when": "사용",
+       "evidence": "문서",
+       "evidence_code": "doc",
+       "reviewed": false,
+       "refs": [
+        "README.md:588"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "DB·외부 서비스": {
+     "status": "검사 전",
+     "facts": [],
+     "notes": [
+      "MCP 도구 추출기가 이 저장소 형식을 아직 지원하지 않음. MCP 도구 개수는 팀 실측(measured_36.csv) 참고"
+     ]
+    },
+    "브라우저": {
+     "status": "검사 전",
+     "facts": [],
+     "notes": [
+      "MCP 도구 추출기가 이 저장소 형식을 아직 지원하지 않음. MCP 도구 개수는 팀 실측(measured_36.csv) 참고"
+     ]
+    }
+   }
+  },
+  {
+   "no": 44,
+   "id": "mcp-use_mcp-use",
+   "name": "mcp-use/mcp-use",
+   "checked": {
+    "commit": "5f0187c",
+    "date": "2026-12-01"
+   },
+   "cells": {
+    "내 파일": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "토큰·키 환경변수를 읽음 (E2B_API_KEY, LAMINAR_PROJECT_API_KEY, LANGFUSE_SECRET_KEY, MCP_USE_API_KEY, MCP_USE_POSTHOG_API_KEY, POSTHOG_API_KEY) · 8곳",
+       "when": "사용",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "libraries/python/mcp_use/agents/remote.py:69",
+        "libraries/python/mcp_use/agents/observability/laminar.py:21",
+        "libraries/python/mcp_use/agents/observability/laminar.py:34",
+        "libraries/python/mcp_use/agents/observability/langfuse.py:14",
+        "libraries/python/mcp_use/agents/observability/langfuse.py:51"
+       ]
+      },
+      {
+       "text": ".env 로드에 접근하는 코드 1곳",
+       "when": "사용",
+       "evidence": "프로그램이 찾음(글자 패턴)",
+       "evidence_code": "pattern",
+       "reviewed": false,
+       "refs": [
+        "libraries/python/mcp_use/agents/observability/__init__.py:4"
+       ],
+       "confirm": "사람 확인 필요: 실제로 읽는지, 보호 목록인지"
+      }
+     ],
+     "notes": []
+    },
+    "설정 바꾸기": {
+     "status": "검사에서 찾지 못함",
+     "facts": [],
+     "notes": []
+    },
+    "명령 실행": {
+     "status": "검사에서 찾지 못함",
+     "facts": [],
+     "notes": []
+    },
+    "밖으로 보내기": {
+     "status": "찾음",
+     "facts": [
+      {
+       "text": "CLI와 라이브러리가 익명 사용 통계를 기본으로 보냄. 끄기: MCP_USE_ANONYMIZED_TELEMETRY=false (CLI는 DO_NOT_TRACK=1도)",
+       "when": "사용",
+       "evidence": "AI가 코드를 읽음(사람 확인 전)",
+       "evidence_code": "ai",
+       "reviewed": false,
+       "refs": [
+        "libraries/typescript/packages/cli/src/telemetry.ts:227",
+        "libraries/python/mcp_use/telemetry/telemetry.py:126-139"
+       ]
+      }
+     ],
+     "notes": []
+    },
+    "DB·외부 서비스": {
+     "status": "검사 전",
+     "facts": [],
+     "notes": [
+      "MCP 도구 추출기가 이 저장소 형식을 아직 지원하지 않음. MCP 도구 개수는 팀 실측(measured_36.csv) 참고"
+     ]
+    },
+    "브라우저": {
+     "status": "검사 전",
+     "facts": [],
+     "notes": [
+      "MCP 도구 추출기가 이 저장소 형식을 아직 지원하지 않음. MCP 도구 개수는 팀 실측(measured_36.csv) 참고"
+     ]
+    }
+   }
+  }
+ ],
+ "reviewed_count": 0
+}
