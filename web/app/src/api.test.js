@@ -1,5 +1,34 @@
 import { describe, it, expect } from 'vitest'
-import { judgeBox, getRecommend, getTools } from './api.js'
+import { judgeBox, getRecommend, getTools, getTool, _internal } from './api.js'
+
+describe('새 도구(data/update/new_tool.py)', () => {
+  it('안 잰 새 도구는 같은 일 묶음에서 빠져서 "남길 도구"로 뽑히지 않는다(0토큰으로 세지 않음)', () => {
+    const { tools, pairs } = _internal.getLocalData()
+    const fake = { id: 'new-graph', name: 'new-graph', category: 3, tokens: null }
+    const extra = ['graphify', 'codegraph', 'understand-anything'].map(o =>
+      _internal.normalizePair({ a: 'new-graph', b: o, relation: 'situational', same_role: true, review_state: 'ai_estimate' }))
+    const { byId, pairMap } = _internal.buildIndex([...tools, fake], [...pairs, ...extra])
+    const rec = _internal.recommendLocal(['graphify', 'codegraph', 'understand-anything', 'new-graph'], { work: '', shell: '', logs: '' }, byId, pairMap, {})
+    expect(rec.remove.map(r => r.tool)).toEqual(['codegraph', 'understand-anything'])
+    expect(rec.remove.every(r => r.keep === 'graphify' && !r.group.includes('new-graph'))).toBe(true)
+  })
+
+  it('보관돼서 카탈로그에 없는 도구가 예전 도구함에 남아 있어도 판정·추천에서 빠지고 멈추지 않는다', async () => {
+    const pairs = await judgeBox(['graphify', 'codegraph', 'gone-tool'])
+    expect(pairs).toHaveLength(1)
+    expect(pairs.some(p => p.a === 'gone-tool' || p.b === 'gone-tool')).toBe(false)
+    const rec = await getRecommend(['graphify', 'gone-tool'], { work: '', shell: '', logs: '' })
+    expect(rec.remove).toHaveLength(0)
+  })
+
+  it('기존 도구는 "새로 넣음·검토 전" 표시가 없고, AI 초안 표시는 소개 파일(cards_ko.json)의 draft를 그대로 따른다', async () => {
+    const cards = (await import('./data/cards_ko.json')).default
+    const t = await getTool('graphify')
+    expect(t.review_pending).toBe(false)
+    expect(t.added_at).toBe(null)
+    expect(t.summary_draft).toBe(!!cards.cards.graphify?.draft)   // 11/30 소개를 쉬운 말로 다시 써서 사람 확인 전엔 초안
+  })
+})
 
 describe('로컬 모드 판정', () => {
   it('[superpowers, ecc, caveman] → 겹침 1쌍(superpowers×ecc), 빼기 후보 ecc(처음 읽는 양 9,169)', async () => {
@@ -82,15 +111,22 @@ describe('도구 목록', () => {
 })
 
 describe('판정 근거가 화면까지 전달됨', () => {
-  it('검수 상태를 그대로 유지: 사람 검토 245쌍(다른 분야 158쌍 검수 포함), 직접 시험 4쌍, AI 추정 381쌍', async () => {
+  it('검수 상태를 그대로 유지: 파일의 판정 상태(직접 시험·사람 검토·AI 추정)가 화면에 같은 개수로 나오고, 새 도구 판정은 전부 AI 추정', async () => {
+    // 도구가 자동으로 넣고 빠져도(분야별 상위 10개) 깨지지 않게, 기대값을 숫자로 박지 않고 파일(compat.json)에서 센다
     const { getTool } = await import('./api.js')
-    const ids = (await getTools()).map(t => t.id)
+    const compat = (await import('./data/compat.json')).default
+    const tools = await getTools()
+    const ids = new Set(tools.map(t => t.id))
+    const fresh = new Set(tools.filter(t => t.review_pending).map(t => t.id))
+    const RS = { tested: '직접 시험', human_review: '사람 검토', ai_estimate: 'AI 추정' }
+    const want = {}
+    for (const p of compat.pairs) if (ids.has(p.a) && ids.has(p.b)) want[RS[p.review_state || 'ai_estimate']] = (want[RS[p.review_state || 'ai_estimate']] || 0) + 1
     const seen = new Map()
-    for (const id of ids) for (const p of (await getTool(id)).pairs) seen.set([p.a, p.b].sort().join('|'), p.review)
-    const counts = [...seen.values()].reduce((m, r) => ({ ...m, [r]: (m[r] || 0) + 1 }), {})
-    expect(counts['사람 검토']).toBe(245)
-    expect(counts['직접 시험']).toBe(4)
-    expect(counts['AI 추정']).toBe(381)
+    for (const t of tools) for (const p of (await getTool(t.id)).pairs) seen.set([p.a, p.b].sort().join('|'), p)
+    const counts = [...seen.values()].reduce((m, p) => ({ ...m, [p.review]: (m[p.review] || 0) + 1 }), {})
+    expect(counts).toEqual(want)
+    expect(counts['사람 검토']).toBeGreaterThanOrEqual(200)   // 11/22까지 사람이 검토한 판정이 사라지지 않았는지(처음 245)
+    expect([...seen.values()].filter(p => fresh.has(p.a) || fresh.has(p.b)).every(p => p.review === 'AI 추정')).toBe(true)
   })
 
   it('저장된 판정에는 이유·출처·확인일이 붙음', async () => {

@@ -1,0 +1,1769 @@
+{
+ "judged_at": "2026-11-30",
+ "judges": [
+  "Claude sonnet",
+  "Claude sonnet",
+  "Claude sonnet"
+ ],
+ "runs": [
+  {
+   "run": 1,
+   "pairs": [
+    {
+     "a": "mcp-use",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use는 MCP 서버를 만드는 프레임워크이고 superpowers는 개발 절차 스킬 묶음이라 하는 일이 다릅니다. 이름 있는 기능이 겹치지 않습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "ecc",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "mcp-use의 mcp-builder(MCP 서버 제작 안내)와 ecc의 mcp-server-patterns가 둘 다 MCP 서버 만드는 방법을 안내하는 기능이라 MCP 서버를 만들 때 어느 쪽이 쓰일지 갈릴 수 있습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "gstack",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 프레임워크와 역할별 명령 모음이라 겹치는 기능이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "gsd-core",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 단계별 프로젝트 진행 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작과 파일 기반 계획 유지는 서로 다른 일입니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 제품 기획 스킬이라 겹치지 않습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "caveman",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 프레임워크와 답변 압축 스킬이라 같은 일을 하지 않습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 명령 출력 압축 도구라 서로 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 입력 압축 도구라 서로 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use의 문서 검색(search_mcp_use)은 mcp-use 자료만 찾고, claude-mem의 mem-search는 지난 세션 기록을 찾아 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 상태 표시 플러그인이라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 사용량 조회 도구라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use의 문서 조회는 mcp-use 문서 전용이고 graphify는 내 코드베이스 지식 그래프라 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 프레임워크와 코드 구조 색인 도구라 겹치지 않습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use의 search_mcp_use는 mcp-use 문서만 검색하고, claude-context의 search_code는 내 코드베이스를 검색합니다. 이름만 비슷하고 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "mcp-use의 문서 검색은 mcp-use 자체 문서 전용이라 context7의 범용 라이브러리 문서와 직접 겹친다고 보기 어렵습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 프레임워크와 코드 의미 검색·편집 도구라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작과 코드 지식 그래프 탐색은 서로 다른 일입니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 UI 디자인 지식이라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 화면 디자인 스킬이라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 디자인 규칙 모음이라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 Figma 배치 정보 전달 서버라 하는 일이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 Figma 편집 서버라 겹치는 기능이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 shadcn/ui 정보 서버라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use는 MCP 서버를 만드는 도구이고 dbhub는 DB를 연결하는 도구라 하는 일이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 프레임워크와 데이터베이스용 MCP 서버라 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "search_mcp_use는 mcp-use 문서를, search_docs는 Supabase 문서를 찾아 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 Kubernetes 조작 서버라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 Kubernetes 관리 서버라 하는 일이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "search_mcp_use는 mcp-use 문서를, search_providers 등은 Terraform Registry를 찾아 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 브라우저 조작 서버라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 Chrome 개발자 도구 서버라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 코드 리뷰 도구라 겹치지 않습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 TDD 강제 도구라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 보안 감사 스킬이라 겹치는 기능이 없습니다. search_mcp_use와 burp-search는 이름만 비슷합니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 보안 리뷰 명령이라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 최소 변경 유도 스킬이라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 코드베이스 지도 그리기라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 UI 문구 정리 스킬이라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "omniroute",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use의 manufact-cloud는 MCP 서버 배포이고 omniroute의 omni-sync-cloud는 설정 동기화라 하는 일이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "pg-aiguide",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 PostgreSQL 설계 지침이라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "cc-safety-net",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "context-mode",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use의 search_mcp_use는 mcp-use 문서 검색이고 context-mode의 ctx_search는 저장된 도구 출력 검색이라 대상이 다릅니다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 40054,
+    "cache_read": 17506,
+    "output": 3777
+   }
+  },
+  {
+   "run": 2,
+   "pairs": [
+    {
+     "a": "mcp-use",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use는 MCP 서버·앱을 만드는 프레임워크이고 superpowers는 개발 절차 스킬 묶음이라 하는 일이 다릅니다. 이름이 비슷한 기능도 실제로는 다른 일입니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "ecc",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "mcp-use의 mcp-builder(MCP 서버 개발)와 ecc의 mcp-server-patterns(MCP 서버 작성 패턴)가 같은 MCP 서버 만들기를 다룹니다. MCP 서버를 만들 때만 겹치고 다른 작업에서는 따로 쓰입니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "gstack",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 프레임워크와 제품·QA·배포 역할 명령 모음이라 겹치는 기능이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "gsd-core",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 도구와 단계별 프로젝트 진행 관리 도구로 하는 일이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 프레임워크와 계획 파일 유지 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 제품 기획(PRD·전략) 스킬이라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "caveman",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 도구와 답변을 짧게 하는 토큰 절약 스킬이라 겹치지 않습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 프레임워크와 명령 출력 압축 도구로 서로 관계가 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 프레임워크와 도구 출력 압축 도구로 서로 관계가 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "search_mcp_use는 mcp-use 문서를 검색하고 mem-search는 지난 세션 기억을 검색해서 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 도구와 상태 표시줄 플러그인이라 관계가 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 도구와 토큰·비용 집계 도구라 관계가 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "query_docs_filesystem_mcp_use는 mcp-use 문서를 조회하고 graphify는 내 코드베이스를 그래프로 만들어 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 프레임워크와 코드 구조 색인 도구로 하는 일이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "이름만 비슷하게 search_mcp_use와 search_code가 모두 검색이지만, 앞은 mcp-use 문서 검색이고 뒤는 내 코드베이스 검색이라 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "mcp-use의 문서 검색은 mcp-use 자체 문서만 다루고 context7은 일반 라이브러리 문서를 가져와 서로 대체하지 않습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 프레임워크와 코드 의미 검색·편집 도구로 하는 일이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 도구와 코드 지식 그래프 도구로 겹치는 기능이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 UI 디자인 지식 스킬로 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 화면 디자인 스킬로 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발과 디자인 규칙 모음으로 서로 관계가 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버를 만드는 프레임워크와 Figma 정보를 읽어 오는 MCP 서버로 하는 일이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 프레임워크와 Figma 편집 MCP 서버라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 프레임워크와 shadcn 컴포넌트 정보 MCP 서버로 하는 일이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버를 만드는 프레임워크와 DB에 연결하는 MCP 서버로 하는 일이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버를 만드는 프레임워크와 DB용 MCP 서버라 겹치는 기능이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "search_mcp_use와 search_docs는 둘 다 문서 검색이지만 각각 mcp-use 문서와 Supabase 문서를 검색해 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 프레임워크와 쿠버네티스 관리 MCP 서버로 하는 일이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 프레임워크와 쿠버네티스 관리 MCP 서버로 하는 일이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "search_mcp_use는 mcp-use 문서 검색이고 search_providers 등은 Terraform Registry 검색이라 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 도구와 브라우저 조작 MCP 서버로 하는 일이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 도구와 Chrome 개발자 도구 MCP 서버로 하는 일이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 도구와 코드 리뷰 도구로 관계가 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 도구와 TDD 강제 도구로 관계가 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "search_mcp_use는 문서 검색이고 burp-search는 Burp Suite 프로젝트 검색이라 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 도구와 보안 리뷰 도구로 관계가 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 도구와 최소 변경·짧은 답변 유도 도구로 관계가 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 도구와 코드베이스 지도 그리기 도구로 관계가 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 도구와 UI 문구 정리 스킬로 관계가 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "omniroute",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 프레임워크와 여러 AI 제공사를 잇는 게이트웨이로 하는 일이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "pg-aiguide",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 프레임워크와 Postgres 설계 모범 사례 스킬로 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "cc-safety-net",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 도구와 위험 명령 차단 도구로 관계가 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "context-mode",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "search_mcp_use는 mcp-use 문서 검색이고 ctx_search는 도구 출력 색인 검색이라 대상이 다릅니다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 40052,
+    "cache_read": 17506,
+    "output": 3931
+   }
+  },
+  {
+   "run": 3,
+   "pairs": [
+    {
+     "a": "mcp-use",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use는 MCP 서버·앱을 만드는 프레임워크이고 superpowers는 개발 절차 스킬 묶음이라 하는 일이 다릅니다. 이름 비슷한 피드백·리뷰 기능도 서로 다른 대상입니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "ecc",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "mcp-use의 mcp-builder(MCP 서버 제작)와 ecc의 mcp-server-patterns(MCP 서버 작성 패턴)가 MCP 서버 개발 안내라는 같은 영역을 다룹니다. MCP 서버를 만들 때 두 안내가 함께 보일 수 있습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "gstack",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use는 MCP 서버 제작 프레임워크이고 gstack은 역할별 명령 모음(기획·QA·배포)이라 겹치는 기능이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "gsd-core",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 단계별 프로젝트 진행 관리 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 프레임워크와 파일 기반 계획 유지 도구라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 도구와 제품 기획(PM) 스킬 묶음이라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "caveman",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 답변 압축 스킬이라 겹치는 기능이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 명령 출력 압축 도구라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 출력 압축 도구라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use의 문서 검색은 mcp-use 문서 전용이고 claude-mem의 mem-search는 지난 세션 기록 검색이라 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 상태 표시 플러그인이라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 토큰·비용 조회 도구라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use의 문서 조회는 mcp-use 자체 문서용이고 graphify는 내 코드베이스 지식 그래프용이라 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 프레임워크와 코드 구조 색인 도구라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use의 search_mcp_use는 mcp-use 문서만 검색하고 claude-context의 search_code는 내 코드베이스를 검색합니다. 이름만 비슷하고 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "mcp-use의 문서 조회는 mcp-use 한 가지 문서에 한정되고 context7은 범용 라이브러리 문서 도구입니다. 같이 쓸 특별한 이유는 문서상 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 코드 의미 검색·편집 도구라 겹치지 않습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 코드 지식 그래프 도구라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작과 UI/UX 디자인 지식 스킬이라 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작과 화면 디자인 개성 스킬이라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작과 디자인 규칙 모음이라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버를 만드는 프레임워크와 Figma 정보를 읽는 MCP 서버라 하는 일이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 프레임워크와 Figma 편집 MCP 서버라 겹치지 않습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 프레임워크와 shadcn/ui 컴포넌트 정보 서버라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 프레임워크와 DB 연결 도구라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 프레임워크와 Google 데이터베이스용 MCP 서버라 겹치지 않습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use의 search_mcp_use는 mcp-use 문서 검색이고 supabase-mcp의 search_docs는 Supabase 문서 검색이라 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 Kubernetes 관리 서버라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 Kubernetes 관리 서버라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use의 search_mcp_use는 mcp-use 문서용이고 terraform의 search_providers 등은 Terraform Registry용이라 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 브라우저 조작 서버라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 Chrome 개발자 도구 서버라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 코드 리뷰 도구라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 TDD 강제 도구라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 보안 감사 스킬 모음이라 관련이 없습니다. burp-search는 Burp 프로젝트 검색으로 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 보안 리뷰 명령이라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 최소 변경 작업 방식 플러그인이라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 코드베이스 지도 그리기 스킬이라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 UI 문구 정리 스킬이라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "omniroute",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작·배포 도구와 AI 모델 게이트웨이라 하는 일이 다릅니다. manufact-cloud 배포와 omni-sync-cloud 동기화도 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "pg-aiguide",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 Postgres 설계 가이드라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "cc-safety-net",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 제작 도구와 위험 명령 차단 도구라 관련이 없습니다."
+    },
+    {
+     "a": "mcp-use",
+     "b": "context-mode",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use의 search_mcp_use는 mcp-use 문서 검색이고 context-mode의 ctx_search는 저장된 도구 출력 검색이라 대상이 다릅니다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 40053,
+    "cache_read": 17506,
+    "output": 3945
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "a": "mcp-use",
+   "b": "superpowers",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use는 MCP 서버를 만드는 프레임워크이고 superpowers는 개발 절차 스킬 묶음이라 하는 일이 다릅니다. 이름 있는 기능이 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use는 MCP 서버를 만드는 프레임워크이고 superpowers는 개발 절차 스킬 묶음이라 하는 일이 다릅니다. 이름 있는 기능이 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v7.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "ecc",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 mcp-builder(MCP 서버 제작 안내)와 ecc의 mcp-server-patterns가 둘 다 MCP 서버 만드는 방법을 안내하는 기능이라 MCP 서버를 만들 때 어느 쪽이 쓰일지 갈릴 수 있습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 mcp-builder(MCP 서버 제작 안내)와 ecc의 mcp-server-patterns가 둘 다 MCP 서버 만드는 방법을 안내하는 기능이라 MCP 서버를 만들 때 어느 쪽이 쓰일지 갈릴 수 있습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v2.2.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "gstack",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발 프레임워크와 역할별 명령 모음이라 겹치는 기능이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발 프레임워크와 역할별 명령 모음이라 겹치는 기능이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "gsd-core",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 단계별 프로젝트 진행 도구라 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 단계별 프로젝트 진행 도구라 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.17.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "planning-with-files",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작과 파일 기반 계획 유지는 서로 다른 일입니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작과 파일 기반 계획 유지는 서로 다른 일입니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v3.24.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "pm-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 제품 기획 스킬이라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 제품 기획 스킬이라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v2.2.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "caveman",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발 프레임워크와 답변 압축 스킬이라 같은 일을 하지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발 프레임워크와 답변 압축 스킬이라 같은 일을 하지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v4.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "rtk",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 명령 출력 압축 도구라 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 명령 출력 압축 도구라 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "headroom",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 입력 압축 도구라 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 입력 압축 도구라 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v0.41.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "claude-mem",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 문서 검색(search_mcp_use)은 mcp-use 자료만 찾고, claude-mem의 mem-search는 지난 세션 기록을 찾아 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 문서 검색(search_mcp_use)은 mcp-use 자료만 찾고, claude-mem의 mem-search는 지난 세션 기록을 찾아 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v14.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "claude-hud",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 상태 표시 플러그인이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 상태 표시 플러그인이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v0.11.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "ccusage",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 사용량 조회 도구라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 사용량 조회 도구라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v20.0.35",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "graphify",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 문서 조회는 mcp-use 문서 전용이고 graphify는 내 코드베이스 지식 그래프라 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 문서 조회는 mcp-use 문서 전용이고 graphify는 내 코드베이스 지식 그래프라 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v0.9.92",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "codegraph",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 프레임워크와 코드 구조 색인 도구라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 프레임워크와 코드 구조 색인 도구라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.6.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "claude-context",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 search_mcp_use는 mcp-use 문서만 검색하고, claude-context의 search_code는 내 코드베이스를 검색합니다. 이름만 비슷하고 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 search_mcp_use는 mcp-use 문서만 검색하고, claude-context의 search_code는 내 코드베이스를 검색합니다. 이름만 비슷하고 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "context7",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 문서 검색은 mcp-use 자체 문서 전용이라 context7의 범용 라이브러리 문서와 직접 겹친다고 보기 어렵습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 문서 검색은 mcp-use 자체 문서 전용이라 context7의 범용 라이브러리 문서와 직접 겹친다고 보기 어렵습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "ctx7@0.8.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "serena",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 프레임워크와 코드 의미 검색·편집 도구라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 프레임워크와 코드 의미 검색·편집 도구라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "understand-anything",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작과 코드 지식 그래프 탐색은 서로 다른 일입니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작과 코드 지식 그래프 탐색은 서로 다른 일입니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "ui-ux-pro-max-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 UI 디자인 지식이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 UI 디자인 지식이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v2.15.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "taste-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 화면 디자인 스킬이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 화면 디자인 스킬이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "impeccable",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 디자인 규칙 모음이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 디자인 규칙 모음이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "cli-v4.6.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "figma-context-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Figma 배치 정보 전달 서버라 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Figma 배치 정보 전달 서버라 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v0.13.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "cursor-talk-to-figma-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Figma 편집 서버라 겹치는 기능이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Figma 편집 서버라 겹치는 기능이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "shadcn-ui-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 shadcn/ui 정보 서버라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 shadcn/ui 정보 서버라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v3.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "dbhub",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use는 MCP 서버를 만드는 도구이고 dbhub는 DB를 연결하는 도구라 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use는 MCP 서버를 만드는 도구이고 dbhub는 DB를 연결하는 도구라 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.5.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "mcp-toolbox",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 프레임워크와 데이터베이스용 MCP 서버라 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 프레임워크와 데이터베이스용 MCP 서버라 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "supabase-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] search_mcp_use는 mcp-use 문서를, search_docs는 Supabase 문서를 찾아 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] search_mcp_use는 mcp-use 문서를, search_docs는 Supabase 문서를 찾아 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "mcp-server-supabase-v0.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "kubernetes-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Kubernetes 조작 서버라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Kubernetes 조작 서버라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v0.0.67",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "mcp-server-kubernetes",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Kubernetes 관리 서버라 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Kubernetes 관리 서버라 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v4.1.9",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "terraform-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] search_mcp_use는 mcp-use 문서를, search_providers 등은 Terraform Registry를 찾아 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] search_mcp_use는 mcp-use 문서를, search_providers 등은 Terraform Registry를 찾아 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.3.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "playwright-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 브라우저 조작 서버라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 브라우저 조작 서버라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v0.0.83",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "chrome-devtools-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Chrome 개발자 도구 서버라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 제작 도구와 Chrome 개발자 도구 서버라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "chrome-devtools-mcp-v1.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "open-code-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 코드 리뷰 도구라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 코드 리뷰 도구라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.13.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "tdd-guard",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 TDD 강제 도구라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 TDD 강제 도구라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.7.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "trailofbits-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 보안 감사 스킬이라 겹치는 기능이 없습니다. search_mcp_use와 burp-search는 이름만 비슷합니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 보안 감사 스킬이라 겹치는 기능이 없습니다. search_mcp_use와 burp-search는 이름만 비슷합니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "claude-code-security-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 보안 리뷰 명령이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 보안 리뷰 명령이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "ponytail",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 최소 변경 유도 스킬이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 최소 변경 유도 스킬이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v5.3.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "floorplan",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 코드베이스 지도 그리기라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 코드베이스 지도 그리기라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "floorplan--v0.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "unslop-ui",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 UI 문구 정리 스킬이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 UI 문구 정리 스킬이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v1.0.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "omniroute",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 manufact-cloud는 MCP 서버 배포이고 omniroute의 omni-sync-cloud는 설정 동기화라 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 manufact-cloud는 MCP 서버 배포이고 omniroute의 omni-sync-cloud는 설정 동기화라 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v3.8.54",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "pg-aiguide",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 PostgreSQL 설계 지침이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 PostgreSQL 설계 지침이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v0.6.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "cc-safety-net",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 위험 명령 차단 도구라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] MCP 서버 개발과 위험 명령 차단 도구라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "mcp-use",
+   "b": "context-mode",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 search_mcp_use는 mcp-use 문서 검색이고 context-mode의 ctx_search는 저장된 도구 출력 검색이라 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-use의 search_mcp_use는 mcp-use 문서 검색이고 context-mode의 ctx_search는 저장된 도구 출력 검색이라 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "@mcp-use/cli@5.4.1",
+   "b_version": "v2.2.4",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  }
+ ],
+ "card": {
+  "summary_ko": "MCP 서버와 ChatGPT·Claude에서 쓰는 MCP 앱을 TypeScript로 만들고, 테스트하고, 배포하게 도와주는 프레임워크예요.",
+  "when_ko": "AI 에이전트나 ChatGPT·Claude에 붙일 MCP 서버·앱을 TypeScript로 직접 만들어 배포하고 싶을 때"
+ }
+}

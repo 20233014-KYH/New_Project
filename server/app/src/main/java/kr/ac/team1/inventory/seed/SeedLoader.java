@@ -108,6 +108,7 @@ public class SeedLoader implements ApplicationRunner {
                     e.hasNonNull("scope") ? mapper.writeValueAsString(e.path("scope")) : null,
                     text(e, "token_note"), text(e, "checked_at"), order++);
             tool.setLatest(text(auto, "latest_release"), text(auto, "refreshed_at"));
+            tool.setNewTool(text(e, "added_at"), e.path("review_pending").asBoolean(false), card.path("draft").asBoolean(false));
             tools.save(tool);   // 같은 id가 있으면 새 값으로 덮어씀
         }
 

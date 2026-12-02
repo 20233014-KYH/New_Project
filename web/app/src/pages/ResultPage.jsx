@@ -74,7 +74,7 @@ function SituationCardView({ s, priority }) {
       </p>
     ))}
     <p className="mute" style={{ fontSize: 13.5, marginBottom: 0 }}>
-      근거: {s.review?.startsWith(s.evidence) ? s.review : `${s.evidence}${s.review ? ` · ${s.review}` : ''}`}{s.source ? ` · ${s.source}` : ''}
+      근거: {({ tested: '직접 써 보고 확인', doc: '제작자 설명', review: '사람이 확인' })[s.evidenceType] || (s.evidence || '').replace(/\s*\(.*\)\s*$/, '')}
     </p>
     </>
   )
@@ -200,7 +200,7 @@ export default function ResultPage() {
                       {x.group
                         ? <>같은 일을 하는 {x.group.map(id => byId[id]?.name || id).join(', ')} 중 {byId[x.keep]?.name || x.keep}만 남겨요</>
                         : <>{byId[x.keep]?.name || x.keep}와 겹쳐요</>}
-                      ({x.review}{x.judged_at ? ` · 확인 ${x.judged_at}` : ''}).{' '}
+                      ({x.review}).{' '}
                       이 도구를 끄면 대화마다 약 <b className="n">{fmt(x.save)}</b>토큰을 덜 써요(하나만 켜서 잰 값이라 참고용이에요).
                     </p>
                     <p className="mute" style={{ fontSize: 13.5 }}>

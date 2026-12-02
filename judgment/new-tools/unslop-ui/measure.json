@@ -1,0 +1,40 @@
+{
+ "id": "unslop-ui",
+ "repo": "felipebasurto/unslop-ui",
+ "version": "v1.0.2",
+ "release_at": "2026-11-25",
+ "commit": "78cf65d",
+ "measured_at": "2026-11-30",
+ "install_how": [
+  "marketplace.json 플러그인 1개(전체 설치 기준)"
+ ],
+ "hooks": {},
+ "hook_commands": [],
+ "mcp_commands": [],
+ "status": "잼",
+ "needs_ok": false,
+ "tokens": 256,
+ "claude_code": "2.1.318",
+ "baseline": [
+  32809,
+  32810
+ ],
+ "runs": [
+  33068,
+  33066
+ ],
+ "spread": 2,
+ "scope": {
+  "skills": 1,
+  "agents": 0,
+  "commands": 1,
+  "mcp": 0,
+  "hooks_total": 0,
+  "hook_events": {}
+ },
+ "mcp_servers": [],
+ "hooks_bad": [],
+ "features": {
+  "unslop-ui": "Strip AI-generated UI copy, decorative chrome (eyebrows, 01/02/03 numbering, badges, dots, arrows, edge stripes) and chart clutter (titles, legends, gridlines) from web pages, apps, dashboards and charts. Use when asked to clean up, tighten, polish, declutter, unslop or humanize interface copy and visual surface (gradients, spacing, motion, edge alignment), cut filler or em dashes, when a screen l"
+ }
+}

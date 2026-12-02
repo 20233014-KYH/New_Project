@@ -1,0 +1,376 @@
+{
+ "model": "haiku",
+ "seed": 7,
+ "pairs": 30,
+ "answered": 30,
+ "hit": 22,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 49637,
+  "cache_read_input_tokens": 29337,
+  "output_tokens": 8239,
+  "output_tokens_details": {
+   "thinking_tokens": 4251
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 49637,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 8239,
+    "cache_read_input_tokens": 29337,
+    "cache_creation_input_tokens": 49637,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 49637
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "cost_usd": 0.014340470000000001,
+ "duration_ms": 40726,
+ "prompt_chars": 39581,
+ "rows": [
+  {
+   "a": "ecc",
+   "b": "impeccable",
+   "human": "situational",
+   "ai_raw": "situational",
+   "ai": "situational",
+   "hit": true,
+   "confidence": "low",
+   "ai_reason": "ecc의 접근성 스킬(accessibility)과 impeccable의 접근성 점검 기능이 겹쳐요. 화면 접근성 검사는 둘 중 하나만 골라 쓰면 되고, 나머지 디자인 기능은 서로 달라요.",
+   "human_reason": "[AI 추정·Claude·Codex 같은 판정 2026-11-21] ecc의 frontend-design-direction·design-system 스킬이 impeccable의 디자인 점검·다듬기와 일부 겹친다. 둘 다 Stop·PostToolUse 훅이 있어 같은 시점에 걸릴 수 있다. / 사람 검토: [AI 초안·김용현 확인 2026-11-22] 두 AI 판정이 같고, 상황따라인 경우 이름 있는 기능이 실제로 일부 겹침"
+  },
+  {
+   "a": "caveman",
+   "b": "claude-hud",
+   "human": "situational",
+   "ai_raw": "none",
+   "ai": "none",
+   "hit": false,
+   "confidence": "low",
+   "ai_reason": "caveman은 답변 말투로 토큰을 줄이고 claude-hud는 컨텍스트 사용량과 도구 상태를 보여 줘요. 서로의 일을 대신하거나 빠진 부분을 채우지 않아요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] 실측: 상태줄 자리가 하나라 claude-hud가 쓰면 caveman 배지는 안 보임(caveman이 조용히 물러남) (출처: judgment/experiments/2026-10-18, 2026-10-19 확인)"
+  },
+  {
+   "a": "superpowers",
+   "b": "ecc",
+   "human": "overlap",
+   "ai_raw": "overlap",
+   "ai": "overlap",
+   "hit": true,
+   "confidence": "high",
+   "ai_reason": "둘 다 계획 작성, TDD, 코드 리뷰, 디버깅 절차를 정해 주는 작업 흐름 묶음이에요. 같이 켜면 같은 단계에 대한 지침이 두 번 들어가 에이전트가 어느 쪽 절차를 따를지 갈려요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] 실측 27번으로 확인됨(토큰 약 1.9배, ECC 겹치는 스킬 0번 사용). 문서상으로도 둘 다 plan→test→review 흐름을 정함 (출처: judgment/experiments/2026-10-17-superpowers-ecc, obra/superpowers·affaan-m/ECC README, 2026-10-19 확인)"
+  },
+  {
+   "a": "claude-mem",
+   "b": "trailofbits-skills",
+   "human": "situational",
+   "ai_raw": "none",
+   "ai": "none",
+   "hit": false,
+   "confidence": "high",
+   "ai_reason": "claude-mem은 세션 기록과 기억 주입이 목적이고 trailofbits-skills는 보안 감사·취약점 탐지가 목적이라 하는 일이 달라요.",
+   "human_reason": "[AI 추정·Claude·Codex 같은 판정 2026-11-21] claude-mem의 babysit 등 PR 리뷰 흐름과 Trail of Bits의 리뷰·감사 스킬이 일부 겹치고, 둘 다 SessionStart·Stop 훅이 있어 같은 시점에 동작한다. / 사람 검토: [AI 초안·김용현 확인 2026-11-22] 두 AI 판정이 같고, 상황따라인 경우 이름 있는 기능이 실제로 일부 겹침"
+  },
+  {
+   "a": "gstack",
+   "b": "gsd-core",
+   "human": "situational",
+   "ai_raw": "overlap",
+   "ai": "overlap",
+   "hit": false,
+   "confidence": "high",
+   "ai_reason": "둘 다 계획부터 리뷰, QA, 배포(ship)까지 이어지는 개발 진행 명령 묶음이에요. gstack의 /review·/ship과 gsd의 코드 리뷰·ship 명령이 같은 일을 해요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] 둘 다 전체 작업 절차 프레임워크라 겹칠 가능성이 높지만, gstack은 직접 부르는 슬래시 명령 중심이고 gsd-core는 단계 반복이라 쓰는 방식이 다름(실측 안 함) (출처: garrytan/gstack, open-gsd/gsd-core README, 2026-10-19 확인)"
+  },
+  {
+   "a": "pm-skills",
+   "b": "headroom",
+   "human": "none",
+   "ai_raw": "none",
+   "ai": "none",
+   "hit": true,
+   "confidence": "high",
+   "ai_reason": "pm-skills는 제품 기획 문서와 전략 스킬이고 headroom은 도구 출력을 압축하는 도구라 서로 다루는 일이 달라요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-11-22] 압축 도구가 입력을 줄인다는 이유는 모든 도구에 같아 쌍마다 상황따라로 두지 않음. 압축 영향은 도구 카드에 한 번 적음(headroom 9/9 유지, caveman JSON 2/3 놓침, rtk는 MCP 결과 못 줄임: 시험 6-4c)"
+  },
+  {
+   "a": "ui-ux-pro-max-skill",
+   "b": "shadcn-ui-mcp-server",
+   "human": "none",
+   "ai_raw": "situational",
+   "ai": "situational",
+   "hit": false,
+   "confidence": "medium",
+   "ai_reason": "ui-ux-pro-max-skill의 ui-styling(shadcn/ui 컴포넌트 기반 화면)과 shadcn-ui-mcp-server의 get_component·list_components가 shadcn 컴포넌트 정보를 다뤄요. shadcn 화면을 만들 때 둘 다 쓸 수 있지만 하나만 있어도 작업은 가능해요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] ui-ux-pro-max-skill는 디자인 지침 스킬이고 shadcn-ui-mcp-server는 데이터·컴포넌트를 가져오는 MCP 서버라 맡는 일이 다름. 서로 방해 없음(함께 쓰면 보완이 될 수 있어 추천 때는 보완 후보) (출처: 각 저장소 README, 2026-10-19 확인)"
+  },
+  {
+   "a": "ecc",
+   "b": "claude-hud",
+   "human": "none",
+   "ai_raw": "none",
+   "ai": "none",
+   "hit": true,
+   "confidence": "high",
+   "ai_reason": "ecc는 스킬·에이전트·보안 검사 묶음이고 claude-hud는 화면 상태 표시 플러그인이라 기능이 겹치거나 서로 빈틈을 채우지 않아요.",
+   "human_reason": "[AI 추정·Claude·Codex 같은 판정 2026-11-21] ecc는 스킬·규칙 묶음이고 claude-hud는 상태 표시 플러그인이라 서로 영향이 없다. / 사람 검토: [AI 초안·김용현 확인 2026-11-22] 두 AI 판정이 같고, 상황따라인 경우 이름 있는 기능이 실제로 일부 겹침"
+  },
+  {
+   "a": "pm-skills",
+   "b": "supabase-mcp",
+   "human": "none",
+   "ai_raw": "none",
+   "ai": "none",
+   "hit": true,
+   "confidence": "medium",
+   "ai_reason": "pm-skills는 제품 기획과 지표 분석 문서 작업이고 supabase-mcp는 Supabase 데이터베이스 연결 도구라 각자 따로 쓰는 관계예요.",
+   "human_reason": "[AI 추정·Claude·Codex 같은 판정 2026-11-21] sql-queries·write-query는 쿼리 작성을 돕는 스킬이고 supabase-mcp는 실제 실행·연결을 맡지만, 기본 기능으로도 이어 쓸 수 있어 보완으로 보기 어렵다. / 사람 검토: [AI 초안·김용현 확인 2026-11-22] 두 AI 판정이 같고, 상황따라인 경우 이름 있는 기능이 실제로 일부 겹침"
+  },
+  {
+   "a": "gsd-core",
+   "b": "codegraph",
+   "human": "situational",
+   "ai_raw": "situational",
+   "ai": "situational",
+   "hit": true,
+   "confidence": "medium",
+   "ai_reason": "gsd-core의 gsd-map-codebase(코드베이스 구조 매핑)와 codegraph의 codegraph_explore(구조 탐색)가 코드 구조를 파악하는 같은 목적이에요. 큰 코드베이스에서는 둘 중 하나를 골라 쓰는 상황이 생겨요.",
+   "human_reason": "[AI 추정·두 AI 의견 다름 2026-11-21: Claude 관계 없음 / Codex 상황따라] Claude: gsd-core는 단계별 프로젝트 진행 관리이고 codegraph는 코드 구조 색인 MCP라 하는 일이 다르다. / Codex: gsd-core의 gsd-explore·gsd-map-codebase와 codegraph의 코드 구조 탐색은 코드베이스를 파악하는 작업에서 일부 겹칠 여지가 있다. GSD 명령의 상세 설명이 없어 자동 색인·갱신까지 겹친다고 볼 수는 없다. / 사람 검토: [AI 초안·김용현 확인 2026-11-22] gsd-map-codebase(코드베이스 분석 문서)가 codegraph와 일부 겹침 (features.json)"
+  },
+  {
+   "a": "headroom",
+   "b": "ccusage",
+   "human": "complement",
+   "ai_raw": "complement",
+   "ai": "complement",
+   "hit": true,
+   "confidence": "medium",
+   "ai_reason": "headroom은 출력을 압축해 토큰을 줄이지만 얼마나 줄었는지는 보여 주지 않아요. ccusage가 세션·날짜별 토큰과 비용을 보여 줘서 그 효과를 확인하는 빈틈을 채워요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] 초안은 '판정 못 함'이라 README로 새로 판정함. ccusage로 headroom 사용 전후 비용을 확인할 수 있음 (출처: ccusage/ccusage, headroomlabs-ai/headroom README, 2026-10-19 확인)"
+  },
+  {
+   "a": "gsd-core",
+   "b": "pm-skills",
+   "human": "situational",
+   "ai_raw": "situational",
+   "ai": "situational",
+   "hit": true,
+   "confidence": "low",
+   "ai_reason": "gsd-core의 계획 명령(gsd-plan-phase, gsd-new-milestone)과 pm-skills의 sprint-plan·create-prd가 일정과 기획 문서를 짜는 부분에서 겹쳐요. 기획 단계에서는 둘 다 쓸 수 있고 실행 단계에서는 gsd-core만 쓰이는 경우가 많아요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] gsd-core(개발 명세 단계)와 pm-skills(sprint-plan·create-prd)가 일부 비슷한 이름이지만 다루는 대상이 달라 상황에 따라서만 겹침. 낮은 확신 (출처: open-gsd/gsd-core, phuryn/pm-skills README, 2026-10-19 확인)"
+  },
+  {
+   "a": "claude-mem",
+   "b": "understand-anything",
+   "human": "situational",
+   "ai_raw": "none",
+   "ai": "none",
+   "hit": false,
+   "confidence": "high",
+   "ai_reason": "claude-mem은 세션 작업을 기억해 다음 세션에 넣는 도구이고 understand-anything은 코드베이스를 지식 그래프로 바꾸는 도구라 하는 일이 달라요.",
+   "human_reason": "[AI 추정·Claude·Codex 같은 판정 2026-11-21] claude-mem의 knowledge-agent·smart-explore와 understand-anything의 chat·explain이 코드에 대한 질문 답변에서 일부 겹친다. 기억 기능과 그래프 시각화는 각자 다른 일이다. / 사람 검토: [AI 초안·김용현 확인 2026-11-22] 두 AI 판정이 같고, 상황따라인 경우 이름 있는 기능이 실제로 일부 겹침"
+  },
+  {
+   "a": "superpowers",
+   "b": "gsd-core",
+   "human": "overlap",
+   "ai_raw": "overlap",
+   "ai": "overlap",
+   "hit": true,
+   "confidence": "high",
+   "ai_reason": "둘 다 계획 작성, 계획 실행, 검증, 리뷰 순서를 정하는 작업 흐름 프레임워크예요. superpowers의 writing-plans·executing-plans와 gsd의 plan-phase·execute-phase가 같은 일을 해요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] gsd-core는 discuss→plan→execute 단계 반복으로 AI를 진행시키는 방식이고(gsd-plan-phase, gsd-execute-phase, gsd-debug, gsd-code-review), superpowers도 brainstorming→writing-plans→executing-plans→code review를 강제함. 둘 다 '절차 전체를 정하는' 도구라 같은 일을 함. 시험은 안 해봄(S×ECC처럼 시험하면 확정) (출처: open-gsd/gsd-core, obra/superpowers README, features.json, 2026-10-19 확인) [겹침 기준 적용(2026-11-21, 빈 세션 32,849토큰의 5% = 1,642토큰): 처음 읽는 양 superpowers +2,185, gsd-core +11,320토큰] → 어느 쪽을 꺼도 2,185토큰 이상 아껴서 겹침"
+  },
+  {
+   "a": "context7",
+   "b": "ui-ux-pro-max-skill",
+   "human": "none",
+   "ai_raw": "none",
+   "ai": "none",
+   "hit": true,
+   "confidence": "high",
+   "ai_reason": "context7은 라이브러리 API 문서를 가져오고 ui-ux-pro-max-skill은 색·글꼴·화면 구조 같은 디자인 지식을 줘서 다루는 내용이 달라요.",
+   "human_reason": "[AI 추정·두 AI 의견 다름 2026-11-21: Claude 관계 없음 / Codex 보완] Claude: 라이브러리 최신 문서 도구와 디자인 지식 스킬이라 하는 일이 달라 관계가 없다. / Codex: shadcn/ui로 화면을 구현할 때 ui-ux-pro-max-skill만 쓰면 최신 라이브러리 API 근거가 모자란데 context7이 최신 문서를 채운다. ui-styling의 디자인 지침을 실제 컴포넌트 사용법과 맞추는 흐름이다. / 사람 검토: [AI 초안·김용현 확인 2026-11-22] Codex만 보완. 대상이 달라 각자 쓸 수 있는 관계는 보완이 아님(판정지시문) → 관계 없음 그대로"
+  },
+  {
+   "a": "ecc",
+   "b": "gstack",
+   "human": "overlap",
+   "ai_raw": "overlap",
+   "ai": "overlap",
+   "hit": true,
+   "confidence": "high",
+   "ai_reason": "둘 다 코드 리뷰, QA, PR 생성, 배포 같은 개발 마무리 절차를 명령으로 묶어 제공해요. ecc의 code-review·pr과 gstack의 review·qa·ship이 같은 일을 해요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] ROH 계산에서 skill-health~health(0.57), learn~learn(0.56), review-pr~review(0.49)처럼 이름·설명이 거의 같은 스킬이 실제로 있음. 둘 다 수백 개 규모 하니스라 겹침 가능성 높음(실측은 안 함) (출처: affaan-m/ECC, garrytan/gstack README, 2026-10-19 확인) [겹침 기준 적용(2026-11-21, 빈 세션 32,849토큰의 5% = 1,642토큰): 처음 읽는 양 ecc +17,491, gstack +2,047토큰] → 어느 쪽을 꺼도 2,047토큰 이상 아껴서 겹침"
+  },
+  {
+   "a": "planning-with-files",
+   "b": "impeccable",
+   "human": "none",
+   "ai_raw": "none",
+   "ai": "none",
+   "hit": true,
+   "confidence": "high",
+   "ai_reason": "planning-with-files는 작업 계획을 마크다운 파일로 남기는 도구이고 impeccable은 화면 디자인을 점검하는 도구라 하는 일이 달라요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-11-22] 같은 훅 시점만으로 충돌이라 하지 않음(CLAUDE.md). 이름 있는 기능 겹침 없음"
+  },
+  {
+   "a": "taste-skill",
+   "b": "impeccable",
+   "human": "situational",
+   "ai_raw": "overlap",
+   "ai": "situational",
+   "hit": true,
+   "confidence": "medium",
+   "ai_reason": "둘 다 AI가 만든 흔한 화면 대신 더 나은 디자인 방향과 품질 규칙을 주는 프런트엔드 디자인 스킬이에요. 같은 화면 디자인 요청에 두 스킬의 지침이 같이 걸려 충돌할 수 있어요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] taste-skill·impeccable는 모두 'AI가 만든 화면의 디자인 품질을 높이는 지침 스킬'(디자인 인텔리전스 / 취향·아트 디렉션 / 디자인 언어)이라 같은 일. 둘의 지침이 서로 다르면 결과가 섞일 수 있음. 실제로 같이 켜는 시험은 안 함 (출처: nextlevelbuilder/ui-ux-pro-max-skill, Leonxlnx/taste-skill, pbakaus/impeccable README, 2026-10-19 확인) [겹침 기준 적용(2026-11-21, 빈 세션 32,849토큰의 5% = 1,642토큰): 처음 읽는 양 taste-skill +2,271, impeccable +662토큰] → 작은 쪽이 기준보다 작아 하나를 꺼도 아끼는 양이 크지 않아서 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 카드에 표시)"
+  },
+  {
+   "a": "claude-context",
+   "b": "context7",
+   "human": "complement",
+   "ai_raw": "none",
+   "ai": "none",
+   "hit": false,
+   "confidence": "high",
+   "ai_reason": "claude-context는 내 코드베이스를 뜻으로 검색하고 context7은 외부 라이브러리 문서를 가져와서 찾는 대상이 달라요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] 초안은 '판정 못 함'이라 README로 새로 판정함. context7(외부 문서)과 claude-context(내 코드 검색)는 대상이 다름 (출처: upstash/context7, zilliztech/claude-context README, 2026-10-19 확인)"
+  },
+  {
+   "a": "taste-skill",
+   "b": "shadcn-ui-mcp-server",
+   "human": "none",
+   "ai_raw": "none",
+   "ai": "none",
+   "hit": true,
+   "confidence": "medium",
+   "ai_reason": "taste-skill은 분위기와 디자인 방향을 정하고 shadcn-ui-mcp-server는 컴포넌트 코드와 설치 방법을 알려줘서 하는 일이 달라요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] taste-skill는 디자인 지침 스킬이고 shadcn-ui-mcp-server는 데이터·컴포넌트를 가져오는 MCP 서버라 맡는 일이 다름. 서로 방해 없음(함께 쓰면 보완이 될 수 있어 추천 때는 보완 후보) (출처: 각 저장소 README, 2026-10-19 확인)"
+  },
+  {
+   "a": "ui-ux-pro-max-skill",
+   "b": "cursor-talk-to-figma-mcp",
+   "human": "none",
+   "ai_raw": "none",
+   "ai": "none",
+   "hit": true,
+   "confidence": "medium",
+   "ai_reason": "ui-ux-pro-max-skill은 디자인 지식을 주는 스킬이고 cursor-talk-to-figma-mcp는 Figma 파일을 읽고 고치는 연결이라 서로 빈틈을 메우지 않고 따로 쓰여요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] ui-ux-pro-max-skill는 디자인 지침 스킬이고 cursor-talk-to-figma-mcp는 데이터·컴포넌트를 가져오는 MCP 서버라 맡는 일이 다름. 서로 방해 없음(함께 쓰면 보완이 될 수 있어 추천 때는 보완 후보) (출처: 각 저장소 README, 2026-10-19 확인)"
+  },
+  {
+   "a": "playwright-mcp",
+   "b": "claude-code-security-review",
+   "human": "none",
+   "ai_raw": "none",
+   "ai": "none",
+   "hit": true,
+   "confidence": "high",
+   "ai_reason": "playwright-mcp는 브라우저를 조작해 화면 흐름을 확인하고 claude-code-security-review는 코드 변경의 보안 문제를 검사해서 하는 일이 달라요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] 브라우저 조작과 보안 리뷰. 맡는 일이 달라 서로 영향 없음 (출처: 각 저장소 README, 2026-10-19 확인)"
+  },
+  {
+   "a": "context7",
+   "b": "understand-anything",
+   "human": "complement",
+   "ai_raw": "none",
+   "ai": "none",
+   "hit": false,
+   "confidence": "high",
+   "ai_reason": "context7은 외부 라이브러리의 최신 문서를 가져오고 understand-anything은 내 코드베이스를 지식 그래프로 만들어서 다루는 대상이 달라요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] 초안은 '판정 못 함'이라 README로 새로 판정함. context7(외부 문서)과 Understand-Anything(내 코드 이해)은 대상이 다름 (출처: upstash/context7, Egonex-AI/Understand-Anything README, 2026-10-19 확인)"
+  },
+  {
+   "a": "mcp-server-kubernetes",
+   "b": "terraform-mcp-server",
+   "human": "none",
+   "ai_raw": "none",
+   "ai": "none",
+   "hit": true,
+   "confidence": "high",
+   "ai_reason": "mcp-server-kubernetes는 클러스터에 kubectl·Helm 명령을 실행하고 terraform-mcp-server는 Terraform 레지스트리 문서를 조회해서 기능이 겹치지 않아요. 같은 인프라 작업에서 따로 쓸 수 있어요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] 쿠버네티스 조작과 Terraform. 맡는 일이 다름 (출처: Flux159/mcp-server-kubernetes, hashicorp/terraform-mcp-server README, 2026-10-19 확인)"
+  },
+  {
+   "a": "headroom",
+   "b": "chrome-devtools-mcp",
+   "human": "none",
+   "ai_raw": "none",
+   "ai": "none",
+   "hit": true,
+   "confidence": "high",
+   "ai_reason": "headroom은 도구 출력의 토큰을 줄이고 chrome-devtools-mcp는 브라우저 성능과 네트워크를 분석해서 서로의 일을 대신하거나 메우지 않아요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-11-22] 두 AI 모두 상황따라였지만 이유가 압축 도구의 일반적인 영향이라 우선 2와 같은 기준으로 관계 없음. 압축 영향은 도구 카드에 한 번 적음"
+  },
+  {
+   "a": "gsd-core",
+   "b": "planning-with-files",
+   "human": "situational",
+   "ai_raw": "overlap",
+   "ai": "situational",
+   "hit": true,
+   "confidence": "high",
+   "ai_reason": "둘 다 긴 작업의 진행 상황을 마크다운 파일에 남겨 세션이 끊겨도 이어 가게 하는 기능이에요. gsd의 pause-work·resume-work와 planning-with-files의 task_plan.md·progress.md가 같은 일을 해요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] 둘 다 '컨텍스트가 길어져 품질이 떨어지는 문제(context rot)'를 계획·진행 파일로 푸는 도구. gsd-core는 단계별 파일과 새 컨텍스트 서브에이전트, planning-with-files는 task_plan.md를 매 턴 주입. 중간 확신(실측 필요) (출처: open-gsd/gsd-core, OthmanAdi/planning-with-files README, 2026-10-19 확인) [겹침 기준 적용(2026-11-21, 빈 세션 32,849토큰의 5% = 1,642토큰): 처음 읽는 양 gsd-core +11,320, planning-with-files +204토큰] → 작은 쪽이 기준보다 작아 하나를 꺼도 아끼는 양이 크지 않아서 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 카드에 표시)"
+  },
+  {
+   "a": "graphify",
+   "b": "trailofbits-skills",
+   "human": "situational",
+   "ai_raw": "situational",
+   "ai": "situational",
+   "hit": true,
+   "confidence": "low",
+   "ai_reason": "graphify의 코드 지식 그래프와 trailofbits-skills의 trailmark-structural(코드 구조 그래프 분석)이 코드 구조를 그래프로 보는 부분에서 겹쳐요. 보안 감사 때는 trailmark를, 일반 질문에는 graphify를 쓰는 식으로 갈릴 수 있어요.",
+   "human_reason": "[AI 추정·두 AI 의견 다름 2026-11-21: Claude 관계 없음 / Codex 상황따라] Claude: graphify는 코드베이스 구조 질의이고 trailofbits-skills는 보안 감사 묶음이라 목적이 다르다. trailmark 등 코드 그래프 기능이 일부 있으나 문서상 뚜렷한 겹침은 확인되지 않는다. / Codex: graphify의 코드 구조·관계 분석은 Trail of Bits의 audit-context-building과 diagramming-code가 다루는 코드 이해 작업과 일부 겹친다. 보안 감사에 필요한 구조를 파악할 때 두 기능이 후보가 되지만, 취약점 검사 전체가 겹치지는 않는다. / 사람 검토: [AI 초안·김용현 확인 2026-11-22] trailofbits audit-context-building·diagramming-code가 graphify 구조 분석과 일부 겹침 (features.json)"
+  },
+  {
+   "a": "context7",
+   "b": "serena",
+   "human": "complement",
+   "ai_raw": "none",
+   "ai": "none",
+   "hit": false,
+   "confidence": "high",
+   "ai_reason": "context7은 외부 라이브러리 문서를 가져오고 serena는 내 코드에서 심볼을 찾고 고치는 도구라 하는 일이 달라요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] 초안은 '판정 못 함'이라 README로 새로 판정함. context7(외부 문서)과 serena(내 코드)는 대상이 다름 (출처: upstash/context7, oraios/serena README, 2026-10-19 확인)"
+  },
+  {
+   "a": "dbhub",
+   "b": "supabase-mcp",
+   "human": "situational",
+   "ai_raw": "overlap",
+   "ai": "situational",
+   "hit": true,
+   "confidence": "high",
+   "ai_reason": "둘 다 MCP로 PostgreSQL 데이터베이스에 연결해 테이블 구조를 보고 SQL을 실행하는 도구예요. Supabase도 Postgres라서 같은 DB 조회를 두 서버가 나눠 맡게 돼요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] supabase mcp는 Supabase 프로젝트(Postgres)의 테이블 관리·쿼리를 함. dbhub로도 Postgres에 접속할 수 있어 Supabase DB를 쓰면 겹침 (출처: bytebase/dbhub, supabase/mcp README, 2026-10-19 확인)"
+  },
+  {
+   "a": "rtk",
+   "b": "ccusage",
+   "human": "complement",
+   "ai_raw": "complement",
+   "ai": "complement",
+   "hit": true,
+   "confidence": "medium",
+   "ai_reason": "rtk는 명령 출력을 줄여 토큰을 아끼지만 얼마나 줄었는지는 보여 주지 않아요. ccusage가 날짜·세션별 토큰과 비용을 보여 줘서 rtk 효과를 확인하는 빈틈을 채워요.",
+   "human_reason": "[AI 초안·김용현 확인 2026-10-19] 초안은 '판정 못 함'이라 README로 새로 판정함. ccusage로 rtk를 켠 전후 사용량·비용을 비교할 수 있음(rtk도 자체 rtk gain이 있음) (출처: ccusage/ccusage, rtk-ai/rtk README, 2026-10-19 확인)"
+  }
+ ]
+}

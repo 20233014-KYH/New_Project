@@ -1,0 +1,57 @@
+{
+ "id": "mcp-use",
+ "repo": "mcp-use/mcp-use",
+ "version": "@mcp-use/cli@5.4.1",
+ "release_at": null,
+ "commit": "bc8fb6f",
+ "measured_at": "2026-11-30",
+ "install_how": [
+  "marketplace.json 플러그인 5개(전체 설치 기준)"
+ ],
+ "hooks": {},
+ "hook_commands": [],
+ "mcp_commands": [
+  "MCP mcp-use-docs: 원격 주소 https://docs.mcp-use.com/mcp"
+ ],
+ "status": "잼",
+ "needs_ok": false,
+ "tokens": 1311,
+ "claude_code": "2.1.318",
+ "baseline": [
+  32809,
+  32810
+ ],
+ "runs": [
+  34120,
+  34121
+ ],
+ "spread": 1,
+ "scope": {
+  "skills": 6,
+  "agents": 0,
+  "commands": 6,
+  "mcp": 3,
+  "hooks_total": 0,
+  "hook_events": {}
+ },
+ "mcp_servers": [
+  [
+   "mcp-use-docs",
+   "connected"
+  ]
+ ],
+ "hooks_bad": [],
+ "features": {
+  "purchasing": "Create approved purchase orders with the create-purchase-order tool",
+  "refunds": "Check refund eligibility and use the refund-order tool safely",
+  "chatgpt-app-builder": "Build, modify, debug, migrate, review, or verify TypeScript MCP servers and MCP Apps with mcp-use. Use for tools, resources, prompts, middleware, Views, authentication, Skills over MCP, scaffolding, and advanced features.",
+  "manufact-analytics": "Query deployed MCP server usage, errors, latency, clients, and actors through the Manufact Cloud CLI using a live catalog and read-only SQL. Use for server analytics questions, not PostHog CLI adoption tracking or analytics configuration.",
+  "manufact-cloud": "Deploy and manage MCP servers on Manufact Cloud with the mcp-use CLI, including authentication, projects, environments, deployments, domains, organizations, publishing checks, YAML alerts, and YAML eval suites.",
+  "mcp-apps-builder": "Build, modify, debug, migrate, review, or verify TypeScript MCP servers and MCP Apps with mcp-use. Use for tools, resources, prompts, middleware, Views, authentication, Skills over MCP, scaffolding, and advanced features.",
+  "mcp-builder": "Build, modify, debug, migrate, review, or verify TypeScript MCP servers and MCP Apps with mcp-use. Use for tools, resources, prompts, middleware, Views, authentication, Skills over MCP, scaffolding, and advanced features.",
+  "openapi-to-mcp": "Build and deploy an MCP server from an OpenAPI / Swagger spec using the mcp-use TypeScript SDK. Use this skill whenever the user wants to \"turn this OpenAPI spec into an MCP server\", \"make this API usable from Claude/ChatGPT\", \"wrap this Swagger doc as MCP tools\", \"expose this REST API to an LLM\", \"generate MCP tools from a spec\", or pastes/attaches an `openapi.yaml`, `openapi.json`, or `swagger.j",
+  "mcp:query_docs_filesystem_mcp_use": "",
+  "mcp:search_mcp_use": "",
+  "mcp:submit_feedback": ""
+ }
+}

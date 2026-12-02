@@ -1,0 +1,1569 @@
+{
+ "judged_at": "2026-11-30",
+ "judges": [
+  "Claude sonnet",
+  "Claude sonnet",
+  "Claude sonnet"
+ ],
+ "runs": [
+  {
+   "run": 1,
+   "pairs": [
+    {
+     "a": "unslop-ui",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "unslop-ui는 UI 문구·차트의 AI 티를 지우는 스킬이고, superpowers는 개발 절차(계획·TDD·리뷰) 스킬 묶음이라 겹치는 기능이 없습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "ecc",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ecc는 언어별 패턴·보안·학습 등 큰 작업 환경이고, unslop-ui는 UI 문구 정리 하나만 하므로 서로 영향이 없습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "gstack",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "gstack의 design-review(디자인 점검)와 unslop-ui의 UI 문구·장식 제거가 화면 품질 점검이라는 점에서 일부 겹칠 수 있습니다. 다만 gstack은 디자인 전반, unslop-ui는 AI 티 나는 문구 패턴만 다룹니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "gsd-core",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "gsd-core의 gsd-ui-review(화면 리뷰)와 unslop-ui의 UI 문구·장식 정리가 화면 점검에서 일부 겹칠 수 있습니다. gsd는 단계별 프로젝트 관리가 중심이라 겹침은 작습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "planning-with-files는 계획 파일 유지 도구이고 unslop-ui는 UI 문구 정리라 서로 관련이 없습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pm-skills는 제품 기획 문서 작성용이고 unslop-ui는 화면 문구의 AI 티 제거용이라 다루는 일이 다릅니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "caveman",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "caveman은 Claude의 답변을 짧게 만드는 도구이고 unslop-ui는 만든 UI 안의 문구를 정리하는 도구라 대상이 다릅니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "rtk는 개발 명령 출력을 줄이는 프록시이고 unslop-ui는 UI 문구 정리 스킬이라 관련이 없습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "headroom은 도구 출력 압축 도구이고 unslop-ui와는 하는 일이 전혀 다릅니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-mem은 세션 기억 도구이고 unslop-ui는 UI 문구 정리 스킬이라 서로 영향이 없습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-hud는 컨텍스트 사용량 표시 도구이고 unslop-ui와는 관련이 없습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ccusage는 토큰·비용 집계 도구이고 unslop-ui는 UI 문구 정리 스킬이라 관련이 없습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "graphify는 코드베이스를 지식 그래프로 만드는 도구이고 unslop-ui는 UI 문구 정리라 다루는 일이 다릅니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "codegraph는 코드 구조 색인 도구이고 unslop-ui와는 하는 일이 겹치지 않습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-context는 코드 의미 검색 MCP이고 unslop-ui는 UI 문구 정리 스킬이라 관련이 없습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "context7은 라이브러리 최신 문서를 주는 도구이고 unslop-ui와는 하는 일이 다릅니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "serena는 코드 의미 검색·편집 도구이고 unslop-ui는 UI 문구 정리 스킬이라 겹치지 않습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "understand-anything은 코드를 지식 그래프로 시각화해 이해를 돕는 도구이고 unslop-ui와는 하는 일이 다릅니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "ui-ux-pro-max-skill의 ui-styling·design(화면 스타일 만들기)과 unslop-ui의 장식 제거가 화면 모양을 다룬다는 점에서 일부 겹칩니다. 앞의 것은 새로 만들고, unslop-ui는 AI 티 나는 요소를 걷어냅니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "taste-skill",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "taste-skill의 redesign-existing-projects(기존 화면의 AI 티 나는 디자인 점검·개선)와 unslop-ui의 장식·문구 제거가 같은 'AI 티 빼기' 일을 합니다. 다만 taste-skill은 분위기·이미지 중심이라 일부만 겹칩니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "impeccable",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "impeccable의 impeccable 스킬은 설명에 audit·polish·clarify가 있고 이럴 때에 'AI 티 나는 패턴 점검'이 있어, unslop-ui의 AI 티 제거(U1~U24)와 일부 겹칩니다. impeccable은 간격·접근성까지 더 넓게 다룹니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "figma-context-mcp는 Figma 배치 정보를 읽어 오는 도구이고 unslop-ui는 UI 문구·장식 정리라 다루는 일이 다릅니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 도구이고 unslop-ui는 코드 속 UI 문구 정리라 서로 관련이 없습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "shadcn-ui-mcp-server는 shadcn 컴포넌트 정보를 주는 도구이고 unslop-ui는 문구·장식 정리라 하는 일이 다릅니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "dbhub는 DB 연결 도구이고 unslop-ui는 UI 문구 정리라 관련이 없습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-toolbox는 DB용 MCP 서버이고 unslop-ui와는 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "supabase-mcp는 백엔드·DB 조작 도구이고 unslop-ui는 UI 문구 정리라 관련이 없습니다. 유사도 후보(edge function)는 이름만 비슷한 우연입니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "쿠버네티스 관리 도구와 UI 문구 정리 스킬은 다루는 대상이 완전히 다릅니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "쿠버네티스 관리 도구와 UI 문구 정리 스킬은 다루는 대상이 완전히 다릅니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Terraform 인프라 코드 도구와 UI 문구 정리 스킬은 관련이 없습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "playwright-mcp는 브라우저를 조작하는 도구이고 unslop-ui는 UI 문구를 정리하는 스킬이라 겹치지 않습니다. 브라우저로 화면을 볼 수 있다는 점은 Claude 기본 기능으로도 이어 쓸 수 있는 조합입니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "chrome-devtools-mcp는 브라우저 디버깅·성능 분석 도구이고 unslop-ui는 UI 문구 정리라 하는 일이 다릅니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "open-code-review는 코드 변경을 줄 단위로 리뷰하는 도구이고 unslop-ui는 UI 문구·장식 정리라 하는 일이 다릅니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "tdd-guard는 테스트 먼저 쓰기를 강제하는 도구이고 unslop-ui와는 관련이 없습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "trailofbits-skills는 보안 감사용 스킬 모음이고 unslop-ui는 UI 문구 정리라 겹치지 않습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "보안 리뷰 도구와 UI 문구 정리 스킬은 다루는 일이 다릅니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드·답변을 최소로 만드는 작업 방식 도구이고 unslop-ui는 UI 문구 정리라 겹치지 않습니다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드베이스 구조 지도를 그려 주는 도구이고 unslop-ui는 UI 문구 정리 스킬이라 관련이 없습니다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 35322,
+    "cache_read": 17506,
+    "output": 4151
+   }
+  },
+  {
+   "run": 2,
+   "pairs": [
+    {
+     "a": "unslop-ui",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "unslop-ui는 UI 문구·차트의 AI 티를 지우는 스킬이고, superpowers는 개발 절차 스킬 묶음이라 겹치는 기능이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "ecc",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ecc는 언어별 개발·보안·메모리 규칙을 묶은 큰 환경이고, unslop-ui의 UI 문구 정리에 해당하는 기능은 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "gstack",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "unslop-ui의 UI 카피·장식 제거와 gstack의 design-review(화면 디자인 점검)가 화면의 AI 티를 점검하는 부분에서 일부 겹친다. 다만 gstack은 역할별 명령 모음이라 대부분은 다른 일이다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "gsd-core",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "unslop-ui의 UI 카피 정리와 gsd-core의 gsd-ui-review(화면 리뷰)가 UI 결과물을 다듬는 부분에서 일부 겹친다. 나머지 gsd 기능은 프로젝트 단계 관리라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "planning-with-files는 계획을 파일로 남기는 도구이고, unslop-ui는 UI 문구 정리 스킬이라 서로 영향이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pm-skills는 제품 기획·전략 스킬 묶음이고, unslop-ui는 화면 문구의 AI 티를 지우는 스킬이라 겹치지 않는다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "caveman",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "caveman은 답변을 짧게 해 토큰을 줄이는 도구이고, unslop-ui는 만든 UI 문구를 정리하는 스킬이라 대상이 다르다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "rtk는 명령 출력을 줄이는 프록시이고, unslop-ui는 UI 카피 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "headroom은 도구 출력을 압축하는 도구이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-mem은 세션 기억을 이어 주는 도구이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-hud는 컨텍스트·도구 상태를 화면에 보여 주는 도구이고, unslop-ui는 UI 카피 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ccusage는 토큰·비용 기록을 보여 주는 명령줄 도구이고, unslop-ui와 하는 일이 완전히 다르다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "graphify는 코드·문서를 지식 그래프로 만드는 스킬이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "codegraph는 코드 구조를 색인해 질문에 답하는 도구이고, unslop-ui는 UI 문구를 정리하는 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-context는 코드 검색 MCP이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "context7은 라이브러리 최신 문서를 가져오는 도구이고, unslop-ui는 UI 카피 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "serena는 코드를 의미 단위로 찾고 고치는 MCP이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "understand-anything은 코드를 지식 그래프로 탐색하게 하는 도구이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "unslop-ui의 장식 아이콘·배지 제거(U11, U9)와 ui-ux-pro-max-skill의 ui-styling(화면 스타일 만들기)이 화면 장식을 다루는 부분에서 일부 겹친다. 하나는 덜어 내고 하나는 채우는 방향이라 하는 일에 따라 갈린다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "taste-skill",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "unslop-ui의 장식 제거와 taste-skill의 design-taste-frontend(AI 티 없는 프론트 디자인, anti-slop)가 같은 AI 티 줄이기 목표에서 겹친다. taste-skill의 redesign-existing-projects도 기존 화면을 다듬는 점이 같다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "impeccable",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "unslop-ui의 UI 카피·장식 정리와 impeccable의 audit/polish(AI 티 나는 패턴 점검·다듬기)가 같은 화면 점검 일을 한다. impeccable은 간격·접근성까지 넓게 다뤄 일부만 겹친다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "figma-context-mcp는 Figma 배치 정보를 코드 쪽으로 넘기는 도구이고, unslop-ui는 UI 문구 정리 스킬이라 다루는 일이 다르다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 MCP이고, unslop-ui는 코드의 UI 문구를 정리하는 스킬이라 대상이 다르다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "shadcn-ui-mcp-server는 shadcn 컴포넌트 정보를 알려 주는 도구이고, unslop-ui는 UI 문구 정리 스킬이라 겹치지 않는다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "dbhub는 DB 연결 MCP이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-toolbox는 DB용 MCP 서버이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "supabase-mcp는 Supabase 백엔드 작업 도구이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다. 이름 유사도 후보는 우연한 일치다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "kubernetes-mcp-server는 클러스터 관리 도구이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-server-kubernetes는 클러스터 관리 도구이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "terraform-mcp-server는 인프라 코드용 도구이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "playwright-mcp는 브라우저를 조작하는 MCP이고, unslop-ui는 UI 문구를 정리하는 스킬이라 서로 하는 일이 다르다. 브라우저는 Claude 기본 기능으로도 이어 쓸 수 있어 보완으로 보지 않는다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "chrome-devtools-mcp는 브라우저 디버깅·성능 분석 도구이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "open-code-review는 코드 변경을 줄 단위로 리뷰하는 도구이고, unslop-ui는 UI 문구의 AI 티를 지우는 스킬이라 대상이 다르다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "tdd-guard는 테스트 먼저 쓰기를 강제하는 도구이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "trailofbits-skills는 보안 감사 스킬 모음이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-code-security-review는 코드 변경의 보안 검사 도구이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드를 최소로 고치고 짧게 답하게 하는 도구이고, unslop-ui는 UI 문구의 AI 티를 지우는 스킬이라 겹치는 기능이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드베이스 구조 지도를 그려 주는 스킬이고, unslop-ui는 UI 문구 정리 스킬이라 관련이 없다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 35323,
+    "cache_read": 17506,
+    "output": 4279
+   }
+  },
+  {
+   "run": 3,
+   "pairs": [
+    {
+     "a": "unslop-ui",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "unslop-ui는 UI 문구·차트의 AI 티 패턴을 지우는 스킬이고, superpowers는 개발 절차(계획·TDD·리뷰) 스킬 묶음이라 겹치는 기능이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "ecc",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ecc는 언어별 패턴·보안·메모리를 묶은 큰 작업 환경이고 UI 문구 정리 기능은 없어 서로 영향이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "gstack",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "unslop-ui의 UI 문구·장식 정리와 gstack의 design-review(디자인 점검)가 화면 품질을 다듬는 부분에서 일부 겹칠 수 있다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "gsd-core",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "unslop-ui의 UI 문구·장식 정리와 gsd-core의 gsd-ui-review(화면 리뷰)가 UI 점검 부분에서 일부 겹칠 수 있다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "planning-with-files는 계획 파일을 유지하는 도구이고 unslop-ui는 UI 문구 정리 도구라 서로 상관이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pm-skills는 제품 기획 문서·전략용이고 unslop-ui는 화면 문구·차트 정리용이라 겹치지 않는다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "caveman",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "caveman은 답변을 짧게 만들어 토큰을 줄이는 도구이고 unslop-ui는 만드는 UI의 문구를 다듬는 도구라 대상이 다르다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "rtk는 명령 출력을 줄이는 프록시이고 UI 문구 정리와 관련이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "headroom은 도구 출력을 압축하는 도구이고 unslop-ui와 하는 일이 전혀 다르다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-mem은 세션 기억 도구이고 unslop-ui는 UI 문구 정리 스킬이라 서로 영향이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-hud는 컨텍스트 사용량 표시 도구로 UI 문구 정리와 무관하다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ccusage는 토큰·비용 집계 도구이고 unslop-ui와 겹치는 점이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "graphify는 코드베이스 지식 그래프 도구이고 UI 문구 정리와 관계가 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "codegraph는 코드 구조 색인 도구로 UI 문구 정리와 무관하다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-context는 코드 검색 MCP이고 unslop-ui와 하는 일이 다르다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "context7은 라이브러리 최신 문서 제공 도구로 UI 문구 정리와 영향이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "serena는 코드 의미 검색·편집 도구이고 UI 문구 정리와 겹치지 않는다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "understand-anything은 코드 이해용 지식 그래프 도구라 UI 문구 정리와 무관하다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "ui-ux-pro-max-skill은 업종별 색·글꼴·구조 같은 디자인 지식을 주고, unslop-ui는 문구·장식의 AI 티를 지우는 것이라 이름 있는 기능이 겹치지 않는다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "taste-skill",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "unslop-ui와 taste-skill의 redesign-existing-projects(기존 화면의 AI 티 나는 요소 점검·개선)가 기존 화면의 흔한 AI 패턴을 걷어내는 부분에서 겹친다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "impeccable",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "impeccable의 audit·polish(AI 티 나는 패턴 점검·다듬기)와 unslop-ui의 AI 티 패턴 제거(U1~U24)가 같은 일을 일부 한다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "figma-context-mcp는 Figma 배치 정보를 넘겨 주는 도구이고 unslop-ui는 문구·차트 정리 스킬이라 겹치지 않는다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "이 도구는 Figma 디자인을 읽고 고치는 도구이고 unslop-ui는 코드 속 UI 문구를 정리하는 스킬이라 대상이 다르다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "shadcn-ui-mcp-server는 컴포넌트 구조·사용법을 알려 주는 도구이고 unslop-ui는 문구 정리라 겹치지 않는다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "dbhub는 DB 연결 도구로 UI 문구 정리와 무관하다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-toolbox는 DB용 MCP 서버로 UI 문구 정리와 관계가 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "supabase-mcp는 백엔드·DB 작업 도구이고 unslop-ui와 겹치는 기능이 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "쿠버네티스 관리 도구라 UI 문구 정리와 무관하다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "쿠버네티스 관리 도구라 UI 문구 정리와 무관하다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Terraform 인프라 코드 도구라 UI 문구 정리와 무관하다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "playwright-mcp는 브라우저 조작 도구이고 unslop-ui는 문구 정리 스킬이라 서로 다른 일을 한다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "chrome-devtools-mcp는 브라우저 디버깅·성능 분석 도구이고 unslop-ui와 하는 일이 다르다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "open-code-review는 코드 변경 리뷰 도구이고 unslop-ui는 UI 문구 정리 도구라 겹치지 않는다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "tdd-guard는 테스트 먼저 쓰기를 강제하는 도구로 UI 문구 정리와 무관하다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "trailofbits-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "보안 감사 스킬 모음이라 UI 문구 정리와 겹치지 않는다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "보안 리뷰 도구이고 UI 문구 정리와 관계가 없다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드를 최소로 고치고 답을 짧게 하게 하는 도구이고 unslop-ui는 UI 문구 정리라 대상이 다르다."
+    },
+    {
+     "a": "unslop-ui",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드베이스 구조 지도를 그려 주는 도구이고 UI 문구 정리와 무관하다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 35322,
+    "cache_read": 17506,
+    "output": 3586
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "a": "unslop-ui",
+   "b": "superpowers",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] unslop-ui는 UI 문구·차트의 AI 티를 지우는 스킬이고, superpowers는 개발 절차(계획·TDD·리뷰) 스킬 묶음이라 겹치는 기능이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] unslop-ui는 UI 문구·차트의 AI 티를 지우는 스킬이고, superpowers는 개발 절차(계획·TDD·리뷰) 스킬 묶음이라 겹치는 기능이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v7.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "ecc",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ecc는 언어별 패턴·보안·학습 등 큰 작업 환경이고, unslop-ui는 UI 문구 정리 하나만 하므로 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ecc는 언어별 패턴·보안·학습 등 큰 작업 환경이고, unslop-ui는 UI 문구 정리 하나만 하므로 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v2.2.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "gstack",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] gstack의 design-review(디자인 점검)와 unslop-ui의 UI 문구·장식 제거가 화면 품질 점검이라는 점에서 일부 겹칠 수 있습니다. 다만 gstack은 디자인 전반, unslop-ui는 AI 티 나는 문구 패턴만 다룹니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] gstack의 design-review(디자인 점검)와 unslop-ui의 UI 문구·장식 제거가 화면 품질 점검이라는 점에서 일부 겹칠 수 있습니다. 다만 gstack은 디자인 전반, unslop-ui는 AI 티 나는 문구 패턴만 다룹니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "gsd-core",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] gsd-core의 gsd-ui-review(화면 리뷰)와 unslop-ui의 UI 문구·장식 정리가 화면 점검에서 일부 겹칠 수 있습니다. gsd는 단계별 프로젝트 관리가 중심이라 겹침은 작습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] gsd-core의 gsd-ui-review(화면 리뷰)와 unslop-ui의 UI 문구·장식 정리가 화면 점검에서 일부 겹칠 수 있습니다. gsd는 단계별 프로젝트 관리가 중심이라 겹침은 작습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v1.17.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "planning-with-files",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] planning-with-files는 계획 파일 유지 도구이고 unslop-ui는 UI 문구 정리라 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] planning-with-files는 계획 파일 유지 도구이고 unslop-ui는 UI 문구 정리라 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v3.24.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "pm-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] pm-skills는 제품 기획 문서 작성용이고 unslop-ui는 화면 문구의 AI 티 제거용이라 다루는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] pm-skills는 제품 기획 문서 작성용이고 unslop-ui는 화면 문구의 AI 티 제거용이라 다루는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v2.2.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "caveman",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] caveman은 Claude의 답변을 짧게 만드는 도구이고 unslop-ui는 만든 UI 안의 문구를 정리하는 도구라 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] caveman은 Claude의 답변을 짧게 만드는 도구이고 unslop-ui는 만든 UI 안의 문구를 정리하는 도구라 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v4.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "rtk",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] rtk는 개발 명령 출력을 줄이는 프록시이고 unslop-ui는 UI 문구 정리 스킬이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] rtk는 개발 명령 출력을 줄이는 프록시이고 unslop-ui는 UI 문구 정리 스킬이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v1.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "headroom",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] headroom은 도구 출력 압축 도구이고 unslop-ui와는 하는 일이 전혀 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] headroom은 도구 출력 압축 도구이고 unslop-ui와는 하는 일이 전혀 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v0.41.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "claude-mem",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-mem은 세션 기억 도구이고 unslop-ui는 UI 문구 정리 스킬이라 서로 영향이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-mem은 세션 기억 도구이고 unslop-ui는 UI 문구 정리 스킬이라 서로 영향이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v14.0.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "claude-hud",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-hud는 컨텍스트 사용량 표시 도구이고 unslop-ui와는 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-hud는 컨텍스트 사용량 표시 도구이고 unslop-ui와는 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v0.11.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "ccusage",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ccusage는 토큰·비용 집계 도구이고 unslop-ui는 UI 문구 정리 스킬이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ccusage는 토큰·비용 집계 도구이고 unslop-ui는 UI 문구 정리 스킬이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v20.0.35",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "graphify",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] graphify는 코드베이스를 지식 그래프로 만드는 도구이고 unslop-ui는 UI 문구 정리라 다루는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] graphify는 코드베이스를 지식 그래프로 만드는 도구이고 unslop-ui는 UI 문구 정리라 다루는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v0.9.92",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "codegraph",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] codegraph는 코드 구조 색인 도구이고 unslop-ui와는 하는 일이 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] codegraph는 코드 구조 색인 도구이고 unslop-ui와는 하는 일이 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v1.6.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "claude-context",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-context는 코드 의미 검색 MCP이고 unslop-ui는 UI 문구 정리 스킬이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] claude-context는 코드 의미 검색 MCP이고 unslop-ui는 UI 문구 정리 스킬이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "context7",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context7은 라이브러리 최신 문서를 주는 도구이고 unslop-ui와는 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context7은 라이브러리 최신 문서를 주는 도구이고 unslop-ui와는 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "ctx7@0.8.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "serena",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] serena는 코드 의미 검색·편집 도구이고 unslop-ui는 UI 문구 정리 스킬이라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] serena는 코드 의미 검색·편집 도구이고 unslop-ui는 UI 문구 정리 스킬이라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "understand-anything",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] understand-anything은 코드를 지식 그래프로 시각화해 이해를 돕는 도구이고 unslop-ui와는 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] understand-anything은 코드를 지식 그래프로 시각화해 이해를 돕는 도구이고 unslop-ui와는 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "ui-ux-pro-max-skill",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] ui-ux-pro-max-skill의 ui-styling·design(화면 스타일 만들기)과 unslop-ui의 장식 제거가 화면 모양을 다룬다는 점에서 일부 겹칩니다. 앞의 것은 새로 만들고, unslop-ui는 AI 티 나는 요소를 걷어냅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] ui-ux-pro-max-skill의 ui-styling·design(화면 스타일 만들기)과 unslop-ui의 장식 제거가 화면 모양을 다룬다는 점에서 일부 겹칩니다. 앞의 것은 새로 만들고, unslop-ui는 AI 티 나는 요소를 걷어냅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v2.15.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "taste-skill",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] taste-skill의 redesign-existing-projects(기존 화면의 AI 티 나는 디자인 점검·개선)와 unslop-ui의 장식·문구 제거가 같은 'AI 티 빼기' 일을 합니다. 다만 taste-skill은 분위기·이미지 중심이라 일부만 겹칩니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] taste-skill의 redesign-existing-projects(기존 화면의 AI 티 나는 디자인 점검·개선)와 unslop-ui의 장식·문구 제거가 같은 'AI 티 빼기' 일을 합니다. 다만 taste-skill은 분위기·이미지 중심이라 일부만 겹칩니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "impeccable",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] impeccable의 impeccable 스킬은 설명에 audit·polish·clarify가 있고 이럴 때에 'AI 티 나는 패턴 점검'이 있어, unslop-ui의 AI 티 제거(U1~U24)와 일부 겹칩니다. impeccable은 간격·접근성까지 더 넓게 다룹니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] impeccable의 impeccable 스킬은 설명에 audit·polish·clarify가 있고 이럴 때에 'AI 티 나는 패턴 점검'이 있어, unslop-ui의 AI 티 제거(U1~U24)와 일부 겹칩니다. impeccable은 간격·접근성까지 더 넓게 다룹니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "cli-v4.6.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "figma-context-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] figma-context-mcp는 Figma 배치 정보를 읽어 오는 도구이고 unslop-ui는 UI 문구·장식 정리라 다루는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] figma-context-mcp는 Figma 배치 정보를 읽어 오는 도구이고 unslop-ui는 UI 문구·장식 정리라 다루는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v0.13.2",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "cursor-talk-to-figma-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 도구이고 unslop-ui는 코드 속 UI 문구 정리라 서로 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 도구이고 unslop-ui는 코드 속 UI 문구 정리라 서로 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "shadcn-ui-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] shadcn-ui-mcp-server는 shadcn 컴포넌트 정보를 주는 도구이고 unslop-ui는 문구·장식 정리라 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] shadcn-ui-mcp-server는 shadcn 컴포넌트 정보를 주는 도구이고 unslop-ui는 문구·장식 정리라 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v3.0.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "dbhub",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] dbhub는 DB 연결 도구이고 unslop-ui는 UI 문구 정리라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] dbhub는 DB 연결 도구이고 unslop-ui는 UI 문구 정리라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v1.5.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "mcp-toolbox",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-toolbox는 DB용 MCP 서버이고 unslop-ui와는 다루는 대상이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] mcp-toolbox는 DB용 MCP 서버이고 unslop-ui와는 다루는 대상이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v1.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "supabase-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] supabase-mcp는 백엔드·DB 조작 도구이고 unslop-ui는 UI 문구 정리라 관련이 없습니다. 유사도 후보(edge function)는 이름만 비슷한 우연입니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] supabase-mcp는 백엔드·DB 조작 도구이고 unslop-ui는 UI 문구 정리라 관련이 없습니다. 유사도 후보(edge function)는 이름만 비슷한 우연입니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "mcp-server-supabase-v0.14.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "kubernetes-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 쿠버네티스 관리 도구와 UI 문구 정리 스킬은 다루는 대상이 완전히 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 쿠버네티스 관리 도구와 UI 문구 정리 스킬은 다루는 대상이 완전히 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v0.0.67",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "mcp-server-kubernetes",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 쿠버네티스 관리 도구와 UI 문구 정리 스킬은 다루는 대상이 완전히 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 쿠버네티스 관리 도구와 UI 문구 정리 스킬은 다루는 대상이 완전히 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v4.1.9",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "terraform-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Terraform 인프라 코드 도구와 UI 문구 정리 스킬은 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] Terraform 인프라 코드 도구와 UI 문구 정리 스킬은 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v1.3.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "playwright-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] playwright-mcp는 브라우저를 조작하는 도구이고 unslop-ui는 UI 문구를 정리하는 스킬이라 겹치지 않습니다. 브라우저로 화면을 볼 수 있다는 점은 Claude 기본 기능으로도 이어 쓸 수 있는 조합입니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] playwright-mcp는 브라우저를 조작하는 도구이고 unslop-ui는 UI 문구를 정리하는 스킬이라 겹치지 않습니다. 브라우저로 화면을 볼 수 있다는 점은 Claude 기본 기능으로도 이어 쓸 수 있는 조합입니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v0.0.83",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "chrome-devtools-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] chrome-devtools-mcp는 브라우저 디버깅·성능 분석 도구이고 unslop-ui는 UI 문구 정리라 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] chrome-devtools-mcp는 브라우저 디버깅·성능 분석 도구이고 unslop-ui는 UI 문구 정리라 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "chrome-devtools-mcp-v1.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "open-code-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] open-code-review는 코드 변경을 줄 단위로 리뷰하는 도구이고 unslop-ui는 UI 문구·장식 정리라 하는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] open-code-review는 코드 변경을 줄 단위로 리뷰하는 도구이고 unslop-ui는 UI 문구·장식 정리라 하는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v1.13.1",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "tdd-guard",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] tdd-guard는 테스트 먼저 쓰기를 강제하는 도구이고 unslop-ui와는 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] tdd-guard는 테스트 먼저 쓰기를 강제하는 도구이고 unslop-ui와는 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v1.7.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "trailofbits-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] trailofbits-skills는 보안 감사용 스킬 모음이고 unslop-ui는 UI 문구 정리라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] trailofbits-skills는 보안 감사용 스킬 모음이고 unslop-ui는 UI 문구 정리라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "claude-code-security-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 보안 리뷰 도구와 UI 문구 정리 스킬은 다루는 일이 다릅니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] 보안 리뷰 도구와 UI 문구 정리 스킬은 다루는 일이 다릅니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": null,
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "ponytail",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드·답변을 최소로 만드는 작업 방식 도구이고 unslop-ui는 UI 문구 정리라 겹치지 않습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ponytail은 코드·답변을 최소로 만드는 작업 방식 도구이고 unslop-ui는 UI 문구 정리라 겹치지 않습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "v5.3.3",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "unslop-ui",
+   "b": "floorplan",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드베이스 구조 지도를 그려 주는 도구이고 unslop-ui는 UI 문구 정리 스킬이라 관련이 없습니다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] floorplan은 코드베이스 구조 지도를 그려 주는 도구이고 unslop-ui는 UI 문구 정리 스킬이라 관련이 없습니다.",
+     "type": "ai",
+     "checked_at": "2026-11-30",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v1.0.2",
+   "b_version": "floorplan--v0.11.0",
+   "judged_at": "2026-11-30",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  }
+ ],
+ "card": {
+  "summary_ko": "UI 문구와 차트·대시보드에서 AI가 만든 티가 나는 장식(작은 라벨, 01/02 번호, 배지, 상태 점 등)을 지워 주는 스킬이에요.",
+  "when_ko": "에이전트가 만든 화면이나 차트에 군더더기 문구와 장식이 가득해서 깔끔하게 정리하고 싶을 때"
+ }
+}

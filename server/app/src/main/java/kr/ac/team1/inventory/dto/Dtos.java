@@ -29,7 +29,10 @@ public final class Dtos {
             @JsonProperty("token_note") String tokenNote,
             @JsonProperty("checked_at") String checkedAt,
             @JsonProperty("latest_release") String latestRelease,
-            @JsonProperty("refreshed_at") String refreshedAt) {
+            @JsonProperty("refreshed_at") String refreshedAt,
+            @JsonProperty("summary_draft") boolean summaryDraft,
+            @JsonProperty("added_at") String addedAt,
+            @JsonProperty("review_pending") boolean reviewPending) {
     }
 
     /** 도구 상세에 붙는 판정 한 건 */

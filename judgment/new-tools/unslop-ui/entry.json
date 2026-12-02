@@ -1,0 +1,39 @@
+{
+ "id": "unslop-ui",
+ "repo": "felipebasurto/unslop-ui",
+ "aliases": [],
+ "name": "unslop-ui",
+ "category": 4,
+ "summary_ko": null,
+ "role_summary": null,
+ "install_basis": null,
+ "version": "v1.0.2",
+ "checked_at": "2026-11-30",
+ "scope": {
+  "skills": 1,
+  "agents": 0,
+  "commands": 1,
+  "mcp": 0,
+  "hooks_total": 0,
+  "hook_events": {}
+ },
+ "always_on_tokens_est": 256,
+ "token_effect": null,
+ "token_note": "첫 응답 기준 실측(2026-11-30, Claude Code 2.1.318, 도구 없음 대비)",
+ "install": null,
+ "cautions": null,
+ "reviews": [],
+ "auto": {
+  "stars": 959,
+  "pushed_at": "2026-11-25T10:30:01Z",
+  "license": "MIT",
+  "open_issues": 1,
+  "archived": false,
+  "latest_release": "v1.0.2",
+  "latest_release_at": "2026-11-25",
+  "refreshed_at": "2026-11-30"
+ },
+ "added_at": "2026-11-30",
+ "added_by": "data/update/new_tool.py",
+ "review_pending": true
+}

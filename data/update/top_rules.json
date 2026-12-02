@@ -1,0 +1,41 @@
+{
+ "_설명": "분야마다 상위 N개 자동 유지 규칙(auto_top.py가 읽음). 숫자만 바꾸면 기준이 바뀌어요. 2026-11-30 형원 확정: 분야마다 10개, 나머지는 Claude 추천 기본값",
+ "per_category": 10,
+ "rank_by": "stars",
+ "_rank_by": "상위 = 최근 active_days일 안에 업데이트된 것 중 GitHub 별 수가 많은 순",
+ "active_days": 90,
+ "replace_margin": 0.2,
+ "_replace_margin": "분야가 꽉 찼을 때 새 후보가 맨 아래 도구보다 별이 20% 이상 많아야 바꿈(매주 들락날락 막기). 맨 아래 도구가 active_days 동안 업데이트가 없으면 이 조건 없이 바꿈",
+ "max_new_per_run": 3,
+ "_max_new_per_run": "한 번 돌 때 새로 넣는 도구 수 상한(구독 사용 한도·검토 부담 때문)",
+ "min_stars": 500,
+ "_min_stars": "이보다 별이 적은 후보는 아예 안 봄",
+ "min_age_days": 60,
+ "_min_age_days": "생긴 지 이 기간이 안 된 저장소는 안 봄(몇 주 만에 별이 수십만 개 붙는 반짝 저장소를 거르려고, 11/30 미리보기에서 10월에 생긴 저장소가 별 48만 개였음)",
+ "allow_offensive_security": false,
+ "_allow_offensive_security": "해킹·레드팀·CTF 같은 공격용 보안 도구는 기본으로 안 넣음(우리 '테스트·보안' 분야는 내 코드를 점검·리뷰하는 도구)",
+ "topics": [
+  "claude-code",
+  "claude-code-plugin",
+  "claude-skills",
+  "claude-code-skills",
+  "mcp-server",
+  "agent-skills"
+ ],
+ "pin": [
+  "tested",
+  "rules",
+  "traits"
+ ],
+ "_pin": "절대 안 빠지는 도구: 직접 시험한 도구(tested.json·직접 시험 판정), 추천 규칙에 쓰인 도구(situation_rules·priority), 직접 써 본 특징이 있는 도구(tool_traits)",
+ "always_keep": [
+  "understand-anything",
+  "claude-context",
+  "tdd-guard"
+ ],
+ "_always_keep": "손으로 고정하고 싶은 도구 id. 지금 셋은 시험(api.test.js·JudgeServiceTest)이 '같은 일 묶음'·'주의 카드' 예로 쓰는 도구라 고정",
+ "exclude": [],
+ "_exclude": "절대 넣지 않을 저장소(owner/repo)",
+ "retry_skipped_days": 30,
+ "_retry_skipped_days": "자동으로 못 넣은 후보(훅·MCP 등)는 이 기간 동안 다시 시도하지 않음"
+}

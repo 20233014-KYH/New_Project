@@ -96,6 +96,7 @@ export default function BrowsePage() {
               <div key={t.id} className="item">
                 <div>
                   <Link className="i-name" to={`/tool/${t.id}`}>{t.name}</Link>
+                  {t.review_pending && <> <span className="tag newtool">새로 넣음 · 사람 검토 전</span></>}
                   <div className="i-repo">{t.repo}</div>
                   <div className="i-desc">{t.summary_ko || t.desc_en}</div>
                   {clashMap[t.id] && box.includes(t.id) && (
