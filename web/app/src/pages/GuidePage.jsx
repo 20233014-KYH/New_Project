@@ -1,12 +1,28 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { getGoals, getSituations, getRecommend, judgeBox, getTools, getTool, fmt, PRIORITY_LABEL } from '../api.js'
+import { getGoals, getSituations, getCategories, getRecommend, judgeBox, getTools, getTool, fmt, PRIORITY_LABEL, plainFact } from '../api.js'
 
-// 객관식 대화로 추천받기(2026-11-30 형원 제안). 한 번에 질문 하나, 버튼으로 답한다.
-// 고르는 건 우리 규칙(직접 시험한 상황별 규칙·중요한 것별 고르기)과 겹침 판정이 하고, AI는 쓰지 않는다(API 없이 동작).
-const DESIGN = 'design'
+// 객관식 대화로 추천받기. 11/30 형원 "상황·목적만이 아니라 사용 기간·사용 분야·토큰 제한량으로 세분화".
+// 엔진은 그대로 두고(상황 × 중요한 것 → 도구, 겹침 판정), 질문 네 개의 답을 엔진 입력으로 바꾼다:
+//   사용 기간 → 기간에 맞는 상황을 미리 고름 / 사용 분야 → 보여 줄 상황을 분야로 좁힘(디자인은 특징만)
+//   토큰 여유 → 무엇을 중요하게 고를지(아끼기·틀리지 않기·결과 품질·간단함) + 토큰이 빠듯하면 토큰 관련 상황을 미리 고름
+// AI는 쓰지 않는다(API 없이 동작). 첫 화면 상황 카드(?goal=hackathon)로 오면 네 질문을 미리 채운다
+const DESIGN_CAT = 4
 const DESIGN_TOOLS = ['ui-ux-pro-max-skill', 'taste-skill', 'impeccable', 'unslop-ui']
-const PRIORITIES = ['quality', 'save', 'simple', 'accurate']
+const PERIODS = [
+  // 짧은 일은 미리 고를 상황 대신 '빨리 끝내기'를 중요하게 본다(토큰이 보통일 때). 아이디어·계획 상황은 근거가 제작자 설명뿐이라 화면에 없음
+  { id: 'short', label: '며칠 안에 끝나요 (해커톤·과제)', sits: [] },
+  { id: 'long', label: '몇 주 넘게 이어져요', sits: ['multi-day', 'resume', 'memory'] },
+  { id: 'unknown', label: '아직 몰라요', sits: [] },
+]
+const TOKENS = [
+  { id: 'tight', label: '자주 바닥나요', priority: 'save', sits: ['long-output', 'big-tool-output', 'usage-view'] },
+  { id: 'normal', label: '보통이에요', priority: 'accurate', sits: [] },
+  { id: 'plenty', label: '넉넉해요 (결과가 좋은 쪽으로)', priority: 'quality', sits: [] },
+  { id: 'simple', label: '토큰보다 설치·관리가 간단한 게 중요해요', priority: 'simple', sits: [] },
+]
+const GOAL_PERIOD = { hackathon: 'short', 'long-project': 'long' }
+const GOAL_TOKEN = { 'save-limit': 'tight' }
 
 function getBox() {
   try { return JSON.parse(sessionStorage.getItem('inv-box') || '[]') } catch { return [] }
@@ -19,47 +35,79 @@ export default function GuidePage() {
   const [params] = useSearchParams()
   const [goals, setGoals] = useState([])
   const [sits, setSits] = useState([])
-  const [step, setStep] = useState(0)
-  const [goal, setGoal] = useState(null)
+  const [cats, setCats] = useState([])
+  const [step, setStep] = useState(1)
+  const [period, setPeriod] = useState(null)
+  const [fields, setFields] = useState([])
+  const [token, setToken] = useState(null)
   const [picked, setPicked] = useState([])
-  const [priority, setPriority] = useState('quality')
   const [result, setResult] = useState(null)
   const [box, setBox] = useState(getBox)
+  const appliedGoal = useRef(null)
 
   useEffect(() => {
     getGoals().then(setGoals)
     getSituations().then(setSits)
+    getCategories().then(setCats)
   }, [])
 
-  // 첫 화면의 빠른 시작 버튼(?goal=hackathon)으로 들어오면 첫 질문을 건너뜀
-  useEffect(() => {
-    const g = goals.find(x => x.id === params.get('goal'))
-    if (g && sits.length && !goal) chooseGoal(g)
-  }, [goals, sits])   // eslint-disable-line react-hooks/exhaustive-deps
-
   const visible = new Set(sits.map(s => s.id))
-  async function chooseGoal(g) {
-    setGoal(g)
-    setResult(null)
-    setStep(1)
-    if (!g) { setPicked([]); return }
-    // 목적에 묶인 상황들은 목적 계획(getRecommend의 goal)에서 꺼낸다(로컬·서버 같은 규칙)
-    const rec = await getRecommend([], { work: '', shell: '', logs: '', goal: g.id })
-    setPicked((rec.goal?.situations || []).map(c => c.id).filter(id => visible.has(id)))
+  const catOfSit = Object.fromEntries(sits.map(s => [s.id, s.category]))
+  const defaults = (p, t) => [...new Set([...(PERIODS.find(x => x.id === p)?.sits || []), ...(TOKENS.find(x => x.id === t)?.sits || [])])].filter(id => visible.has(id))
+
+  // 첫 화면 상황 카드(?goal=…)로 들어오면 그 목적의 상황으로 네 질문을 미리 채운다
+  const goalParam = params.get('goal')
+  useEffect(() => {
+    const g = goals.find(x => x.id === goalParam)
+    if (!g || !sits.length || appliedGoal.current === g.id) return
+    appliedGoal.current = g.id
+    getRecommend([], { work: '', shell: '', logs: '', goal: g.id }).then(rec => {
+      const gs = (rec.goal?.situations || []).map(c => c.id).filter(id => visible.has(id))
+      const p = GOAL_PERIOD[g.id] || 'unknown'
+      const t = GOAL_TOKEN[g.id] || 'normal'
+      setPeriod(p)
+      setToken(t)
+      setFields([...new Set(gs.map(id => catOfSit[id]))].sort())
+      setPicked([...new Set([...gs, ...defaults(p, t)])])
+      setResult(null)
+      setStep(4)
+    })
+  }, [goals, sits, goalParam])   // eslint-disable-line react-hooks/exhaustive-deps
+
+  function choosePeriod(p) {
+    setPeriod(p); setResult(null)
+    if (step < 2) setStep(2)
+    if (step >= 4) setPicked(defaults(p, token))
   }
-  const toggle = id => setPicked(p => p.includes(id) ? p.filter(x => x !== id) : [...p, id])
+  function toggleField(id) {
+    setResult(null)
+    setFields(f => f.includes(id) ? f.filter(x => x !== id) : [...f, id].sort())
+  }
+  function chooseToken(t) {
+    setToken(t); setResult(null)
+    setPicked(defaults(period, t))
+    setStep(4)
+  }
+  const toggle = id => { setResult(null); setPicked(p => p.includes(id) ? p.filter(x => x !== id) : [...p, id]) }
+
+  // 4번 질문에 보여 줄 상황: 고른 분야의 상황 + 기간·토큰 답으로 미리 고른 상황
+  const shown = sits.filter(s => fields.includes(s.category) || defaults(period, token).includes(s.id) || picked.includes(s.id))
+  // 토큰 답이 기준. 토큰이 보통인데 며칠 안에 끝내야 하면 '빨리 끝내기'
+  const priority = token === 'normal' && period === 'short' ? 'fast' : (TOKENS.find(x => x.id === token)?.priority || 'accurate')
+  const wantDesign = fields.includes(DESIGN_CAT)
 
   async function recommend() {
     const ans = { work: '', shell: '', logs: '' }
-    const chosen = []   // { id, name, why }
+    const chosen = []   // { id, name, why, reason }
     const enough = []   // 기본 기능으로 충분한 상황
-    for (const sid of picked.filter(s => s !== DESIGN)) {
+    for (const sid of picked) {
       const rec = await getRecommend(box, { ...ans, situation: sid, priority })
       const c = rec.situation
       if (!c) continue
       const tools = c.pick ? (c.pick.base ? [] : c.pick.tools) : (c.resultType === '추가' ? c.tools.slice(0, 1) : [])
       if (!tools.length) { enough.push(c.label); continue }
-      for (const t of tools) if (!chosen.find(x => x.id === t.id)) chosen.push({ id: t.id, name: t.name, why: c.label, inBox: t.inBox })
+      // '또는'으로 묶인 도구는 하나만
+      for (const t of tools.slice(0, 1)) if (!chosen.find(x => x.id === t.id)) chosen.push({ id: t.id, name: t.name, why: c.label, inBox: t.inBox })
     }
     // 추천끼리, 또는 도구함과 겹치면 하나만(먼저 고른 상황의 도구를 남김)
     const all = [...new Set([...box, ...chosen.map(c => c.id)])]
@@ -73,9 +121,9 @@ export default function GuidePage() {
     const final = chosen.filter(c => !dropped.find(d => d.id === c.id))
     const tools = await getTools()
     const tok = id => tools.find(t => t.id === id)?.tokens
-    const design = picked.includes(DESIGN) ? await Promise.all(DESIGN_TOOLS.map(id => getTool(id))) : []
+    const design = wantDesign ? await Promise.all(DESIGN_TOOLS.map(id => getTool(id))) : []
     setResult({ final, dropped, enough, design: design.filter(Boolean), tokens: final.reduce((s, c) => s + (tok(c.id) || 0), 0) })
-    setStep(3)
+    setStep(5)
   }
 
   function addAll() {
@@ -83,50 +131,69 @@ export default function GuidePage() {
     saveBox(next)
     setBox(next)
   }
+  function restart() {
+    setStep(1); setPeriod(null); setFields([]); setToken(null); setPicked([]); setResult(null)
+  }
 
   const opt = (on, label, onClick, key) => (
     <button key={key || label} className={`btn ${on ? 'btn-p' : ''}`} aria-pressed={on} onClick={onClick}
       style={{ margin: '0 var(--s2) var(--s2) 0', textAlign: 'left' }}>{label}</button>
   )
+  const panel = { marginBottom: 'var(--s4)' }
 
   return (
     <main>
       <div className="c" style={{ maxWidth: 760 }}>
         <h1 tabIndex={-1}>상황에 맞는 도구 추천받기</h1>
-        <p className="lead">질문 세 개에 버튼으로 답하면, 우리가 직접 써 본 결과를 바탕으로 도구 조합을 골라 드려요.</p>
+        <p className="lead">질문 네 개에 버튼으로 답하면, 우리가 직접 써 본 결과를 바탕으로 도구 조합을 골라 드려요.</p>
+        {goals.length > 0 && step === 1 && (
+          <p className="mute" style={{ fontSize: 14, marginTop: 0 }}>
+            비슷한 상황이 있으면 바로 시작:{' '}
+            {goals.map((g, i) => <span key={g.id}>{i > 0 && ' · '}<Link to={`/guide?goal=${g.id}`}>{g.label}</Link></span>)}
+          </p>
+        )}
 
-        <div className="panel" style={{ marginBottom: 'var(--s4)' }}>
-          <h2 style={{ marginTop: 0 }}>1. 어떤 상황이에요?</h2>
-          {goals.map(g => opt(goal?.id === g.id, g.label, () => chooseGoal(g), g.id))}
-          {opt(step >= 1 && !goal, '딱 맞는 게 없어요', () => chooseGoal(null), 'none')}
+        <div className="panel" style={panel}>
+          <h2 style={{ marginTop: 0 }}>1. 얼마나 오래 쓸 거예요?</h2>
+          {PERIODS.map(p => opt(period === p.id, p.label, () => choosePeriod(p.id), p.id))}
         </div>
 
-        {step >= 1 && (
-          <div className="panel" style={{ marginBottom: 'var(--s4)' }}>
-            <h2 style={{ marginTop: 0 }}>2. 필요한 걸 모두 골라 주세요</h2>
-            {goal && <p className="mute" style={{ marginTop: 0 }}>'{goal.label}'에 자주 필요한 걸 미리 골라 뒀어요. 빼거나 더해도 돼요.</p>}
-            {sits.map(s => opt(picked.includes(s.id), s.label, () => toggle(s.id), s.id))}
-            {opt(picked.includes(DESIGN), '화면 디자인도 필요해요(디자이너가 없어요)', () => toggle(DESIGN), DESIGN)}
-            <div className="row-actions" style={{ marginTop: 'var(--s2)' }}>
-              <button className="btn btn-p" disabled={!picked.length} onClick={() => setStep(2)}>다음</button>
-            </div>
-          </div>
-        )}
-
         {step >= 2 && (
-          <div className="panel" style={{ marginBottom: 'var(--s4)' }}>
-            <h2 style={{ marginTop: 0 }}>3. 가장 중요한 건 뭐예요?</h2>
-            {PRIORITIES.map(p => opt(priority === p, PRIORITY_LABEL[p], () => setPriority(p), p))}
+          <div className="panel" style={panel}>
+            <h2 style={{ marginTop: 0 }}>2. 어떤 일에 도움이 필요해요? <span className="mute" style={{ fontSize: 15, fontWeight: 400 }}>(여러 개 골라도 돼요)</span></h2>
+            {cats.map(c => opt(fields.includes(c.id), c.id === DESIGN_CAT ? '화면 디자인 (디자이너가 없어요)' : c.name, () => toggleField(c.id), c.id))}
+            {step === 2 && (
+              <div className="row-actions" style={{ marginTop: 'var(--s2)' }}>
+                <button className="btn btn-p" disabled={!fields.length} onClick={() => setStep(3)}>다음</button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {step >= 3 && (
+          <div className="panel" style={panel}>
+            <h2 style={{ marginTop: 0 }}>3. 토큰(사용 한도)은 어때요?</h2>
+            {TOKENS.map(t => opt(token === t.id, t.label, () => chooseToken(t.id), t.id))}
+          </div>
+        )}
+
+        {step >= 4 && (
+          <div className="panel" style={panel}>
+            <h2 style={{ marginTop: 0 }}>4. 이 중에 하려는 일을 골라 주세요</h2>
+            <p className="mute" style={{ marginTop: 0, fontSize: 15 }}>앞의 답에 맞는 걸 미리 골라 뒀어요. 빼거나 더해도 돼요.</p>
+            {shown.length === 0 && <p className="mute">고른 분야에는 따로 고를 일이 없어요.{wantDesign ? ' 디자인 도구는 결과에서 특징을 보여 드려요.' : ''}</p>}
+            {shown.map(s => opt(picked.includes(s.id), s.label, () => toggle(s.id), s.id))}
             <div className="row-actions" style={{ marginTop: 'var(--s2)' }}>
-              <button className="btn btn-p" onClick={recommend}>추천 보기</button>
+              <button className="btn btn-p" disabled={!picked.length && !wantDesign} onClick={recommend}>추천 보기</button>
             </div>
           </div>
         )}
 
-        {step >= 3 && result && (
+        {step >= 5 && result && (
           <div className="panel" style={{ borderColor: 'var(--primary)' }}>
             <h2 style={{ marginTop: 0 }}>이렇게 쓰면 좋아요</h2>
-            {result.final.length === 0 && <p>고른 일은 Claude 기본 기능으로도 충분했어요. 따로 깔지 않아도 돼요.</p>}
+            <p className="mute" style={{ marginTop: 0, fontSize: 14 }}>'{PRIORITY_LABEL[priority]}'을(를) 가장 중요하게 보고 골랐어요.</p>
+            {result.final.length === 0 && picked.length > 0 && <p>고른 일은 Claude 기본 기능으로도 충분했어요. 따로 깔지 않아도 돼요.</p>}
             {result.final.map(c => (
               <div key={c.id} className="pair">
                 <div>
@@ -154,7 +221,7 @@ export default function GuidePage() {
                   <div key={t.id} className="pair">
                     <div>
                       <Link to={`/tool/${t.id}`}><b>{t.name}</b></Link>
-                      <small>{t.traits?.points?.[0] || t.summary_ko}</small>
+                      <small>{plainFact(t.traits?.points?.[0]) || t.summary_ko}</small>
                     </div>
                   </div>
                 ))}
@@ -163,7 +230,7 @@ export default function GuidePage() {
             <div className="row-actions">
               {result.final.length > 0 && <button className="btn btn-p" onClick={addAll}>추천 도구 도구함에 담기</button>}
               <Link className="btn" to="/box">도구함에서 겹침 확인하기</Link>
-              <button className="btn" onClick={() => { setStep(0); setGoal(null); setPicked([]); setResult(null) }}>처음부터</button>
+              <button className="btn" onClick={restart}>처음부터</button>
             </div>
           </div>
         )}

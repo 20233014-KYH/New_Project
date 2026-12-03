@@ -34,6 +34,8 @@ S = os.path.join(ROOT, "server", "sample-data")
 TODAY = datetime.date.today().isoformat()
 KO = {"overlap": "겹침", "situational": "상황따라", "complement": "보완", "none": "관계 없음"}
 RUNS = 3              # Claude 판정 횟수
+# 저장소 이름만으로는 무슨 도구인지 모르는 이름(supabase/mcp, trailofbits/skills 등) → 화면 이름은 id로
+GENERIC_NAMES = {"mcp", "skills", "skill", "server", "mcp-server", "plugin", "plugins", "cli", "tools", "agent", "agents"}
 JUDGE_MODEL = "sonnet"
 
 
@@ -256,7 +258,9 @@ def add(repo, cat, tid=None, run_hooks=False, write=False, keep_pairs=None, extr
                       "판정1 이유": "AI(Claude sonnet)가 README·기능 목록으로 쓴 초안. 틀리면 검수_고친판정에 '소개 || 이럴 때'로"})
 
     ok_measure = m["tokens"] is not None
-    entry = {"id": tid, "repo": info["full_name"], "aliases": [], "name": info["name"], "category": cat,
+    # 저장소 이름이 'mcp'·'skills'처럼 흐릿하면 화면에서 무슨 도구인지 알 수 없어서 id(owner-name)를 이름으로 쓴다(11/30)
+    shown = tid if info["name"].lower() in GENERIC_NAMES else info["name"]
+    entry = {"id": tid, "repo": info["full_name"], "aliases": [], "name": shown, "category": cat,
              "summary_ko": None, "role_summary": None, "install_basis": install_basis(m.get("install_how")),
              "version": m.get("version"), "checked_at": TODAY if ok_measure else None,
              "scope": m.get("scope"), "always_on_tokens_est": m.get("tokens"), "token_effect": None,
