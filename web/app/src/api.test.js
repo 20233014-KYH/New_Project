@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { judgeBox, getRecommend, getTools, getTool, _internal } from './api.js'
+import { judgeBox, getRecommend, getTools, getTool, freeTextStatus, _internal } from './api.js'
 
 describe('새 도구(data/update/new_tool.py)', () => {
   it('안 잰 새 도구는 같은 일 묶음에서 빠져서 "남길 도구"로 뽑히지 않는다(0토큰으로 세지 않음)', () => {
@@ -173,5 +173,11 @@ describe('판정 근거가 화면까지 전달됨', () => {
   it('도구 설명(영어 원문)이 비어 있지 않음', async () => {
     const tools = await getTools()
     expect(tools.filter(t => !t.desc_en)).toHaveLength(0)
+  })
+})
+
+describe('추천받기 직접 적기', () => {
+  it('서버 없이 도는 화면(Vercel)에서는 꺼져 있어 칸을 숨긴다(AI를 부르지 않음)', async () => {
+    expect(await freeTextStatus()).toEqual({ enabled: false })
   })
 })

@@ -476,6 +476,32 @@ export async function getSituations() {
   return mainRules().map(r => ({ id: r.id, category: r.category, label: r.label }))
 }
 
+// 추천받기 '기타: 직접 적기'(12/4 형원): 서버 AI가 글을 읽고 질문 네 개의 답을 고른다(도구는 위 추천 엔진이 고름).
+// 서버 없이 도는 화면(Vercel)이나 키가 없는 서버면 enabled=false → 칸을 숨긴다.
+// apiFetch를 안 쓰는 까닭: AI가 꺼져 있거나 답을 못 해서 오는 503을 '서버가 꺼졌다'는 안내 띠로 띄우지 않으려고
+export async function freeTextStatus() {
+  if (!BASE) return { enabled: false }
+  try {
+    const res = await fetch(`${BASE}/guide/free-text/status`)
+    return res.ok ? await res.json() : { enabled: false }
+  } catch {
+    return { enabled: false }
+  }
+}
+export async function readFreeText(text) {
+  let res
+  try {
+    res = await fetch(`${BASE}/guide/free-text`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }),
+    })
+  } catch {
+    throw new Error('서버에 닿지 않았어요. 아래 질문에 버튼으로 답해 주세요')
+  }
+  const body = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(body.message || 'AI가 답하지 못했어요. 아래 질문에 버튼으로 답해 주세요')
+  return body
+}
+
 export async function searchTools(q) {
   return getTools({ q })
 }
