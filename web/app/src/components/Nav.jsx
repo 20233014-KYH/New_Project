@@ -20,7 +20,7 @@ export default function Nav() {
       <div className="c">
         <Link to="/home" className="logo">
           <span>🔧</span>
-          <span>도구 인벤토리</span>
+          <span>툴핏</span>
         </Link>
 
         <form className="hsearch" onSubmit={handleSearch}>
