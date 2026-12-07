@@ -1,0 +1,1814 @@
+{
+ "judged_at": "2026-12-07",
+ "judges": [
+  "Claude sonnet",
+  "Claude sonnet",
+  "Claude sonnet"
+ ],
+ "runs": [
+  {
+   "run": 1,
+   "pairs": [
+    {
+     "a": "agent-skills",
+     "b": "superpowers",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "둘 다 spec→계획→TDD→디버깅→코드 리뷰→마무리로 이어지는 개발 절차 스킬 묶음이다. planning-and-task-breakdown↔writing-plans, test-driven-development, debugging-and-error-recovery↔systematic-debugging이 같은 일을 해서 에이전트가 어느 쪽을 쓸지 갈린다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "ecc",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "둘 다 계획·TDD·코드 리뷰·보안·검증 흐름을 갖춘 대형 스킬 묶음이다. code-review-and-quality↔review-pr, test-driven-development↔tdd-workflow, security-and-hardening↔security-review가 같은 일을 한다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "gstack",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "둘 다 spec, plan, review, ship 같은 같은 이름의 명령으로 기획→리뷰→배포 흐름을 정한다. review와 ship 명령이 같은 역할이라 에이전트가 갈린다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "gsd-core",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "둘 다 spec→plan→build→review→ship 단계 흐름을 명령으로 제공한다. plan↔gsd-plan-phase, spec↔gsd-spec-phase, ship↔gsd-ship이 같은 일이다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "planning-with-files",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 planning-and-task-breakdown(/plan)과 planning-with-files의 plan(task_plan.md 작성)이 계획 작성에서 겹친다. 다만 파일로 남겨 /clear 뒤에도 잇는 기능은 후자에만 있어, 긴 작업이냐에 따라 달라진다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "pm-skills",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 spec-driven-development(구현용 스펙)와 pm-skills의 create-prd(제품 요구사항 문서)가 문서 작성에서 일부 겹친다. 하나는 코드 직전 스펙, 다른 하나는 제품 기획 단계라 쓰는 시점이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "caveman",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 code-review-and-quality(/review)와 caveman의 caveman-review가 코드 리뷰에서 겹친다. agent-skills의 build와 caveman의 lean-build도 기능 구현 절차가 비슷하다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "rtk는 명령 출력을 줄이는 훅이고 agent-skills는 개발 절차 스킬이라 서로 하는 일이 다르고 영향이 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "headroom은 긴 입력을 압축하는 도구이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "claude-mem",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 planning-and-task-breakdown(/plan, /build)과 claude-mem의 make-plan·do·build가 계획 세우고 실행하는 흐름에서 겹친다. 세션 기억 기능은 claude-mem에만 있다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-hud는 상태줄 표시 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ccusage는 토큰·비용 통계 조회 도구이고 agent-skills와 하는 일이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "graphify는 코드·문서 지식그래프 도구이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "codegraph는 코드 구조 검색 MCP이고 agent-skills는 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-context는 의미 기반 코드 검색 MCP이고 agent-skills는 절차 스킬이라 서로 영향이 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "context7",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 source-driven-development(공식 문서에 근거해 구현)와 context7의 최신 라이브러리 문서 조회가 문서 근거 확보에서 겹친다. 다만 context7은 문서 제공 도구라 같이 쓰면 서로 도움이 되는 면도 있다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "serena는 코드 의미 검색·편집 MCP이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "understand-anything은 코드를 그래프로 탐색하는 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 frontend-ui-engineering과 ui-ux-pro-max-skill의 ui-styling이 UI 화면 만들기에서 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "taste-skill",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 frontend-ui-engineering과 taste-skill의 design-taste-frontend가 프론트엔드 화면 제작 지침에서 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "impeccable",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 frontend-ui-engineering과 접근성 점검용 accessibility-engineering이, impeccable의 화면 점검·다듬기(audit/polish)와 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "figma-context-mcp는 Figma 배치 정보를 읽는 MCP이고 agent-skills는 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Figma를 읽고 고치는 MCP와 개발 절차 스킬 묶음이라 하는 일이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "shadcn 컴포넌트 정보 MCP와 개발 절차 스킬 묶음이라 서로 영향이 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 접속 MCP와 개발 절차 스킬이라 다루는 대상이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Google Cloud DB 도구와 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Supabase 연결 MCP와 개발 절차 스킬이라 다루는 대상이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Kubernetes 조작 MCP와 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Kubernetes 조작 MCP와 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Terraform 문서 MCP와 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "playwright-mcp",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 browser-testing-with-devtools(실제 브라우저 테스트)와 playwright-mcp의 browser_navigate·browser_click 등 브라우저 조작이 브라우저 테스트에서 겹친다. 다만 agent-skills는 Chrome DevTools MCP를 쓰도록 안내한다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "chrome-devtools-mcp",
+     "relation": "complement",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 browser-testing-with-devtools와 a11y 스킬은 Chrome DevTools MCP를 쓰라고 안내만 하는데, agent-skills만 쓰면 브라우저를 조작할 도구가 없다. chrome-devtools-mcp가 그 도구를 채운다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "open-code-review",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 review(/review)와 open-code-review의 review가 모두 코드 변경을 리뷰하는 같은 일을 한다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "tdd-guard",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 test-driven-development(테스트 먼저 쓰는 절차)와 tdd-guard의 TDD 강제 훅이 테스트 우선 개발에서 겹친다. 지침으로 안내하느냐 훅으로 막느냐의 차이다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "trailofbits-skills",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 review(code-review-and-quality)와 trailofbits-skills의 differential-review가 코드 변경 리뷰에서 겹친다. security-and-hardening과 보안 감사 스킬도 일부 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "claude-code-security-review",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 security-and-hardening과 claude-code-security-review의 security-review가 변경 코드의 보안 점검에서 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "ponytail",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 code-review-and-quality(/review)와 ponytail의 ponytail-review가 코드 리뷰에서 겹친다. code-simplification과 ponytail의 최소 변경 방침도 비슷하다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드 구조 지도를 그리는 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "unslop-ui는 화면 문구의 AI 티를 지우는 도구이고 agent-skills와 직접 겹치지 않는다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "omniroute",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 여러 AI를 연결하는 게이트웨이이고 agent-skills는 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "pg-aiguide",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 deprecation-and-migration과 pg-aiguide의 postgres-database-migration이 마이그레이션 계획에서 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "cc-safety-net",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "cc-safety-net은 위험 명령을 막는 훅이고 agent-skills는 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "context-mode",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 context-engineering(컨텍스트 구성 최적화)과 context-mode의 도구 결과를 컨텍스트 밖에 두는 기능이 컨텍스트 관리에서 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "mcp-use",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 api-and-interface-design과 mcp-use의 mcp-builder·openapi-to-mcp가 인터페이스(API) 설계·구현에서 일부 겹친다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 39059,
+    "cache_read": 6653,
+    "output": 4758
+   }
+  },
+  {
+   "run": 2,
+   "pairs": [
+    {
+     "a": "agent-skills",
+     "b": "superpowers",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "둘 다 스펙→계획→구현→TDD→디버깅→리뷰 흐름을 정하는 스킬 묶음이다. planning-and-task-breakdown↔writing-plans, test-driven-development, debugging-and-error-recovery↔systematic-debugging, code-review-and-quality↔requesting-code-review가 같은 일이라 에이전트가 어느 쪽을 쓸지 갈린다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "ecc",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "둘 다 계획·리뷰·TDD·보안 검토·검증 흐름을 갖춘 대형 스킬 묶음이다. agent-skills의 review/plan/test-driven-development와 ecc의 review-pr/multi-plan/tdd-workflow가 같은 일을 한다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "gstack",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "둘 다 spec·plan·review·ship 명령으로 개발 단계를 안내하는 묶음이다. /spec, /review, /ship 이름과 역할이 그대로 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "gsd-core",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "둘 다 스펙·계획·구현·리뷰·출시 단계별 흐름을 정한다. plan↔gsd-plan-phase, spec↔gsd-spec-phase, ship↔gsd-ship이 같은 일이다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "planning-with-files",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 /plan(작업 분해)과 planning-with-files의 /plan(task_plan.md 파일 계획)이 같은 이름으로 계획을 세운다. 다만 후자는 /clear·압축 뒤 계획 복구 기능이 중심이라 일에 따라 둘 다 쓸 수 있다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "pm-skills",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 spec-driven-development(스펙 작성)와 pm-skills의 create-prd/write-prd(요구사항 문서)가 문서로 무엇을 만들지 정하는 점이 겹친다. 코드 전 기획 범위에서만 겹치고 나머지는 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "caveman",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 code-review-and-quality와 caveman의 caveman-review가 둘 다 코드 리뷰를 한다. 리뷰 깊이(다축 리뷰 vs 한 줄 요약)가 달라 상황에 따라 한쪽이 쓰인다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "rtk는 명령 출력을 줄이는 프록시이고 agent-skills는 개발 절차 스킬이라 서로 하는 일이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "headroom은 로그·파일 입력 압축 도구이고 agent-skills는 개발 절차 스킬이라 겹치는 기능이 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "claude-mem",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 planning-and-task-breakdown(/plan)과 claude-mem의 make-plan/do(단계별 계획·실행)가 계획 세우고 실행하는 흐름이 겹친다. claude-mem의 핵심인 세션 기억은 agent-skills에 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-hud는 상태줄 표시 도구이고 agent-skills는 개발 절차 스킬이라 영향이 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ccusage는 토큰·비용 조회 도구이고 agent-skills와 하는 일이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "graphify는 코드 지식그래프 도구이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "codegraph는 코드 구조 검색 MCP이고 agent-skills는 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-context는 의미 기반 코드 검색 MCP이고 agent-skills와 하는 일이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 source-driven-development는 공식 문서 기반 구현을 안내하지만 문서를 가져오는 도구는 아니다. context7과 Claude 기본 기능으로도 이어 쓸 수 있어 보완까지는 보지 않는다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "serena는 코드 의미 검색·편집 MCP이고 agent-skills는 절차 스킬이라 겹치지 않는다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "understand-anything은 코드 지도 시각화 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 frontend-ui-engineering과 ui-ux-pro-max-skill의 ui-styling이 둘 다 UI 화면을 만드는 방법을 안내한다. 전자는 접근성·반응형 공학, 후자는 업종별 색·글꼴 선택이 중심이다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "taste-skill",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 frontend-ui-engineering과 taste-skill의 design-taste-frontend가 둘 다 프론트엔드 화면 제작을 안내한다. 하나는 공학 품질, 하나는 미적 방향이라 일에 따라 둘 다 쓰인다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "impeccable",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 frontend-ui-engineering·accessibility-engineering과 impeccable의 audit/polish가 둘 다 만든 화면을 점검·다듬는다. 접근성 감사 부분이 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "figma-context-mcp는 Figma 정보를 읽는 MCP이고 agent-skills는 절차 스킬이라 겹치지 않는다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Figma를 읽고 고치는 MCP와 개발 절차 스킬이라 하는 일이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "shadcn 컴포넌트 정보 MCP와 개발 절차 스킬이라 겹치지 않는다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 연결 MCP와 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Google Cloud DB MCP와 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Supabase 연결 MCP와 개발 절차 스킬이라 하는 일이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Kubernetes 조작 MCP와 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Kubernetes 조작 MCP와 개발 절차 스킬이라 관계가 없다. shipping-and-launch는 절차 안내일 뿐 클러스터를 조작하지 않는다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Terraform 문서 MCP와 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "playwright-mcp",
+     "relation": "complement",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 browser-testing-with-devtools는 브라우저 테스트 절차를 안내하지만 Chrome DevTools MCP를 전제로 한다. playwright-mcp는 브라우저를 직접 조작하는 도구를 제공해 같은 절차를 실제로 돌릴 수 있게 한다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "chrome-devtools-mcp",
+     "relation": "complement",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 browser-testing-with-devtools와 a11y는 Chrome DevTools MCP로 브라우저를 테스트하라고 안내만 하고 도구가 없다. chrome-devtools-mcp가 그 브라우저 조작·분석 도구를 채운다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "open-code-review",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 /review(code-review-and-quality)와 open-code-review의 review가 둘 다 변경 코드를 리뷰한다. 전자는 에이전트 절차, 후자는 정해진 검사 파이프라인이라 일에 따라 한쪽이 쓰인다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "tdd-guard",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 test-driven-development(테스트 먼저 안내)와 tdd-guard(테스트 없이 구현하면 훅으로 차단)가 TDD 강제라는 같은 일을 한다. 안내만 할지 규칙으로 막을지가 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "trailofbits-skills",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 code-review-and-quality·security-and-hardening과 trailofbits-skills의 differential-review가 변경 코드 리뷰·보안 점검에서 겹친다. 후자는 취약점 감사에 깊이가 있다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "claude-code-security-review",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 security-and-hardening과 claude-code-security-review의 security-review가 둘 다 코드 변경의 보안 취약점을 점검한다. 전자는 작성 중 절차, 후자는 PR 자동 검사다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "ponytail",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 code-review-and-quality(/review)와 ponytail의 ponytail-review가 둘 다 변경 리뷰를 한다. 또 code-simplification과 ponytail의 최소 변경 원칙도 비슷하다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드 지도 그리기 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "unslop-ui는 UI 문구의 AI 티를 지우는 도구이고 agent-skills의 frontend-ui-engineering과 직접 겹치지 않는다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "omniroute",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 여러 AI 연결 게이트웨이이고 agent-skills는 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "pg-aiguide",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pg-aiguide는 Postgres 설계 전용 스킬이고 agent-skills는 범용 절차라 대상이 달라 각자 쓸 수 있을 뿐이다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "cc-safety-net",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "cc-safety-net은 위험 명령 차단 훅이고 agent-skills는 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "context-mode",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 context-engineering(컨텍스트 구성 최적화)과 context-mode(긴 도구 결과를 밖에 보관)가 둘 다 컨텍스트를 관리한다. 전자는 작성·구성 방법, 후자는 출력 격리라 일부만 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "mcp-use",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 api-and-interface-design과 mcp-use의 mcp-builder가 둘 다 인터페이스를 설계·구현하는 안내를 준다. mcp-use는 MCP 서버 제작에 한정된다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 39059,
+    "cache_read": 6653,
+    "output": 5033
+   }
+  },
+  {
+   "run": 3,
+   "pairs": [
+    {
+     "a": "agent-skills",
+     "b": "superpowers",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "둘 다 spec→계획→TDD→디버깅→리뷰→완료 검증까지 개발 흐름을 정하는 스킬 묶음이다. test-driven-development, 디버깅(debugging-and-error-recovery↔systematic-debugging), 계획(planning-and-task-breakdown↔writing-plans) 스킬이 같은 이름·같은 목적으로 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "ecc",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "둘 다 계획·구현·TDD·리뷰·보안·배포 전 과정을 다루는 대형 스킬/명령 묶음이다. review와 review-pr, plan과 multi-plan, tdd 계열 스킬이 같은 일을 해서 에이전트가 어느 쪽을 쓸지 갈린다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "gstack",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "둘 다 /spec, /review, /ship 같은 이름의 같은 단계 명령으로 기획→리뷰→출시 흐름을 제공한다. 같은 이름 명령이 겹쳐 어느 쪽이 실행될지 헷갈린다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "gsd-core",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "둘 다 spec→plan→build→review→ship 단계 흐름을 정하는 묶음이다. plan↔gsd-plan-phase, spec↔gsd-spec-phase, ship↔gsd-ship이 같은 일을 한다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "planning-with-files",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 planning-and-task-breakdown(/plan, 작업 쪼개기)과 planning-with-files의 plan(task_plan.md 작성)이 계획 만들기에서 겹친다. 다만 파일 저장·/clear 뒤 복구는 한쪽에만 있다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "pm-skills",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 spec-driven-development(스펙 작성)와 pm-skills의 create-prd(제품 요구사항 문서)가 요구사항 문서 쓰기에서 겹친다. 하나는 코드 전 스펙, 다른 하나는 제품 기획용이라 쓰임새는 갈린다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "caveman",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 code-review-and-quality(/review)와 caveman의 caveman-review가 코드 리뷰에서 겹친다. 또 build↔lean-build, debugging↔investigate-first도 비슷하다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "rtk는 명령 출력 압축 프록시이고 agent-skills는 개발 절차 스킬 묶음이라 서로 하는 일이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "headroom은 로그·파일 입력 압축 도구이고 agent-skills는 개발 절차 스킬이라 겹치거나 메우는 부분이 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "claude-mem",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 planning-and-task-breakdown(/plan, /build)과 claude-mem의 make-plan·do·build가 계획 후 구현 실행 흐름에서 겹친다. claude-mem의 세션 기억은 agent-skills에 없는 부분이다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-hud는 상태표시줄 도구이고 agent-skills는 개발 절차 스킬이라 서로 영향이 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ccusage는 토큰·비용 집계 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "graphify는 코드·문서 지식그래프 도구이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "codegraph는 코드 구조 검색 MCP이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-context는 의미 기반 코드 검색 MCP이고 agent-skills에는 코드 검색 기능이 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "context7",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 source-driven-development(공식 문서에 근거해 구현)와 context7의 최신 라이브러리 문서 조회가 공식 문서 확인에서 겹친다. context7이 문서를 가져오는 쪽이라 함께 쓸 수도 있다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "serena는 의미 기반 코드 검색·편집 MCP이고 agent-skills는 개발 절차 스킬이라 서로 하는 일이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "understand-anything",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 code-review-and-quality(변경 리뷰)와 understand-anything의 understand-diff(git diff·PR 영향 분석)가 변경 내용 파악에서 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 frontend-ui-engineering(UI 구현)과 ui-ux-pro-max-skill의 ui-styling(UI 스타일링)이 화면 만들기에서 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "taste-skill",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 frontend-ui-engineering(UI 구현)과 taste-skill의 redesign-existing-projects·design-taste-frontend(화면 디자인 방향)가 프론트 화면 만들기에서 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "impeccable",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 accessibility-engineering(접근성 점검)과 impeccable의 audit·polish(화면 점검·다듬기)가 기존 화면 접근성 점검에서 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "figma-context-mcp는 Figma 레이아웃 정보를 읽는 MCP이고 agent-skills는 개발 절차 스킬이라 서로 겹치지 않는다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 MCP이고 agent-skills는 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "shadcn-ui-mcp-server는 shadcn 컴포넌트 정보 MCP이고 agent-skills는 개발 절차 스킬이라 각자 따로 쓴다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "dbhub는 DB 연결 MCP이고 agent-skills는 개발 절차 스킬이라 다루는 대상이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-toolbox는 Google Cloud DB용 MCP 서버이고 agent-skills와는 하는 일이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "supabase-mcp는 Supabase 연결 MCP이고 agent-skills는 개발 절차 스킬이라 다루는 대상이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "kubernetes-mcp-server는 클러스터 조작 MCP이고 agent-skills와는 하는 일이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-server-kubernetes는 클러스터 조회·배포 MCP이고 agent-skills의 shipping-and-launch는 배포 절차 가이드라 서로 하는 일이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "terraform-mcp-server는 Terraform 문서 조회 MCP이고 agent-skills는 개발 절차 스킬이라 다루는 대상이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "playwright-mcp",
+     "relation": "complement",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 browser-testing-with-devtools는 브라우저 테스트 절차를 안내하지만 브라우저를 직접 조작하는 도구는 없다. playwright-mcp가 클릭·스냅샷·네트워크 확인 도구를 채운다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "chrome-devtools-mcp",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 browser-testing-with-devtools와 a11y가 Chrome DevTools MCP로 브라우저를 테스트·접근성 점검하는 일을 chrome-devtools-mcp의 chrome-devtools, a11y-debugging 스킬이 똑같이 한다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "open-code-review",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 /review(code-review-and-quality)와 open-code-review의 /review가 코드 변경 리뷰라는 같은 일을 하고 이름도 같다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "tdd-guard",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 test-driven-development(red-green-refactor 안내)와 tdd-guard의 TDD 강제 훅이 테스트 먼저 쓰기에서 겹친다. 하나는 지침이고 다른 하나는 차단 규칙이다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "trailofbits-skills",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 code-review-and-quality와 trailofbits-skills의 differential-review가 변경 코드 리뷰에서 겹치고, security-and-hardening과 보안 감사 스킬도 비슷하다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "claude-code-security-review",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 security-and-hardening(보안 점검)과 claude-code-security-review의 security-review가 변경 코드 보안 검토에서 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "ponytail",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "agent-skills의 code-review-and-quality(/review)와 ponytail의 ponytail-review가 변경 리뷰에서 겹치고, code-simplification과 ponytail의 최소 변경 원칙도 비슷하다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "floorplan",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "floorplan은 코드 구조 지도를 그리는 도구이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "unslop-ui는 UI 문구의 AI 티를 지우는 스킬이고 agent-skills는 개발 절차 스킬이라 서로 영향이 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "omniroute",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 여러 AI를 연결하는 게이트웨이이고 agent-skills는 개발 절차 스킬이라 관계가 없다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "pg-aiguide",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 deprecation-and-migration(이전 절차)과 pg-aiguide의 postgres-database-migration(Postgres 스키마 이전)이 마이그레이션 계획에서 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "cc-safety-net",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "cc-safety-net은 위험 명령 차단 훅이고 agent-skills는 개발 절차 스킬이라 하는 일이 다르다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "context-mode",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "agent-skills의 context-engineering(에이전트 컨텍스트 구성 안내)과 context-mode의 ctx-stats·결과 보관 기능이 컨텍스트 관리에서 겹친다."
+    },
+    {
+     "a": "agent-skills",
+     "b": "mcp-use",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use는 MCP 서버·앱을 만드는 프레임워크이고 agent-skills는 일반 개발 절차 스킬이라 서로 영향이 없다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 39059,
+    "cache_read": 6653,
+    "output": 5011
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "a": "agent-skills",
+   "b": "superpowers",
+   "relation": "overlap",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 spec→계획→TDD→디버깅→코드 리뷰→마무리로 이어지는 개발 절차 스킬 묶음이다. planning-and-task-breakdown↔writing-plans, test-driven-development, debugging-and-error-recovery↔systematic-debugging이 같은 일을 해서 에이전트가 어느 쪽을 쓸지 갈린다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 spec→계획→TDD→디버깅→코드 리뷰→마무리로 이어지는 개발 절차 스킬 묶음이다. planning-and-task-breakdown↔writing-plans, test-driven-development, debugging-and-error-recovery↔systematic-debugging이 같은 일을 해서 에이전트가 어느 쪽을 쓸지 갈린다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v7.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate",
+   "same_role": true
+  },
+  {
+   "a": "agent-skills",
+   "b": "ecc",
+   "relation": "overlap",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 계획·TDD·코드 리뷰·보안·검증 흐름을 갖춘 대형 스킬 묶음이다. code-review-and-quality↔review-pr, test-driven-development↔tdd-workflow, security-and-hardening↔security-review가 같은 일을 한다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 계획·TDD·코드 리뷰·보안·검증 흐름을 갖춘 대형 스킬 묶음이다. code-review-and-quality↔review-pr, test-driven-development↔tdd-workflow, security-and-hardening↔security-review가 같은 일을 한다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v2.2.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate",
+   "same_role": true
+  },
+  {
+   "a": "agent-skills",
+   "b": "gstack",
+   "relation": "overlap",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 spec, plan, review, ship 같은 같은 이름의 명령으로 기획→리뷰→배포 흐름을 정한다. review와 ship 명령이 같은 역할이라 에이전트가 갈린다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 spec, plan, review, ship 같은 같은 이름의 명령으로 기획→리뷰→배포 흐름을 정한다. review와 ship 명령이 같은 역할이라 에이전트가 갈린다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate",
+   "same_role": true
+  },
+  {
+   "a": "agent-skills",
+   "b": "gsd-core",
+   "relation": "overlap",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 spec→plan→build→review→ship 단계 흐름을 명령으로 제공한다. plan↔gsd-plan-phase, spec↔gsd-spec-phase, ship↔gsd-ship이 같은 일이다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 spec→plan→build→review→ship 단계 흐름을 명령으로 제공한다. plan↔gsd-plan-phase, spec↔gsd-spec-phase, ship↔gsd-ship이 같은 일이다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.17.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate",
+   "same_role": true
+  },
+  {
+   "a": "agent-skills",
+   "b": "planning-with-files",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 planning-and-task-breakdown(/plan)과 planning-with-files의 plan(task_plan.md 작성)이 계획 작성에서 겹친다. 다만 파일로 남겨 /clear 뒤에도 잇는 기능은 후자에만 있어, 긴 작업이냐에 따라 달라진다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 planning-and-task-breakdown(/plan)과 planning-with-files의 plan(task_plan.md 작성)이 계획 작성에서 겹친다. 다만 파일로 남겨 /clear 뒤에도 잇는 기능은 후자에만 있어, 긴 작업이냐에 따라 달라진다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v3.24.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "pm-skills",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 spec-driven-development(구현용 스펙)와 pm-skills의 create-prd(제품 요구사항 문서)가 문서 작성에서 일부 겹친다. 하나는 코드 직전 스펙, 다른 하나는 제품 기획 단계라 쓰는 시점이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 spec-driven-development(구현용 스펙)와 pm-skills의 create-prd(제품 요구사항 문서)가 문서 작성에서 일부 겹친다. 하나는 코드 직전 스펙, 다른 하나는 제품 기획 단계라 쓰는 시점이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v2.2.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "caveman",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 code-review-and-quality(/review)와 caveman의 caveman-review가 코드 리뷰에서 겹친다. agent-skills의 build와 caveman의 lean-build도 기능 구현 절차가 비슷하다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 code-review-and-quality(/review)와 caveman의 caveman-review가 코드 리뷰에서 겹친다. agent-skills의 build와 caveman의 lean-build도 기능 구현 절차가 비슷하다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v4.0.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "rtk",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] rtk는 명령 출력을 줄이는 훅이고 agent-skills는 개발 절차 스킬이라 서로 하는 일이 다르고 영향이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] rtk는 명령 출력을 줄이는 훅이고 agent-skills는 개발 절차 스킬이라 서로 하는 일이 다르고 영향이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.0.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "headroom",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] headroom은 긴 입력을 압축하는 도구이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] headroom은 긴 입력을 압축하는 도구이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v0.41.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "claude-mem",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 planning-and-task-breakdown(/plan, /build)과 claude-mem의 make-plan·do·build가 계획 세우고 실행하는 흐름에서 겹친다. 세션 기억 기능은 claude-mem에만 있다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 planning-and-task-breakdown(/plan, /build)과 claude-mem의 make-plan·do·build가 계획 세우고 실행하는 흐름에서 겹친다. 세션 기억 기능은 claude-mem에만 있다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v14.0.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "claude-hud",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-hud는 상태줄 표시 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-hud는 상태줄 표시 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v0.11.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "ccusage",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ccusage는 토큰·비용 통계 조회 도구이고 agent-skills와 하는 일이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ccusage는 토큰·비용 통계 조회 도구이고 agent-skills와 하는 일이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v20.0.35",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "graphify",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] graphify는 코드·문서 지식그래프 도구이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] graphify는 코드·문서 지식그래프 도구이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v0.9.92",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "codegraph",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] codegraph는 코드 구조 검색 MCP이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] codegraph는 코드 구조 검색 MCP이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.6.2",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "claude-context",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-context는 의미 기반 코드 검색 MCP이고 agent-skills는 절차 스킬이라 서로 영향이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-context는 의미 기반 코드 검색 MCP이고 agent-skills는 절차 스킬이라 서로 영향이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "context7",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] agent-skills의 source-driven-development(공식 문서에 근거해 구현)와 context7의 최신 라이브러리 문서 조회가 문서 근거 확보에서 겹친다. 다만 context7은 문서 제공 도구라 같이 쓰면 서로 도움이 되는 면도 있다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] agent-skills의 source-driven-development(공식 문서에 근거해 구현)와 context7의 최신 라이브러리 문서 조회가 문서 근거 확보에서 겹친다. 다만 context7은 문서 제공 도구라 같이 쓰면 서로 도움이 되는 면도 있다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "ctx7@0.8.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "serena",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] serena는 코드 의미 검색·편집 MCP이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] serena는 코드 의미 검색·편집 MCP이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "understand-anything",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-12-07] understand-anything은 코드를 그래프로 탐색하는 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-12-07] understand-anything은 코드를 그래프로 탐색하는 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "ui-ux-pro-max-skill",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 frontend-ui-engineering과 ui-ux-pro-max-skill의 ui-styling이 UI 화면 만들기에서 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 frontend-ui-engineering과 ui-ux-pro-max-skill의 ui-styling이 UI 화면 만들기에서 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v2.15.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "taste-skill",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 frontend-ui-engineering과 taste-skill의 design-taste-frontend가 프론트엔드 화면 제작 지침에서 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 frontend-ui-engineering과 taste-skill의 design-taste-frontend가 프론트엔드 화면 제작 지침에서 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "impeccable",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 frontend-ui-engineering과 접근성 점검용 accessibility-engineering이, impeccable의 화면 점검·다듬기(audit/polish)와 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 frontend-ui-engineering과 접근성 점검용 accessibility-engineering이, impeccable의 화면 점검·다듬기(audit/polish)와 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "cli-v4.6.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "figma-context-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] figma-context-mcp는 Figma 배치 정보를 읽는 MCP이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] figma-context-mcp는 Figma 배치 정보를 읽는 MCP이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v0.13.2",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "cursor-talk-to-figma-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Figma를 읽고 고치는 MCP와 개발 절차 스킬 묶음이라 하는 일이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Figma를 읽고 고치는 MCP와 개발 절차 스킬 묶음이라 하는 일이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "shadcn-ui-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] shadcn 컴포넌트 정보 MCP와 개발 절차 스킬 묶음이라 서로 영향이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] shadcn 컴포넌트 정보 MCP와 개발 절차 스킬 묶음이라 서로 영향이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v3.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "dbhub",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] DB 접속 MCP와 개발 절차 스킬이라 다루는 대상이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] DB 접속 MCP와 개발 절차 스킬이라 다루는 대상이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.5.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "mcp-toolbox",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Google Cloud DB 도구와 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Google Cloud DB 도구와 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.14.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "supabase-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Supabase 연결 MCP와 개발 절차 스킬이라 다루는 대상이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Supabase 연결 MCP와 개발 절차 스킬이라 다루는 대상이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "mcp-server-supabase-v0.14.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "kubernetes-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Kubernetes 조작 MCP와 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Kubernetes 조작 MCP와 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v0.0.67",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "mcp-server-kubernetes",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Kubernetes 조작 MCP와 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Kubernetes 조작 MCP와 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v4.1.9",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "terraform-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Terraform 문서 MCP와 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Terraform 문서 MCP와 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.3.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "playwright-mcp",
+   "relation": "complement",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(보완 2 / 상황따라 1) 2026-12-07] agent-skills의 browser-testing-with-devtools는 브라우저 테스트 절차를 안내하지만 Chrome DevTools MCP를 전제로 한다. playwright-mcp는 브라우저를 직접 조작하는 도구를 제공해 같은 절차를 실제로 돌릴 수 있게 한다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(보완 2 / 상황따라 1) 2026-12-07] agent-skills의 browser-testing-with-devtools는 브라우저 테스트 절차를 안내하지만 Chrome DevTools MCP를 전제로 한다. playwright-mcp는 브라우저를 직접 조작하는 도구를 제공해 같은 절차를 실제로 돌릴 수 있게 한다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v0.0.83",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "chrome-devtools-mcp",
+   "relation": "complement",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(보완 2 / 겹침 1) 2026-12-07] agent-skills의 browser-testing-with-devtools와 a11y 스킬은 Chrome DevTools MCP를 쓰라고 안내만 하는데, agent-skills만 쓰면 브라우저를 조작할 도구가 없다. chrome-devtools-mcp가 그 도구를 채운다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(보완 2 / 겹침 1) 2026-12-07] agent-skills의 browser-testing-with-devtools와 a11y 스킬은 Chrome DevTools MCP를 쓰라고 안내만 하는데, agent-skills만 쓰면 브라우저를 조작할 도구가 없다. chrome-devtools-mcp가 그 도구를 채운다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "chrome-devtools-mcp-v1.11.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "open-code-review",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(겹침 2 / 상황따라 1) 2026-12-07] agent-skills의 review(/review)와 open-code-review의 review가 모두 코드 변경을 리뷰하는 같은 일을 한다. [겹침 기준 적용: 켜 두면 드는 토큰 agent-skills 4024, open-code-review 109] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(겹침 2 / 상황따라 1) 2026-12-07] agent-skills의 review(/review)와 open-code-review의 review가 모두 코드 변경을 리뷰하는 같은 일을 한다. [겹침 기준 적용: 켜 두면 드는 토큰 agent-skills 4024, open-code-review 109] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.13.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate",
+   "same_role": true
+  },
+  {
+   "a": "agent-skills",
+   "b": "tdd-guard",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 test-driven-development(테스트 먼저 쓰는 절차)와 tdd-guard의 TDD 강제 훅이 테스트 우선 개발에서 겹친다. 지침으로 안내하느냐 훅으로 막느냐의 차이다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 test-driven-development(테스트 먼저 쓰는 절차)와 tdd-guard의 TDD 강제 훅이 테스트 우선 개발에서 겹친다. 지침으로 안내하느냐 훅으로 막느냐의 차이다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.7.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "trailofbits-skills",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 review(code-review-and-quality)와 trailofbits-skills의 differential-review가 코드 변경 리뷰에서 겹친다. security-and-hardening과 보안 감사 스킬도 일부 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 review(code-review-and-quality)와 trailofbits-skills의 differential-review가 코드 변경 리뷰에서 겹친다. security-and-hardening과 보안 감사 스킬도 일부 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "claude-code-security-review",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 security-and-hardening과 claude-code-security-review의 security-review가 변경 코드의 보안 점검에서 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 security-and-hardening과 claude-code-security-review의 security-review가 변경 코드의 보안 점검에서 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "ponytail",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 code-review-and-quality(/review)와 ponytail의 ponytail-review가 코드 리뷰에서 겹친다. code-simplification과 ponytail의 최소 변경 방침도 비슷하다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 code-review-and-quality(/review)와 ponytail의 ponytail-review가 코드 리뷰에서 겹친다. code-simplification과 ponytail의 최소 변경 방침도 비슷하다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v5.3.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "floorplan",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] floorplan은 코드 구조 지도를 그리는 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] floorplan은 코드 구조 지도를 그리는 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "floorplan--v0.11.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "unslop-ui",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] unslop-ui는 화면 문구의 AI 티를 지우는 도구이고 agent-skills와 직접 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] unslop-ui는 화면 문구의 AI 티를 지우는 도구이고 agent-skills와 직접 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.0.2",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "omniroute",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] omniroute는 여러 AI를 연결하는 게이트웨이이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] omniroute는 여러 AI를 연결하는 게이트웨이이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v3.8.54",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "pg-aiguide",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] agent-skills의 deprecation-and-migration과 pg-aiguide의 postgres-database-migration이 마이그레이션 계획에서 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] agent-skills의 deprecation-and-migration과 pg-aiguide의 postgres-database-migration이 마이그레이션 계획에서 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v0.6.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "cc-safety-net",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] cc-safety-net은 위험 명령을 막는 훅이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] cc-safety-net은 위험 명령을 막는 훅이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "context-mode",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 context-engineering(컨텍스트 구성 최적화)과 context-mode의 도구 결과를 컨텍스트 밖에 두는 기능이 컨텍스트 관리에서 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 context-engineering(컨텍스트 구성 최적화)과 context-mode의 도구 결과를 컨텍스트 밖에 두는 기능이 컨텍스트 관리에서 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v2.2.4",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "mcp-use",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] agent-skills의 api-and-interface-design과 mcp-use의 mcp-builder·openapi-to-mcp가 인터페이스(API) 설계·구현에서 일부 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] agent-skills의 api-and-interface-design과 mcp-use의 mcp-builder·openapi-to-mcp가 인터페이스(API) 설계·구현에서 일부 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "@mcp-use/cli@5.4.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  }
+ ],
+ "card": {
+  "summary_ko": "기획부터 배포까지 개발 단계마다 시니어 엔지니어의 작업 방식을 AI가 따르게 해 주는 스킬 모음이에요.",
+  "when_ko": "/spec, /plan, /build, /test, /review, /ship 같은 명령으로 개발 과정을 단계별로 차근차근 진행하고 싶을 때"
+ }
+}

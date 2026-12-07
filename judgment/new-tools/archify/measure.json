@@ -1,0 +1,41 @@
+{
+ "id": "archify",
+ "repo": "tt-a1i/archify",
+ "version": "v3.3.5",
+ "release_at": "2026-12-06",
+ "commit": "9045d28",
+ "measured_at": "2026-12-07",
+ "install_how": [
+  "SKILL.md 2개(프로젝트 .claude/skills에 둠)"
+ ],
+ "hooks": {},
+ "hook_commands": [],
+ "mcp_commands": [],
+ "status": "잼",
+ "needs_ok": false,
+ "tokens": 522,
+ "claude_code": "2.1.318",
+ "baseline": [
+  18572,
+  18572
+ ],
+ "runs": [
+  19094,
+  19094
+ ],
+ "spread": 0,
+ "scope": {
+  "skills": 2,
+  "agents": 0,
+  "commands": 2,
+  "mcp": 0,
+  "hooks_total": 0,
+  "hook_events": {}
+ },
+ "mcp_servers": [],
+ "hooks_bad": [],
+ "features": {
+  "archify": "Create validated architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline, and waterfall diagrams as explorable standalone HTML with dark/light themes, motion and image/SVG/WebM export. Accept requirements or Mermaid and trace repository evidence for code-backed diagrams. Use when visualizing systems, API calls, pipelines, schemas, histories, timings, or everyday st",
+  "archify-pr": "Explain git branch changes, diffs, and GitHub pull requests or GitLab merge requests with visual architecture, workflow, sequence, ERD, or lifecycle walkthroughs. When a pull request carries material architectural, flow, schema, or async-state changes, lightly offer optional Archify PR diagrams and their review benefit without forcing them; build and attach Camo-safe dual-theme story or static dia"
+ }
+}

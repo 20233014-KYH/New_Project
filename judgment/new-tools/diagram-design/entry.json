@@ -1,0 +1,45 @@
+{
+ "id": "diagram-design",
+ "repo": "cathrynlavery/diagram-design",
+ "aliases": [],
+ "name": "diagram-design",
+ "category": 4,
+ "summary_ko": null,
+ "role_summary": null,
+ "install_basis": null,
+ "version": "커밋 795eec4",
+ "checked_at": "2026-12-07",
+ "scope": {
+  "skills": 1,
+  "agents": 0,
+  "commands": 8,
+  "mcp": 0,
+  "hooks_total": 0,
+  "hook_events": {}
+ },
+ "always_on_tokens_est": 723,
+ "token_effect": null,
+ "token_note": "첫 응답 기준 실측(2026-12-07, Claude Code 2.1.318, 도구 없음 대비)",
+ "install": null,
+ "cautions": null,
+ "reviews": [],
+ "auto": {
+  "stars": 80098,
+  "pushed_at": "2026-12-06T17:35:54Z",
+  "license": "MIT",
+  "open_issues": 47,
+  "archived": false,
+  "latest_release": "커밋 795eec4",
+  "latest_release_at": null,
+  "refreshed_at": "2026-12-07"
+ },
+ "added_at": "2026-12-07",
+ "added_by": "data/update/new_tool.py",
+ "rank": {
+  "basis": "stars",
+  "stars": 80097,
+  "pushed": "2026-12-06",
+  "date": "2026-12-07"
+ },
+ "review_pending": true
+}

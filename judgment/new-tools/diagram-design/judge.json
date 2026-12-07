@@ -1,0 +1,1890 @@
+{
+ "judged_at": "2026-12-07",
+ "judges": [
+  "Claude sonnet",
+  "Claude sonnet",
+  "Claude sonnet"
+ ],
+ "runs": [
+  {
+   "run": 1,
+   "pairs": [
+    {
+     "a": "diagram-design",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "superpowers는 계획·테스트 흐름 스킬 묶음이고 다이어그램을 그리는 기능이 없어서 서로 영향이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "ecc",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "ecc는 언어별 규칙·리뷰·보안 스킬 묶음이고, 보이는 기능 목록에는 다이어그램 제작이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "gstack",
+     "relation": "situational",
+     "confidence": "high",
+     "reason_ko": "diagram-design의 diagram-design(다이어그램 제작)과 gstack의 diagram 스킬이 둘 다 다이어그램을 그려요. gstack은 QA·PR 등 다른 일이 중심이라 다이어그램만 겹쳐요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "gsd-core",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "gsd-core는 큰 프로젝트를 단계로 나눠 진행하는 도구이고 다이어그램을 그리지 않아요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "planning-with-files는 계획 파일을 유지하는 도구라서 다이어그램 제작과 관련이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pm-skills는 제품 기획 문서 작성 도구이고 다이어그램 그리기 기능이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "caveman",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "caveman은 답변을 짧게 하는 도구라서 다이어그램 제작과 겹치지 않아요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "rtk는 명령 출력을 줄이는 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "headroom은 긴 입력을 압축하는 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "claude-mem",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "diagram-design의 flowchart(순서도 제작)와 claude-mem의 pathfinder(코드베이스를 기능별 순서도로 정리)가 순서도를 그리는 점에서 겹쳐요. claude-mem은 기억 유지가 중심이에요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-hud는 상태 표시줄 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ccusage는 토큰·비용 집계 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "graphify는 코드를 질의용 지식그래프로 만드는 도구이고, diagram-design은 보여 주기 위한 그림 파일을 만드는 도구라 하는 일이 달라요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "codegraph는 코드 구조 질문에 답하는 검색 MCP이고 다이어그램을 그리지 않아요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-context는 코드 의미 검색 도구이고 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "context7은 라이브러리 최신 문서 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "serena는 코드 검색·편집 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "understand-anything",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "diagram-design의 architecture(아키텍처 다이어그램)와 understand-anything의 understand-dashboard(코드 구조를 그래프로 시각화)가 구조를 그림으로 보여 주는 점에서 겹쳐요. 앞은 정적 그림 파일이고 뒤는 탐색용 대시보드예요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "ui-ux-pro-max-skill은 화면 디자인과 브랜드·슬라이드를 다루고, diagram-design은 다이어그램만 다뤄서 겹치는 기능이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "taste-skill은 웹 화면 디자인용이고 다이어그램 제작 기능이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "impeccable은 화면의 간격·접근성을 다듬는 도구이고 다이어그램을 그리지 않아요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "figma-context-mcp는 Figma 배치 정보를 읽는 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Figma 디자인을 읽고 고치는 도구라서, 다이어그램을 HTML·SVG로 그리고 내보내는 diagram-design과 대상이 달라요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "shadcn-ui-mcp-server는 UI 컴포넌트 정보 제공 도구이고 다이어그램과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "dbhub는 DB 연결 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-toolbox는 DB용 MCP 서버라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "supabase-mcp는 Supabase 작업 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "kubernetes-mcp-server는 클러스터 조작 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-server-kubernetes는 클러스터 조회·배포 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "terraform-mcp-server는 Terraform 문서 조회 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "playwright-mcp는 브라우저 조작 도구이고 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "chrome-devtools-mcp는 웹페이지 분석 도구이고 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "open-code-review는 코드 리뷰 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "tdd-guard는 테스트 우선 강제 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "trailofbits-skills",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "diagram-design의 import-mermaid·flowchart와 trailofbits-skills의 diagramming-code(코드 다이어그램 작성)가 다이어그램을 만드는 점에서 겹쳐요. 뒤는 보안 감사 묶음이라 일부만 겹쳐요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-code-security-review는 PR 보안 검사 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드 변경을 최소화하게 하는 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "floorplan",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "diagram-design의 architecture(아키텍처 다이어그램)와 floorplan의 floorplan(코드베이스 연결 지도)이 앱 구조를 그림으로 보여 주는 점에서 겹쳐요. floorplan은 코드를 읽어 자동으로 그리는 쪽이에요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "unslop-ui는 화면 문구와 차트의 군더더기를 지우는 도구이고 다이어그램을 만들지 않아서 겹치는 기능이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "omniroute",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 여러 AI를 연결하는 게이트웨이라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "pg-aiguide",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pg-aiguide는 Postgres 설계 모범 사례 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "cc-safety-net",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "cc-safety-net은 위험 명령 차단 도구라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "context-mode",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "context-mode는 도구 출력을 컨텍스트 밖에 보관하는 도구입니다. doctor 이름만 비슷하고, 하는 일(환경 진단)은 각자 자기 도구용이라 서로 영향이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "mcp-use",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use는 MCP 서버를 만드는 개발 프레임워크라서 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "agent-skills",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "agent-skills는 개발 절차 스킬 묶음이고, 보이는 기능 목록에 다이어그램 제작이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "archify",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "diagram-design의 diagram-design과 archify의 archify가 둘 다 아키텍처·순서(시퀀스) 다이어그램을 만들어 주는 같은 일을 해요. 같이 켜면 에이전트가 어느 쪽을 쓸지 갈려요."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 39099,
+    "cache_read": 6653,
+    "output": 5693
+   }
+  },
+  {
+   "run": 2,
+   "pairs": [
+    {
+     "a": "diagram-design",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "superpowers는 계획·테스트 흐름 스킬 묶음이고 diagram-design은 다이어그램 제작이라 서로 겹치는 기능이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "ecc",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "ecc는 언어별 규칙·리뷰·보안 묶음이고 diagram-design은 다이어그램 제작 전용이라 겹치는 기능이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "gstack",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "diagram-design의 diagram-design(다이어그램 생성)과 gstack의 diagram 스킬이 둘 다 다이어그램을 그려서, 다이어그램 요청 시 어느 쪽이 쓰일지 갈릴 수 있어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "gsd-core",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "gsd-core는 프로젝트 단계 관리 도구이고 diagram-design은 다이어그램 제작이라 서로 영향이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "계획 파일 유지 도구와 다이어그램 제작 도구라 하는 일이 달라요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "제품 기획 문서 도구와 다이어그램 제작 도구라 겹치는 기능이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "caveman",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "답변 압축 도구와 다이어그램 제작 도구라 서로 영향이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "명령 출력 압축 도구와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "입력 압축 도구와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "claude-mem",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "diagram-design의 flowchart·architecture 다이어그램 생성과 claude-mem의 pathfinder(코드베이스를 기능별 흐름도로 그림)가 둘 다 흐름도를 만들어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "상태 표시줄 도구와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "사용량 집계 도구와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "graphify는 코드 지식그래프를 질의하는 도구이고 diagram-design은 편집용 다이어그램 파일을 만들어서 하는 일이 달라요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 구조 검색용 MCP와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "의미 기반 코드 검색과 다이어그램 제작은 서로 다른 일이에요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "라이브러리 문서 조회와 다이어그램 제작은 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 검색·편집 도구와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "understand-anything",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "understand-anything은 코드 지식그래프 대시보드를 만들고 diagram-design은 직접 쓰는 다이어그램 파일을 만들어서 이름 있는 겹침 기능이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "화면·브랜드 디자인 도구와 다이어그램 제작 도구라 겹치는 기능이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "웹 화면 디자인 도구이고 다이어그램을 만드는 기능은 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "화면 디자인 점검·다듬기 도구이고 다이어그램 제작 기능은 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Figma 배치 정보를 읽는 도구라 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Figma 편집 도구와 HTML/SVG 다이어그램 제작 도구라 대상이 달라요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "shadcn 컴포넌트 조회 도구라 다이어그램 제작과 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 연결 도구와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "DB 접근 도구와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Supabase 백엔드 도구와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "클러스터 조작 도구와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "클러스터 조작 도구와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Terraform 문서 조회 도구와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "브라우저 조작 도구와 다이어그램 제작 도구라 관계가 없어요. PNG 내보내기는 자체 기능이에요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "브라우저 분석 도구와 다이어그램 제작 도구라 겹치는 기능이 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "코드 리뷰 도구와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "TDD 강제 도구와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "trailofbits-skills",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "diagram-design의 import-mermaid·다이어그램 생성과 trailofbits의 diagramming-code(코드를 다이어그램으로 그림)가 일부 겹쳐요. 다만 trailofbits는 보안 감사 맥락이에요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "PR 보안 검사 도구와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "최소 변경·짧은 답변 방식 도구와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "floorplan",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "diagram-design의 architecture 다이어그램 생성과 floorplan의 코드베이스 지도 그리기가 둘 다 앱 구조를 그림으로 보여 줘요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "화면 문구·차트의 AI 티를 지우는 도구라 다이어그램 제작과 하는 일이 달라요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "omniroute",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "AI 게이트웨이와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "pg-aiguide",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "Postgres 설계 가이드와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "cc-safety-net",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "위험 명령 차단 도구와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "context-mode",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "도구 결과를 컨텍스트 밖에 보관하는 도구와 다이어그램 제작 도구라 관계가 없어요. doctor 이름만 비슷해요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "mcp-use",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "MCP 서버 개발 프레임워크와 다이어그램 제작 도구라 관계가 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "agent-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "개발 절차 스킬 묶음이고 다이어그램을 그리는 기능은 목록에 없어요."
+    },
+    {
+     "a": "diagram-design",
+     "b": "archify",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "diagram-design의 diagram-design과 archify가 둘 다 architecture·sequence 같은 다이어그램을 만들고 Mermaid·PlantUML 같은 입력도 다시 그려서, 같은 요청에 어느 쪽을 쓸지 갈려요."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 39099,
+    "cache_read": 6653,
+    "output": 5183
+   }
+  },
+  {
+   "run": 3,
+   "pairs": [
+    {
+     "a": "diagram-design",
+     "b": "superpowers",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "superpowers는 계획·테스트 흐름을 정하는 스킬 묶음이고 diagram-design은 다이어그램 그리기 도구라 서로 하는 일이 다릅니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "ecc",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "ecc는 언어별 규칙·리뷰·보안 묶음이고 diagram-design은 다이어그램 전용이라, 주어진 정보에서는 겹치는 기능이 보이지 않습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "gstack",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "diagram-design의 diagram-design(다이어그램 생성)과 gstack의 diagram이 둘 다 다이어그램을 그려서, 다이어그램을 만들 때 에이전트가 어느 쪽을 쓸지 갈릴 수 있습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "gsd-core",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "gsd-core는 큰 프로젝트를 단계로 나눠 진행하는 도구라 다이어그램 그리기와 겹치지 않습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "planning-with-files",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "planning-with-files는 계획 파일을 유지하는 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "pm-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pm-skills는 제품 기획 문서 작성 도구라 다이어그램 그리기와 하는 일이 다릅니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "caveman",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "caveman은 답변을 짧게 만드는 도구이고 diagram-design은 다이어그램 도구라 서로 영향이 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "rtk",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "rtk는 명령 출력 압축 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "headroom",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "headroom은 입력 압축 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "claude-mem",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-mem은 세션 기억 도구이고 diagram-design은 다이어그램 도구라 겹치지 않습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "claude-hud",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-hud는 상태 표시줄 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "ccusage",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ccusage는 토큰·비용 집계 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "graphify",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "graphify는 코드를 질의용 지식그래프로 만드는 도구이고 diagram-design은 편집용 다이어그램 파일을 그리는 도구라 목적이 다릅니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "codegraph",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "codegraph는 코드 구조 질문에 답하는 MCP이고 다이어그램을 그리지 않습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "claude-context",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-context는 코드 의미 검색 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "context7",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "context7은 라이브러리 문서 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "serena",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "serena는 코드 검색·수정 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "understand-anything",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "diagram-design의 architecture 다이어그램 생성과 understand-anything의 understand(구조 지식그래프 생성)가 둘 다 코드·시스템 구조를 그림으로 보여 줍니다. 다만 앞쪽은 보고용 정적 HTML이고 뒤쪽은 탐색용 대화형 그래프입니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "ui-ux-pro-max-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ui-ux-pro-max-skill은 화면 UI·브랜드 디자인 도구이고 diagram-design은 다이어그램 전용이라 다루는 대상이 다릅니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "taste-skill",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "taste-skill은 웹 화면 디자인 도구라 다이어그램 생성과 하는 일이 다릅니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "impeccable",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "impeccable은 화면 UI를 점검·다듬는 도구라 다이어그램 생성과 다릅니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "figma-context-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "figma-context-mcp는 Figma 배치 정보를 읽는 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "cursor-talk-to-figma-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 도구이고 diagram-design은 독립 HTML/SVG 다이어그램을 만듭니다. 내보내기라는 단어만 비슷합니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "shadcn-ui-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "shadcn-ui-mcp-server는 UI 컴포넌트 정보 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "dbhub",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "dbhub는 DB 접속·SQL 도구라 다이어그램 생성과 대상이 다릅니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "mcp-toolbox",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-toolbox는 DB용 MCP라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "supabase-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "supabase-mcp는 Supabase 백엔드 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "kubernetes-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "kubernetes-mcp-server는 클러스터 조작 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "mcp-server-kubernetes",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-server-kubernetes는 kubectl·Helm 조작 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "terraform-mcp-server",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "terraform-mcp-server는 Terraform 문서 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "playwright-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "playwright-mcp는 브라우저 조작 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "chrome-devtools-mcp",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "chrome-devtools-mcp는 브라우저 분석 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "open-code-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "open-code-review는 코드 리뷰 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "tdd-guard",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "tdd-guard는 테스트 선행을 강제하는 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "trailofbits-skills",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "diagram-design의 import-mermaid·architecture 다이어그램과 trailofbits-skills의 diagramming-code(코드 다이어그램)가 다이어그램을 그리는 면에서 일부 겹칩니다. 다만 trailofbits는 보안 감사용이라 대부분 기능은 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "claude-code-security-review",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "claude-code-security-review는 PR 보안 검사 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "ponytail",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "ponytail은 코드를 최소로 고치게 하는 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "floorplan",
+     "relation": "situational",
+     "confidence": "low",
+     "reason_ko": "diagram-design의 architecture 다이어그램과 floorplan의 floorplan(앱 코드 구조 지도)이 둘 다 앱 구성을 그림으로 보여 줍니다. 앞쪽은 직접 지정한 내용을 브랜드에 맞춰 그리고, 뒤쪽은 코드를 읽어 자동으로 지도를 만듭니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "unslop-ui",
+     "relation": "none",
+     "confidence": "low",
+     "reason_ko": "unslop-ui는 화면 문구·차트의 AI 티 나는 장식을 지우는 도구이고 diagram-design은 다이어그램 생성 도구라 겹치는 기능이 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "omniroute",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "omniroute는 AI 게이트웨이·라우팅 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "pg-aiguide",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "pg-aiguide는 Postgres 설계 가이드라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "cc-safety-net",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "cc-safety-net은 위험 명령 차단 도구라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "context-mode",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "context-mode는 도구 결과를 컨텍스트 밖에 보관하는 도구입니다. doctor 이름만 비슷하고 하는 일은 다릅니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "mcp-use",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "mcp-use는 MCP 서버를 만드는 프레임워크라 다이어그램 생성과 관계가 없습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "agent-skills",
+     "relation": "none",
+     "confidence": "high",
+     "reason_ko": "agent-skills는 개발 절차 스킬 묶음이고 다이어그램 전용 기능은 없어 겹치지 않습니다."
+    },
+    {
+     "a": "diagram-design",
+     "b": "archify",
+     "relation": "overlap",
+     "confidence": "high",
+     "reason_ko": "archify의 archify(architecture·sequence·data-flow·ERD·class 다이어그램 생성)와 diagram-design의 diagram-design(architecture·sequence 등 다이어그램 생성)이 같은 일을 합니다. archify-pr의 변경 설명도 diagram-design의 architecture delta와 겹쳐, 에이전트가 어느 쪽을 쓸지 갈립니다."
+    }
+   ],
+   "usage": {
+    "input": 2,
+    "cache_create": 39099,
+    "cache_read": 6653,
+    "output": 5151
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "a": "diagram-design",
+   "b": "superpowers",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] superpowers는 계획·테스트 흐름 스킬 묶음이고 다이어그램을 그리는 기능이 없어서 서로 영향이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] superpowers는 계획·테스트 흐름 스킬 묶음이고 다이어그램을 그리는 기능이 없어서 서로 영향이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v7.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "ecc",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ecc는 언어별 규칙·리뷰·보안 스킬 묶음이고, 보이는 기능 목록에는 다이어그램 제작이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ecc는 언어별 규칙·리뷰·보안 스킬 묶음이고, 보이는 기능 목록에는 다이어그램 제작이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v2.2.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "gstack",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] diagram-design의 diagram-design(다이어그램 제작)과 gstack의 diagram 스킬이 둘 다 다이어그램을 그려요. gstack은 QA·PR 등 다른 일이 중심이라 다이어그램만 겹쳐요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] diagram-design의 diagram-design(다이어그램 제작)과 gstack의 diagram 스킬이 둘 다 다이어그램을 그려요. gstack은 QA·PR 등 다른 일이 중심이라 다이어그램만 겹쳐요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "gsd-core",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] gsd-core는 큰 프로젝트를 단계로 나눠 진행하는 도구이고 다이어그램을 그리지 않아요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] gsd-core는 큰 프로젝트를 단계로 나눠 진행하는 도구이고 다이어그램을 그리지 않아요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.17.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "planning-with-files",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] planning-with-files는 계획 파일을 유지하는 도구라서 다이어그램 제작과 관련이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] planning-with-files는 계획 파일을 유지하는 도구라서 다이어그램 제작과 관련이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v3.24.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "pm-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] pm-skills는 제품 기획 문서 작성 도구이고 다이어그램 그리기 기능이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] pm-skills는 제품 기획 문서 작성 도구이고 다이어그램 그리기 기능이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v2.2.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "caveman",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] caveman은 답변을 짧게 하는 도구라서 다이어그램 제작과 겹치지 않아요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] caveman은 답변을 짧게 하는 도구라서 다이어그램 제작과 겹치지 않아요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v4.0.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "rtk",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] rtk는 명령 출력을 줄이는 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] rtk는 명령 출력을 줄이는 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.0.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "headroom",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] headroom은 긴 입력을 압축하는 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] headroom은 긴 입력을 압축하는 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v0.41.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "claude-mem",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] diagram-design의 flowchart(순서도 제작)와 claude-mem의 pathfinder(코드베이스를 기능별 순서도로 정리)가 순서도를 그리는 점에서 겹쳐요. claude-mem은 기억 유지가 중심이에요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] diagram-design의 flowchart(순서도 제작)와 claude-mem의 pathfinder(코드베이스를 기능별 순서도로 정리)가 순서도를 그리는 점에서 겹쳐요. claude-mem은 기억 유지가 중심이에요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v14.0.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "claude-hud",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-hud는 상태 표시줄 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-hud는 상태 표시줄 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v0.11.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "ccusage",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ccusage는 토큰·비용 집계 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ccusage는 토큰·비용 집계 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v20.0.35",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "graphify",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] graphify는 코드를 질의용 지식그래프로 만드는 도구이고, diagram-design은 보여 주기 위한 그림 파일을 만드는 도구라 하는 일이 달라요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] graphify는 코드를 질의용 지식그래프로 만드는 도구이고, diagram-design은 보여 주기 위한 그림 파일을 만드는 도구라 하는 일이 달라요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v0.9.92",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "codegraph",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] codegraph는 코드 구조 질문에 답하는 검색 MCP이고 다이어그램을 그리지 않아요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] codegraph는 코드 구조 질문에 답하는 검색 MCP이고 다이어그램을 그리지 않아요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.6.2",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "claude-context",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-context는 코드 의미 검색 도구이고 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-context는 코드 의미 검색 도구이고 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "context7",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] context7은 라이브러리 최신 문서 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] context7은 라이브러리 최신 문서 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "ctx7@0.8.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "serena",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] serena는 코드 검색·편집 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] serena는 코드 검색·편집 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "understand-anything",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] diagram-design의 architecture(아키텍처 다이어그램)와 understand-anything의 understand-dashboard(코드 구조를 그래프로 시각화)가 구조를 그림으로 보여 주는 점에서 겹쳐요. 앞은 정적 그림 파일이고 뒤는 탐색용 대시보드예요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] diagram-design의 architecture(아키텍처 다이어그램)와 understand-anything의 understand-dashboard(코드 구조를 그래프로 시각화)가 구조를 그림으로 보여 주는 점에서 겹쳐요. 앞은 정적 그림 파일이고 뒤는 탐색용 대시보드예요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "ui-ux-pro-max-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ui-ux-pro-max-skill은 화면 디자인과 브랜드·슬라이드를 다루고, diagram-design은 다이어그램만 다뤄서 겹치는 기능이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ui-ux-pro-max-skill은 화면 디자인과 브랜드·슬라이드를 다루고, diagram-design은 다이어그램만 다뤄서 겹치는 기능이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v2.15.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "taste-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] taste-skill은 웹 화면 디자인용이고 다이어그램 제작 기능이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] taste-skill은 웹 화면 디자인용이고 다이어그램 제작 기능이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "impeccable",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] impeccable은 화면의 간격·접근성을 다듬는 도구이고 다이어그램을 그리지 않아요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] impeccable은 화면의 간격·접근성을 다듬는 도구이고 다이어그램을 그리지 않아요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "cli-v4.6.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "figma-context-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] figma-context-mcp는 Figma 배치 정보를 읽는 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] figma-context-mcp는 Figma 배치 정보를 읽는 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v0.13.2",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "cursor-talk-to-figma-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Figma 디자인을 읽고 고치는 도구라서, 다이어그램을 HTML·SVG로 그리고 내보내는 diagram-design과 대상이 달라요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Figma 디자인을 읽고 고치는 도구라서, 다이어그램을 HTML·SVG로 그리고 내보내는 diagram-design과 대상이 달라요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "shadcn-ui-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] shadcn-ui-mcp-server는 UI 컴포넌트 정보 제공 도구이고 다이어그램과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] shadcn-ui-mcp-server는 UI 컴포넌트 정보 제공 도구이고 다이어그램과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v3.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "dbhub",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] dbhub는 DB 연결 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] dbhub는 DB 연결 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.5.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "mcp-toolbox",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] mcp-toolbox는 DB용 MCP 서버라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] mcp-toolbox는 DB용 MCP 서버라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.14.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "supabase-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] supabase-mcp는 Supabase 작업 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] supabase-mcp는 Supabase 작업 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "mcp-server-supabase-v0.14.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "kubernetes-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] kubernetes-mcp-server는 클러스터 조작 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] kubernetes-mcp-server는 클러스터 조작 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v0.0.67",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "mcp-server-kubernetes",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] mcp-server-kubernetes는 클러스터 조회·배포 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] mcp-server-kubernetes는 클러스터 조회·배포 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v4.1.9",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "terraform-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] terraform-mcp-server는 Terraform 문서 조회 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] terraform-mcp-server는 Terraform 문서 조회 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.3.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "playwright-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] playwright-mcp는 브라우저 조작 도구이고 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] playwright-mcp는 브라우저 조작 도구이고 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v0.0.83",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "chrome-devtools-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] chrome-devtools-mcp는 웹페이지 분석 도구이고 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] chrome-devtools-mcp는 웹페이지 분석 도구이고 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "chrome-devtools-mcp-v1.11.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "open-code-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] open-code-review는 코드 리뷰 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] open-code-review는 코드 리뷰 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.13.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "tdd-guard",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] tdd-guard는 테스트 우선 강제 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] tdd-guard는 테스트 우선 강제 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.7.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "trailofbits-skills",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] diagram-design의 import-mermaid·flowchart와 trailofbits-skills의 diagramming-code(코드 다이어그램 작성)가 다이어그램을 만드는 점에서 겹쳐요. 뒤는 보안 감사 묶음이라 일부만 겹쳐요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] diagram-design의 import-mermaid·flowchart와 trailofbits-skills의 diagramming-code(코드 다이어그램 작성)가 다이어그램을 만드는 점에서 겹쳐요. 뒤는 보안 감사 묶음이라 일부만 겹쳐요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "claude-code-security-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-code-security-review는 PR 보안 검사 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-code-security-review는 PR 보안 검사 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "ponytail",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ponytail은 코드 변경을 최소화하게 하는 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ponytail은 코드 변경을 최소화하게 하는 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v5.3.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "floorplan",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] diagram-design의 architecture(아키텍처 다이어그램)와 floorplan의 floorplan(코드베이스 연결 지도)이 앱 구조를 그림으로 보여 주는 점에서 겹쳐요. floorplan은 코드를 읽어 자동으로 그리는 쪽이에요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] diagram-design의 architecture(아키텍처 다이어그램)와 floorplan의 floorplan(코드베이스 연결 지도)이 앱 구조를 그림으로 보여 주는 점에서 겹쳐요. floorplan은 코드를 읽어 자동으로 그리는 쪽이에요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "floorplan--v0.11.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "unslop-ui",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] unslop-ui는 화면 문구와 차트의 군더더기를 지우는 도구이고 다이어그램을 만들지 않아서 겹치는 기능이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] unslop-ui는 화면 문구와 차트의 군더더기를 지우는 도구이고 다이어그램을 만들지 않아서 겹치는 기능이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.0.2",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "omniroute",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] omniroute는 여러 AI를 연결하는 게이트웨이라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] omniroute는 여러 AI를 연결하는 게이트웨이라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v3.8.54",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "pg-aiguide",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] pg-aiguide는 Postgres 설계 모범 사례 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] pg-aiguide는 Postgres 설계 모범 사례 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v0.6.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "cc-safety-net",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] cc-safety-net은 위험 명령 차단 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] cc-safety-net은 위험 명령 차단 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "context-mode",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] context-mode는 도구 출력을 컨텍스트 밖에 보관하는 도구입니다. doctor 이름만 비슷하고, 하는 일(환경 진단)은 각자 자기 도구용이라 서로 영향이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] context-mode는 도구 출력을 컨텍스트 밖에 보관하는 도구입니다. doctor 이름만 비슷하고, 하는 일(환경 진단)은 각자 자기 도구용이라 서로 영향이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v2.2.4",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "mcp-use",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] mcp-use는 MCP 서버를 만드는 개발 프레임워크라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] mcp-use는 MCP 서버를 만드는 개발 프레임워크라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "@mcp-use/cli@5.4.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "agent-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills는 개발 절차 스킬 묶음이고, 보이는 기능 목록에 다이어그램 제작이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills는 개발 절차 스킬 묶음이고, 보이는 기능 목록에 다이어그램 제작이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "0.6.19",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "archify",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] diagram-design의 diagram-design과 archify의 archify가 둘 다 아키텍처·순서(시퀀스) 다이어그램을 만들어 주는 같은 일을 해요. 같이 켜면 에이전트가 어느 쪽을 쓸지 갈려요. [겹침 기준 적용: 켜 두면 드는 토큰 diagram-design 723, archify 522] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] diagram-design의 diagram-design과 archify의 archify가 둘 다 아키텍처·순서(시퀀스) 다이어그램을 만들어 주는 같은 일을 해요. 같이 켜면 에이전트가 어느 쪽을 쓸지 갈려요. [겹침 기준 적용: 켜 두면 드는 토큰 diagram-design 723, archify 522] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v3.3.5",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate",
+   "same_role": true
+  }
+ ],
+ "card": {
+  "summary_ko": "다이어그램을 브랜드 스타일에 맞춰 HTML+SVG 파일 하나로 그려 주고, draw.io·Mermaid 등도 옮겨 주는 스킬이에요.",
+  "when_ko": "아키텍처·흐름도·시퀀스 같은 다이어그램을 우리 브랜드 느낌으로 깔끔하게 만들고 싶을 때"
+ }
+}
