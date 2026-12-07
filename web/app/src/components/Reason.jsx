@@ -1,6 +1,7 @@
 // 판정을 사용자에게 보여 주는 말. 데이터(compat.json)는 그대로 두고, 화면에서는
 // 누가·언제·몇 번 확인했는지, 어떤 AI가 판정했는지, 파일 경로 같은 내부 기록을 빼고 쉬운 한 줄만 보여 준다(2026-11-30 형원)
 import easyRaw from '../data/reasons_easy.json'
+import { weightLine } from '../api.js'
 
 // 관계마다 한눈에 보는 한 줄
 export const PLAIN = {
@@ -28,6 +29,13 @@ const pairKey = p => [p.a, p.b].sort().join('|')
 export function easyReason(p) {
   if (!p || p.state === 'no_info' || p.relation === 'none') return ''
   return easyRaw.reasons?.[pairKey(p)] || ''
+}
+
+// 상황따라 쌍의 '어느 쪽을 켜면 되는지' 한 줄(data/reasons_easy.json picks, 12/8).
+// 윗줄(겹치는 이유)만으로 고르는 법을 알 수 없는 쌍에만 있다. 판정이 상황따라가 아니면 그리지 않는다
+export function easyPick(p) {
+  if (!p || p.state === 'no_info' || p.relation !== 'situational') return ''
+  return easyRaw.picks?.[pairKey(p)] || ''
 }
 
 // 한 줄 설명: 쉬운 한 줄 → 없으면 관계마다 정해 둔 말
@@ -74,11 +82,16 @@ export const KO_LABEL = { overlap: '겹침', situational: '상황따라', comple
 export function PairRow({ p, title, extra }) {
   const rel = p.state === 'no_info' ? 'no_info' : p.relation
   const ev = evidenceWord(p)
+  // 상황따라는 하나를 골라 켜는 판정이라, 고르는 법과 켜 두는 토큰을 아랫줄에 따로 보여 준다(12/8 형원: 한 줄에 몰면 길고 어려움)
+  const pick = easyPick(p)
+  const weight = rel === 'situational' ? weightLine(p.a, p.b) : ''
   return (
     <div className="pair">
       <div>
         {title}
         <small>{extra ? `${extra} · ` : ''}{pairLine(p)}{ev ? <span className="ev"> · {ev}</span> : null}</small>
+        {pick && <small className="pick">{pick}</small>}
+        {weight && <small className="weight">{weight}</small>}
         <Reason p={p} />
       </div>
       <span className={`tag ${TAG[rel] || 'no'}`}>{KO_LABEL[rel] || p.label}</span>
