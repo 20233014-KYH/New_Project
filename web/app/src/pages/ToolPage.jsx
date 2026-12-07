@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getTool, getTools, getCategories, fmt } from '../api.js'
+import { getTool, getTools, getCategories, fmt, EMPTY_SESSION, sessionShare } from '../api.js'
+import InstallSteps from '../components/InstallSteps.jsx'
 import { PairRow } from '../components/Reason.jsx'
 import { owner, githubUrl } from '../components/ToolItem.jsx'
 
@@ -150,9 +151,7 @@ export default function ToolPage() {
                 <p className="mute" style={{ fontSize: 13, margin: 'var(--s2) 0 0' }}>근거: {(s.evidence || '').replace(/\s*\(.*\)\s*$/, '')}</p>
               </div>
             ))}
-            <p className="mute" style={{ fontSize: 14 }}>
-              설치 방법은 <a href={githubUrl(tool.repo)} target="_blank" rel="noopener noreferrer">GitHub의 {tool.name} 페이지</a> 첫 화면 설명(README)을 따라 주세요.
-            </p>
+            <InstallSteps id={tool.id} name={tool.name} repo={tool.repo} folded={false} />
           </div>
 
           <aside className="spec panel">
@@ -163,10 +162,14 @@ export default function ToolPage() {
             <div className="mute" style={{ fontSize: 13, margin: 'var(--s2) 0 var(--s6)' }}>
               {tool.tokens == null
                 ? `못 잰 이유: ${tool.token_note || '확인 안 됨'}`
-                : '켜 두면 Claude가 대화를 시작할 때마다 이 도구 설명을 읽느라 더 쓰는 토큰이에요. 이 도구 하나만 켜고 직접 쟀어요.'}
+                : <>
+                    대화를 시작하면 Claude가 이 도구 설명을 먼저 읽느라 늘어나는 양이에요(이 도구 하나만 켜고 첫 응답에서 직접 잼).
+                    도구 없는 빈 대화(약 {fmt(EMPTY_SESSION)}토큰)의 {sessionShare(tool.tokens)}예요.
+                    {tool.category === 2 && ' 이 값은 켜 두는 데 드는 양이에요. 도구가 일하면서 토큰을 줄이거나 늘리는 양은 이것과 따로예요.'}
+                  </>}
             </div>
 
-            <h2 style={{ fontSize: 16 }}>역할 범위</h2>
+            <h2 style={{ fontSize: 16 }}>역할 범위 <Link to="/help" style={{ fontSize: 13, fontWeight: 400 }}>낱말 뜻</Link></h2>
             {tool.scope
               ? parts.map(([k, v]) => (
                   <div key={k} className="sb-row">

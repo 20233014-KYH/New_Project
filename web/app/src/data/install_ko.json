@@ -1,0 +1,186 @@
+{
+  "_note": "설치하는 법(12/8 검수 반영). 명령은 각 도구 GitHub README에서 글자 그대로 옮기고 다시 대조함(설치해 보지는 않음). 켜졌는지 보기·끄기는 README에 없으면 Claude Code 공식 문서의 일반 명령. where: claude = Claude Code 입력창, terminal = 터미널(PowerShell 등)",
+  "checked_at": "2026-12-08",
+  "docs": {
+    "plugin": "https://code.claude.com/docs/en/discover-plugins",
+    "mcp": "https://code.claude.com/docs/en/mcp",
+    "skill": "https://code.claude.com/docs/en/skills"
+  },
+  "tools": {
+    "pm-skills": {
+      "kind": "plugin",
+      "install": [
+        { "where": "terminal", "cmd": "claude plugin marketplace add phuryn/pm-skills" },
+        { "where": "terminal", "cmd": "claude plugin install pm-execution@pm-skills" }
+      ],
+      "note": "요구사항 문서(PRD)를 쓰는 /write-prd는 pm-execution 묶음에 있어요. 다른 묶음 7개도 같은 방법으로 필요한 것만 골라 깔아요.",
+      "needs": "",
+      "check": { "where": "claude", "cmd": "/write-prd", "text": "입력창에 /write-prd가 보이면 켜진 거예요." },
+      "off": { "where": "terminal", "cmd": "claude plugin disable pm-execution@pm-skills", "text": "" },
+      "source": "https://github.com/phuryn/pm-skills#claude-code-cli"
+    },
+    "dbhub": {
+      "kind": "plugin",
+      "install": [
+        { "where": "claude", "cmd": "/plugin marketplace add bytebase/dbhub" },
+        { "where": "claude", "cmd": "/plugin install dbhub@dbhub" }
+      ],
+      "note": "설치할 때 연결할 DB 주소를 물어봐요(dbhub 안내 페이지 기준).",
+      "needs": "연결할 DB 주소(예: postgres://…), Node.js 22.5 이상",
+      "check": { "where": "terminal", "cmd": "claude plugin list", "text": "목록에 dbhub가 보이면 돼요." },
+      "off": { "where": "terminal", "cmd": "claude plugin disable dbhub@dbhub", "text": "" },
+      "source": "https://github.com/bytebase/dbhub#installation"
+    },
+    "headroom": {
+      "kind": "cli",
+      "install": [
+        { "where": "terminal", "cmd": "uv tool install --python 3.13 \"headroom-ai[all]\"" },
+        { "where": "terminal", "cmd": "headroom wrap claude" }
+      ],
+      "note": "플러그인이 아니라, 내 컴퓨터에 프록시를 띄우고 Claude Code를 그 뒤에 두는 방식이에요.",
+      "needs": "Python 3.11 이상, uv",
+      "check": { "where": "terminal", "cmd": "headroom doctor", "text": "제대로 연결됐는지 점검해 줘요." },
+      "off": { "where": "terminal", "cmd": "headroom unwrap claude", "text": "" },
+      "source": "https://github.com/headroomlabs-ai/headroom#start-here"
+    },
+    "terraform-mcp-server": {
+      "kind": "mcp",
+      "install": [
+        { "where": "terminal", "cmd": "claude mcp add terraform -s user -t stdio -- docker run -i --rm hashicorp/terraform-mcp-server" }
+      ],
+      "note": "",
+      "needs": "Docker가 깔려 있고 켜져 있어야 해요",
+      "check": { "where": "terminal", "cmd": "claude mcp list", "text": "목록에 terraform이 연결됨으로 보이면 돼요." },
+      "off": { "where": "terminal", "cmd": "claude mcp remove terraform", "text": "" },
+      "source": "https://github.com/hashicorp/terraform-mcp-server#usage-with-claude-code"
+    },
+    "codegraph": {
+      "kind": "cli",
+      "install": [
+        { "where": "terminal", "cmd": "npx @colbymchenry/codegraph" },
+        { "where": "terminal", "cmd": "codegraph init" }
+      ],
+      "note": "첫 명령이 Claude Code에 연결해 줘요. 끝나면 Claude Code를 다시 켜고, 쓸 프로젝트 폴더마다 codegraph init을 한 번 해요.",
+      "needs": "Node.js(npx로 깔 때)",
+      "check": { "where": "terminal", "cmd": "claude mcp list", "text": "목록에 codegraph가 보이면 돼요." },
+      "off": { "where": "terminal", "cmd": "codegraph uninstall", "text": "" },
+      "source": "https://github.com/colbymchenry/codegraph#quick-start"
+    },
+    "superpowers": {
+      "kind": "plugin",
+      "install": [
+        { "where": "claude", "cmd": "/plugin install superpowers@claude-plugins-official" }
+      ],
+      "note": "",
+      "needs": "",
+      "check": { "where": "terminal", "cmd": "claude plugin list", "text": "목록에 superpowers가 보이면 돼요." },
+      "off": { "where": "terminal", "cmd": "claude plugin disable superpowers@claude-plugins-official", "text": "" },
+      "source": "https://github.com/obra/superpowers#claude-code"
+    },
+    "playwright-mcp": {
+      "kind": "mcp",
+      "install": [
+        { "where": "terminal", "cmd": "claude mcp add playwright npx @playwright/mcp@latest" }
+      ],
+      "note": "이 명령은 명령을 친 폴더(프로젝트)에서만 켜져요.",
+      "needs": "Node.js 20 이상",
+      "check": { "where": "terminal", "cmd": "claude mcp list", "text": "목록에 playwright가 연결됨으로 보이면 돼요." },
+      "off": { "where": "terminal", "cmd": "claude mcp remove playwright", "text": "" },
+      "source": "https://github.com/microsoft/playwright-mcp#getting-started"
+    },
+    "chrome-devtools-mcp": {
+      "kind": "plugin",
+      "install": [
+        { "where": "claude", "cmd": "/plugin marketplace add ChromeDevTools/chrome-devtools-mcp" },
+        { "where": "claude", "cmd": "/plugin install chrome-devtools-mcp@chrome-devtools-plugins" }
+      ],
+      "note": "설치한 뒤 Claude Code를 다시 켜요.",
+      "needs": "Node.js(LTS)와 npm, 최신 Chrome",
+      "check": { "where": "terminal", "cmd": "claude plugin list", "text": "목록에 chrome-devtools-mcp가 보이면 돼요." },
+      "off": { "where": "terminal", "cmd": "claude plugin disable chrome-devtools-mcp@chrome-devtools-plugins", "text": "" },
+      "source": "https://github.com/ChromeDevTools/chrome-devtools-mcp#install-skills-as-a-plugin"
+    },
+    "claude-hud": {
+      "kind": "plugin",
+      "install": [
+        { "where": "claude", "cmd": "/plugin marketplace add jarrodwatts/claude-hud" },
+        { "where": "claude", "cmd": "/plugin install claude-hud" },
+        { "where": "claude", "cmd": "/reload-plugins" },
+        { "where": "claude", "cmd": "/hud" }
+      ],
+      "note": "마지막 /hud가 설정을 점검하고, 물어본 뒤 상태 줄을 HUD로 바꿔요.",
+      "needs": "Claude Code 2.1.260 이상, Node.js 22.18 이상",
+      "check": { "where": "", "cmd": "", "text": "입력창 아래에 HUD가 보이면 켜진 거예요." },
+      "off": { "where": "terminal", "cmd": "claude plugin list", "text": "목록에서 claude-hud의 전체 이름(claude-hud@…)을 보고 claude plugin disable 뒤에 붙여 꺼요." },
+      "source": "https://github.com/jarrodwatts/claude-hud#install"
+    },
+    "ccusage": {
+      "kind": "cli",
+      "install": [
+        { "where": "terminal", "cmd": "npx ccusage@latest" }
+      ],
+      "note": "깔아 두는 게 아니라 볼 때마다 실행하는 프로그램이에요. Claude Code 안에 켜 두는 게 없어요.",
+      "needs": "Node.js(npx)",
+      "check": { "where": "", "cmd": "", "text": "실행하면 날짜별 사용량 표가 바로 나와요." },
+      "off": { "where": "", "cmd": "", "text": "끌 것이 없어요. 실행할 때만 돌아요." },
+      "source": "https://github.com/ccusage/ccusage#quick-start"
+    },
+    "caveman": {
+      "kind": "plugin",
+      "install": [
+        { "where": "claude", "cmd": "/plugin marketplace add JuliusBrussee/caveman" },
+        { "where": "claude", "cmd": "/plugin install caveman@caveman" }
+      ],
+      "note": "README 맨 위 설치(npx @caveman-ai/cli)는 프록시까지 까는 큰 설치예요. 여기서는 Claude Code 플러그인만 까는 방법을 보여 드려요.",
+      "needs": "",
+      "check": { "where": "claude", "cmd": "/caveman", "text": "저절로 켜지지 않으면 /caveman을 입력해요." },
+      "off": { "where": "terminal", "cmd": "claude plugin disable caveman@caveman", "text": "대화 중에 잠깐만 끄려면 'stop caveman'이라고 말해요." },
+      "source": "https://github.com/JuliusBrussee/caveman#install"
+    },
+    "ui-ux-pro-max-skill": {
+      "kind": "plugin",
+      "install": [
+        { "where": "claude", "cmd": "/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill" },
+        { "where": "claude", "cmd": "/plugin install ui-ux-pro-max@ui-ux-pro-max-skill" }
+      ],
+      "note": "",
+      "needs": "Python 3",
+      "check": { "where": "terminal", "cmd": "claude plugin list", "text": "목록에 ui-ux-pro-max가 보이면 돼요." },
+      "off": { "where": "terminal", "cmd": "claude plugin disable ui-ux-pro-max@ui-ux-pro-max-skill", "text": "" },
+      "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill#installation"
+    },
+    "taste-skill": {
+      "kind": "skill",
+      "install": [
+        { "where": "terminal", "cmd": "npx skills add https://github.com/Leonxlnx/taste-skill --skill \"design-taste-frontend\"" }
+      ],
+      "note": "",
+      "needs": "Node.js 22 이상, Chrome·Edge·Chromium 중 하나",
+      "check": { "where": "claude", "cmd": "/skills", "text": "목록에 design-taste-frontend가 보이면 돼요." },
+      "off": { "where": "", "cmd": "", "text": "README에 지우는 명령은 없어요. 스킬은 ~/.claude/skills(또는 프로젝트의 .claude/skills) 안의 폴더라서, 그 폴더를 지우면 없어져요(Claude Code 문서)." },
+      "source": "https://github.com/Leonxlnx/taste-skill#install"
+    },
+    "impeccable": {
+      "kind": "skill",
+      "install": [
+        { "where": "terminal", "cmd": "npx impeccable install" }
+      ],
+      "note": "실행하면 고르는 화면이 나와요(훅도 같이 깔지 물어봐요).",
+      "needs": "Node.js(npx)",
+      "check": { "where": "claude", "cmd": "/skills", "text": "목록에 impeccable이 보이면 돼요." },
+      "off": { "where": "", "cmd": "", "text": "README에 지우는 명령은 없어요. 스킬은 ~/.claude/skills(또는 프로젝트의 .claude/skills) 안의 폴더라서, 그 폴더를 지우면 없어져요(Claude Code 문서)." },
+      "source": "https://github.com/pbakaus/impeccable#installation"
+    },
+    "unslop-ui": {
+      "kind": "skill",
+      "install": [
+        { "where": "terminal", "cmd": "npx skills add felipebasurto/unslop-ui -g" }
+      ],
+      "note": "README에는 깔지 않고 저장소 주소를 Claude에게 붙여 넣어 써도 된다고 적혀 있어요.",
+      "needs": "",
+      "check": { "where": "claude", "cmd": "/skills", "text": "목록에 unslop-ui가 보이면 돼요." },
+      "off": { "where": "", "cmd": "", "text": "README에 지우는 명령은 없어요. 스킬은 ~/.claude/skills(또는 프로젝트의 .claude/skills) 안의 폴더라서, 그 폴더를 지우면 없어져요(Claude Code 문서)." },
+      "source": "https://github.com/felipebasurto/unslop-ui#install-optional"
+    }
+  }
+}

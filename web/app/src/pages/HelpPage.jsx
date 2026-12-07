@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
-import { getTools } from '../api.js'
+import { getTools, fmt, EMPTY_SESSION, evidenceTotals } from '../api.js'
 
 export default function HelpPage() {
   const [toolCount, setToolCount] = useState(0)
+  const ev = evidenceTotals()
 
   useEffect(() => {
     getTools().then(t => setToolCount(t.length))
@@ -15,8 +16,33 @@ export default function HelpPage() {
         <p className="lead">화면에 나오는 낱말을 한곳에 모았어요.</p>
 
         <dl className="terms">
+          <dt>토큰</dt>
+          <dd>Claude가 글을 읽고 쓰는 단위예요. 많이 읽고 쓸수록 토큰을 많이 쓰고, 요금제의 사용 한도도 빨리 줄어요.</dd>
+
+          <dt>컨텍스트</dt>
+          <dd>Claude가 한 대화에서 한꺼번에 볼 수 있는 내용 전체예요. 지금까지 나눈 말, 읽은 파일, 켜 둔 도구의 설명이 다 들어가요. 크기에 한도가 있어서 대화가 길어지면 앞 내용을 줄이거나 잊어요.</dd>
+
+          <dt>스킬</dt>
+          <dd>어떤 일을 하는 방법을 적어 둔 설명서 묶음이에요. 평소에는 이름과 짧은 설명만 읽고, 그 일이 필요할 때 Claude가 꺼내 읽어요.</dd>
+
+          <dt>명령</dt>
+          <dd>/로 시작하는 단축 명령이에요(예: /review). 입력하면 미리 적어 둔 지시대로 일해요.</dd>
+
+          <dt>에이전트</dt>
+          <dd>Claude가 일을 나눠 맡기는 도우미예요. 따로 일한 뒤 결과만 돌려줘요.</dd>
+
+          <dt>MCP 도구</dt>
+          <dd>MCP는 Claude를 바깥 프로그램(브라우저, DB, Figma 등)에 연결하는 방식이에요. MCP 도구는 그렇게 연결해서 Claude가 부를 수 있게 된 기능 하나하나예요.</dd>
+
+          <dt>훅</dt>
+          <dd>정해진 순간(대화 시작, 명령 실행 전·후 등)에 저절로 도는 작은 프로그램이에요. Claude가 고르지 않아도 늘 실행돼요.</dd>
+
           <dt>켜 두면 드는 토큰</dt>
-          <dd>도구를 켜면 대화를 시작할 때 Claude가 도구 설명을 먼저 읽어요. 도구 하나만 켜고 첫 응답에서 늘어난 토큰을 쟀어요(실측).</dd>
+          <dd>
+            도구를 켜면 대화를 시작할 때 Claude가 도구 설명을 먼저 읽어요. 도구 하나만 켜고 첫 응답에서 늘어난 토큰을 쟀어요(실측).
+            메시지마다 그만큼씩 더 쌓이는 건 아니고, 대화 내내 그 설명이 자리를 차지해요.
+            도구 없는 빈 대화는 약 {fmt(EMPTY_SESSION)}토큰을 먼저 읽어서, 화면에는 그 값의 몇 %인지도 같이 적어요.
+          </dd>
 
           <dt>최대 +n토큰</dt>
           <dd>하나씩 잰 값을 더한 계산이에요. 실제로 같이 켜면 이보다 적거나 같아요.</dd>
@@ -34,7 +60,8 @@ export default function HelpPage() {
           <dd>아직 판정하지 않은 쌍이에요. 안전하다는 뜻이 아니에요.</dd>
 
           <dt>직접 시험 / 사람 검토 / AI 추정</dt>
-          <dd>직접 시험은 같은 과제를 여러 번 돌려 잰 것, 사람 검토는 팀원이 기능을 읽고 판정한 것, AI 추정은 AI가 도구 설명과 기능 목록을 읽고 판정한 것이에요(여러 번 판정해서 맞춰 봐요). AI 한 번 추정은 한 번만 판정한 것이라 근거가 더 약해요. 둘 다 아직 사람이 확인하지 않았어요. '새로 넣음 · 사람 검토 전' 표시가 붙은 도구는 최근에 넣어서, 판정과 한국어 소개를 팀원이 나중에 몰아서 확인할 예정이에요.</dd>
+          <dd>직접 시험은 같은 과제를 여러 번 돌려 잰 것, 사람 검토는 팀원이 기능을 읽고 판정한 것, AI 추정은 AI가 도구 설명과 기능 목록을 읽고 판정한 것이에요(여러 번 판정해서 맞춰 봐요). AI 한 번 추정은 한 번만 판정한 것이라 근거가 더 약해요. 둘 다 아직 사람이 확인하지 않았어요. '새로 넣음 · 사람 검토 전' 표시가 붙은 도구는 최근에 넣어서, 판정과 한국어 소개를 팀원이 나중에 몰아서 확인할 예정이에요.
+            <br /><span className="n">지금 판정 {fmt(ev.total)}쌍 가운데 직접 시험 {fmt(ev.tested)} · 사람 검토 {fmt(ev.human_review)} · AI 추정 {fmt(ev.ai_estimate)}쌍이에요.</span></dd>
         </dl>
 
         <h2 style={{ marginTop: 'var(--s12)' }}>자주 묻는 질문</h2>

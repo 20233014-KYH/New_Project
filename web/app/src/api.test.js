@@ -175,3 +175,46 @@ describe('판정 근거가 화면까지 전달됨', () => {
     expect(tools.filter(t => !t.desc_en)).toHaveLength(0)
   })
 })
+
+describe('12/8 검수 반영: 설치하는 법·토큰 기준·근거 수', () => {
+  it('처음이에요 카드와 추천받기 결과에 나올 수 있는 도구는 모두 설치하는 법이 있고, 원문 주소가 그 도구 저장소다', async () => {
+    const { getStarters, getSituations, installOf, PRIORITY_LABEL } = await import('./api.js')
+    const ids = new Set()
+    const st = await getStarters()
+    ;[...st.tools, ...st.design].forEach(t => ids.add(t.id))
+    // GuidePage recommend()와 같은 고르기: 중요한 것 기준 줄이 있으면 그 도구, 없으면 '추가' 규칙의 첫 도구
+    for (const s of await getSituations()) {
+      for (const priority of Object.keys(PRIORITY_LABEL)) {
+        const c = (await getRecommend([], { work: '', shell: '', logs: '', situation: s.id, priority })).situation
+        const t = c?.pick ? (c.pick.base ? null : c.pick.tools[0]) : (c?.resultType === '추가' ? c.tools[0] : null)
+        if (t) ids.add(t.id)
+      }
+    }
+    const tools = await getTools()
+    for (const id of ids) {
+      const ins = installOf(id)
+      expect(ins, id).not.toBeNull()
+      expect(ins.install.length, id).toBeGreaterThan(0)
+      expect(ins.install.every(c => ['claude', 'terminal'].includes(c.where) && c.cmd), id).toBe(true)
+      const repo = tools.find(t => t.id === id).repo
+      expect(ins.source.startsWith(`https://github.com/${repo}`), id).toBe(true)
+    }
+  })
+
+  it('토큰 숫자는 빈 대화 대비 몇 %로도 보여 준다(기준 = compat.json criteria)', async () => {
+    const { EMPTY_SESSION, sessionShare } = await import('./api.js')
+    expect(EMPTY_SESSION).toBeGreaterThan(0)
+    expect(sessionShare(EMPTY_SESSION)).toBe('약 100%')
+    expect(sessionShare(100)).toBe('1% 미만')
+    expect(sessionShare(null)).toBe('')
+    expect(sessionShare(0)).toBe('0%')
+  })
+
+  it('전체 근거 수(직접 시험·사람 검토·AI 추정)를 더하면 판정 쌍 수와 같다', async () => {
+    const { evidenceTotals } = await import('./api.js')
+    const ev = evidenceTotals()
+    const { pairs } = _internal.getLocalData()
+    expect(ev.total).toBe(pairs.length)
+    expect(ev.tested + ev.human_review + ev.ai_estimate).toBe(ev.total)
+  })
+})
