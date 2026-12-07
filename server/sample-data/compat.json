@@ -19781,6 +19781,2578 @@
    "judged_at": "2026-11-30",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "superpowers",
+   "relation": "overlap",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 spec→계획→TDD→디버깅→코드 리뷰→마무리로 이어지는 개발 절차 스킬 묶음이다. planning-and-task-breakdown↔writing-plans, test-driven-development, debugging-and-error-recovery↔systematic-debugging이 같은 일을 해서 에이전트가 어느 쪽을 쓸지 갈린다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 spec→계획→TDD→디버깅→코드 리뷰→마무리로 이어지는 개발 절차 스킬 묶음이다. planning-and-task-breakdown↔writing-plans, test-driven-development, debugging-and-error-recovery↔systematic-debugging이 같은 일을 해서 에이전트가 어느 쪽을 쓸지 갈린다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v7.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate",
+   "same_role": true
+  },
+  {
+   "a": "agent-skills",
+   "b": "ecc",
+   "relation": "overlap",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 계획·TDD·코드 리뷰·보안·검증 흐름을 갖춘 대형 스킬 묶음이다. code-review-and-quality↔review-pr, test-driven-development↔tdd-workflow, security-and-hardening↔security-review가 같은 일을 한다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 계획·TDD·코드 리뷰·보안·검증 흐름을 갖춘 대형 스킬 묶음이다. code-review-and-quality↔review-pr, test-driven-development↔tdd-workflow, security-and-hardening↔security-review가 같은 일을 한다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v2.2.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate",
+   "same_role": true
+  },
+  {
+   "a": "agent-skills",
+   "b": "gstack",
+   "relation": "overlap",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 spec, plan, review, ship 같은 같은 이름의 명령으로 기획→리뷰→배포 흐름을 정한다. review와 ship 명령이 같은 역할이라 에이전트가 갈린다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 spec, plan, review, ship 같은 같은 이름의 명령으로 기획→리뷰→배포 흐름을 정한다. review와 ship 명령이 같은 역할이라 에이전트가 갈린다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate",
+   "same_role": true
+  },
+  {
+   "a": "agent-skills",
+   "b": "gsd-core",
+   "relation": "overlap",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 spec→plan→build→review→ship 단계 흐름을 명령으로 제공한다. plan↔gsd-plan-phase, spec↔gsd-spec-phase, ship↔gsd-ship이 같은 일이다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 spec→plan→build→review→ship 단계 흐름을 명령으로 제공한다. plan↔gsd-plan-phase, spec↔gsd-spec-phase, ship↔gsd-ship이 같은 일이다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.17.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate",
+   "same_role": true
+  },
+  {
+   "a": "agent-skills",
+   "b": "planning-with-files",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 planning-and-task-breakdown(/plan)과 planning-with-files의 plan(task_plan.md 작성)이 계획 작성에서 겹친다. 다만 파일로 남겨 /clear 뒤에도 잇는 기능은 후자에만 있어, 긴 작업이냐에 따라 달라진다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 planning-and-task-breakdown(/plan)과 planning-with-files의 plan(task_plan.md 작성)이 계획 작성에서 겹친다. 다만 파일로 남겨 /clear 뒤에도 잇는 기능은 후자에만 있어, 긴 작업이냐에 따라 달라진다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v3.24.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "pm-skills",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 spec-driven-development(구현용 스펙)와 pm-skills의 create-prd(제품 요구사항 문서)가 문서 작성에서 일부 겹친다. 하나는 코드 직전 스펙, 다른 하나는 제품 기획 단계라 쓰는 시점이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 spec-driven-development(구현용 스펙)와 pm-skills의 create-prd(제품 요구사항 문서)가 문서 작성에서 일부 겹친다. 하나는 코드 직전 스펙, 다른 하나는 제품 기획 단계라 쓰는 시점이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v2.2.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "caveman",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 code-review-and-quality(/review)와 caveman의 caveman-review가 코드 리뷰에서 겹친다. agent-skills의 build와 caveman의 lean-build도 기능 구현 절차가 비슷하다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 code-review-and-quality(/review)와 caveman의 caveman-review가 코드 리뷰에서 겹친다. agent-skills의 build와 caveman의 lean-build도 기능 구현 절차가 비슷하다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v4.0.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "rtk",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] rtk는 명령 출력을 줄이는 훅이고 agent-skills는 개발 절차 스킬이라 서로 하는 일이 다르고 영향이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] rtk는 명령 출력을 줄이는 훅이고 agent-skills는 개발 절차 스킬이라 서로 하는 일이 다르고 영향이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.0.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "headroom",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] headroom은 긴 입력을 압축하는 도구이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] headroom은 긴 입력을 압축하는 도구이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v0.41.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "claude-mem",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 planning-and-task-breakdown(/plan, /build)과 claude-mem의 make-plan·do·build가 계획 세우고 실행하는 흐름에서 겹친다. 세션 기억 기능은 claude-mem에만 있다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 planning-and-task-breakdown(/plan, /build)과 claude-mem의 make-plan·do·build가 계획 세우고 실행하는 흐름에서 겹친다. 세션 기억 기능은 claude-mem에만 있다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v14.0.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "claude-hud",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-hud는 상태줄 표시 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-hud는 상태줄 표시 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v0.11.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "ccusage",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ccusage는 토큰·비용 통계 조회 도구이고 agent-skills와 하는 일이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ccusage는 토큰·비용 통계 조회 도구이고 agent-skills와 하는 일이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v20.0.35",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "graphify",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] graphify는 코드·문서 지식그래프 도구이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] graphify는 코드·문서 지식그래프 도구이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v0.9.92",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "codegraph",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] codegraph는 코드 구조 검색 MCP이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] codegraph는 코드 구조 검색 MCP이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.6.2",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "claude-context",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-context는 의미 기반 코드 검색 MCP이고 agent-skills는 절차 스킬이라 서로 영향이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-context는 의미 기반 코드 검색 MCP이고 agent-skills는 절차 스킬이라 서로 영향이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "context7",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] agent-skills의 source-driven-development(공식 문서에 근거해 구현)와 context7의 최신 라이브러리 문서 조회가 문서 근거 확보에서 겹친다. 다만 context7은 문서 제공 도구라 같이 쓰면 서로 도움이 되는 면도 있다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] agent-skills의 source-driven-development(공식 문서에 근거해 구현)와 context7의 최신 라이브러리 문서 조회가 문서 근거 확보에서 겹친다. 다만 context7은 문서 제공 도구라 같이 쓰면 서로 도움이 되는 면도 있다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "ctx7@0.8.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "serena",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] serena는 코드 의미 검색·편집 MCP이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] serena는 코드 의미 검색·편집 MCP이고 agent-skills는 개발 절차 스킬이라 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "understand-anything",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-12-07] understand-anything은 코드를 그래프로 탐색하는 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-12-07] understand-anything은 코드를 그래프로 탐색하는 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "ui-ux-pro-max-skill",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 frontend-ui-engineering과 ui-ux-pro-max-skill의 ui-styling이 UI 화면 만들기에서 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 frontend-ui-engineering과 ui-ux-pro-max-skill의 ui-styling이 UI 화면 만들기에서 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v2.15.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "taste-skill",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 frontend-ui-engineering과 taste-skill의 design-taste-frontend가 프론트엔드 화면 제작 지침에서 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 frontend-ui-engineering과 taste-skill의 design-taste-frontend가 프론트엔드 화면 제작 지침에서 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "impeccable",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 frontend-ui-engineering과 접근성 점검용 accessibility-engineering이, impeccable의 화면 점검·다듬기(audit/polish)와 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 frontend-ui-engineering과 접근성 점검용 accessibility-engineering이, impeccable의 화면 점검·다듬기(audit/polish)와 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "cli-v4.6.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "figma-context-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] figma-context-mcp는 Figma 배치 정보를 읽는 MCP이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] figma-context-mcp는 Figma 배치 정보를 읽는 MCP이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v0.13.2",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "cursor-talk-to-figma-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Figma를 읽고 고치는 MCP와 개발 절차 스킬 묶음이라 하는 일이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Figma를 읽고 고치는 MCP와 개발 절차 스킬 묶음이라 하는 일이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "shadcn-ui-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] shadcn 컴포넌트 정보 MCP와 개발 절차 스킬 묶음이라 서로 영향이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] shadcn 컴포넌트 정보 MCP와 개발 절차 스킬 묶음이라 서로 영향이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v3.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "dbhub",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] DB 접속 MCP와 개발 절차 스킬이라 다루는 대상이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] DB 접속 MCP와 개발 절차 스킬이라 다루는 대상이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.5.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "mcp-toolbox",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Google Cloud DB 도구와 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Google Cloud DB 도구와 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.14.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "supabase-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Supabase 연결 MCP와 개발 절차 스킬이라 다루는 대상이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Supabase 연결 MCP와 개발 절차 스킬이라 다루는 대상이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "mcp-server-supabase-v0.14.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "kubernetes-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Kubernetes 조작 MCP와 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Kubernetes 조작 MCP와 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v0.0.67",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "mcp-server-kubernetes",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Kubernetes 조작 MCP와 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Kubernetes 조작 MCP와 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v4.1.9",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "terraform-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Terraform 문서 MCP와 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Terraform 문서 MCP와 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.3.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "playwright-mcp",
+   "relation": "complement",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(보완 2 / 상황따라 1) 2026-12-07] agent-skills의 browser-testing-with-devtools는 브라우저 테스트 절차를 안내하지만 Chrome DevTools MCP를 전제로 한다. playwright-mcp는 브라우저를 직접 조작하는 도구를 제공해 같은 절차를 실제로 돌릴 수 있게 한다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(보완 2 / 상황따라 1) 2026-12-07] agent-skills의 browser-testing-with-devtools는 브라우저 테스트 절차를 안내하지만 Chrome DevTools MCP를 전제로 한다. playwright-mcp는 브라우저를 직접 조작하는 도구를 제공해 같은 절차를 실제로 돌릴 수 있게 한다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v0.0.83",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "chrome-devtools-mcp",
+   "relation": "complement",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(보완 2 / 겹침 1) 2026-12-07] agent-skills의 browser-testing-with-devtools와 a11y 스킬은 Chrome DevTools MCP를 쓰라고 안내만 하는데, agent-skills만 쓰면 브라우저를 조작할 도구가 없다. chrome-devtools-mcp가 그 도구를 채운다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(보완 2 / 겹침 1) 2026-12-07] agent-skills의 browser-testing-with-devtools와 a11y 스킬은 Chrome DevTools MCP를 쓰라고 안내만 하는데, agent-skills만 쓰면 브라우저를 조작할 도구가 없다. chrome-devtools-mcp가 그 도구를 채운다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "chrome-devtools-mcp-v1.11.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "open-code-review",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(겹침 2 / 상황따라 1) 2026-12-07] agent-skills의 review(/review)와 open-code-review의 review가 모두 코드 변경을 리뷰하는 같은 일을 한다. [겹침 기준 적용: 켜 두면 드는 토큰 agent-skills 4024, open-code-review 109] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(겹침 2 / 상황따라 1) 2026-12-07] agent-skills의 review(/review)와 open-code-review의 review가 모두 코드 변경을 리뷰하는 같은 일을 한다. [겹침 기준 적용: 켜 두면 드는 토큰 agent-skills 4024, open-code-review 109] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.13.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate",
+   "same_role": true
+  },
+  {
+   "a": "agent-skills",
+   "b": "tdd-guard",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 test-driven-development(테스트 먼저 쓰는 절차)와 tdd-guard의 TDD 강제 훅이 테스트 우선 개발에서 겹친다. 지침으로 안내하느냐 훅으로 막느냐의 차이다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 test-driven-development(테스트 먼저 쓰는 절차)와 tdd-guard의 TDD 강제 훅이 테스트 우선 개발에서 겹친다. 지침으로 안내하느냐 훅으로 막느냐의 차이다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.7.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "trailofbits-skills",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 review(code-review-and-quality)와 trailofbits-skills의 differential-review가 코드 변경 리뷰에서 겹친다. security-and-hardening과 보안 감사 스킬도 일부 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 review(code-review-and-quality)와 trailofbits-skills의 differential-review가 코드 변경 리뷰에서 겹친다. security-and-hardening과 보안 감사 스킬도 일부 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "claude-code-security-review",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 security-and-hardening과 claude-code-security-review의 security-review가 변경 코드의 보안 점검에서 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 security-and-hardening과 claude-code-security-review의 security-review가 변경 코드의 보안 점검에서 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "ponytail",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 code-review-and-quality(/review)와 ponytail의 ponytail-review가 코드 리뷰에서 겹친다. code-simplification과 ponytail의 최소 변경 방침도 비슷하다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 code-review-and-quality(/review)와 ponytail의 ponytail-review가 코드 리뷰에서 겹친다. code-simplification과 ponytail의 최소 변경 방침도 비슷하다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v5.3.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "floorplan",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] floorplan은 코드 구조 지도를 그리는 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] floorplan은 코드 구조 지도를 그리는 도구이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "floorplan--v0.11.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "unslop-ui",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] unslop-ui는 화면 문구의 AI 티를 지우는 도구이고 agent-skills와 직접 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] unslop-ui는 화면 문구의 AI 티를 지우는 도구이고 agent-skills와 직접 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v1.0.2",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "omniroute",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] omniroute는 여러 AI를 연결하는 게이트웨이이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] omniroute는 여러 AI를 연결하는 게이트웨이이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v3.8.54",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "pg-aiguide",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] agent-skills의 deprecation-and-migration과 pg-aiguide의 postgres-database-migration이 마이그레이션 계획에서 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] agent-skills의 deprecation-and-migration과 pg-aiguide의 postgres-database-migration이 마이그레이션 계획에서 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v0.6.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "cc-safety-net",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] cc-safety-net은 위험 명령을 막는 훅이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] cc-safety-net은 위험 명령을 막는 훅이고 agent-skills는 개발 절차 스킬이라 관계가 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "context-mode",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 context-engineering(컨텍스트 구성 최적화)과 context-mode의 도구 결과를 컨텍스트 밖에 두는 기능이 컨텍스트 관리에서 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills의 context-engineering(컨텍스트 구성 최적화)과 context-mode의 도구 결과를 컨텍스트 밖에 두는 기능이 컨텍스트 관리에서 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "v2.2.4",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "agent-skills",
+   "b": "mcp-use",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] agent-skills의 api-and-interface-design과 mcp-use의 mcp-builder·openapi-to-mcp가 인터페이스(API) 설계·구현에서 일부 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] agent-skills의 api-and-interface-design과 mcp-use의 mcp-builder·openapi-to-mcp가 인터페이스(API) 설계·구현에서 일부 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "0.6.19",
+   "b_version": "@mcp-use/cli@5.4.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "superpowers",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램·PR 설명을 만들고, superpowers는 계획→구현→테스트 작업 절차를 정해 서로 겹치는 기능이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램·PR 설명을 만들고, superpowers는 계획→구현→테스트 작업 절차를 정해 서로 겹치는 기능이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v7.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "ecc",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성 도구이고 ecc는 언어별 규칙·보안·학습 묶음이라, 이름 있는 기능이 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성 도구이고 ecc는 언어별 규칙·보안·학습 묶음이라, 이름 있는 기능이 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v2.2.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "gstack",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify의 archify-pr(PR 설명)과 gstack의 diagram(다이어그램 생성)이 모두 변경·구조를 시각적으로 설명하는 기능이라 작업에 따라 어느 쪽이 쓰일지 갈린다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify의 archify-pr(PR 설명)과 gstack의 diagram(다이어그램 생성)이 모두 변경·구조를 시각적으로 설명하는 기능이라 작업에 따라 어느 쪽이 쓰일지 갈린다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "gsd-core",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 gsd-core는 큰 프로젝트를 단계별로 진행·기록하는 도구라 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 gsd-core는 큰 프로젝트를 단계별로 진행·기록하는 도구라 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v1.17.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "planning-with-files",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램을 만들고 planning-with-files는 계획 파일을 유지하는 도구라 서로 하는 일이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램을 만들고 planning-with-files는 계획 파일을 유지하는 도구라 서로 하는 일이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v3.24.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "pm-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램·코드 시각화이고 pm-skills는 제품 기획 문서(PRD 등) 작성이라 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램·코드 시각화이고 pm-skills는 제품 기획 문서(PRD 등) 작성이라 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v2.2.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "caveman",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 caveman은 답변을 짧게 압축하는 도구라 서로 영향이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 caveman은 답변을 짧게 압축하는 도구라 서로 영향이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v4.0.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "rtk",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 스킬이고 rtk는 명령 출력을 줄이는 훅이라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 스킬이고 rtk는 명령 출력을 줄이는 훅이라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v1.0.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "headroom",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 headroom은 긴 입력 압축이라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 headroom은 긴 입력 압축이라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v0.41.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "claude-mem",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-12-07] archify는 다이어그램 생성이고 claude-mem은 세션 기억 저장이라 서로 하는 일이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-12-07] archify는 다이어그램 생성이고 claude-mem은 세션 기억 저장이라 서로 하는 일이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v14.0.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "claude-hud",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 claude-hud는 컨텍스트 사용량 표시라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 claude-hud는 컨텍스트 사용량 표시라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v0.11.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "ccusage",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 ccusage는 토큰·비용 집계라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 ccusage는 토큰·비용 집계라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v20.0.35",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "graphify",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify의 코드베이스 아키텍처 다이어그램(archify)과 graphify의 코드 지식그래프(/graphify)가 둘 다 저장소 구조를 시각적 지도로 보여 줘서, 구조 파악 작업에서 어느 쪽을 쓸지 갈린다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify의 코드베이스 아키텍처 다이어그램(archify)과 graphify의 코드 지식그래프(/graphify)가 둘 다 저장소 구조를 시각적 지도로 보여 줘서, 구조 파악 작업에서 어느 쪽을 쓸지 갈린다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v0.9.92",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "codegraph",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 사람이 보는 다이어그램을 만들고 codegraph는 구조 질문에 답하는 MCP 검색이라 산출물과 용도가 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 사람이 보는 다이어그램을 만들고 codegraph는 구조 질문에 답하는 MCP 검색이라 산출물과 용도가 다르다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v1.6.2",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "claude-context",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 claude-context는 뜻 기반 코드 검색이라 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 claude-context는 뜻 기반 코드 검색이라 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "context7",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 context7은 라이브러리 최신 문서 조회라 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 context7은 라이브러리 최신 문서 조회라 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "ctx7@0.8.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "serena",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 serena는 의미 기반 코드 검색·편집이라 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 serena는 의미 기반 코드 검색·편집이라 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "understand-anything",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 겹침 1) 2026-12-07] archify의 archify-pr(diff·PR 설명)와 understand-anything의 understand-diff(diff·PR 영향 분석), 그리고 둘 다 코드베이스를 인터랙티브 그래프로 보여 주는 기능이 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 겹침 1) 2026-12-07] archify의 archify-pr(diff·PR 설명)와 understand-anything의 understand-diff(diff·PR 영향 분석), 그리고 둘 다 코드베이스를 인터랙티브 그래프로 보여 주는 기능이 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "ui-ux-pro-max-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 ui-ux-pro-max-skill은 UI 디자인 선택이라 다루는 대상이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 ui-ux-pro-max-skill은 UI 디자인 선택이라 다루는 대상이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v2.15.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "taste-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 taste-skill은 웹 화면 디자인이라 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 taste-skill은 웹 화면 디자인이라 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "impeccable",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 impeccable은 화면 디자인 점검이라 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 impeccable은 화면 디자인 점검이라 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "cli-v4.6.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "figma-context-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 figma-context-mcp는 Figma 배치 정보를 읽는 도구라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 figma-context-mcp는 Figma 배치 정보를 읽는 도구라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v0.13.2",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "cursor-talk-to-figma-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 HTML 다이어그램을 만들고 cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 도구라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 HTML 다이어그램을 만들고 cursor-talk-to-figma-mcp는 Figma 디자인을 읽고 고치는 도구라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "shadcn-ui-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 shadcn-ui-mcp-server는 컴포넌트 정보 제공이라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 shadcn-ui-mcp-server는 컴포넌트 정보 제공이라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v3.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "dbhub",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 ERD 등 다이어그램을 그리지만 dbhub는 DB에 연결해 스키마 조회·SQL 실행을 하는 도구라 하는 일이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 ERD 등 다이어그램을 그리지만 dbhub는 DB에 연결해 스키마 조회·SQL 실행을 하는 도구라 하는 일이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v1.5.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "mcp-toolbox",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 mcp-toolbox는 Google Cloud DB 쿼리 도구라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 mcp-toolbox는 Google Cloud DB 쿼리 도구라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v1.14.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "supabase-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 supabase-mcp는 Supabase 작업 도구라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 supabase-mcp는 Supabase 작업 도구라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "mcp-server-supabase-v0.14.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "kubernetes-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 kubernetes-mcp-server는 클러스터 조작 도구라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 kubernetes-mcp-server는 클러스터 조작 도구라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v0.0.67",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "mcp-server-kubernetes",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 mcp-server-kubernetes는 클러스터 조회·배포 도구라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 mcp-server-kubernetes는 클러스터 조회·배포 도구라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v4.1.9",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "terraform-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 terraform-mcp-server는 Terraform 문서·레지스트리 조회라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 terraform-mcp-server는 Terraform 문서·레지스트리 조회라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v1.3.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "playwright-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 playwright-mcp는 브라우저 조작이라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 playwright-mcp는 브라우저 조작이라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v0.0.83",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "chrome-devtools-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 chrome-devtools-mcp는 브라우저 디버깅·성능 분석이라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 chrome-devtools-mcp는 브라우저 디버깅·성능 분석이라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "chrome-devtools-mcp-v1.11.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "open-code-review",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify의 archify-pr(브랜치·PR 변경 설명)과 open-code-review의 review(변경 코드 리뷰)가 모두 PR 변경을 읽고 분석하는 기능이라 PR을 살필 때 어느 쪽을 쓸지 갈릴 수 있다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify의 archify-pr(브랜치·PR 변경 설명)과 open-code-review의 review(변경 코드 리뷰)가 모두 PR 변경을 읽고 분석하는 기능이라 PR을 살필 때 어느 쪽을 쓸지 갈릴 수 있다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v1.13.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "tdd-guard",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 tdd-guard는 테스트 우선 강제라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 tdd-guard는 테스트 우선 강제라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v1.7.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "trailofbits-skills",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify의 archify(코드 구조 다이어그램)와 trailofbits-skills의 diagramming-code(코드 다이어그램)가 같은 일을 하고, archify-pr와 review-walkthrough/diff-review도 변경 설명 면에서 겹친다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify의 archify(코드 구조 다이어그램)와 trailofbits-skills의 diagramming-code(코드 다이어그램)가 같은 일을 하고, archify-pr와 review-walkthrough/diff-review도 변경 설명 면에서 겹친다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "claude-code-security-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify-pr는 PR 변경을 설명하고 claude-code-security-review는 보안 취약점을 검사하는 것이라 목적이 다르다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify-pr는 PR 변경을 설명하고 claude-code-security-review는 보안 취약점을 검사하는 것이라 목적이 다르다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "ponytail",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-12-07] archify는 다이어그램 생성이고 ponytail은 최소 변경·짧은 답변 방식이라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-12-07] archify는 다이어그램 생성이고 ponytail은 최소 변경·짧은 답변 방식이라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v5.3.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "floorplan",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 코드베이스를 읽어 앱 구조를 인터랙티브 지도로 그려 주는 스킬이라 같은 일을 하며, 에이전트가 어느 쪽을 쓸지 갈린다. [겹침 기준 적용: 켜 두면 드는 토큰 archify 522, floorplan 300] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] 둘 다 코드베이스를 읽어 앱 구조를 인터랙티브 지도로 그려 주는 스킬이라 같은 일을 하며, 에이전트가 어느 쪽을 쓸지 갈린다. [겹침 기준 적용: 켜 두면 드는 토큰 archify 522, floorplan 300] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "floorplan--v0.11.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate",
+   "same_role": true
+  },
+  {
+   "a": "archify",
+   "b": "unslop-ui",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 unslop-ui는 화면 문구·차트의 AI 티 제거라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 unslop-ui는 화면 문구·차트의 AI 티 제거라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v1.0.2",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "omniroute",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 omniroute는 AI 게이트웨이라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 omniroute는 AI 게이트웨이라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v3.8.54",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "pg-aiguide",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 pg-aiguide는 Postgres 설계 모범 사례라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 pg-aiguide는 Postgres 설계 모범 사례라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v0.6.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "cc-safety-net",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 cc-safety-net은 위험 명령 차단이라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 cc-safety-net은 위험 명령 차단이라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "context-mode",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 context-mode는 도구 결과를 컨텍스트 밖에 보관하는 도구라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 context-mode는 도구 결과를 컨텍스트 밖에 보관하는 도구라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "v2.2.4",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "mcp-use",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 mcp-use는 MCP 서버 개발 프레임워크라 관련이 없다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] archify는 다이어그램 생성이고 mcp-use는 MCP 서버 개발 프레임워크라 관련이 없다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "@mcp-use/cli@5.4.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "archify",
+   "b": "agent-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-12-07] archify는 다이어그램 생성이고 agent-skills는 개발 절차 스킬 묶음이라 이름 있는 기능이 겹치지 않는다.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-12-07] archify는 다이어그램 생성이고 agent-skills는 개발 절차 스킬 묶음이라 이름 있는 기능이 겹치지 않는다.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "v3.3.5",
+   "b_version": "0.6.19",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "superpowers",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] superpowers는 계획·테스트 흐름 스킬 묶음이고 다이어그램을 그리는 기능이 없어서 서로 영향이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] superpowers는 계획·테스트 흐름 스킬 묶음이고 다이어그램을 그리는 기능이 없어서 서로 영향이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v7.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "ecc",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ecc는 언어별 규칙·리뷰·보안 스킬 묶음이고, 보이는 기능 목록에는 다이어그램 제작이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ecc는 언어별 규칙·리뷰·보안 스킬 묶음이고, 보이는 기능 목록에는 다이어그램 제작이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v2.2.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "gstack",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] diagram-design의 diagram-design(다이어그램 제작)과 gstack의 diagram 스킬이 둘 다 다이어그램을 그려요. gstack은 QA·PR 등 다른 일이 중심이라 다이어그램만 겹쳐요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] diagram-design의 diagram-design(다이어그램 제작)과 gstack의 diagram 스킬이 둘 다 다이어그램을 그려요. gstack은 QA·PR 등 다른 일이 중심이라 다이어그램만 겹쳐요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "gsd-core",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] gsd-core는 큰 프로젝트를 단계로 나눠 진행하는 도구이고 다이어그램을 그리지 않아요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] gsd-core는 큰 프로젝트를 단계로 나눠 진행하는 도구이고 다이어그램을 그리지 않아요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.17.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "planning-with-files",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] planning-with-files는 계획 파일을 유지하는 도구라서 다이어그램 제작과 관련이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] planning-with-files는 계획 파일을 유지하는 도구라서 다이어그램 제작과 관련이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v3.24.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "pm-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] pm-skills는 제품 기획 문서 작성 도구이고 다이어그램 그리기 기능이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] pm-skills는 제품 기획 문서 작성 도구이고 다이어그램 그리기 기능이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v2.2.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "caveman",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] caveman은 답변을 짧게 하는 도구라서 다이어그램 제작과 겹치지 않아요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] caveman은 답변을 짧게 하는 도구라서 다이어그램 제작과 겹치지 않아요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v4.0.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "rtk",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] rtk는 명령 출력을 줄이는 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] rtk는 명령 출력을 줄이는 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.0.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "headroom",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] headroom은 긴 입력을 압축하는 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] headroom은 긴 입력을 압축하는 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v0.41.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "claude-mem",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] diagram-design의 flowchart(순서도 제작)와 claude-mem의 pathfinder(코드베이스를 기능별 순서도로 정리)가 순서도를 그리는 점에서 겹쳐요. claude-mem은 기억 유지가 중심이에요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] diagram-design의 flowchart(순서도 제작)와 claude-mem의 pathfinder(코드베이스를 기능별 순서도로 정리)가 순서도를 그리는 점에서 겹쳐요. claude-mem은 기억 유지가 중심이에요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v14.0.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "claude-hud",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-hud는 상태 표시줄 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-hud는 상태 표시줄 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v0.11.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "ccusage",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ccusage는 토큰·비용 집계 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ccusage는 토큰·비용 집계 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v20.0.35",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "graphify",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] graphify는 코드를 질의용 지식그래프로 만드는 도구이고, diagram-design은 보여 주기 위한 그림 파일을 만드는 도구라 하는 일이 달라요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] graphify는 코드를 질의용 지식그래프로 만드는 도구이고, diagram-design은 보여 주기 위한 그림 파일을 만드는 도구라 하는 일이 달라요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v0.9.92",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "codegraph",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] codegraph는 코드 구조 질문에 답하는 검색 MCP이고 다이어그램을 그리지 않아요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] codegraph는 코드 구조 질문에 답하는 검색 MCP이고 다이어그램을 그리지 않아요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.6.2",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "claude-context",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-context는 코드 의미 검색 도구이고 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-context는 코드 의미 검색 도구이고 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "context7",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] context7은 라이브러리 최신 문서 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] context7은 라이브러리 최신 문서 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "ctx7@0.8.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "serena",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] serena는 코드 검색·편집 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] serena는 코드 검색·편집 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "understand-anything",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] diagram-design의 architecture(아키텍처 다이어그램)와 understand-anything의 understand-dashboard(코드 구조를 그래프로 시각화)가 구조를 그림으로 보여 주는 점에서 겹쳐요. 앞은 정적 그림 파일이고 뒤는 탐색용 대시보드예요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-12-07] diagram-design의 architecture(아키텍처 다이어그램)와 understand-anything의 understand-dashboard(코드 구조를 그래프로 시각화)가 구조를 그림으로 보여 주는 점에서 겹쳐요. 앞은 정적 그림 파일이고 뒤는 탐색용 대시보드예요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "ui-ux-pro-max-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ui-ux-pro-max-skill은 화면 디자인과 브랜드·슬라이드를 다루고, diagram-design은 다이어그램만 다뤄서 겹치는 기능이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ui-ux-pro-max-skill은 화면 디자인과 브랜드·슬라이드를 다루고, diagram-design은 다이어그램만 다뤄서 겹치는 기능이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v2.15.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "taste-skill",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] taste-skill은 웹 화면 디자인용이고 다이어그램 제작 기능이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] taste-skill은 웹 화면 디자인용이고 다이어그램 제작 기능이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v2.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "impeccable",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] impeccable은 화면의 간격·접근성을 다듬는 도구이고 다이어그램을 그리지 않아요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] impeccable은 화면의 간격·접근성을 다듬는 도구이고 다이어그램을 그리지 않아요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "cli-v4.6.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "figma-context-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] figma-context-mcp는 Figma 배치 정보를 읽는 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] figma-context-mcp는 Figma 배치 정보를 읽는 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v0.13.2",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "cursor-talk-to-figma-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Figma 디자인을 읽고 고치는 도구라서, 다이어그램을 HTML·SVG로 그리고 내보내는 diagram-design과 대상이 달라요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] Figma 디자인을 읽고 고치는 도구라서, 다이어그램을 HTML·SVG로 그리고 내보내는 diagram-design과 대상이 달라요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "shadcn-ui-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] shadcn-ui-mcp-server는 UI 컴포넌트 정보 제공 도구이고 다이어그램과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] shadcn-ui-mcp-server는 UI 컴포넌트 정보 제공 도구이고 다이어그램과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v3.0.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "dbhub",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] dbhub는 DB 연결 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] dbhub는 DB 연결 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.5.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "mcp-toolbox",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] mcp-toolbox는 DB용 MCP 서버라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] mcp-toolbox는 DB용 MCP 서버라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.14.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "supabase-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] supabase-mcp는 Supabase 작업 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] supabase-mcp는 Supabase 작업 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "mcp-server-supabase-v0.14.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "kubernetes-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] kubernetes-mcp-server는 클러스터 조작 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] kubernetes-mcp-server는 클러스터 조작 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v0.0.67",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "mcp-server-kubernetes",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] mcp-server-kubernetes는 클러스터 조회·배포 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] mcp-server-kubernetes는 클러스터 조회·배포 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v4.1.9",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "terraform-mcp-server",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] terraform-mcp-server는 Terraform 문서 조회 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] terraform-mcp-server는 Terraform 문서 조회 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.3.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "playwright-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] playwright-mcp는 브라우저 조작 도구이고 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] playwright-mcp는 브라우저 조작 도구이고 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v0.0.83",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "chrome-devtools-mcp",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] chrome-devtools-mcp는 웹페이지 분석 도구이고 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] chrome-devtools-mcp는 웹페이지 분석 도구이고 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "chrome-devtools-mcp-v1.11.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "open-code-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] open-code-review는 코드 리뷰 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] open-code-review는 코드 리뷰 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.13.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "tdd-guard",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] tdd-guard는 테스트 우선 강제 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] tdd-guard는 테스트 우선 강제 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.7.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "trailofbits-skills",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] diagram-design의 import-mermaid·flowchart와 trailofbits-skills의 diagramming-code(코드 다이어그램 작성)가 다이어그램을 만드는 점에서 겹쳐요. 뒤는 보안 감사 묶음이라 일부만 겹쳐요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] diagram-design의 import-mermaid·flowchart와 trailofbits-skills의 diagramming-code(코드 다이어그램 작성)가 다이어그램을 만드는 점에서 겹쳐요. 뒤는 보안 감사 묶음이라 일부만 겹쳐요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "claude-code-security-review",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-code-security-review는 PR 보안 검사 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] claude-code-security-review는 PR 보안 검사 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": null,
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "ponytail",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ponytail은 코드 변경을 최소화하게 하는 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] ponytail은 코드 변경을 최소화하게 하는 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v5.3.3",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "floorplan",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] diagram-design의 architecture(아키텍처 다이어그램)와 floorplan의 floorplan(코드베이스 연결 지도)이 앱 구조를 그림으로 보여 주는 점에서 겹쳐요. floorplan은 코드를 읽어 자동으로 그리는 쪽이에요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] diagram-design의 architecture(아키텍처 다이어그램)와 floorplan의 floorplan(코드베이스 연결 지도)이 앱 구조를 그림으로 보여 주는 점에서 겹쳐요. floorplan은 코드를 읽어 자동으로 그리는 쪽이에요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "floorplan--v0.11.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "unslop-ui",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] unslop-ui는 화면 문구와 차트의 군더더기를 지우는 도구이고 다이어그램을 만들지 않아서 겹치는 기능이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] unslop-ui는 화면 문구와 차트의 군더더기를 지우는 도구이고 다이어그램을 만들지 않아서 겹치는 기능이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v1.0.2",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "omniroute",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] omniroute는 여러 AI를 연결하는 게이트웨이라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] omniroute는 여러 AI를 연결하는 게이트웨이라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v3.8.54",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "pg-aiguide",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] pg-aiguide는 Postgres 설계 모범 사례 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] pg-aiguide는 Postgres 설계 모범 사례 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v0.6.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "cc-safety-net",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] cc-safety-net은 위험 명령 차단 도구라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] cc-safety-net은 위험 명령 차단 도구라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v2.9.0",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "context-mode",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] context-mode는 도구 출력을 컨텍스트 밖에 보관하는 도구입니다. doctor 이름만 비슷하고, 하는 일(환경 진단)은 각자 자기 도구용이라 서로 영향이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] context-mode는 도구 출력을 컨텍스트 밖에 보관하는 도구입니다. doctor 이름만 비슷하고, 하는 일(환경 진단)은 각자 자기 도구용이라 서로 영향이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v2.2.4",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "mcp-use",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] mcp-use는 MCP 서버를 만드는 개발 프레임워크라서 다이어그램 제작과 관계가 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] mcp-use는 MCP 서버를 만드는 개발 프레임워크라서 다이어그램 제작과 관계가 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "@mcp-use/cli@5.4.1",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "agent-skills",
+   "relation": "none",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills는 개발 절차 스킬 묶음이고, 보이는 기능 목록에 다이어그램 제작이 없어요.",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] agent-skills는 개발 절차 스킬 묶음이고, 보이는 기능 목록에 다이어그램 제작이 없어요.",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "0.6.19",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate"
+  },
+  {
+   "a": "diagram-design",
+   "b": "archify",
+   "relation": "situational",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] diagram-design의 diagram-design과 archify의 archify가 둘 다 아키텍처·순서(시퀀스) 다이어그램을 만들어 주는 같은 일을 해요. 같이 켜면 에이전트가 어느 쪽을 쓸지 갈려요. [겹침 기준 적용: 켜 두면 드는 토큰 diagram-design 723, archify 522] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+   "evidence": [
+    {
+     "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] diagram-design의 diagram-design과 archify의 archify가 둘 다 아키텍처·순서(시퀀스) 다이어그램을 만들어 주는 같은 일을 해요. 같이 켜면 에이전트가 어느 쪽을 쓸지 갈려요. [겹침 기준 적용: 켜 두면 드는 토큰 diagram-design 723, archify 522] → 한쪽이 1,642토큰 미만(또는 모름)이라 상황따라로 낮춤(같은 일을 하는 도구라는 사실은 남김)",
+     "type": "ai",
+     "checked_at": "2026-12-07",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    }
+   ],
+   "a_version": "커밋 795eec4",
+   "b_version": "v3.3.5",
+   "judged_at": "2026-12-07",
+   "criteria_version": "v3-overlap-5pct-1642",
+   "review_state": "ai_estimate",
+   "same_role": true
   }
  ],
  "criteria": {

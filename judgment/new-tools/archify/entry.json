@@ -1,0 +1,45 @@
+{
+ "id": "archify",
+ "repo": "tt-a1i/archify",
+ "aliases": [],
+ "name": "archify",
+ "category": 3,
+ "summary_ko": null,
+ "role_summary": null,
+ "install_basis": null,
+ "version": "v3.3.5",
+ "checked_at": "2026-12-07",
+ "scope": {
+  "skills": 2,
+  "agents": 0,
+  "commands": 2,
+  "mcp": 0,
+  "hooks_total": 0,
+  "hook_events": {}
+ },
+ "always_on_tokens_est": 522,
+ "token_effect": null,
+ "token_note": "첫 응답 기준 실측(2026-12-07, Claude Code 2.1.318, 도구 없음 대비)",
+ "install": null,
+ "cautions": null,
+ "reviews": [],
+ "auto": {
+  "stars": 104778,
+  "pushed_at": "2026-12-07T05:21:32Z",
+  "license": "Apache-2.0",
+  "open_issues": 379,
+  "archived": false,
+  "latest_release": "v3.3.5",
+  "latest_release_at": "2026-12-06",
+  "refreshed_at": "2026-12-07"
+ },
+ "added_at": "2026-12-07",
+ "added_by": "data/update/new_tool.py",
+ "rank": {
+  "basis": "stars",
+  "stars": 104777,
+  "pushed": "2026-12-07",
+  "date": "2026-12-07"
+ },
+ "review_pending": true
+}

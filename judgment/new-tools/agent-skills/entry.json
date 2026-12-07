@@ -1,0 +1,45 @@
+{
+ "id": "agent-skills",
+ "repo": "addyosmani/agent-skills",
+ "aliases": [],
+ "name": "agent-skills",
+ "category": 1,
+ "summary_ko": null,
+ "role_summary": null,
+ "install_basis": null,
+ "version": "0.6.19",
+ "checked_at": "2026-12-07",
+ "scope": {
+  "skills": 36,
+  "agents": 5,
+  "commands": 36,
+  "mcp": 0,
+  "hooks_total": 0,
+  "hook_events": {}
+ },
+ "always_on_tokens_est": 4024,
+ "token_effect": null,
+ "token_note": "첫 응답 기준 실측(2026-12-07, Claude Code 2.1.318, 도구 없음 대비)",
+ "install": null,
+ "cautions": null,
+ "reviews": [],
+ "auto": {
+  "stars": 123168,
+  "pushed_at": "2026-12-03T05:46:19Z",
+  "license": "MIT",
+  "open_issues": 106,
+  "archived": false,
+  "latest_release": "0.6.19",
+  "latest_release_at": "2026-12-03",
+  "refreshed_at": "2026-12-07"
+ },
+ "added_at": "2026-12-07",
+ "added_by": "data/update/new_tool.py",
+ "rank": {
+  "basis": "stars",
+  "stars": 123167,
+  "pushed": "2026-12-03",
+  "date": "2026-12-07"
+ },
+ "review_pending": true
+}
