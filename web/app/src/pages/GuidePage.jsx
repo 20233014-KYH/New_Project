@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { getGoals, getSituations, getCategories, getRecommend, judgeBox, getTools, getTool, fmt, PRIORITY_LABEL, plainFact, freeTextStatus, readFreeText } from '../api.js'
+import { getGoals, getSituations, getCategories, getRecommend, judgeBox, getTools, getTool, fmt, PRIORITY_LABEL, plainFact, freeTextStatus, readFreeText, sessionShare } from '../api.js'
+import InstallSteps from '../components/InstallSteps.jsx'
 
 // 객관식 대화로 추천받기. 11/30 형원 "상황·목적만이 아니라 사용 기간·사용 분야·토큰 제한량으로 세분화".
 // 엔진은 그대로 두고(상황 × 중요한 것 → 도구, 겹침 판정), 질문 네 개의 답을 엔진 입력으로 바꾼다:
@@ -25,6 +26,11 @@ const TOKENS = [
 ]
 const GOAL_PERIOD = { hackathon: 'short', 'long-project': 'long' }
 const GOAL_TOKEN = { 'save-limit': 'tight' }
+// 목적에 미리 켤 분야(상황에서 나오는 분야에 더함). 해커톤은 목적에 든 아이디어·계획 상황이 화면에 안 올라가서(블라인드 비교 대기)
+// 분야가 토큰·코드·QA만 켜졌다 → 화면과 서버를 같이 만드는 일이 많아 디자인·백엔드를 켜 둠(12/8 검수, 형원 확인)
+const GOAL_FIELDS = { hackathon: [DESIGN_CAT, 5] }
+// 규칙의 '기본 기능으로도' 칸이 아직 비교 전이라고 적힌 상황(예: 사용량 보기). 이런 상황의 추천 도구에는 시험 전이라고 붙인다
+const UNTESTED = /시험하지 않았/
 
 function getBox() {
   try { return JSON.parse(sessionStorage.getItem('inv-box') || '[]') } catch { return [] }
@@ -79,7 +85,7 @@ export default function GuidePage() {
       const t = GOAL_TOKEN[g.id] || 'normal'
       setPeriod(p)
       setToken(t)
-      setFields([...new Set(gs.map(id => catOfSit[id]))].sort())
+      setFields([...new Set([...gs.map(id => catOfSit[id]), ...(GOAL_FIELDS[g.id] || [])])].sort())
       setPicked([...new Set([...gs, ...defaults(p, t)])])
       setResult(null)
       setStep(4)
@@ -138,16 +144,23 @@ export default function GuidePage() {
 
   async function recommend() {
     const ans = { work: '', shell: '', logs: '' }
-    const chosen = []   // { id, name, why, reason }
+    const chosen = []   // { id, name, why, inBox, cost, untested }
     const enough = []   // 기본 기능으로 충분한 상황
+    // '중요한 것' 기준으로 따로 시험한 줄(situation_priority.csv)이 있는 상황 수 / 없어서 규칙의 결과로 고른 상황 수.
+    // 결과 위 문장을 사실대로 쓰려고 센다(12/8 검수: '빨리 끝내기' 줄이 거의 없는데 "가장 중요하게 보고 골랐어요"라고 나왔음)
+    let byPick = 0, byResult = 0
     for (const sid of picked) {
       const rec = await getRecommend(box, { ...ans, situation: sid, priority })
       const c = rec.situation
       if (!c) continue
+      if (c.pick) byPick++; else byResult++
       const tools = c.pick ? (c.pick.base ? [] : c.pick.tools) : (c.resultType === '추가' ? c.tools.slice(0, 1) : [])
       if (!tools.length) { enough.push(c.label); continue }
-      // '또는'으로 묶인 도구는 하나만
-      for (const t of tools.slice(0, 1)) if (!chosen.find(x => x.id === t.id)) chosen.push({ id: t.id, name: t.name, why: c.label, inBox: t.inBox })
+      // '또는'으로 묶인 도구는 하나만. 대신 드는 것(규칙의 비용 칸)과 기본 기능과 비교 전인지도 같이 보여 준다.
+      // 비용 칸은 규칙의 도구 목록 전체 이야기라, 중요한 것 기준으로 여러 도구 중 하나를 골랐을 때는 붙이지 않는다(엉뚱한 도구 비용이 붙지 않게)
+      const costFits = !c.pick || c.tools.length === 1
+      for (const t of tools.slice(0, 1)) if (!chosen.find(x => x.id === t.id)) chosen.push({ id: t.id, name: t.name, why: c.label, inBox: t.inBox,
+        cost: costFits && c.cost && c.cost.trim() !== '-' ? plainFact(c.cost) : '', untested: UNTESTED.test(c.base || '') })
     }
     // 추천끼리, 또는 도구함과 겹치면 하나만(먼저 고른 상황의 도구를 남김)
     const all = [...new Set([...box, ...chosen.map(c => c.id)])]
@@ -158,11 +171,11 @@ export default function GuidePage() {
       const lose = a >= 0 && b >= 0 ? Math.max(a, b) : (a >= 0 && box.includes(p.b) ? a : (b >= 0 && box.includes(p.a) ? b : -1))
       if (lose >= 0 && !chosen[lose].inBox && !dropped.find(d => d.id === chosen[lose].id)) dropped.push({ ...chosen[lose], with: p.a === chosen[lose].id ? p.b : p.a })
     }
-    const final = chosen.filter(c => !dropped.find(d => d.id === c.id))
     const tools = await getTools()
     const tok = id => tools.find(t => t.id === id)?.tokens
+    const final = chosen.filter(c => !dropped.find(d => d.id === c.id)).map(c => ({ ...c, repo: tools.find(t => t.id === c.id)?.repo }))
     const design = wantDesign ? await Promise.all(DESIGN_TOOLS.map(id => getTool(id))) : []
-    setResult({ final, dropped, enough, design: design.filter(Boolean), tokens: final.reduce((s, c) => s + (tok(c.id) || 0), 0) })
+    setResult({ final, dropped, enough, byPick, byResult, design: design.filter(Boolean), tokens: final.reduce((s, c) => s + (tok(c.id) || 0), 0) })
     setStep(5)
   }
 
@@ -263,21 +276,29 @@ export default function GuidePage() {
           <div className="panel" style={{ borderColor: 'var(--primary)' }}>
             <h2 style={{ marginTop: 0 }}>이렇게 쓰면 좋아요</h2>
             <p className="mute" style={{ marginTop: 0, fontSize: 14 }}>
-              '{PRIORITY_LABEL[priority]}'을(를) 가장 중요하게 보고 골랐어요.
+              {result.byPick + result.byResult > 0 && (
+                result.byResult === 0 ? `'${PRIORITY_LABEL[priority]}'을(를) 가장 중요하게 보고 골랐어요.`
+                  : result.byPick > 0 ? `'${PRIORITY_LABEL[priority]}' 기준으로 시험한 일은 그 기준으로, 나머지 일은 직접 써 본 결과로 골랐어요.`
+                  : `직접 써 본 결과로 골랐어요('${PRIORITY_LABEL[priority]}' 기준으로 따로 시험한 일은 아직 없어요).`
+              )}
               {aiFilled && ' 질문의 답은 직접 적은 글을 AI가 읽고 골랐고(글에 없던 건 기본값), 도구는 직접 써 본 결과로 골랐어요.'}
             </p>
             {result.final.length === 0 && picked.length > 0 && <p>고른 일은 Claude 기본 기능으로도 충분했어요. 따로 깔지 않아도 돼요.</p>}
             {result.final.map(c => (
               <div key={c.id} className="pair">
-                <div>
+                <div style={{ flex: 1 }}>
                   <Link to={`/tool/${c.id}`}><b>{c.name}</b></Link>
                   <small>{c.why}{c.inBox ? ' · 이미 담겨 있어요' : ''}</small>
+                  {c.cost && <small className="ev">대신 {c.cost}</small>}
+                  {c.untested && <small className="ev">기본 기능과 비교한 시험은 아직 안 했어요.</small>}
+                  <InstallSteps id={c.id} name={c.name} repo={c.repo} />
                 </div>
               </div>
             ))}
             {result.final.length > 0 && (
               <p className="mute" style={{ fontSize: 14 }}>
-                같이 켜면 대화마다 약 {fmt(result.tokens)}토큰을 더 써요(하나씩 켜서 잰 값을 더한 참고값).
+                같이 켜 두면 대화를 시작할 때 Claude가 도구 설명을 약 {fmt(result.tokens)}토큰 더 읽어요
+                (도구 없는 빈 대화의 {sessionShare(result.tokens)}, 하나씩 잰 값을 더한 참고값).
               </p>
             )}
             {result.dropped.map(d => (
@@ -292,9 +313,10 @@ export default function GuidePage() {
                 <p className="mute" style={{ fontSize: 14, marginTop: 0 }}>디자인은 좋아하는 게 사람마다 달라서, 직접 써 본 특징만 보여 드려요.</p>
                 {result.design.map(t => (
                   <div key={t.id} className="pair">
-                    <div>
+                    <div style={{ flex: 1 }}>
                       <Link to={`/tool/${t.id}`}><b>{t.name}</b></Link>
                       <small>{plainFact(t.traits?.points?.[0]) || t.summary_ko}</small>
+                      <InstallSteps id={t.id} name={t.name} repo={t.repo} />
                     </div>
                   </div>
                 ))}

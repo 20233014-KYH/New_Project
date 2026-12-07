@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getTools, getCategories, judgeBox, searchTools, fmt } from '../api.js'
+import { getTools, getCategories, judgeBox, searchTools, fmt, EMPTY_SESSION, sessionShare } from '../api.js'
 import Steps from '../components/Steps.jsx'
 import { PairRow } from '../components/Reason.jsx'
 import ToolItem from '../components/ToolItem.jsx'
@@ -10,6 +10,7 @@ import ToolItem from '../components/ToolItem.jsx'
 const DEMO_IDS = ['superpowers', 'ecc', 'caveman']
 // 펼쳐 둘 판정(꼭 알아야 할 것): 겹침(하나만 켜도 됨)·보완(같이 쓰면 좋음). 상황따라·관계 없음·정보 없음은 접어 둔다
 const IMPORTANT = ['overlap', 'complement']
+const EV_FROM_LABEL = { '직접 시험': 'tested', '사람 검토': 'human_review', 'AI 추정': 'ai_estimate', 'AI 한 번 추정': 'ai_single' }
 const SORTS = [
   ['stars', 'GitHub 별 많은 순'],
   ['tokens', '켜 두면 드는 토큰 적은 순'],
@@ -97,6 +98,9 @@ export default function BoxPage() {
   const unmeasured = box.filter(id => byId[id] && byId[id].tokens == null).length   // 못 잰 도구는 합계에서 빠짐
   const rel = p => p.state === 'no_info' ? 'no_info' : p.relation
   const count = k => pairs.filter(p => rel(p) === k).length
+  // 판정마다 근거가 무엇인지 쌍 수로(12/8 검수: 직접 시험이 적다는 걸 숨기지 않고 먼저 보여 줌). 누가 확인했는지는 적지 않음(11/30 형원)
+  const evOf = p => p.review_state || EV_FROM_LABEL[p.review]
+  const evCount = k => pairs.filter(p => p.state !== 'no_info' && evOf(p) === k).length
   const clashMap = {}
   pairs.filter(p => p.relation === 'overlap').forEach(p => {
     clashMap[p.a] = (clashMap[p.a] || []).concat(byId[p.b]?.name || p.b)
@@ -127,13 +131,14 @@ export default function BoxPage() {
           <>
             <div className="status">
               <span>도구함 <b className="n">{box.length}</b>개</span>
-              <span className="n">같이 켜면 대화마다 최대 +{fmt(totalTokens)}토큰{unmeasured > 0 && <span className="mute"> (못 잰 도구 {unmeasured}개 빼고)</span>}</span>
+              <span className="n">같이 켜 두면 대화 시작에 최대 +{fmt(totalTokens)}토큰 <span className="mute">(도구 없는 빈 대화의 {sessionShare(totalTokens)}{unmeasured > 0 && `, 못 잰 도구 ${unmeasured}개 빼고`})</span></span>
               {count('overlap') > 0 && <span style={{ color: 'var(--accent)', fontWeight: 600 }}>겹침 {count('overlap')}쌍</span>}
               {archived.length > 0 && <span className="mute">{archived.join(', ')}은(는) 목록에서 빠져서 도구함에서도 뺐어요</span>}
             </div>
             <details style={{ margin: '0 0 var(--s6)' }}>
               <summary>"켜 두면 드는 토큰"이 뭐예요?</summary>
-              <p>도구를 켜 두면 Claude가 대화를 시작할 때마다 도구 설명을 먼저 읽어요. 그만큼 대화마다 토큰을 더 써요. 도구를 하나씩만 켜고 늘어난 양을 우리가 직접 쟀어요.</p>
+              <p>도구를 켜 두면 Claude가 대화를 시작할 때 도구 설명을 먼저 읽어요. 메시지를 보낼 때마다 그만큼씩 더 쌓이는 건 아니고, 대화 내내 그 설명이 자리를 차지해요. 도구를 하나씩만 켜고 첫 응답에서 늘어난 양을 우리가 직접 쟀어요.</p>
+              <p>도구 없는 빈 대화도 처음에 약 {fmt(EMPTY_SESSION)}토큰을 읽어요. '최대'는 하나씩 잰 값을 더한 것이라, 실제로 같이 켜면 이보다 적거나 같아요.</p>
             </details>
 
             <div className="split">
@@ -178,6 +183,10 @@ export default function BoxPage() {
                         <p className="n mute" style={{ fontSize: 14, margin: '0 0 var(--s3)' }}>
                           겹침 {count('overlap')} · 보완 {count('complement')} · 상황따라 {count('situational')} · 관계 없음 {count('none')}
                           {count('no_info') > 0 && ` · 확인된 정보 없음 ${count('no_info')}`}
+                        </p>
+                        <p className="n mute" style={{ fontSize: 14, margin: '0 0 var(--s3)' }}>
+                          판정 근거: 직접 시험 {evCount('tested')} · 사람 검토 {evCount('human_review')} · AI 추정 {evCount('ai_estimate')}
+                          {evCount('ai_single') > 0 && ` · AI 한 번 추정 ${evCount('ai_single')}`} <Link to="/help">근거 뜻</Link>
                         </p>
                         {main.length === 0 && <p className="mute">하나만 켜도 되는 짝이나 같이 쓰면 좋은 짝은 없어요.</p>}
                         {main.map(p => <PairRow key={`${p.a}-${p.b}`} p={p} title={title(p)} />)}

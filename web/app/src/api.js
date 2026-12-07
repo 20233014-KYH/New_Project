@@ -8,6 +8,7 @@ import testedRaw from './data/tested.json'
 import descRaw from './data/desc_en.json'
 import cardsRaw from './data/cards_ko.json'
 import traitsRaw from './data/tool_traits.json'
+import installRaw from './data/install_ko.json'
 import situationCsv from './data/situation_rules.csv?raw'
 import priorityCsv from './data/situation_priority.csv?raw'
 import goalsCsv from './data/situation_goals.csv?raw'
@@ -485,6 +486,34 @@ export async function getCategoryName(id) {
 
 // 숫자 포맷 (한국어 천 단위)
 export const fmt = n => n != null ? new Intl.NumberFormat('ko-KR').format(n) : '—'
+
+// 토큰 숫자의 기준(12/8 검수 "+3,783이 많은 건지 모르겠다"): 도구 없는 빈 대화가 처음 읽는 양(compat.json criteria, 2026-11-21 실측)
+export const EMPTY_SESSION = compatRaw.criteria?.empty_session_tokens ?? null
+// n토큰이 빈 대화의 몇 %인지. 1%가 안 되면 '1% 미만', 기준이 없으면 빈 문자열
+export function sessionShare(n) {
+  if (!EMPTY_SESSION || n == null) return ''
+  if (n <= 0) return '0%'   // 재 보니 늘지 않은 도구(tdd-guard 등은 0으로 둠)
+  const p = n / EMPTY_SESSION * 100
+  return p < 1 ? '1% 미만' : `약 ${Math.round(p)}%`
+}
+
+// 전체 판정이 무엇을 근거로 했는지 쌍 수(용어 풀이에 보여 줌, 12/8 검수: "직접 시험이 적다는 걸 먼저 드러내자").
+// 로컬 파일 판정 기준(서버 AI가 새로 한 판정은 서버 DB에만 있어서 여기 안 셈)
+export function evidenceTotals() {
+  const out = { total: 0, tested: 0, human_review: 0, ai_estimate: 0, ai_single: 0 }
+  for (const p of compatRaw.pairs || []) {
+    out.total++
+    const s = p.review_state || 'ai_estimate'
+    if (s in out) out[s]++
+  }
+  return out
+}
+
+// 설치하는 법(data/install_ko.json, 각 도구 README에서 옮김 12/8). 없는 도구는 null → 화면은 README 안내 한 줄만
+export function installOf(id) {
+  const t = installRaw.tools?.[id]
+  return t ? { ...t, checked_at: installRaw.checked_at, docs: installRaw.docs?.[t.kind] || '' } : null
+}
 
 // 시험용: 카탈로그에 없는 경우(안 잰 새 도구 등)를 만들어 로컬 규칙을 직접 확인할 때만 쓴다
 export const _internal = { getLocalData, buildIndex, normalizePair, recommendLocal }

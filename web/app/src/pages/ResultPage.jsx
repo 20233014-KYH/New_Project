@@ -201,7 +201,7 @@ export default function ResultPage() {
                         ? <>같은 일을 하는 {x.group.map(id => byId[id]?.name || id).join(', ')} 중 {byId[x.keep]?.name || x.keep}만 남겨요</>
                         : <>{byId[x.keep]?.name || x.keep}와 겹쳐요</>}
                       ({x.review}).{' '}
-                      이 도구를 끄면 대화마다 약 <b className="n">{fmt(x.save)}</b>토큰을 덜 써요(하나만 켜서 잰 값이라 참고용이에요).
+                      이 도구를 끄면 대화를 시작할 때 읽는 양이 약 <b className="n">{fmt(x.save)}</b>토큰 줄어요(하나만 켜서 잰 값이라 참고용이에요).
                     </p>
                     <p className="mute" style={{ fontSize: 13.5 }}>
                       {x.group ? '둘씩 보면 아끼는 양이 작지만, 같은 일을 하는 도구가 3개 이상 모여서 합치면 기준을 넘어요. ' : ''}

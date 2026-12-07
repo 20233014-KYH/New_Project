@@ -1,7 +1,11 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { getCategories, getStarters, fmt, plainFact } from '../api.js'
+import { getCategories, getStarters, fmt, plainFact, sessionShare } from '../api.js'
 import AddButton from '../components/AddButton.jsx'
+import InstallSteps from '../components/InstallSteps.jsx'
+
+// 12/8 검수: "대화마다"가 메시지마다로 읽혀서, 켜 두면 드는 양 + 빈 대화 대비 몇 %인지로 바꿈
+const tokenLine = n => n == null ? '켜 두면 드는 토큰: 못 잼' : `켜 두면 드는 토큰 +${fmt(n)} (도구 없는 빈 대화의 ${sessionShare(n)})`
 
 // 처음이에요(11/30 형원 "입문용 추천 목록 + 사용 예시"): 우리가 직접 시험해서 기본 기능보다 나았던 도구만 모아,
 // 그 도구를 어떤 일에 써 봤고 어땠는지(사용 예시)를 같이 보여 준다. 고르는 규칙은 api.js getStarters
@@ -59,9 +63,10 @@ export default function StartPage() {
                     </div>
                   ))}
                   <p className="n mute" style={{ fontSize: 13.5, margin: 'var(--s3) 0 var(--s3)' }}>
-                    {t.tokens == null ? '켜 두면 드는 토큰: 못 잼' : `켜 두면 대화마다 +${fmt(t.tokens)}토큰`}
+                    {tokenLine(t.tokens)}
                   </p>
                   <AddButton id={t.id} box={box} onToggle={toggleBox} />
+                  <InstallSteps id={t.id} name={t.name} repo={t.repo} />
                 </div>
               ))}
             </div>
@@ -88,9 +93,10 @@ export default function StartPage() {
                     </div>
                   )}
                   <p className="n mute" style={{ fontSize: 13.5, margin: 'var(--s3) 0 var(--s3)' }}>
-                    {t.tokens == null ? '켜 두면 드는 토큰: 못 잼' : `켜 두면 대화마다 +${fmt(t.tokens)}토큰`}
+                    {tokenLine(t.tokens)}
                   </p>
                   <AddButton id={t.id} box={box} onToggle={toggleBox} />
+                  <InstallSteps id={t.id} name={t.name} repo={t.repo} />
                 </div>
               ))}
             </div>
