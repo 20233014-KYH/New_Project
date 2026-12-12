@@ -1,5 +1,6 @@
 // 판정을 사용자에게 보여 주는 말. 데이터(compat.json)는 그대로 두고, 화면에서는
 // 누가·언제·몇 번 확인했는지, 어떤 AI가 판정했는지, 파일 경로 같은 내부 기록을 빼고 쉬운 한 줄만 보여 준다(2026-11-30 형원)
+import easyRaw from '../data/reasons_easy.json'
 
 // 관계마다 한눈에 보는 한 줄
 export const PLAIN = {
@@ -10,25 +11,41 @@ export const PLAIN = {
   no_info: '아직 판정한 정보가 없어요.',
 }
 
-// 근거가 얼마나 단단한지만 짧게(누가·언제는 뺌)
+// 근거 표시는 사용자에게 뜻이 있는 두 경우만: 직접 써 봤거나(가장 단단함), AI 추정이라 덜 단단할 때.
+// 사람이 확인한 판정은 보통 상태라 따로 적지 않는다(누가 확인했는지는 사용자에게 쓸모없음, 11/30 형원)
+const RS_FROM_LABEL = { '직접 시험': 'tested', '사람 검토': 'human_review', 'AI 추정': 'ai_estimate', 'AI 한 번 추정': 'ai_single' }
 export function evidenceWord(p) {
-  const s = p?.review_state || ''
-  if (s === 'tested') return '직접 써 보고 확인'
-  if (s === 'human_review') return '사람이 확인'
+  const s = p?.review_state || RS_FROM_LABEL[p?.review] || ''
+  if (s === 'tested') return '직접 써 봄'
   if (s === 'ai_estimate' || s === 'ai_single') return 'AI 추정'
-  return p?.review || ''
+  return ''
 }
 
-// 이유 문장에서 내부 기록을 걷어 낸다
+const pairKey = p => [p.a, p.b].sort().join('|')
+
+// 같이 켜면 알아 둘 판정(겹침·상황따라·보완)의 쉬운 한 줄(data/reasons_easy.json, 판정 메모를 바탕으로 다시 쓰고 원문과 대조).
+// 없으면(새로 들어온 도구 등) 빈 문자열 → 관계마다 정해 둔 말 + '이유 보기'
+export function easyReason(p) {
+  if (!p || p.state === 'no_info' || p.relation === 'none') return ''
+  return easyRaw.reasons?.[pairKey(p)] || ''
+}
+
+// 한 줄 설명: 쉬운 한 줄 → 없으면 관계마다 정해 둔 말
+export function pairLine(p) {
+  if (p?.state === 'no_info') return PLAIN.no_info
+  return easyReason(p) || PLAIN[p?.relation] || ''
+}
+
+// 이유 문장에서 내부 기록을 걷어 낸다(쉬운 한 줄이 없는 판정에만 쓴다)
 export function cleanReason(text) {
   if (!text) return ''
   let t = String(text)
-  const parts = t.split(/\s\/\s사람 검토:\s/)   // 'AI 이유 / 사람 검토: …' → 앞의 내용 이유를 쓰고, 비었으면 뒤를 씀
-  t = parts[0].replace(/\[[^\]]*\]/g, '').trim() ? parts[0] : (parts[1] || parts[0])
+  const parts = t.split(/\s\/\s사람 검토:\s/)   // 'AI 이유 / 사람 검토: …' → 사람 검토가 있으면 그게 최종이라 그쪽을 쓴다
+  t = parts.length > 1 && parts[1].replace(/\[[^\]]*\]/g, '').trim() ? parts[1] : parts[0]
   t = t.replace(/\[[^\]]*\]/g, ' ')                                 // [AI 추정·…], [직접 시험 날짜], [겹침 기준 적용: …]
   t = t.replace(/\s\/\s(Codex|Claude[^:]*):\s.*$/s, '')             // 두 판정이 갈린 경우 첫 이유만
   t = t.replace(/^(Claude[^:]{0,12}|Codex):\s*/, '')
-  t = t.replace(/\((출처|근거)[^)]*\)/g, '')                          // (출처: 저장소 README, 날짜 확인)
+  t = t.replace(/\((출처|근거)[^)]*\)/g, '').replace(/\((features\.json|README[^)]*|CLAUDE\.md)\)/g, '')
   t = t.replace(/실측 \d+번으로 확인됨\(([^)]*)\)/g, '직접 써 보니 $1.').replace(/실측 \d+번으로 확인됨/g, '직접 써 보고 확인했어요')
   t = t.replace(/\((실측 안 함|시험은 안 해봄[^)]*|원문 확인[^)]*)\)/g, '')
   t = t.replace(/\d{4}-\d{2}-\d{2}\s*(확인|기준)?/g, '')
@@ -38,8 +55,9 @@ export function cleanReason(text) {
   return t
 }
 
-// 판정 이유를 펼쳐 보는 칸. 이유가 없거나 걷어 내고 남는 게 없으면 그리지 않는다
+// 쉬운 한 줄이 없는 판정만 '이유 보기'로 메모를 펼쳐 볼 수 있게 한다. 관계 없음은 그리지 않는다
 export default function Reason({ p }) {
+  if (!p || p.relation === 'none' || p.state === 'no_info' || easyReason(p)) return null
   const text = cleanReason(p?.reason)
   if (!text) return null
   return (
@@ -47,5 +65,23 @@ export default function Reason({ p }) {
       <summary>이유 보기</summary>
       <p>{text}</p>
     </details>
+  )
+}
+
+// 판정 한 줄(도구함·도구 상세 공통): 이름 · 쉬운 한 줄 · 근거(직접 써 봄/AI 추정) · 관계 태그
+const TAG = { overlap: 'ov', situational: 'si', complement: 'co', none: 'no', no_info: 'no' }
+export const KO_LABEL = { overlap: '겹침', situational: '상황따라', complement: '보완', none: '관계 없음', no_info: '확인된 정보 없음' }
+export function PairRow({ p, title, extra }) {
+  const rel = p.state === 'no_info' ? 'no_info' : p.relation
+  const ev = evidenceWord(p)
+  return (
+    <div className="pair">
+      <div>
+        {title}
+        <small>{extra ? `${extra} · ` : ''}{pairLine(p)}{ev ? <span className="ev"> · {ev}</span> : null}</small>
+        <Reason p={p} />
+      </div>
+      <span className={`tag ${TAG[rel] || 'no'}`}>{KO_LABEL[rel] || p.label}</span>
+    </div>
   )
 }

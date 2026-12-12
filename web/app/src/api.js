@@ -225,9 +225,14 @@ export async function getTools({ categoryId, q } = {}) {
   let list = tools
   if (categoryId) list = list.filter(t => t.category === Number(categoryId))
   if (q) {
-    const lq = q.toLowerCase()
-    list = list.filter(t => t.name.toLowerCase().includes(lq) || (t.desc_en || '').toLowerCase().includes(lq) ||
-      (t.summary_ko || '').toLowerCase().includes(lq))
+    // 한국어로도 찾게(11/30 형원 "검색이 영어로만 되면 필요 없음"): 이름·id·저장소·영어 설명에 더해 한국어 소개·'이럴 때'·분야 이름까지 보고,
+    // 띄어 쓴 낱말은 모두 들어 있어야 맞음으로 친다(예: "토큰 아끼기")
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean)
+    const cat = Object.fromEntries((await getCategories()).map(c => [c.id, `${c.name} ${c.desc}`]))
+    list = list.filter(t => {
+      const hay = [t.id, t.name, t.repo, t.desc_en, t.summary_ko, t.when_ko, cat[t.category]].join(' ').toLowerCase()
+      return words.every(w => hay.includes(w))
+    })
   }
   return list
 }
@@ -363,6 +368,37 @@ function toolSituations(id, tools) {
     }),
   }))
 }
+// 처음이에요(입문용 목록, 11/30): 우리가 직접 시험해서 기본 기능보다 나았던 도구만 고른다.
+// ① 상황+중요한 것 고르기(situation_priority.csv)에서 기본 기능 대신 뽑힌 도구('또는'은 첫 번째만)
+// ② 직접 시험 효과가 확인된 도구(tested.json, 차이가 거의 없던 rtk는 뺌) ③ 디자인은 취향이라 직접 써 본 특징(tool_traits.json)만
+// 사용 예시 = 그 도구를 직접 써 본 상황과 결과. 괄호 속 시험 숫자(9/9, 3번 중 2번 등)는 처음 보는 사람에게 뜻이 없어 뺀다
+const dropNums = s => (s || '').replace(/\s*\([^)]*\d[^)]*\)/g, '').replace(/\s*\d+\/\d+로?(?=\s)/g, '').replace(/\s{2,}/g, ' ').trim()
+export const plainFact = dropNums
+export async function getStarters() {
+  const { tools, tested } = getLocalData()
+  const byId = Object.fromEntries(tools.map(t => [t.id, t]))
+  const picked = new Map()
+  for (const [k, p] of Object.entries(getPicks())) {
+    if (p.tools === 'base') continue
+    const sid = k.split('|')[0]
+    const id = splitTools(p.tools)[0]
+    if (!byId[id]) continue
+    const rule = mainRules().find(r => r.id === sid)
+    const e = picked.get(id) || { ...byId[id], uses: [] }
+    const result = dropNums(p.reason)
+    if (!e.uses.find(u => u.situation === sid)) {
+      e.uses.push({ situation: sid, label: rule?.label || sid, result, cost: /대신|비용/.test(result) ? '' : dropNums(rule?.cost) })
+    }
+    picked.set(id, e)
+  }
+  for (const t of tested || []) {
+    if (!byId[t.tool] || picked.has(t.tool) || /거의 없/.test(t.effect || '')) continue
+    picked.set(t.tool, { ...byId[t.tool], uses: [{ situation: 'tested', label: byId[t.tool].when_ko || '', result: dropNums(t.effect), cost: '' }] })
+  }
+  const design = Object.entries(traitsRaw.traits || {}).filter(([id]) => byId[id]).map(([id, tr]) => ({ ...byId[id], traits: tr }))
+  return { tools: [...picked.values()].sort((a, b) => a.category - b.category), design }
+}
+
 // 고른 상황의 3칸 카드: 기본 기능으로도 / 이럴 땐 깔면 더 좋아요 / 대신. 안 골랐거나 없는 상황이면 null
 function situationCard(situationId, priority, ids, byId, pairMap) {
   if (!situationId) return null
