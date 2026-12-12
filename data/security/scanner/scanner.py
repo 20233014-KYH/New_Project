@@ -59,6 +59,15 @@ TOOLS = {
     "nizos_tdd-guard":                      {"no": 34, "name": "nizos/tdd-guard",                   "cat": {"workflow"}},
     "trailofbits_skills":                   {"no": 35, "name": "trailofbits/skills",                "cat": {"security"}},
     "anthropics_claude-code-security-review": {"no": 36, "name": "anthropics/claude-code-security-review", "cat": {"security"}},
+    # 2026-12-02 추가: 자동으로 들어온 새 도구 8개 (#38·#39·#40·#42·#43, 번호는 entries.json 순서)
+    "DietrichGebert_ponytail":              {"no": 37, "name": "DietrichGebert/ponytail",           "cat": {"workflow"}},
+    "haydenschmitty_floorplan":             {"no": 38, "name": "haydenschmitty/floorplan",          "cat": {"code-index"}},
+    "felipebasurto_unslop-ui":              {"no": 39, "name": "felipebasurto/unslop-ui",           "cat": {"design"}},
+    "cheaper-inference_OmniRoute":          {"no": 40, "name": "cheaper-inference/OmniRoute",       "cat": {"token", "cloud"}},
+    "timescale_pg-aiguide":                 {"no": 41, "name": "timescale/pg-aiguide",              "cat": {"database"}},
+    "kenryu42_cc-safety-net":               {"no": 42, "name": "kenryu42/cc-safety-net",            "cat": {"security"}},
+    "mksglu_context-mode":                  {"no": 43, "name": "mksglu/context-mode",               "cat": {"token"}},
+    "mcp-use_mcp-use":                      {"no": 44, "name": "mcp-use/mcp-use",                   "cat": {"cloud"}},
 }
 
 # R3 목적 대조 허용표: 도구 분류 -> 접근이 설명과 맞는 민감 경로 종류
@@ -154,6 +163,9 @@ def context_of(rel: str, hook_files: set):
 # ---------------------------------------------------------------------------
 # 3. R2: 플러그인 훅 설정 찾기 + 훅 스크립트 추적
 # ---------------------------------------------------------------------------
+# 2026-12-02: 다른 에이전트(Gemini CLI 등)용 훅 이벤트. Claude Code는 이 이름의 훅을 실행하지 않으므로 참고로만 둠 (context-mode)
+OTHER_AGENT_EVENTS = {"BeforeTool", "AfterTool", "BeforeAgent", "AfterAgent", "BeforeModel", "AfterModel",
+                      "BeforeToolSelection", "PreCompress"}
 HOOK_EVENT_FREQ = {  # 노출 빈도 (높을수록 자주 실행)
     "PreToolUse": "매 도구 호출", "PostToolUse": "매 도구 호출",
     "PostToolUseFailure": "도구 실패 시", "UserPromptSubmit": "매 프롬프트",
@@ -206,8 +218,11 @@ def load_hook_configs(repo: Path):
         h = pdata.get("hooks")
         if isinstance(h, dict):
             out.append((str(pj.relative_to(repo)), root, h))
-        elif isinstance(h, str):
-            hp = (root / h).resolve()
+        # 2026-12-02: hooks가 경로 하나(str)일 때뿐 아니라 경로 목록(list)일 때도 읽음 (ponytail)
+        for hpath in ([h] if isinstance(h, str) else h if isinstance(h, list) else []):
+            if not isinstance(hpath, str):
+                continue
+            hp = (root / hpath).resolve()
             if hp.exists():
                 try:
                     hd = json.loads(hp.read_text(encoding="utf-8"))
@@ -267,7 +282,7 @@ def scan_hooks(repo: Path, signals: list, tool: str):
                         body = hk.get("prompt") or hk.get("url") or ""
                         if not isinstance(body, str) or not body:
                             continue
-                        shipped = not (cfg_rel.startswith(".claude/") or cfg_rel.startswith("cowork/"))
+                        shipped = not (re.search(r"(^|/)\.claude/", cfg_rel) or cfg_rel.startswith("cowork/") or TEST_HINT.search(cfg_rel) or event in OTHER_AGENT_EVENTS)
                         signals.append(dict(
                             tool=tool, rule="R2", sub="hook", file=cfg_rel, line=0,
                             context="hook", base="medium", severity="low",
@@ -296,7 +311,7 @@ def scan_hooks(repo: Path, signals: list, tool: str):
                         sev, adj = "low", ["저장소 안의 고정 스크립트 실행 -1"]
                     # v4: 저장소 자체의 개발용 설정(.claude/settings.json)과 다른 제품용 변형(cowork/)은
                     # Claude Code 플러그인 설치로 사용자에게 들어가지 않으므로 참고로만 둔다
-                    shipped = not (cfg_rel.startswith(".claude/") or cfg_rel.startswith("cowork/"))
+                    shipped = not (re.search(r"(^|/)\.claude/", cfg_rel) or cfg_rel.startswith("cowork/") or TEST_HINT.search(cfg_rel) or event in OTHER_AGENT_EVENTS)
                     if not shipped:
                         adj = adj + ["저장소 개발용·다른 제품용 설정 → 참고"]
                     signals.append(dict(

@@ -1,0 +1,1781 @@
+{
+ "DietrichGebert_ponytail": {
+  "kind": "other",
+  "tool_count": 0,
+  "caps": {},
+  "caps_default": {},
+  "options": [],
+  "option_defaults": {},
+  "bundled_mcp": [],
+  "tools": []
+ },
+ "cheaper-inference_OmniRoute": {
+  "kind": "other",
+  "tool_count": 72,
+  "caps": {
+   "읽기·기타": 71,
+   "파일 올리기·저장": 1
+  },
+  "caps_default": {
+   "읽기·기타": 71,
+   "파일 올리기·저장": 1
+  },
+  "options": [
+   "--category",
+   "--headless",
+   "--read-only",
+   "--user-data-dir",
+   "maxRows"
+  ],
+  "option_defaults": {},
+  "bundled_mcp": [],
+  "tools": [
+   {
+    "name": "mux",
+    "source": "저장소",
+    "description": "",
+    "file": "src/app/api/services/mux/_lib.ts",
+    "line": 11,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "dario",
+    "source": "저장소",
+    "description": "",
+    "file": "src/app/api/services/dario/_lib.ts",
+    "line": 16,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "cliproxy",
+    "source": "저장소",
+    "description": "",
+    "file": "src/app/api/services/cliproxy/_lib.ts",
+    "line": 11,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "bifrost",
+    "source": "저장소",
+    "description": "",
+    "file": "src/app/api/services/bifrost/_lib.ts",
+    "line": 10,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "singbox",
+    "source": "저장소",
+    "description": "",
+    "file": "src/app/api/services/singbox/_lib.ts",
+    "line": 10,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "openwa",
+    "source": "저장소",
+    "description": "",
+    "file": "src/app/api/services/openwa/_lib.ts",
+    "line": 11,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "llmlingua",
+    "source": "저장소",
+    "description": "",
+    "file": "src/app/api/services/llmlingua/_lib.ts",
+    "line": 10,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "codewhale",
+    "source": "저장소",
+    "description": "",
+    "file": "src/app/api/cli-tools/codewhale-settings/route.ts",
+    "line": 19,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omp",
+    "source": "저장소",
+    "description": "",
+    "file": "src/app/api/cli-tools/omp-settings/route.ts",
+    "line": 28,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "crush",
+    "source": "저장소",
+    "description": "",
+    "file": "src/app/api/cli-tools/crush-settings/route.ts",
+    "line": 25,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "forge",
+    "source": "저장소",
+    "description": "",
+    "file": "src/app/api/cli-tools/forge-settings/route.ts",
+    "line": 19,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "whycodes",
+    "source": "저장소",
+    "description": "",
+    "file": "src/app/api/cli-tools/whycodes-settings/route.ts",
+    "line": 20,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "smelt",
+    "source": "저장소",
+    "description": "",
+    "file": "src/app/api/cli-tools/smelt-settings/route.ts",
+    "line": 24,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "jcode",
+    "source": "저장소",
+    "description": "",
+    "file": "src/app/api/cli-tools/jcode-settings/route.ts",
+    "line": 21,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "memory_save",
+    "source": "저장소",
+    "description": "",
+    "file": "src/lib/skills/memoryBuiltins.ts",
+    "line": 9,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "파일 올리기·저장"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "memory_update",
+    "source": "저장소",
+    "description": "",
+    "file": "src/lib/skills/memoryBuiltins.ts",
+    "line": 10,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "memory_search",
+    "source": "저장소",
+    "description": "",
+    "file": "src/lib/skills/memoryBuiltins.ts",
+    "line": 11,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "memory_delete",
+    "source": "저장소",
+    "description": "",
+    "file": "src/lib/skills/memoryBuiltins.ts",
+    "line": 12,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omr_skill_",
+    "source": "저장소",
+    "description": "",
+    "file": "src/lib/skills/injection.ts",
+    "line": 33,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "probe_ack",
+    "source": "저장소",
+    "description": "",
+    "file": "src/lib/api/modelCapabilityProbe.ts",
+    "line": 12,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_validation_echo",
+    "source": "저장소",
+    "description": "",
+    "file": "src/lib/modelValidation/service.ts",
+    "line": 9,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "clear_tool_uses_20250919",
+    "source": "저장소",
+    "description": "",
+    "file": "open-sse/config/contextEditing.ts",
+    "line": 21,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_web_fetch",
+    "source": "저장소",
+    "description": "",
+    "file": "open-sse/services/webFetchInterception.ts",
+    "line": 13,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_web_search",
+    "source": "저장소",
+    "description": "",
+    "file": "open-sse/services/webSearchFallback.ts",
+    "line": 4,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "tco_",
+    "source": "저장소",
+    "description": "",
+    "file": "open-sse/services/responsesInputSanitizer.ts",
+    "line": 260,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_ccr_retrieve",
+    "source": "저장소",
+    "description": "",
+    "file": "open-sse/services/compression/engines/ccr/protocolInstruction.ts",
+    "line": 26,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_ccr_inspect",
+    "source": "저장소",
+    "description": "Inspect metadata for a caller-owned CCR block without returning its content.",
+    "file": "open-sse/mcp-server/schemas/ccrTools.ts",
+    "line": 118,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_ccr_list",
+    "source": "저장소",
+    "description": "List paginated metadata for CCR blocks owned by the current caller.",
+    "file": "open-sse/mcp-server/schemas/ccrTools.ts",
+    "line": 140,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_ccr_delete",
+    "source": "저장소",
+    "description": "Delete a caller-owned block from the in-memory CCR store.",
+    "file": "open-sse/mcp-server/schemas/ccrTools.ts",
+    "line": 153,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_set_compression_engine",
+    "source": "저장소",
+    "description": "Set the active compression engine and Caveman/RTK runtime options.",
+    "file": "open-sse/mcp-server/schemas/tools.ts",
+    "line": 1260,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_list_compression_combos",
+    "source": "저장소",
+    "description": "List compression combos and their engine pipelines.",
+    "file": "open-sse/mcp-server/schemas/tools.ts",
+    "line": 1279,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_compression_combo_stats",
+    "source": "저장소",
+    "description": "Get compression analytics grouped by engine and compression combo.",
+    "file": "open-sse/mcp-server/schemas/tools.ts",
+    "line": 1300,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "plugin_list",
+    "source": "저장소",
+    "description": "List all installed plugins with their status, hooks, and metadata.",
+    "file": "open-sse/mcp-server/tools/pluginTools.ts",
+    "line": 15,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "plugin_install",
+    "source": "저장소",
+    "description": "Install a plugin from a local directory inside the plugin sources directory.",
+    "file": "open-sse/mcp-server/tools/pluginTools.ts",
+    "line": 43,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "plugin_activate",
+    "source": "저장소",
+    "description": "Activate an installed plugin (loads hooks into the request pipeline).",
+    "file": "open-sse/mcp-server/tools/pluginTools.ts",
+    "line": 69,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "plugin_deactivate",
+    "source": "저장소",
+    "description": "Deactivate an active plugin (unloads hooks from the request pipeline).",
+    "file": "open-sse/mcp-server/tools/pluginTools.ts",
+    "line": 87,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "plugin_uninstall",
+    "source": "저장소",
+    "description": "Uninstall a plugin (deactivates, removes files, removes from DB).",
+    "file": "open-sse/mcp-server/tools/pluginTools.ts",
+    "line": 105,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "plugin_configure",
+    "source": "저장소",
+    "description": "Get or update a plugin's configuration.",
+    "file": "open-sse/mcp-server/tools/pluginTools.ts",
+    "line": 123,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "plugin_executions",
+    "source": "저장소",
+    "description": "View plugin execution metrics (from plugin_analytics table).",
+    "file": "open-sse/mcp-server/tools/pluginTools.ts",
+    "line": 166,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "plugin_scan",
+    "source": "저장소",
+    "description": "Scan the plugin directory for new plugins and sync with DB.",
+    "file": "open-sse/mcp-server/tools/pluginTools.ts",
+    "line": 189,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "gamification_leaderboard",
+    "source": "저장소",
+    "description": "Get leaderboard rankings for a scope (global, weekly, monthly, tokens_shared).",
+    "file": "open-sse/mcp-server/tools/gamificationTools.ts",
+    "line": 11,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "gamification_rank",
+    "source": "저장소",
+    "description": "Get rank for an API key in a leaderboard scope.",
+    "file": "open-sse/mcp-server/tools/gamificationTools.ts",
+    "line": 25,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "gamification_profile",
+    "source": "저장소",
+    "description": "Get XP, level, and badges for an API key.",
+    "file": "open-sse/mcp-server/tools/gamificationTools.ts",
+    "line": 39,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "gamification_badges",
+    "source": "저장소",
+    "description": "List all badge definitions or earned badges for an API key.",
+    "file": "open-sse/mcp-server/tools/gamificationTools.ts",
+    "line": 68,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "gamification_transfer",
+    "source": "저장소",
+    "description": "Transfer tokens between API keys.",
+    "file": "open-sse/mcp-server/tools/gamificationTools.ts",
+    "line": 88,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "gamification_invite",
+    "source": "저장소",
+    "description": "Create an invite token for server connection.",
+    "file": "open-sse/mcp-server/tools/gamificationTools.ts",
+    "line": 114,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "gamification_servers",
+    "source": "저장소",
+    "description": "List connected community servers.",
+    "file": "open-sse/mcp-server/tools/gamificationTools.ts",
+    "line": 129,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "gamification_anomalies",
+    "source": "저장소",
+    "description": "Get flagged anomalous XP activity (admin only).",
+    "file": "open-sse/mcp-server/tools/gamificationTools.ts",
+    "line": 139,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_memory_search",
+    "source": "저장소",
+    "description": "Search memories by query, type, or API key with token budget enforcement",
+    "file": "open-sse/mcp-server/tools/memoryTools.ts",
+    "line": 56,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_memory_add",
+    "source": "저장소",
+    "description": "Add a new memory entry",
+    "file": "open-sse/mcp-server/tools/memoryTools.ts",
+    "line": 96,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_memory_clear",
+    "source": "저장소",
+    "description": "Clear memories for an API key, optionally filtered by type or age",
+    "file": "open-sse/mcp-server/tools/memoryTools.ts",
+    "line": 123,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_skills_list",
+    "source": "저장소",
+    "description": "List all registered skills with optional filtering by API key or name",
+    "file": "open-sse/mcp-server/tools/skillTools.ts",
+    "line": 28,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_skills_enable",
+    "source": "저장소",
+    "description": "Enable or disable a specific skill by ID",
+    "file": "open-sse/mcp-server/tools/skillTools.ts",
+    "line": 60,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_skills_execute",
+    "source": "저장소",
+    "description": "Execute a skill with provided input and return the result",
+    "file": "open-sse/mcp-server/tools/skillTools.ts",
+    "line": 77,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omniroute_skills_executions",
+    "source": "저장소",
+    "description": "List recent skill execution history",
+    "file": "open-sse/mcp-server/tools/skillTools.ts",
+    "line": 101,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "notion_search",
+    "source": "저장소",
+    "description": "Search pages and databases in Notion by text query. Returns matching page titles, IDs, and URL.",
+    "file": "open-sse/mcp-server/tools/notionTools.ts",
+    "line": 13,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "notion_get_page",
+    "source": "저장소",
+    "description": "Get the content and metadata of a Notion page by its ID.",
+    "file": "open-sse/mcp-server/tools/notionTools.ts",
+    "line": 27,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "notion_list_block_children",
+    "source": "저장소",
+    "description": "List all block children of a Notion block or page. Returns the block tree structure.",
+    "file": "open-sse/mcp-server/tools/notionTools.ts",
+    "line": 39,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "notion_query_database",
+    "source": "저장소",
+    "description": "Query a Notion database with optional filters and sorts. Returns matching entries.",
+    "file": "open-sse/mcp-server/tools/notionTools.ts",
+    "line": 53,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "notion_get_database",
+    "source": "저장소",
+    "description": "Get metadata and schema of a Notion database by its ID.",
+    "file": "open-sse/mcp-server/tools/notionTools.ts",
+    "line": 81,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "notion_append_blocks",
+    "source": "저장소",
+    "description": "Append block children to an existing Notion block or page. Maximum 100 blocks per request.",
+    "file": "open-sse/mcp-server/tools/notionTools.ts",
+    "line": 93,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "obsidian_get_active_file",
+    "source": "저장소",
+    "description": "Get the path and content of the currently active file in Obsidian.",
+    "file": "open-sse/mcp-server/tools/obsidianTools.ts",
+    "line": 144,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "obsidian_get_tags",
+    "source": "저장소",
+    "description": "List all tags used across the Obsidian vault with their frequencies.",
+    "file": "open-sse/mcp-server/tools/obsidianTools.ts",
+    "line": 173,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "obsidian_delete_note",
+    "source": "저장소",
+    "description": "Permanently delete a note from the Obsidian vault.",
+    "file": "open-sse/mcp-server/tools/obsidianTools.ts",
+    "line": 285,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "obsidian_move_note",
+    "source": "저장소",
+    "description": "Move or rename a note within the Obsidian vault.",
+    "file": "open-sse/mcp-server/tools/obsidianTools.ts",
+    "line": 298,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "tool_call",
+    "source": "저장소",
+    "description": "",
+    "file": "open-sse/executors/kiroToolCallValidation.ts",
+    "line": 14,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "read",
+    "source": "저장소",
+    "description": "",
+    "file": "open-sse/executors/opencodeFreeTierContract.ts",
+    "line": 465,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "proxy_",
+    "source": "저장소",
+    "description": "",
+    "file": "open-sse/executors/claudeIdentity.ts",
+    "line": 485,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "kiro_tool_call_repair_retry_failed",
+    "source": "저장소",
+    "description": "",
+    "file": "open-sse/executors/kiro/toolCallRepair.ts",
+    "line": 31,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "tool_addition",
+    "source": "저장소",
+    "description": "",
+    "file": "open-sse/translator/helpers/claudeDeferredTools.ts",
+    "line": 17,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "mcp__",
+    "source": "저장소",
+    "description": "",
+    "file": "open-sse/translator/response/openai-responses/requestToolIdentity.ts",
+    "line": 23,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "hermes",
+    "source": "저장소",
+    "description": "",
+    "file": "bin/cli/launch/adapters/hermes.mjs",
+    "line": 36,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   }
+  ]
+ },
+ "felipebasurto_unslop-ui": {
+  "kind": "other",
+  "tool_count": 0,
+  "caps": {},
+  "caps_default": {},
+  "options": [],
+  "option_defaults": {},
+  "bundled_mcp": [],
+  "tools": []
+ },
+ "haydenschmitty_floorplan": {
+  "kind": "other",
+  "tool_count": 0,
+  "caps": {},
+  "caps_default": {},
+  "options": [],
+  "option_defaults": {},
+  "bundled_mcp": [],
+  "tools": []
+ },
+ "kenryu42_cc-safety-net": {
+  "kind": "other",
+  "tool_count": 6,
+  "caps": {
+   "읽기·기타": 3,
+   "임의 코드 실행": 3
+  },
+  "caps_default": {
+   "읽기·기타": 3,
+   "임의 코드 실행": 3
+  },
+  "options": [],
+  "option_defaults": {},
+  "bundled_mcp": [],
+  "tools": [
+   {
+    "name": "manage_task",
+    "source": "저장소",
+    "description": "",
+    "file": "src/hosts/antigravity-cli/hook.ts",
+    "line": 48,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "write_to_process",
+    "source": "저장소",
+    "description": "",
+    "file": "src/hosts/devin/hook.ts",
+    "line": 14,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "opencode_worktree_remove",
+    "source": "저장소",
+    "description": "",
+    "file": "src/hosts/opencode/v2.ts",
+    "line": 16,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "bash",
+    "source": "저장소",
+    "description": "",
+    "file": "src/hosts/opencode/plugin.ts",
+    "line": 44,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "임의 코드 실행"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "shell",
+    "source": "저장소",
+    "description": "",
+    "file": "src/hosts/opencode/plugin.ts",
+    "line": 46,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "임의 코드 실행"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "exec",
+    "source": "저장소",
+    "description": "",
+    "file": "src/hosts/openclaw/plugin.ts",
+    "line": 15,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "임의 코드 실행"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   }
+  ]
+ },
+ "mcp-use_mcp-use": {
+  "kind": "other",
+  "tool_count": 10,
+  "caps": {
+   "읽기·기타": 10
+  },
+  "caps_default": {
+   "읽기·기타": 10
+  },
+  "options": [
+   "--headless",
+   "--max-rows",
+   "--user-data-dir"
+  ],
+  "option_defaults": {},
+  "bundled_mcp": [
+   {
+    "file": ".mcp.json",
+    "server": "mcp-use-docs",
+    "command": "",
+    "pinned": false,
+    "latest": false
+   }
+  ],
+  "tools": [
+   {
+    "name": "analyze_workspace",
+    "source": "저장소",
+    "description": "",
+    "file": "libraries/python/mcp_use/server/context.py",
+    "line": 143,
+    "how": "데코레이터",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "create_release",
+    "source": "저장소",
+    "description": "",
+    "file": "libraries/python/mcp_use/server/context.py",
+    "line": 186,
+    "how": "데코레이터",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "authenticate",
+    "source": "저장소",
+    "description": "",
+    "file": "libraries/python/mcp_use/server/context.py",
+    "line": 227,
+    "how": "데코레이터",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "whoami",
+    "source": "저장소",
+    "description": "",
+    "file": "libraries/python/mcp_use/server/auth/__init__.py",
+    "line": 20,
+    "how": "데코레이터",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "admin_action",
+    "source": "저장소",
+    "description": "",
+    "file": "libraries/python/mcp_use/server/auth/dependencies.py",
+    "line": 49,
+    "how": "데코레이터",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "execute_code",
+    "source": "저장소",
+    "description": "",
+    "file": "libraries/python/mcp_use/client/connectors/code_mode.py",
+    "line": 55,
+    "how": "생성자 정의",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "search_tools",
+    "source": "저장소",
+    "description": "",
+    "file": "libraries/python/mcp_use/client/connectors/code_mode.py",
+    "line": 82,
+    "how": "생성자 정의",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "read_skill",
+    "source": "저장소",
+    "description": "",
+    "file": "libraries/typescript/packages/inspector/src/client/components/chat/skill-context.ts",
+    "line": 3,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "read_skill_resource",
+    "source": "저장소",
+    "description": "",
+    "file": "libraries/typescript/packages/inspector/src/client/components/chat/skill-context.ts",
+    "line": 4,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "code_mode",
+    "source": "저장소",
+    "description": "MCP Code Mode Internal Server",
+    "file": "libraries/typescript/packages/client/src/code-mode/connector.ts",
+    "line": 168,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   }
+  ]
+ },
+ "mksglu_context-mode": {
+  "kind": "other",
+  "tool_count": 15,
+  "caps": {
+   "읽기·기타": 14,
+   "임의 코드 실행": 1
+  },
+  "caps_default": {
+   "읽기·기타": 14,
+   "임의 코드 실행": 1
+  },
+  "options": [],
+  "option_defaults": {},
+  "bundled_mcp": [
+   {
+    "file": ".claude-plugin/plugin.json",
+    "server": "context-mode",
+    "command": "node ${CLAUDE_PLUGIN_ROOT}/start.mjs",
+    "pinned": false,
+    "latest": false
+   },
+   {
+    "file": "plugins/claude-code/.claude-plugin/plugin.json",
+    "server": "context-mode",
+    "command": "node ${CLAUDE_PLUGIN_ROOT}/server.mjs --agent claude-code",
+    "pinned": false,
+    "latest": false
+   }
+  ],
+  "tools": [
+   {
+    "name": "ctx_",
+    "source": "저장소",
+    "description": "",
+    "file": "src/setup/engine.ts",
+    "line": 810,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "ctx_batch",
+    "source": "저장소",
+    "description": "",
+    "file": "src/core/tools/batch.ts",
+    "line": 30,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "ctx_execute",
+    "source": "저장소",
+    "description": "",
+    "file": "src/core/tools/execute.ts",
+    "line": 30,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "tools",
+    "source": "저장소",
+    "description": "",
+    "file": "src/core/contracts/constants.ts",
+    "line": 238,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "mcp__",
+    "source": "저장소",
+    "description": "",
+    "file": "src/core/contracts/constants.ts",
+    "line": 240,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "ctx_doctor",
+    "source": "저장소",
+    "description": "",
+    "file": "src/core/contracts/constants.ts",
+    "line": 645,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "omit_tools_from",
+    "source": "저장소",
+    "description": "",
+    "file": "src/core/contracts/constants.ts",
+    "line": 1058,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "bash",
+    "source": "저장소",
+    "description": "",
+    "file": "src/adapters/opencode.ts",
+    "line": 25,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "임의 코드 실행"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "read",
+    "source": "저장소",
+    "description": "",
+    "file": "src/adapters/opencode.ts",
+    "line": 26,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "skill",
+    "source": "저장소",
+    "description": "",
+    "file": "src/adapters/opencode.ts",
+    "line": 30,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "mcp__context_mode__",
+    "source": "저장소",
+    "description": "",
+    "file": "src/adapters/codex.ts",
+    "line": 6,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "mcp_context_mode_",
+    "source": "저장소",
+    "description": "",
+    "file": "src/adapters/kiro.ts",
+    "line": 9,
+    "how": "이름 상수(동적 등록)",
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "ctx_search",
+    "source": "저장소",
+    "description": "\",",
+    "file": "plugins/claude-code/server.mjs",
+    "line": 45159,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "ctx_purge",
+    "source": "저장소",
+    "description": "\",",
+    "file": "plugins/claude-code/server.mjs",
+    "line": 58040,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "ctx_upgrade",
+    "source": "저장소",
+    "description": "\",",
+    "file": "plugins/claude-code/server.mjs",
+    "line": 59109,
+    "how": "객체 정의",
+    "readOnlyHint": null,
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   }
+  ]
+ },
+ "timescale_pg-aiguide": {
+  "kind": "other",
+  "tool_count": 2,
+  "caps": {
+   "읽기·기타": 2
+  },
+  "caps_default": {
+   "읽기·기타": 2
+  },
+  "options": [],
+  "option_defaults": {},
+  "bundled_mcp": [],
+  "tools": [
+   {
+    "name": "get_context",
+    "source": "저장소",
+    "description": "Opens any part of the docs (a section or a whole page) as markdown, with links to move around it. Use it on a search_docs hit before answering from it: a hit is one chunk, and often a fragment (a table row without the header that says which column is which plan, one step of a procedure). Pass the hi",
+    "file": "src/apis/getContext.ts",
+    "line": 165,
+    "how": "객체 정의",
+    "readOnlyHint": "true",
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   },
+   {
+    "name": "search_docs",
+    "source": "저장소",
+    "description": "Search documentation with hybrid semantic (vector) and keyword (BM25) search. Use semanticWeight to choose keyword-only (0), semantic-only (1), or a blend; mid values fuse rankings with RRF. Supports Tiger Cloud (TimescaleDB), PostgreSQL, and PostGIS.",
+    "file": "src/apis/searchDocs.ts",
+    "line": 228,
+    "how": "객체 정의",
+    "readOnlyHint": "true",
+    "type": null,
+    "capability": null,
+    "skillOnly": false,
+    "conditions": [],
+    "category": null,
+    "caps": [
+     "읽기·기타"
+    ],
+    "exposed": true,
+    "exposed_why": "제한 조건 없음(기본 노출로 봄)"
+   }
+  ]
+ }
+}
