@@ -62,22 +62,40 @@ export default function HomePage() {
   return (
     <main>
       <div className="c">
-        <div className="hero">
+        {/* 12/13 형원: 처음이에요·추천받기가 위 메뉴에만 작게 있어서 홈이 메인 기능처럼 보임 → 맨 위에 시작할 곳 세 개 */}
+        <h1 tabIndex={-1}>나에게 맞는 Claude Code 도구 찾기</h1>
+        <p className="lead">직접 써 본 결과로 도구를 골라 드리고, 같이 켜면 겹치는 도구도 알려 드려요. 어디서 시작할지 하나 고르세요.</p>
+        <div className="doors">
+          <Link className="door door-main" to="/start">
+            <span className="door-who">Claude Code 도구가 처음이면</span>
+            <b>처음이에요</b>
+            <span className="door-what">직접 시험해서 기본 기능보다 나았던 도구만 모았어요. 어떤 일에 써 봤고 어땠는지 같이 보여 드려요.</span>
+            <span className="door-go">처음 쓸 도구 보기 →</span>
+          </Link>
+          <Link className="door" to="/guide">
+            <span className="door-who">하려는 일이 정해져 있으면</span>
+            <b>추천받기</b>
+            <span className="door-what">질문 네 개에 답하면 맞는 도구와 기본 기능으로 충분한 일을 알려 드려요.</span>
+            <span className="door-go">질문에 답하기 →</span>
+          </Link>
+          <Link className="door" to="/box">
+            <span className="door-who">이미 쓰는 도구가 있으면</span>
+            <b>내 도구 점검</b>
+            <span className="door-what">도구함에 담으면 같이 켰을 때 겹치는 짝과 드는 토큰을 보여 드려요.</span>
+            <span className="door-go">도구함 열기 →</span>
+          </Link>
+        </div>
+
+        <div className="hero" style={{ marginTop: 'var(--s12)' }}>
           <div>
-            <h1 tabIndex={-1}>어떤 일을 하려고 하나요?</h1>
-            <p className="lead">
-              상황을 고르면 우리가 직접 써 본 결과로 Claude Code 도구 조합을 추천해 드려요. 같이 켜면 겹치는 도구도 알려 드려요.
-            </p>
-            <div className="paths" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))' }}>
+            <h2>하려는 일로 바로 추천받기</h2>
+            <div className="paths" style={{ marginTop: 'var(--s4)', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))' }}>
               {goals.map(g => (
                 <Link key={g.id} className="path" to={`/guide?goal=${g.id}`}>
                   <b>{g.label}</b>
                   <span>{g.desc}</span>
                 </Link>
               ))}
-            </div>
-            <div className="row-actions" style={{ marginTop: 'var(--s4)' }}>
-              <Link className="btn btn-p" to="/guide">질문에 답하고 추천받기 →</Link>
             </div>
           </div>
 
