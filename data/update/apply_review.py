@@ -59,6 +59,14 @@ def main():
                 stat["건너뜀"] += 1   # 이미 반영한 줄(같은 검수표를 두 번 돌려도 이유가 두 번 붙지 않게)
                 applied.add(i)
                 continue
+            now = (r.get("지금 판정") or "").strip()
+            if ok == "맞음" and now in REL and REL[now] != p["relation"]:
+                # 검토 줄을 넣은 뒤 판정이 다시 바뀐 경우(12/13 발견: ecc×unslop-ui는 줄을 넣을 때 상황따라, 그 뒤 3번 다시 판정해 관계 없음 →
+                # 사람이 '상황따라 맞음'이라고 했는데 데이터는 관계 없음으로 남음). 사람이 맞다고 한 판정으로 바꾸고 바꾸기 전 AI 판정은 근거에 남긴다
+                first = (p.get("evidence") or [{}])[0]
+                p["evidence"].append({"claim": f"AI 판정(고치기 전 {p['relation']}): {p['reason_ko']}"[:600], "type": "ai",
+                                      "source": first.get("source", "AI 판정"), "checked_at": first.get("checked_at") or p.get("judged_at")})
+                p["relation"] = REL[now]
             if ok == "틀림":
                 fixed = (r.get("검수_고친판정") or "").strip()
                 if fixed not in REL:
