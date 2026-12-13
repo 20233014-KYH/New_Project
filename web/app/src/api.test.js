@@ -143,7 +143,7 @@ describe('도구 목록', () => {
 })
 
 describe('판정 근거가 화면까지 전달됨', () => {
-  it('검수 상태를 그대로 유지: 파일의 판정 상태(직접 시험·사람 검토·AI 추정)가 화면에 같은 개수로 나오고, 새 도구 판정은 전부 AI 추정', async () => {
+  it('검수 상태를 그대로 유지: 파일의 판정 상태(직접 시험·사람 검토·AI 추정)가 화면에 같은 개수로 나오고, 새 도구 판정은 직접 시험 없이 파일 상태 그대로(사람이 검수한 줄만 사람 검토)', async () => {
     // 도구가 자동으로 넣고 빠져도(분야별 상위 10개) 깨지지 않게, 기대값을 숫자로 박지 않고 파일(compat.json)에서 센다
     const { getTool } = await import('./api.js')
     const compat = (await import('./data/compat.json')).default
@@ -158,7 +158,11 @@ describe('판정 근거가 화면까지 전달됨', () => {
     const counts = [...seen.values()].reduce((m, p) => ({ ...m, [p.review]: (m[p.review] || 0) + 1 }), {})
     expect(counts).toEqual(want)
     expect(counts['사람 검토']).toBeGreaterThanOrEqual(200)   // 11/22까지 사람이 검토한 판정이 사라지지 않았는지(처음 245)
-    expect([...seen.values()].filter(p => fresh.has(p.a) || fresh.has(p.b)).every(p => p.review === 'AI 추정')).toBe(true)
+    // 새 도구('사람 검토 전')라도 판정 줄은 사람이 따로 검수할 수 있다(12/12 #60: unslop-ui 판정 9쌍은 검수, 디자인 비교 줄은 남아 표시 유지)
+    // → 새 도구 판정은 직접 시험이 없고, 한 쌍씩 파일의 상태와 같아야 한다(검수 안 한 줄은 AI 추정)
+    const fileState = new Map(compat.pairs.map(p => [[p.a, p.b].sort().join('|'), RS[p.review_state || 'ai_estimate']]))
+    const freshPairs = [...seen.values()].filter(p => fresh.has(p.a) || fresh.has(p.b))
+    expect(freshPairs.every(p => p.review !== '직접 시험' && p.review === fileState.get([p.a, p.b].sort().join('|')))).toBe(true)
   })
 
   it('저장된 판정에는 이유·출처·확인일이 붙음', async () => {
@@ -201,13 +205,14 @@ describe('12/8 검수 반영: 설치하는 법·토큰 기준·근거 수', () =
     }
   })
 
-  it('토큰 숫자는 빈 대화 대비 몇 %로도 보여 준다(기준 = compat.json criteria)', async () => {
-    const { EMPTY_SESSION, sessionShare } = await import('./api.js')
-    expect(EMPTY_SESSION).toBeGreaterThan(0)
-    expect(sessionShare(EMPTY_SESSION)).toBe('약 100%')
-    expect(sessionShare(100)).toBe('1% 미만')
-    expect(sessionShare(null)).toBe('')
-    expect(sessionShare(0)).toBe('0%')
+  it('토큰 숫자는 빈 대화의 %가 아니라 잰 도구들 사이의 순서로 보여 준다(빈 대화 크기는 앱·터미널마다 달라서, 12/13)', async () => {
+    const { tokenRank } = await import('./api.js')
+    const measured = (await getTools()).map(t => t.tokens).filter(x => x != null)
+    expect(tokenRank(Math.max(...measured))).toBe(`잰 도구 ${measured.length}개 중 가장 많아요`)
+    const second = [...measured].sort((a, b) => b - a)[1]
+    expect(tokenRank(second)).toBe(`잰 도구 ${measured.length}개 중 2번째로 많아요`)
+    expect(tokenRank(null)).toBe('')
+    expect(tokenRank(0)).toBe('')
   })
 
   it('전체 근거 수(직접 시험·사람 검토·AI 추정)를 더하면 판정 쌍 수와 같다', async () => {

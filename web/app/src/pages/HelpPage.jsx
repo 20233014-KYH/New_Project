@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { getTools, fmt, EMPTY_SESSION, evidenceTotals } from '../api.js'
+import { getTools, fmt, evidenceTotals } from '../api.js'
 
 export default function HelpPage() {
   const [toolCount, setToolCount] = useState(0)
@@ -41,7 +41,7 @@ export default function HelpPage() {
           <dd>
             도구를 켜면 대화를 시작할 때 Claude가 도구 설명을 먼저 읽어요. 도구 하나만 켜고 첫 응답에서 늘어난 토큰을 쟀어요(실측).
             메시지마다 그만큼씩 더 쌓이는 건 아니고, 대화 내내 그 설명이 자리를 차지해요.
-            도구 없는 빈 대화는 약 {fmt(EMPTY_SESSION)}토큰을 먼저 읽어서, 화면에는 그 값의 몇 %인지도 같이 적어요.
+            늘어나는 양은 Claude 앱에서 쓰든 터미널에서 쓰든 같아요. 많은 편인지는 우리가 잰 도구들 사이에서 몇 번째인지로 적어요.
           </dd>
 
           <dt>최대 +n토큰</dt>

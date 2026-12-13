@@ -487,14 +487,15 @@ export async function getCategoryName(id) {
 // 숫자 포맷 (한국어 천 단위)
 export const fmt = n => n != null ? new Intl.NumberFormat('ko-KR').format(n) : '—'
 
-// 토큰 숫자의 기준(12/8 검수 "+3,783이 많은 건지 모르겠다"): 도구 없는 빈 대화가 처음 읽는 양(compat.json criteria, 2026-11-21 실측)
-export const EMPTY_SESSION = compatRaw.criteria?.empty_session_tokens ?? null
-// n토큰이 빈 대화의 몇 %인지. 1%가 안 되면 '1% 미만', 기준이 없으면 빈 문자열
-export function sessionShare(n) {
-  if (!EMPTY_SESSION || n == null) return ''
-  if (n <= 0) return '0%'   // 재 보니 늘지 않은 도구(tdd-guard 등은 0으로 둠)
-  const p = n / EMPTY_SESSION * 100
-  return p < 1 ? '1% 미만' : `약 ${Math.round(p)}%`
+// 켜 두면 드는 토큰이 많은 편인지(12/8 검수 "+3,783이 많은 건지 모르겠다").
+// 예전엔 '빈 대화의 몇 %'로 적었지만, 빈 대화 크기가 쓰는 곳마다 달라서 뺐다(12/13 같은 버전으로 다시 잼: Claude 앱 안 32,913 · 터미널 18,675,
+// 앱은 버전·커넥터·설정마다 또 다름). 도구 하나가 늘리는 양은 어디서 쓰든 같으니, 잰 도구들 사이에서 몇 번째인지로 알려 준다.
+// 0(재 보니 늘지 않음)이나 못 잰 값은 빈 문자열
+export function tokenRank(n) {
+  if (n == null || n <= 0) return ''
+  const measured = getLocalData().tools.map(t => t.tokens).filter(x => x != null)
+  const rank = measured.filter(x => x > n).length + 1
+  return rank === 1 ? `잰 도구 ${measured.length}개 중 가장 많아요` : `잰 도구 ${measured.length}개 중 ${rank}번째로 많아요`
 }
 
 // 전체 판정이 무엇을 근거로 했는지 쌍 수(용어 풀이에 보여 줌, 12/8 검수: "직접 시험이 적다는 걸 먼저 드러내자").
@@ -516,7 +517,7 @@ export function installOf(id) {
 }
 
 // 상황따라 쌍에서 켜 두는 토큰이 어느 쪽이 적은지 결론부터 쉽게(12/8 형원: "끄면 덜 읽는 양(토큰): A 약 X · B 약 Y"는 어려움).
-// 둘 다 잰 값이 있을 때만. 둘 다 겹침 기준(빈 대화의 5%, criteria.overlap_min_tokens) 아래면 '둘 다 적어요',
+// 둘 다 잰 값이 있을 때만. 둘 다 겹침 기준(criteria.overlap_min_tokens, 지금 1,642토큰 고정값) 아래면 '둘 다 적어요',
 // 큰 쪽이 작은 쪽의 1.2배 안이면 '비슷해요'. 도구 이름 뒤에 조사를 붙이지 않는다(영어 이름은 이에요/예요가 갈림)
 export function weightLine(a, b) {
   const { tools } = getLocalData()

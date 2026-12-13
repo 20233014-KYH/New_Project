@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getTool, getTools, getCategories, fmt, EMPTY_SESSION, sessionShare } from '../api.js'
+import { getTool, getTools, getCategories, fmt, tokenRank } from '../api.js'
 import InstallSteps from '../components/InstallSteps.jsx'
 import { PairRow } from '../components/Reason.jsx'
 import { owner, githubUrl } from '../components/ToolItem.jsx'
@@ -164,7 +164,7 @@ export default function ToolPage() {
                 ? `못 잰 이유: ${tool.token_note || '확인 안 됨'}`
                 : <>
                     대화를 시작하면 Claude가 이 도구 설명을 먼저 읽느라 늘어나는 양이에요(이 도구 하나만 켜고 첫 응답에서 직접 잼).
-                    도구 없는 빈 대화(약 {fmt(EMPTY_SESSION)}토큰)의 {sessionShare(tool.tokens)}예요.
+                    {tokenRank(tool.tokens) && ` ${tokenRank(tool.tokens)}.`} Claude 앱에서 쓰든 터미널에서 쓰든 늘어나는 양은 같아요.
                     {tool.category === 2 && ' 이 값은 켜 두는 데 드는 양이에요. 도구가 일하면서 토큰을 줄이거나 늘리는 양은 이것과 따로예요.'}
                   </>}
             </div>
