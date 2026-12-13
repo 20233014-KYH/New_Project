@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getTool, getTools, getCategories, fmt, tokenRank } from '../api.js'
+import { getTool, getTools, getCategories, fmt, tokenRank, workCostNote } from '../api.js'
 import InstallSteps from '../components/InstallSteps.jsx'
 import { PairRow } from '../components/Reason.jsx'
 import { owner, githubUrl } from '../components/ToolItem.jsx'
@@ -165,7 +165,7 @@ export default function ToolPage() {
                 : <>
                     대화를 시작하면 Claude가 이 도구 설명을 먼저 읽느라 늘어나는 양이에요(이 도구 하나만 켜고 첫 응답에서 직접 잼).
                     {tokenRank(tool.tokens) && ` ${tokenRank(tool.tokens)}.`} Claude 앱에서 쓰든 터미널에서 쓰든 늘어나는 양은 같아요.
-                    {tool.category === 2 && ' 이 값은 켜 두는 데 드는 양이에요. 도구가 일하면서 토큰을 줄이거나 늘리는 양은 이것과 따로예요.'}
+                    {workCostNote(tool) && ` ${workCostNote(tool)}`}
                   </>}
             </div>
 

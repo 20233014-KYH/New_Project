@@ -157,7 +157,8 @@
       "note": "",
       "needs": "Node.js 22 이상, Chrome·Edge·Chromium 중 하나",
       "check": { "where": "claude", "cmd": "/skills", "text": "목록에 design-taste-frontend가 보이면 돼요." },
-      "off": { "where": "", "cmd": "", "text": "README에 지우는 명령은 없어요. 스킬은 ~/.claude/skills(또는 프로젝트의 .claude/skills) 안의 폴더라서, 그 폴더를 지우면 없어져요(Claude Code 문서)." },
+      "off": { "where": "terminal", "cmd": "npx skills remove design-taste-frontend", "text": "깔 때 쓴 skills 도구로 지워요. 깔 때와 같은 프로젝트 폴더에서 실행하세요." },
+      "off_source": { "name": "skills 도구 설명서", "url": "https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-remove" },
       "source": "https://github.com/Leonxlnx/taste-skill#install"
     },
     "impeccable": {
@@ -168,7 +169,8 @@
       "note": "실행하면 고르는 화면이 나와요(훅도 같이 깔지 물어봐요).",
       "needs": "Node.js(npx)",
       "check": { "where": "claude", "cmd": "/skills", "text": "목록에 impeccable이 보이면 돼요." },
-      "off": { "where": "", "cmd": "", "text": "README에 지우는 명령은 없어요. 스킬은 ~/.claude/skills(또는 프로젝트의 .claude/skills) 안의 폴더라서, 그 폴더를 지우면 없어져요(Claude Code 문서)." },
+      "off": { "where": "claude", "cmd": "/impeccable hooks reset", "text": "깔 때 훅도 같이 깔았다면 먼저 이 명령으로 impeccable이 설정 파일에 넣은 훅을 지워요(잠시 멈추기만 하려면 /impeccable hooks off). 스킬 폴더만 지우면 훅이 남아서 화면 파일을 고칠 때마다 계속 돌아요. 그다음 ~/.claude/skills(또는 프로젝트의 .claude/skills) 안의 impeccable 폴더를 지우면 없어져요. README에 스킬을 지우는 명령은 없어요." },
+      "off_source": { "name": "impeccable 훅 안내", "url": "https://github.com/pbakaus/impeccable/blob/main/skill/reference/hooks.md" },
       "source": "https://github.com/pbakaus/impeccable#installation"
     },
     "unslop-ui": {
@@ -179,7 +181,8 @@
       "note": "README에는 깔지 않고 저장소 주소를 Claude에게 붙여 넣어 써도 된다고 적혀 있어요.",
       "needs": "",
       "check": { "where": "claude", "cmd": "/skills", "text": "목록에 unslop-ui가 보이면 돼요." },
-      "off": { "where": "", "cmd": "", "text": "README에 지우는 명령은 없어요. 스킬은 ~/.claude/skills(또는 프로젝트의 .claude/skills) 안의 폴더라서, 그 폴더를 지우면 없어져요(Claude Code 문서)." },
+      "off": { "where": "terminal", "cmd": "npx skills remove --global unslop-ui", "text": "-g를 붙여 모든 프로젝트에 깔았으니, 지울 때도 --global을 붙여요." },
+      "off_source": { "name": "skills 도구 설명서", "url": "https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-remove" },
       "source": "https://github.com/felipebasurto/unslop-ui#install-optional"
     }
   }
