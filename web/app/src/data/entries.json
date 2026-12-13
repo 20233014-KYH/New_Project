@@ -1382,7 +1382,6 @@
    },
    "added_at": "2026-11-30",
    "added_by": "data/update/new_tool.py",
-   "review_pending": true,
    "rank": {
     "basis": "stars",
     "stars": 201211,
@@ -1426,8 +1425,7 @@
     "refreshed_at": "2026-12-07"
    },
    "added_at": "2026-11-30",
-   "added_by": "data/update/new_tool.py",
-   "review_pending": true
+   "added_by": "data/update/new_tool.py"
   },
   {
    "id": "unslop-ui",
@@ -1505,7 +1503,6 @@
    },
    "added_at": "2026-11-30",
    "added_by": "data/update/new_tool.py",
-   "review_pending": true,
    "rank": {
     "basis": "stars",
     "stars": 91097,
@@ -1550,7 +1547,6 @@
    },
    "added_at": "2026-11-30",
    "added_by": "data/update/new_tool.py",
-   "review_pending": true,
    "rank": {
     "basis": "stars",
     "stars": 1890,
@@ -1596,8 +1592,7 @@
     "refreshed_at": "2026-12-07"
    },
    "added_at": "2026-11-30",
-   "added_by": "data/update/new_tool.py",
-   "review_pending": true
+   "added_by": "data/update/new_tool.py"
   },
   {
    "id": "context-mode",
@@ -1641,8 +1636,7 @@
     "refreshed_at": "2026-12-07"
    },
    "added_at": "2026-11-30",
-   "added_by": "data/update/new_tool.py",
-   "review_pending": true
+   "added_by": "data/update/new_tool.py"
   },
   {
    "id": "mcp-use",
@@ -1680,8 +1674,7 @@
     "refreshed_at": "2026-12-07"
    },
    "added_at": "2026-11-30",
-   "added_by": "data/update/new_tool.py",
-   "review_pending": true
+   "added_by": "data/update/new_tool.py"
   }
  ]
 }
