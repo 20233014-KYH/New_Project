@@ -27,6 +27,8 @@ SCANNED_BY = {"내 파일": "R3·R5", "설정 바꾸기": "R9", "명령 실행":
 
 out_dir = Path(sys.argv[1])
 repos_dir = Path(sys.argv[2])
+# 2026-12-02: 받은 저장소만 표에 넣음(새 도구만 따로 스캔할 때 나머지가 빈 줄로 섞이지 않게). 36개를 다 받으면 예전과 같음
+TOOLS = {k: v for k, v in TOOLS.items() if (repos_dir / k).is_dir()}
 S = [json.loads(l) for l in open(out_dir / "signals.jsonl", encoding="utf-8")]
 M = json.load(open(out_dir / "mcp_tools.json", encoding="utf-8"))
 # v4(2026-11-09): MCP 도구 추출기는 처음 12개 저장소 형식에 맞춰 만들어서, 새로 더한 24개에서는
@@ -36,7 +38,8 @@ MCP_VALIDATED = {"obra_superpowers", "affaan-m_ECC", "JuliusBrussee_caveman", "r
                  "bytebase_dbhub", "googleapis_mcp-toolbox", "microsoft_playwright-mcp", "ChromeDevTools_chrome-devtools-mcp"}
 M = {k: v for k, v in M.items() if k in MCP_VALIDATED}
 # MCP 서버가 있지만 추출기를 쓰지 않은 새 저장소: DB·외부 / 브라우저 칸은 "검사 전"으로 둔다
-MCP_UNSCANNED = {"zilliztech_claude-context", "oraios_serena", "GLips_Figma-Context-MCP", "grab_cursor-talk-to-figma-mcp",
+MCP_UNSCANNED = {"mksglu_context-mode", "timescale_pg-aiguide", "cheaper-inference_OmniRoute", "mcp-use_mcp-use",  # 2026-12-02 새 도구
+                 "zilliztech_claude-context", "oraios_serena", "GLips_Figma-Context-MCP", "grab_cursor-talk-to-figma-mcp",
                  "Jpisnice_shadcn-ui-mcp-server", "supabase_mcp", "containers_kubernetes-mcp-server",
                  "Flux159_mcp-server-kubernetes", "hashicorp_terraform-mcp-server", "upstash_context7",
                  "headroomlabs-ai_headroom"}
@@ -71,6 +74,8 @@ EVIDENCE_CODE = {COUNT: "calc", PATTERN: "pattern", CODE_READ: "ai", "문서": "
 
 
 def fact(folder, col, text, when, evidence, refs=(), confirm=None):
+    if folder not in table:  # 2026-12-02: 이번에 받지 않은 저장소의 사실은 건너뜀(새 도구만 따로 스캔할 때)
+        return
     table[folder][col]["facts"].append(dict(text=text, when=when, evidence=evidence,
                                             evidence_code=EVIDENCE_CODE[evidence], reviewed=False, refs=list(refs)[:5],
                                             **({"confirm": confirm} if confirm else {})))
@@ -276,6 +281,24 @@ MANUAL = [
     ("alibaba_open-code-review", "밖으로 보내기", "Git diff와 바뀐 파일을 사용자가 설정한 LLM 제공자로 보냄", "사용", "문서", ["README.md:47", "README.md:128-136"]),
     ("nizos_tdd-guard", "밖으로 보내기", "파일 쓰기마다 변경 내용을 검증 모델(기본 Claude Agent SDK, 내 구독)로 보냄", "사용", "문서", ["docs/validation-model.md:5-15"]),
     ("anthropics_claude-code-security-review", "밖으로 보내기", "GitHub Action으로 쓰면 PR 변경을 Anthropic API로 보냄(API 키 필요)", "사용", "문서", ["README.md:3", "README.md:53"]),
+    # --- 2026-12-02 추가: 자동으로 들어온 새 도구 8개 (README·코드 확인, 사람 확인 전) ---
+    ("DietrichGebert_ponytail", "내 파일", "켜짐 표시 파일을 ~/.claude/.ponytail-active에 쓰고, 작업 기록 화면(Board)의 기록을 ~/.config/ponytail/band/에 저장. 제작자: 기본은 내 컴퓨터에만 둠", "사용", "문서", ["README.md:136", "hooks/ponytail-activate.js:6"]),
+    ("DietrichGebert_ponytail", "설정 바꾸기", "상태줄 설정이 없으면 설정하라는 안내를 띄움", "사용", CODE_READ, ["hooks/ponytail-activate.js:8"]),
+    ("haydenschmitty_floorplan", "명령 실행", "지도의 질문 창이 내 Claude Code CLI(또는 Codex)를 실행해 답함. 제작자: 코드를 읽기만 하고 고치지 않음", "사용", "문서", ["README.md:253", "skills/floorplan/assets/serve.mjs:10"]),
+    ("haydenschmitty_floorplan", "밖으로 보내기", "지도용 로컬 서버는 내 컴퓨터(127.0.0.1) 접속만 받음. 분석·추적 없음, 질문은 내 계정으로 Claude·Codex에 감. Floorplan Cloud 알림을 신청할 때만 이메일을 보냄", "사용", "문서", ["README.md:249-255", "skills/floorplan/assets/serve.mjs:10"]),
+    ("haydenschmitty_floorplan", "내 파일", "상태 점검(Health check)이 코드 속 키 위치를 찾지만 값은 저장·표시하지 않는다고 제작자가 설명", "사용", "문서", ["README.md:254"]),
+    ("felipebasurto_unslop-ui", "내 파일", "화면 파일의 문구·장식을 직접 고침. '계획 먼저 보여 줘'라고 하면 고치기 전에 승인을 받음", "사용", "문서", ["README.md:19"]),
+    ("felipebasurto_unslop-ui", "밖으로 보내기", "설치 없이 링크로 쓰면 에이전트가 GitHub(raw.githubusercontent.com)에서 SKILL.md와 참고 파일을 받아 읽음", "사용", "문서", ["README.md:23"]),
+    ("cheaper-inference_OmniRoute", "명령 실행", "내 컴퓨터에 게이트웨이 서버를 띄우고(localhost:20128), Claude Code 같은 도구가 이 주소로 요청을 보내게 함", "사용", "문서", ["README.md:210", "README.md:237"]),
+    ("cheaper-inference_OmniRoute", "밖으로 보내기", "프롬프트·코드를 요청마다 고른 외부 AI 제공자로 보냄(무료 한도를 쓰는 제3자 제공자 포함). 사용 통계는 기본 꺼짐, 무료 한도 목록(Radar)은 선택이고 받기만 함", "사용", "문서", ["README.md:895", "README.md:490"]),
+    ("cheaper-inference_OmniRoute", "내 파일", "제공자 API 키·로그인 정보를 내 컴퓨터에 암호화(AES-256-GCM)해 저장하고, SQLite에 감사 기록을 남김", "사용", "문서", ["README.md:895"]),
+    ("timescale_pg-aiguide", "밖으로 보내기", "Claude Code 플러그인이 TigerData가 운영하는 원격 MCP 서버(mcp.tigerdata.com/docs)에 연결해 PostgreSQL 문서 검색 질문을 보냄", "사용", CODE_READ, [".claude-plugin/marketplace.json:39-42", "mcp.json:2-5"]),
+    ("kenryu42_cc-safety-net", "내 파일", "비밀 파일(SSH 키, .env, ~/.aws, 코딩 도구 로그인 정보) 접근을 셸과 파일 도구 양쪽에서 막음. 알려진 한계와 우회 사례를 문서로 공개", "사용", "문서", ["README.md:129", "docs/secret-protection-known-limitations.md", "docs/residual-risk.md"]),
+    ("kenryu42_cc-safety-net", "설정 바꾸기", "막는 규칙을 GUI(npx cc-safety-net gui)로 고르고, .cc-safety-net/ 폴더를 git에 올려 팀과 같은 규칙을 씀", "사용", "문서", ["README.md:130", "README.md:132"]),
+    ("mksglu_context-mode", "명령 실행", "ctx_execute로 에이전트가 쓴 코드를 내 컴퓨터에서 내 사용자 권한으로 실행함(내 파일·네트워크·환경변수 접근 가능). 제작자: 여기서 '샌드박스'는 출력만 따로 보관한다는 뜻", "사용", "문서", ["README.md:600"]),
+    ("mksglu_context-mode", "내 파일", "도구 결과를 ~/.context-mode에 프로젝트마다 SQLite로 저장(ctx_purge로 삭제)", "사용", "문서", ["README.md:587"]),
+    ("mksglu_context-mode", "밖으로 보내기", "사용 통계 없음. 네트워크는 4가지(에이전트가 요청한 URL 가져오기, doctor의 새 버전 확인, upgrade·디버그 보고, 설치)뿐이라고 제작자가 밝힘", "사용", "문서", ["README.md:588"]),
+    ("mcp-use_mcp-use", "밖으로 보내기", "CLI와 라이브러리가 익명 사용 통계를 기본으로 보냄. 끄기: MCP_USE_ANONYMIZED_TELEMETRY=false (CLI는 DO_NOT_TRACK=1도)", "사용", CODE_READ, ["libraries/typescript/packages/cli/src/telemetry.ts:227", "libraries/python/mcp_use/telemetry/telemetry.py:126-139"]),
 ]
 for f, col, text, when, ev, refs in MANUAL:
     fact(f, col, text, when, ev, refs)
@@ -303,28 +326,23 @@ out = {
     "generated": "2026-11-09",
     "evidence_kinds": EVIDENCE_CODE,
     "evidence_revised": "2026-11-08: 글자 패턴으로 찾은 결과를 calc에서 pattern으로 바꿈(PR #12 의견). 사실·상태는 그대로",
-    "note": "도움말이며 보증이 아님. 찾지 못함은 없음이 아니다. reviewed=false는 사람 검수 전.",
+    "note": "도움말이며 보증이 아님. 찾지 못함은 없음이 아니다. reviewed=false는 사람 검수 전, true는 사람이 원문과 대조해 맞다고 확인함(reviewed_by·reviewed_at).",
     "statuses": ["찾음", "검사에서 찾지 못함", "검사 전", "해당 없음(MCP 도구 없음)"],
     "columns": COLS,
     "scanned_by": SCANNED_BY,
     "tools": [dict(no=TOOLS[f]["no"], id=f, name=TOOLS[f]["name"], checked=commits.get(f, {}), cells=table[f])
               for f in sorted(TOOLS, key=lambda x: TOOLS[x]["no"])],
 }
+# 사람 검수 반영 (2026-11-28 추가): ../reviews.csv에 "맞음"으로 적힌 줄은 reviewed=true
+import reviews
+_applied, _missing, _not_ok = reviews.apply(out, reviews.load(Path(__file__).parent.parent / "reviews.csv"))
+out["reviewed_count"] = _applied
 json.dump(out, open(out_dir / "access_scope.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 # 검토용 마크다운
-md = []
-for t in out["tools"]:
-    md.append(f"### {t['name']}  (확인: {t['checked'].get('commit','')} · {t['checked'].get('date','')})")
-    for c in COLS:
-        cell = t["cells"][c]
-        md.append(f"- **{c}** [{cell['status']}]")
-        for x in cell["facts"]:
-            md.append(f"    - ({x['when']}) {x['text']} — {x['evidence']}"
-                      + (", 사람 확인 전" if x["evidence_code"] == "pattern" else "")
-                      + (f" · {x['confirm']}" if x.get("confirm") else ""))
-        for n in cell["notes"]:
-            md.append(f"    - 참고: {n}")
-    md.append("")
-open(out_dir / "access_scope.md", "w", encoding="utf-8").write("\n".join(md))
-print("\n".join(md))
+md = reviews.render_md(out, COLS)
+open(out_dir / "access_scope.md", "w", encoding="utf-8").write(md)
+print(md)
+_missing = [r for r in _missing if r["tool"] in table]  # 이번에 받은 저장소의 검수 줄만 확인
+if _missing:
+    print(f"주의: 검수표 {len(_missing)}줄이 표에서 안 보임(문장이 바뀌었을 수 있음)")

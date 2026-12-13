@@ -13784,13 +13784,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v5.3.3",
    "b_version": "v7.0.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate",
+   "review_state": "human_review",
    "same_role": true
   },
   {
@@ -13804,13 +13810,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v5.3.3",
    "b_version": "v2.2.3",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "ponytail",
@@ -13823,13 +13835,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v5.3.3",
    "b_version": null,
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "ponytail",
@@ -13842,13 +13860,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v5.3.3",
    "b_version": "v1.17.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "ponytail",
@@ -13861,32 +13885,50 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v5.3.3",
    "b_version": "v3.24.3",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "ponytail",
    "b": "pm-skills",
-   "relation": "none",
-   "reason_ko": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] ponytail은 코드 작성·리뷰용이고 pm-skills는 제품 기획(PRD·전략)용이라 다루는 대상이 다릅니다. 기능 이름이 겹치지 않습니다.",
+   "relation": "situational",
+   "reason_ko": "[AI 초안·김용현 확인 2026-12-05] pm-skills에도 code-review(코드 결함 리뷰) 스킬이 있어 ponytail-review와 겹침. ponytail×ecc·gstack·gsd-core의 리뷰 겹침을 상황따라로 둔 것과 같은 기준 (data/features.json pm-skills:code-review)",
    "evidence": [
     {
      "claim": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] ponytail은 코드 작성·리뷰용이고 pm-skills는 제품 기획(PRD·전략)용이라 다루는 대상이 다릅니다. 기능 이름이 겹치지 않습니다.",
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "AI 판정(고치기 전 none): [AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] ponytail은 코드 작성·리뷰용이고 pm-skills는 제품 기획(PRD·전략)용이라 다루는 대상이 다릅니다. 기능 이름이 겹치지 않습니다.",
+     "type": "ai",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)",
+     "checked_at": "2026-11-30"
+    },
+    {
+     "claim": "[AI 초안·김용현 확인 2026-12-05] pm-skills에도 code-review(코드 결함 리뷰) 스킬이 있어 ponytail-review와 겹침. ponytail×ecc·gstack·gsd-core의 리뷰 겹침을 상황따라로 둔 것과 같은 기준 (data/features.json pm-skills:code-review)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v5.3.3",
    "b_version": "v2.2.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "ponytail",
@@ -13956,13 +13998,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v5.3.3",
    "b_version": "v14.0.1",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "ponytail",
@@ -14431,13 +14479,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v5.3.3",
    "b_version": null,
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "ponytail",
@@ -14450,13 +14504,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v5.3.3",
    "b_version": null,
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "floorplan",
@@ -14480,40 +14540,64 @@
   {
    "a": "floorplan",
    "b": "ecc",
-   "relation": "none",
-   "reason_ko": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] ecc는 언어별 규칙·리뷰·보안 검사를 묶은 큰 작업 환경이고, 목록에 코드베이스 지도를 그리는 기능은 보이지 않습니다. floorplan과 겹치는 이름 있는 기능을 댈 수 없습니다.",
+   "relation": "situational",
+   "reason_ko": "[AI 초안·김용현 확인 2026-12-05] ecc의 codebase-onboarding이 낯선 코드베이스의 구조 지도(architecture map)와 진입점을 만들어 줘서, floorplan의 코드베이스 지도 그리기와 새 코드 파악 용도에서 겹침. 판정1 이유의 \"지도 기능이 보이지 않음\"은 기능 목록과 다름 (data/features.json ecc:codebase-onboarding)",
    "evidence": [
     {
      "claim": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] ecc는 언어별 규칙·리뷰·보안 검사를 묶은 큰 작업 환경이고, 목록에 코드베이스 지도를 그리는 기능은 보이지 않습니다. floorplan과 겹치는 이름 있는 기능을 댈 수 없습니다.",
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "AI 판정(고치기 전 none): [AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] ecc는 언어별 규칙·리뷰·보안 검사를 묶은 큰 작업 환경이고, 목록에 코드베이스 지도를 그리는 기능은 보이지 않습니다. floorplan과 겹치는 이름 있는 기능을 댈 수 없습니다.",
+     "type": "ai",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)",
+     "checked_at": "2026-11-30"
+    },
+    {
+     "claim": "[AI 초안·김용현 확인 2026-12-05] ecc의 codebase-onboarding이 낯선 코드베이스의 구조 지도(architecture map)와 진입점을 만들어 줘서, floorplan의 코드베이스 지도 그리기와 새 코드 파악 용도에서 겹침. 판정1 이유의 \"지도 기능이 보이지 않음\"은 기능 목록과 다름 (data/features.json ecc:codebase-onboarding)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v2.2.3",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "floorplan",
    "b": "gstack",
-   "relation": "situational",
-   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] gstack의 diagram(구조 그림 그리기)과 floorplan의 코드베이스 지도 그리기가 구조를 그림으로 보여 주는 점에서 일부 겹친다.",
+   "relation": "none",
+   "reason_ko": "[AI 초안·김용현 확인 2026-12-05] gstack의 diagram은 사람이 쓴 설명(또는 mermaid)을 그림으로 바꿀 뿐 코드를 읽어 구조를 그리지 않음. floorplan과 같은 일을 하는 기능이 없음 (data/features.json gstack:diagram)",
    "evidence": [
     {
      "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] gstack의 diagram(구조 그림 그리기)과 floorplan의 코드베이스 지도 그리기가 구조를 그림으로 보여 주는 점에서 일부 겹친다.",
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "AI 판정(고치기 전 situational): [AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] gstack의 diagram(구조 그림 그리기)과 floorplan의 코드베이스 지도 그리기가 구조를 그림으로 보여 주는 점에서 일부 겹친다.",
+     "type": "ai",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)",
+     "checked_at": "2026-11-30"
+    },
+    {
+     "claim": "[AI 초안·김용현 확인 2026-12-05] gstack의 diagram은 사람이 쓴 설명(또는 mermaid)을 그림으로 바꿀 뿐 코드를 읽어 구조를 그리지 않음. floorplan과 같은 일을 하는 기능이 없음 (data/features.json gstack:diagram)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": null,
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "floorplan",
@@ -14526,13 +14610,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v1.17.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "floorplan",
@@ -14576,20 +14666,26 @@
    "a": "floorplan",
    "b": "caveman",
    "relation": "situational",
-   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] caveman의 caveman-explore(저장소 탐색)와 floorplan의 코드베이스 지도 그리기가 저장소 구조 파악에서 일부 겹친다.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] caveman의 caveman-explore(저장소 탐색)와 floorplan의 코드베이스 지도 그리기가 저장소 구조 파악에서 일부 겹친다. / 사람 검토: [AI 초안·김용현 확인 2026-12-05] caveman-explore(새 저장소 처음 둘러보기용 탐색)와 floorplan이 낯선 저장소 파악이라는 같은 용도를 가짐. 결과물은 다름(경로 인용 vs 사람이 보는 지도) (data/features.json caveman:caveman-explore)",
    "evidence": [
     {
      "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] caveman의 caveman-explore(저장소 탐색)와 floorplan의 코드베이스 지도 그리기가 저장소 구조 파악에서 일부 겹친다.",
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "[AI 초안·김용현 확인 2026-12-05] caveman-explore(새 저장소 처음 둘러보기용 탐색)와 floorplan이 낯선 저장소 파악이라는 같은 용도를 가짐. 결과물은 다름(경로 인용 vs 사람이 보는 지도) (data/features.json caveman:caveman-explore)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v4.0.1",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "floorplan",
@@ -14640,13 +14736,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v14.0.1",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "floorplan",
@@ -14697,13 +14799,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v0.9.92",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate",
+   "review_state": "human_review",
    "same_role": true
   },
   {
@@ -14717,32 +14825,50 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v1.6.2",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "floorplan",
    "b": "claude-context",
-   "relation": "situational",
-   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] claude-context의 index_codebase·search_code(코드 색인과 뜻 검색)와 floorplan의 코드베이스 지도 그리기가 코드 파악에서 일부 겹친다. 검색이냐 사람용 지도냐는 다르다.",
+   "relation": "none",
+   "reason_ko": "[AI 초안·김용현 확인 2026-12-12] floorplan은 사람이 보는 코드 지도를 그리고, claude-context(index_codebase·search_code)는 Claude가 쓰는 코드 색인·검색이라 같은 일을 하는 기능이 없음 (data/features.json)",
    "evidence": [
     {
      "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] claude-context의 index_codebase·search_code(코드 색인과 뜻 검색)와 floorplan의 코드베이스 지도 그리기가 코드 파악에서 일부 겹친다. 검색이냐 사람용 지도냐는 다르다.",
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "AI 판정(고치기 전 situational): [AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] claude-context의 index_codebase·search_code(코드 색인과 뜻 검색)와 floorplan의 코드베이스 지도 그리기가 코드 파악에서 일부 겹친다. 검색이냐 사람용 지도냐는 다르다.",
+     "type": "ai",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)",
+     "checked_at": "2026-11-30"
+    },
+    {
+     "claim": "[AI 초안·김용현 확인 2026-12-12] floorplan은 사람이 보는 코드 지도를 그리고, claude-context(index_codebase·search_code)는 Claude가 쓰는 코드 색인·검색이라 같은 일을 하는 기능이 없음 (data/features.json)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": null,
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "floorplan",
@@ -14755,13 +14881,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "ctx7@0.8.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "floorplan",
@@ -14774,13 +14906,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v2.0.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "floorplan",
@@ -14793,13 +14931,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": "v2.9.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate",
+   "review_state": "human_review",
    "same_role": true
   },
   {
@@ -15109,21 +15253,33 @@
   {
    "a": "floorplan",
    "b": "trailofbits-skills",
-   "relation": "none",
-   "reason_ko": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] trailofbits-skills에는 diagramming-code 같은 그림 기능이 있지만 보안 감사용입니다. floorplan의 앱 전체 지도와 같은 일이라 보기 어렵습니다.",
+   "relation": "situational",
+   "reason_ko": "[AI 초안·김용현 확인 2026-12-05] trailofbits-skills의 diagramming-code가 모듈 의존 지도·호출 그래프 등 코드 구조 그림을 만들어서 floorplan과 이름 있는 기능이 겹침. 보안 감사용이라 쓰는 상황은 다름 (data/features.json trailofbits-skills:diagramming-code)",
    "evidence": [
     {
      "claim": "[AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] trailofbits-skills에는 diagramming-code 같은 그림 기능이 있지만 보안 감사용입니다. floorplan의 앱 전체 지도와 같은 일이라 보기 어렵습니다.",
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "AI 판정(고치기 전 none): [AI 추정·Claude 3번 다수결(관계 없음 2 / 상황따라 1) 2026-11-30] trailofbits-skills에는 diagramming-code 같은 그림 기능이 있지만 보안 감사용입니다. floorplan의 앱 전체 지도와 같은 일이라 보기 어렵습니다.",
+     "type": "ai",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)",
+     "checked_at": "2026-11-30"
+    },
+    {
+     "claim": "[AI 초안·김용현 확인 2026-12-05] trailofbits-skills의 diagramming-code가 모듈 의존 지도·호출 그래프 등 코드 구조 그림을 만들어서 floorplan과 이름 있는 기능이 겹침. 보안 감사용이라 쓰는 상황은 다름 (data/features.json trailofbits-skills:diagramming-code)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "floorplan--v0.11.0",
    "b_version": null,
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "floorplan",
@@ -15186,20 +15342,26 @@
    "a": "unslop-ui",
    "b": "ecc",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ecc는 언어별 패턴·보안·학습 등 큰 작업 환경이고, unslop-ui는 UI 문구 정리 하나만 하므로 서로 영향이 없습니다.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ecc는 언어별 패턴·보안·학습 등 큰 작업 환경이고, unslop-ui는 UI 문구 정리 하나만 하므로 서로 영향이 없습니다. / 사람 검토: [AI 초안·김용현 확인 2026-12-05] 이유 보완: ecc의 make-interfaces-feel-better(UI 다듬기)·design-system(시각 일관성 점검)이 unslop-ui의 화면 다듬기와 일부 겹침. 판정1의 frontend-patterns는 React 패턴이라 근거로 약함 (data/features.json ecc)",
    "evidence": [
     {
      "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] ecc는 언어별 패턴·보안·학습 등 큰 작업 환경이고, unslop-ui는 UI 문구 정리 하나만 하므로 서로 영향이 없습니다.",
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "[AI 초안·김용현 확인 2026-12-05] 이유 보완: ecc의 make-interfaces-feel-better(UI 다듬기)·design-system(시각 일관성 점검)이 unslop-ui의 화면 다듬기와 일부 겹침. 판정1의 frontend-patterns는 React 패턴이라 근거로 약함 (data/features.json ecc)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v1.0.2",
    "b_version": "v2.2.3",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "unslop-ui",
@@ -15212,13 +15374,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v1.0.2",
    "b_version": null,
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "unslop-ui",
@@ -15231,13 +15399,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v1.0.2",
    "b_version": "v1.17.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "unslop-ui",
@@ -15508,21 +15682,33 @@
   {
    "a": "unslop-ui",
    "b": "ui-ux-pro-max-skill",
-   "relation": "situational",
-   "reason_ko": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] ui-ux-pro-max-skill의 ui-styling·design(화면 스타일 만들기)과 unslop-ui의 장식 제거가 화면 모양을 다룬다는 점에서 일부 겹칩니다. 앞의 것은 새로 만들고, unslop-ui는 AI 티 나는 요소를 걷어냅니다.",
+   "relation": "none",
+   "reason_ko": "[AI 초안·김용현 확인 2026-12-12] unslop-ui는 이미 있는 화면의 AI 티 나는 장식을 걷어내고, ui-ux-pro-max(ui-styling·design·banner 등)는 화면·디자인을 새로 만듦. 다듬기·정리 기능이 없어 같은 일을 하는 기능이 없음(12줄 unslop-ui×ecc는 make-interfaces-feel-better가 있어 상황따라) (data/features.json)",
    "evidence": [
     {
      "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] ui-ux-pro-max-skill의 ui-styling·design(화면 스타일 만들기)과 unslop-ui의 장식 제거가 화면 모양을 다룬다는 점에서 일부 겹칩니다. 앞의 것은 새로 만들고, unslop-ui는 AI 티 나는 요소를 걷어냅니다.",
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "AI 판정(고치기 전 situational): [AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] ui-ux-pro-max-skill의 ui-styling·design(화면 스타일 만들기)과 unslop-ui의 장식 제거가 화면 모양을 다룬다는 점에서 일부 겹칩니다. 앞의 것은 새로 만들고, unslop-ui는 AI 티 나는 요소를 걷어냅니다.",
+     "type": "ai",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)",
+     "checked_at": "2026-11-30"
+    },
+    {
+     "claim": "[AI 초안·김용현 확인 2026-12-12] unslop-ui는 이미 있는 화면의 AI 티 나는 장식을 걷어내고, ui-ux-pro-max(ui-styling·design·banner 등)는 화면·디자인을 새로 만듦. 다듬기·정리 기능이 없어 같은 일을 하는 기능이 없음(12줄 unslop-ui×ecc는 make-interfaces-feel-better가 있어 상황따라) (data/features.json)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v1.0.2",
    "b_version": "v2.15.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "unslop-ui",
@@ -15535,13 +15721,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v1.0.2",
    "b_version": "v2.0.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "unslop-ui",
@@ -15554,13 +15746,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v1.0.2",
    "b_version": "cli-v4.6.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "unslop-ui",
@@ -15573,13 +15771,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v1.0.2",
    "b_version": "v0.13.2",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "unslop-ui",
@@ -15592,13 +15796,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v1.0.2",
    "b_version": null,
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "unslop-ui",
@@ -15611,13 +15821,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v1.0.2",
    "b_version": "v3.0.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "unslop-ui",
@@ -15915,13 +16131,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v3.8.54",
    "b_version": "v2.2.3",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "omniroute",
@@ -15934,13 +16156,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v3.8.54",
    "b_version": null,
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "omniroute",
@@ -16010,13 +16238,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v3.8.54",
    "b_version": "v4.0.1",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "omniroute",
@@ -16029,13 +16263,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v3.8.54",
    "b_version": "v1.0.1",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "omniroute",
@@ -16048,13 +16288,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v3.8.54",
    "b_version": "v0.41.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "omniroute",
@@ -16067,32 +16313,50 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v3.8.54",
    "b_version": "v14.0.1",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "omniroute",
    "b": "claude-hud",
-   "relation": "situational",
-   "reason_ko": "[AI 추정·Claude 3번 다수결(보완 1 / 관계 없음 1 / 상황따라 1) 2026-11-30] omniroute의 omni-usage-logs/cli-cost-usage(사용량 확인)와 claude-hud의 컨텍스트·사용 한도 표시가 사용량을 보여 주는 점에서 일부 겹칩니다.",
+   "relation": "none",
+   "reason_ko": "[AI 초안·김용현 확인 2026-12-12] omniroute의 cli-cost-usage·omni-usage-logs는 자기 프록시를 거친 요청의 비용·토큰 기록이고, claude-hud는 지금 세션의 컨텍스트·사용 한도를 상태 표시줄에 보여 줌. 서로 다른 숫자라 같은 일이 아님(61줄 context-mode×caveman과 같은 기준) (data/features.json)",
    "evidence": [
     {
      "claim": "[AI 추정·Claude 3번 다수결(보완 1 / 관계 없음 1 / 상황따라 1) 2026-11-30] omniroute의 omni-usage-logs/cli-cost-usage(사용량 확인)와 claude-hud의 컨텍스트·사용 한도 표시가 사용량을 보여 주는 점에서 일부 겹칩니다.",
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "AI 판정(고치기 전 situational): [AI 추정·Claude 3번 다수결(보완 1 / 관계 없음 1 / 상황따라 1) 2026-11-30] omniroute의 omni-usage-logs/cli-cost-usage(사용량 확인)와 claude-hud의 컨텍스트·사용 한도 표시가 사용량을 보여 주는 점에서 일부 겹칩니다.",
+     "type": "ai",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)",
+     "checked_at": "2026-11-30"
+    },
+    {
+     "claim": "[AI 초안·김용현 확인 2026-12-12] omniroute의 cli-cost-usage·omni-usage-logs는 자기 프록시를 거친 요청의 비용·토큰 기록이고, claude-hud는 지금 세션의 컨텍스트·사용 한도를 상태 표시줄에 보여 줌. 서로 다른 숫자라 같은 일이 아님(61줄 context-mode×caveman과 같은 기준) (data/features.json)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v3.8.54",
    "b_version": "v0.11.3",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "omniroute",
@@ -16105,13 +16369,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v3.8.54",
    "b_version": "v20.0.35",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "omniroute",
@@ -16580,13 +16850,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v3.8.54",
    "b_version": "v5.3.3",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "omniroute",
@@ -16922,13 +17198,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v0.6.1",
    "b_version": "ctx7@0.8.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "pg-aiguide",
@@ -17093,13 +17375,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v0.6.1",
    "b_version": "v1.5.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "pg-aiguide",
@@ -17112,13 +17400,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v0.6.1",
    "b_version": "v1.14.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "pg-aiguide",
@@ -17131,13 +17425,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v0.6.1",
    "b_version": "mcp-server-supabase-v0.14.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "pg-aiguide",
@@ -17150,13 +17450,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v0.6.1",
    "b_version": "v0.0.67",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "pg-aiguide",
@@ -17169,13 +17475,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v0.6.1",
    "b_version": "v4.1.9",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "pg-aiguide",
@@ -17188,13 +17500,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v0.6.1",
    "b_version": "v1.3.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "pg-aiguide",
@@ -17409,20 +17727,26 @@
    "a": "cc-safety-net",
    "b": "ecc",
    "relation": "situational",
-   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cc-safety-net의 위험 명령·비밀 파일 접근 차단(PreToolUse 훅)과 ecc의 security-review 및 PreToolUse 보안 훅이 일부 겹칩니다. ecc는 범위가 매우 넓어 실제로 얼마나 겹치는지는 문서만으로 확신하기 어렵습니다.",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cc-safety-net의 위험 명령·비밀 파일 접근 차단(PreToolUse 훅)과 ecc의 security-review 및 PreToolUse 보안 훅이 일부 겹칩니다. ecc는 범위가 매우 넓어 실제로 얼마나 겹치는지는 문서만으로 확신하기 어렵습니다. / 사람 검토: [AI 초안·김용현 확인 2026-12-05] 이유 보완: ecc의 safety-guard가 rm -rf·force push·DROP TABLE 같은 위험 명령을 가로채서 cc-safety-net과 이름 있는 기능이 겹침. 같은 PreToolUse 시점이라서가 아님 (data/features.json ecc:safety-guard)",
    "evidence": [
     {
      "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] cc-safety-net의 위험 명령·비밀 파일 접근 차단(PreToolUse 훅)과 ecc의 security-review 및 PreToolUse 보안 훅이 일부 겹칩니다. ecc는 범위가 매우 넓어 실제로 얼마나 겹치는지는 문서만으로 확신하기 어렵습니다.",
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "[AI 초안·김용현 확인 2026-12-05] 이유 보완: ecc의 safety-guard가 rm -rf·force push·DROP TABLE 같은 위험 명령을 가로채서 cc-safety-net과 이름 있는 기능이 겹침. 같은 PreToolUse 시점이라서가 아님 (data/features.json ecc:safety-guard)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.9.0",
    "b_version": "v2.2.3",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "cc-safety-net",
@@ -17454,13 +17778,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.9.0",
    "b_version": "v1.17.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "cc-safety-net",
@@ -17530,13 +17860,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.9.0",
    "b_version": "v1.0.1",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "cc-safety-net",
@@ -17929,13 +18265,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.9.0",
    "b_version": "v4.1.9",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "cc-safety-net",
@@ -17967,13 +18309,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.9.0",
    "b_version": "v0.0.83",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "cc-safety-net",
@@ -17986,13 +18334,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.9.0",
    "b_version": "chrome-devtools-mcp-v1.11.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "cc-safety-net",
@@ -18005,13 +18359,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.9.0",
    "b_version": "v1.13.1",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "cc-safety-net",
@@ -18024,13 +18384,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.9.0",
    "b_version": "v1.7.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "cc-safety-net",
@@ -18043,13 +18409,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.9.0",
    "b_version": null,
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "cc-safety-net",
@@ -18062,13 +18434,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.9.0",
    "b_version": null,
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "cc-safety-net",
@@ -18195,13 +18573,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.2.4",
    "b_version": "v2.2.3",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "context-mode",
@@ -18214,13 +18598,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.2.4",
    "b_version": null,
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "context-mode",
@@ -18233,13 +18623,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.2.4",
    "b_version": "v1.17.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "context-mode",
@@ -18252,13 +18648,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.2.4",
    "b_version": "v3.24.3",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "context-mode",
@@ -18282,21 +18684,33 @@
   {
    "a": "context-mode",
    "b": "caveman",
-   "relation": "situational",
-   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx-stats(절약량 보고서)와 caveman의 caveman-stats(세션 사용량 표시)가 둘 다 토큰 사용 현황을 보여 줍니다.",
+   "relation": "none",
+   "reason_ko": "[AI 초안·김용현 확인 2026-12-05] ctx-stats는 context-mode가 아낀 양, caveman-stats는 남은 세션 사용량을 보여 줘서 같은 일이 아님. 각자 자기 숫자를 보여 주는 기능이라 쌍마다 상황따라로 두지 않음 (data/features.json)",
    "evidence": [
     {
      "claim": "[AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx-stats(절약량 보고서)와 caveman의 caveman-stats(세션 사용량 표시)가 둘 다 토큰 사용 현황을 보여 줍니다.",
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "AI 판정(고치기 전 situational): [AI 추정·Claude 3번 같은 판정 2026-11-30] context-mode의 ctx-stats(절약량 보고서)와 caveman의 caveman-stats(세션 사용량 표시)가 둘 다 토큰 사용 현황을 보여 줍니다.",
+     "type": "ai",
+     "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)",
+     "checked_at": "2026-11-30"
+    },
+    {
+     "claim": "[AI 초안·김용현 확인 2026-12-05] ctx-stats는 context-mode가 아낀 양, caveman-stats는 남은 세션 사용량을 보여 줘서 같은 일이 아님. 각자 자기 숫자를 보여 주는 기능이라 쌍마다 상황따라로 두지 않음 (data/features.json)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.2.4",
    "b_version": "v4.0.1",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "context-mode",
@@ -18309,13 +18723,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.2.4",
    "b_version": "v1.0.1",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate",
+   "review_state": "human_review",
    "same_role": true
   },
   {
@@ -18329,13 +18749,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.2.4",
    "b_version": "v0.41.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate",
+   "review_state": "human_review",
    "same_role": true
   },
   {
@@ -18349,13 +18775,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.2.4",
    "b_version": "v14.0.1",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "context-mode",
@@ -18368,13 +18800,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.2.4",
    "b_version": "v0.11.3",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "context-mode",
@@ -18387,13 +18825,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.2.4",
    "b_version": "v20.0.35",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "context-mode",
@@ -18919,13 +19363,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "v2.2.4",
    "b_version": "v3.8.54",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "context-mode",
@@ -18995,13 +19445,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "@mcp-use/cli@5.4.1",
    "b_version": "v2.2.3",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "mcp-use",
@@ -19261,13 +19717,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "@mcp-use/cli@5.4.1",
    "b_version": "ctx7@0.8.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "mcp-use",
@@ -19432,13 +19894,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "@mcp-use/cli@5.4.1",
    "b_version": "v1.5.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "mcp-use",
@@ -19451,13 +19919,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "@mcp-use/cli@5.4.1",
    "b_version": "v1.14.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "mcp-use",
@@ -19470,13 +19944,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "@mcp-use/cli@5.4.1",
    "b_version": "mcp-server-supabase-v0.14.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "mcp-use",
@@ -19489,13 +19969,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "@mcp-use/cli@5.4.1",
    "b_version": "v0.0.67",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "mcp-use",
@@ -19508,13 +19994,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "@mcp-use/cli@5.4.1",
    "b_version": "v4.1.9",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "mcp-use",
@@ -19527,13 +20019,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "@mcp-use/cli@5.4.1",
    "b_version": "v1.3.0",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "mcp-use",
@@ -19736,13 +20234,19 @@
      "type": "ai",
      "checked_at": "2026-11-30",
      "source": "judgment/2026-11-21-cross-ai/판정지시문.md (Claude sonnet 3번 다수결, data/update/new_tool.py)"
+    },
+    {
+     "claim": "사람이 판정과 이유를 확인함(맞음)",
+     "type": "review",
+     "source": "김용현·허준서 검수(PR #53·#50)",
+     "checked_at": "2026-12-12"
     }
    ],
    "a_version": "@mcp-use/cli@5.4.1",
    "b_version": "v0.6.1",
-   "judged_at": "2026-11-30",
+   "judged_at": "2026-12-12",
    "criteria_version": "v3-overlap-5pct-1642",
-   "review_state": "ai_estimate"
+   "review_state": "human_review"
   },
   {
    "a": "mcp-use",
