@@ -138,14 +138,17 @@ class JudgeServiceTest {
     }
 
     @Test
-    void 검수_상태가_그대로_화면까지_전달되고_새_도구_판정은_AI_추정() throws Exception {
+    void 검수_상태가_그대로_화면까지_전달되고_새_도구_판정은_직접_시험_없이_저장된_상태_그대로() throws Exception {
         // 도구가 자동으로 넣고 빠져도 깨지지 않게, 기대값을 DB에 저장된 판정 상태에서 센다
         Map<String, Long> want = new HashMap<>();
+        Map<String, String> stored = new HashMap<>();   // 쌍마다 DB에 저장된 상태(화면 이름으로)
         java.util.Set<String> ids = tools.list(null, null).stream().map(ToolDto::id).collect(java.util.stream.Collectors.toSet());
         for (var p : pairRepo.findAll()) {
+            String label = Map.of("tested", "직접 시험", "human_review", "사람 검토", "ai_estimate", "AI 추정", "ai_single", "AI 한 번 추정")
+                    .get(p.getReviewState());
+            stored.put(p.getA().compareTo(p.getB()) < 0 ? p.getA() + "|" + p.getB() : p.getB() + "|" + p.getA(), label);
             if (ids.contains(p.getA()) && ids.contains(p.getB())) {
-                want.merge(Map.of("tested", "직접 시험", "human_review", "사람 검토", "ai_estimate", "AI 추정", "ai_single", "AI 한 번 추정")
-                        .get(p.getReviewState()), 1L, Long::sum);
+                want.merge(label, 1L, Long::sum);
             }
         }
         Map<String, String> seen = new HashMap<>();
@@ -153,10 +156,12 @@ class JudgeServiceTest {
                 .collect(java.util.stream.Collectors.toSet());   // 새로 넣고 사람 검토 전인 도구
         for (ToolDto t : tools.list(null, null)) {
             for (ToolPairDto p : tools.detail(t.id()).pairs()) {
+                String key = p.a().compareTo(p.b()) < 0 ? p.a() + "|" + p.b() : p.b() + "|" + p.a();
                 if (fresh.contains(p.a()) || fresh.contains(p.b())) {
-                    assertThat(p.review()).isEqualTo("AI 추정");
+                    // 새 도구('사람 검토 전')라도 판정 줄은 사람이 따로 검수할 수 있다(12/12 #60: unslop-ui 판정 9쌍 검수, 디자인 비교 줄은 남음)
+                    assertThat(p.review()).isNotEqualTo("직접 시험").isEqualTo(stored.get(key));
                 }
-                seen.put(p.a().compareTo(p.b()) < 0 ? p.a() + "|" + p.b() : p.b() + "|" + p.a(), p.review());
+                seen.put(key, p.review());
             }
         }
         Map<String, Long> got = new HashMap<>();
