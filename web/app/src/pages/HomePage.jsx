@@ -69,7 +69,7 @@ export default function HomePage() {
           <Link className="door door-main" to="/start">
             <span className="door-who">Claude Code 도구가 처음이면</span>
             <b>처음이에요</b>
-            <span className="door-what">직접 시험해서 기본 기능보다 나았던 도구만 모았어요. 어떤 일에 써 봤고 어땠는지 같이 보여 드려요.</span>
+            <span className="door-what">직접 시험해서 빠르기·토큰·결과 중 하나라도 기본 기능보다 나았던 도구만 모았어요.</span>
             <span className="door-go">처음 쓸 도구 보기 →</span>
           </Link>
           <Link className="door" to="/guide">
