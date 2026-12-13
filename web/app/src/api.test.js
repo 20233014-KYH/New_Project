@@ -259,8 +259,10 @@ describe('12/8 상황따라 아랫줄: 고르는 법·켜 두는 토큰', () => 
 
   it('켜 두는 토큰 줄: 더 가벼운 쪽 / 둘 다 적음(빈 대화의 5% 아래) / 못 잰 도구는 안 보여 줌', async () => {
     const { weightLine } = await import('./api.js')
-    expect(weightLine('ecc', 'impeccable')).toBe('켜 두면 impeccable(약 662토큰)이 ECC(약 17,491토큰)보다 가벼워요.')
-    expect(weightLine('rtk', 'headroom')).toMatch(/^켜 두는 토큰은 둘 다 적어요/)
+    expect(weightLine('ecc', 'impeccable')).toBe('처음 읽는 토큰은 impeccable(약 662토큰)이 ECC(약 17,491토큰)보다 적어요. 일하는 동안 늘거나 주는 양은 빠진 숫자예요(impeccable · ECC에는 훅이나 MCP 도구가 있어요).')
+    expect(weightLine('rtk', 'headroom')).toMatch(/^처음 읽는 토큰은 둘 다 적어요/)
+    expect(weightLine('superpowers', 'planning-with-files')).not.toContain('가벼워요')
+    expect(weightLine('context-mode', 'claude-mem')).toContain('context-mode')   // 훅이 있는 쪽 이름을 밝힘
     expect(weightLine('ecc', 'ccusage')).toBe('')   // ccusage는 실행형이라 못 잼
     expect(weightLine('ecc', 'no-such-tool')).toBe('')
   })

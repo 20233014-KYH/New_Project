@@ -538,7 +538,9 @@ export function installOf(id) {
 
 // 상황따라 쌍에서 켜 두는 토큰이 어느 쪽이 적은지 결론부터 쉽게(12/8 형원: "끄면 덜 읽는 양(토큰): A 약 X · B 약 Y"는 어려움).
 // 둘 다 잰 값이 있을 때만. 둘 다 겹침 기준(criteria.overlap_min_tokens, 지금 1,642토큰 고정값) 아래면 '둘 다 적어요',
-// 큰 쪽이 작은 쪽의 1.2배 안이면 '비슷해요'. 도구 이름 뒤에 조사를 붙이지 않는다(영어 이름은 이에요/예요가 갈림)
+// 큰 쪽이 작은 쪽의 1.2배 안이면 '비슷해요'. 도구 이름 뒤에 조사를 붙이지 않는다(영어 이름은 이에요/예요가 갈림).
+// 12/13 #58 리뷰 1번: 잰 건 처음 읽는 양뿐이라 "가벼워요"처럼 단정하지 않고 무엇을 비교했는지 적는다.
+// 일하는 동안 도는 훅이나 MCP 도구가 있는 쪽은 그 양이 숫자에 없다고 덧붙인다(예: context-mode는 훅 5개가 도구를 쓸 때마다 돎)
 export function weightLine(a, b) {
   const { tools } = getLocalData()
   const ta = tools.find(t => t.id === a)
@@ -546,9 +548,11 @@ export function weightLine(a, b) {
   if (!ta || !tb || ta.tokens == null || tb.tokens == null) return ''
   const [light, heavy] = ta.tokens <= tb.tokens ? [ta, tb] : [tb, ta]
   const num = n => (n === 0 ? '0' : `약 ${fmt(n)}`)
-  if (heavy.tokens < OVERLAP_MIN) return `켜 두는 토큰은 둘 다 적어요(${light.name} ${num(light.tokens)} · ${heavy.name} ${num(heavy.tokens)}토큰).`
-  if (heavy.tokens <= light.tokens * 1.2) return `켜 두는 토큰은 둘이 비슷해요(${light.name} ${num(light.tokens)} · ${heavy.name} ${num(heavy.tokens)}토큰).`
-  return `켜 두면 ${light.name}(${num(light.tokens)}토큰)이 ${heavy.name}(${num(heavy.tokens)}토큰)보다 가벼워요.`
+  const busy = [light, heavy].filter(t => workHookCount(t.scope || {}) > 0 || (t.scope?.mcp || 0) > 0)
+  const note = busy.length ? ` 일하는 동안 늘거나 주는 양은 빠진 숫자예요(${busy.map(t => t.name).join(' · ')}에는 훅이나 MCP 도구가 있어요).` : ''
+  if (heavy.tokens < OVERLAP_MIN) return `처음 읽는 토큰은 둘 다 적어요(${light.name} ${num(light.tokens)} · ${heavy.name} ${num(heavy.tokens)}토큰).${note}`
+  if (heavy.tokens <= light.tokens * 1.2) return `처음 읽는 토큰은 둘이 비슷해요(${light.name} ${num(light.tokens)} · ${heavy.name} ${num(heavy.tokens)}토큰).${note}`
+  return `처음 읽는 토큰은 ${light.name}(${num(light.tokens)}토큰)이 ${heavy.name}(${num(heavy.tokens)}토큰)보다 적어요.${note}`
 }
 
 // 시험용: 카탈로그에 없는 경우(안 잰 새 도구 등)를 만들어 로컬 규칙을 직접 확인할 때만 쓴다
