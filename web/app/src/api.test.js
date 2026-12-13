@@ -215,6 +215,24 @@ describe('12/8 검수 반영: 설치하는 법·토큰 기준·근거 수', () =
     expect(tokenRank(0)).toBe('')
   })
 
+  it('훅·MCP가 있는 도구는 분야와 상관없이 "일하는 동안 더 들 수 있어요"를 붙인다(토큰 분야는 원래 문장, 12/13)', async () => {
+    const { workCostNote, workHookCount } = await import('./api.js')
+    const tools = await getTools()
+    expect(workHookCount({ hooks_total: 1, hook_events: { SessionStart: 1 } })).toBe(0)
+    expect(workHookCount({ hooks_total: 3, hook_events: { SessionStart: 1, PreToolUse: 2 } })).toBe(2)
+    for (const t of tools) {
+      const sc = t.scope || {}
+      const extra = workHookCount(sc) > 0 || (sc.mcp || 0) > 0
+      const note = workCostNote(t)
+      if (t.tokens == null) { expect(note, t.id).toBe(''); continue }
+      if (t.category === 2) expect(note, t.id).toContain('줄이거나 늘리는 양은 이것과 따로')
+      else if (extra) expect(note, t.id).toContain('일하는 동안')
+      else expect(note, t.id).toBe('')
+    }
+    expect(workCostNote(tools.find(t => t.id === 'superpowers'))).toBe('')   // 훅이 SessionStart 하나뿐
+    expect(workCostNote(tools.find(t => t.id === 'impeccable'))).toContain('훅이 있어서')
+  })
+
   it('전체 근거 수(직접 시험·사람 검토·AI 추정)를 더하면 판정 쌍 수와 같다', async () => {
     const { evidenceTotals } = await import('./api.js')
     const ev = evidenceTotals()

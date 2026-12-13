@@ -498,6 +498,26 @@ export function tokenRank(n) {
   return rank === 1 ? `잰 도구 ${measured.length}개 중 가장 많아요` : `잰 도구 ${measured.length}개 중 ${rank}번째로 많아요`
 }
 
+// 켜 두면 드는 토큰은 처음 읽는 양뿐이라, 일하는 동안 더 드는 양이 있는 도구에는 한 줄을 붙인다(12/13 #57 리뷰 3번:
+// 토큰 분야에만 붙이지 말고 훅·MCP가 있는 도구면 분야와 상관없이). 안 잰 도구는 숫자가 없으니 붙이지 않음.
+// SessionStart 훅은 대화 시작 때 한 번 돌아 그 결과가 첫 응답에 이미 들어가므로(잰 값에 포함) 일하는 동안 도는 훅으로 세지 않는다
+export function workHookCount(sc = {}) {
+  const ev = sc.hook_events
+  if (!ev) return sc.hooks_total || 0
+  return Object.entries(ev).filter(([k]) => k !== 'SessionStart').reduce((n, [, v]) => n + (v || 0), 0)
+}
+export function workCostNote(t) {
+  if (!t || t.tokens == null) return ''
+  const sc = t.scope || {}
+  const hooks = workHookCount(sc) > 0, mcp = (sc.mcp || 0) > 0
+  const base = '이 값은 켜 두기만 했을 때의 양이에요.'
+  if (t.category === 2) return `${base} 도구가 일하면서 토큰을 줄이거나 늘리는 양은 이것과 따로예요.`
+  if (hooks && mcp) return `${base} 이 도구는 훅과 MCP 도구가 있어서, 일하는 동안 훅이 돌거나 MCP 도구를 부르면 그 결과를 읽느라 토큰이 더 들 수 있어요.`
+  if (hooks) return `${base} 이 도구는 훅이 있어서, 일하는 동안 훅이 돌며 내놓는 결과를 읽느라 토큰이 더 들 수 있어요.`
+  if (mcp) return `${base} 이 도구는 MCP 도구가 있어서, 일하는 동안 MCP 도구를 부를 때마다 그 결과를 읽느라 토큰이 더 들어요.`
+  return ''
+}
+
 // 전체 판정이 무엇을 근거로 했는지 쌍 수(용어 풀이에 보여 줌, 12/8 검수: "직접 시험이 적다는 걸 먼저 드러내자").
 // 로컬 파일 판정 기준(서버 AI가 새로 한 판정은 서버 DB에만 있어서 여기 안 셈)
 export function evidenceTotals() {
