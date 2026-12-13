@@ -69,9 +69,9 @@ def main():
                 p["evidence"].append({"claim": f"AI 판정(고치기 전 {p['relation']}): {p['reason_ko']}"[:600], "type": "ai",
                                       "source": first.get("source", "AI 판정"), "checked_at": first.get("checked_at") or p.get("judged_at")})
                 p["relation"], p["reason_ko"] = REL[fixed], why
-            else:
+            elif why:   # 2026-12-12: 이유 칸이 빈 '맞음'은 판정 이유를 그대로 둠(빈 ' / 사람 검토: '가 붙지 않게)
                 p["reason_ko"] = p["reason_ko"] + f" / 사람 검토: {why}"
-            p["evidence"].append({"claim": why, "type": "review", "source": SRC, "checked_at": DATE})
+            p["evidence"].append({"claim": why or "사람이 판정과 이유를 확인함(맞음)", "type": "review", "source": SRC, "checked_at": DATE})
             p["review_state"], p["judged_at"] = "human_review", DATE
             stat[ok] += 1
             applied.add(i)

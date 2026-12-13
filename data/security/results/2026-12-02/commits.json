@@ -1,0 +1,34 @@
+{
+ "DietrichGebert_ponytail": {
+  "commit": "ebd8654",
+  "date": "2026-11-22"
+ },
+ "cheaper-inference_OmniRoute": {
+  "commit": "f89a025f",
+  "date": "2026-12-02"
+ },
+ "felipebasurto_unslop-ui": {
+  "commit": "78cf65d",
+  "date": "2026-11-25"
+ },
+ "haydenschmitty_floorplan": {
+  "commit": "94f81b4",
+  "date": "2026-11-16"
+ },
+ "kenryu42_cc-safety-net": {
+  "commit": "dca2a22",
+  "date": "2026-12-01"
+ },
+ "mcp-use_mcp-use": {
+  "commit": "5f0187c",
+  "date": "2026-12-01"
+ },
+ "mksglu_context-mode": {
+  "commit": "1b35f94",
+  "date": "2026-12-02"
+ },
+ "timescale_pg-aiguide": {
+  "commit": "1aef6e4",
+  "date": "2026-11-12"
+ }
+}
