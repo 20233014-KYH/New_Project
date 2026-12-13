@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { searchTools, getCategories, getGoals, fmt } from '../api.js'
+import PromptBox from '../components/PromptBox.jsx'
 
 // 'YYYY-MM-DD' → '2026년 11월 30일'
 const koDate = d => { if (!d) return ''; const [y, m, dd] = d.slice(0, 10).split('-'); return `${y}년 ${Number(m)}월 ${Number(dd)}일` }
@@ -21,6 +22,7 @@ export default function HomePage() {
   const [toolCount, setToolCount] = useState(0)
   const [catName, setCatName] = useState({})
   const [goals, setGoals] = useState([])
+  const [ask, setAsk] = useState('')
   const inputRef = useRef(null)
   const navigate = useNavigate()
 
@@ -75,8 +77,8 @@ export default function HomePage() {
           <Link className="door" to="/guide">
             <span className="door-who">하려는 일이 정해져 있으면</span>
             <b>추천받기</b>
-            <span className="door-what">질문 네 개에 답하면 맞는 도구와 기본 기능으로 충분한 일을 알려 드려요.</span>
-            <span className="door-go">질문에 답하기 →</span>
+            <span className="door-what">하려는 일을 글로 적거나 질문 네 개에 답하면 맞는 도구와 기본 기능으로 충분한 일을 알려 드려요.</span>
+            <span className="door-go">추천받기 →</span>
           </Link>
           <Link className="door" to="/box">
             <span className="door-who">이미 쓰는 도구가 있으면</span>
@@ -89,7 +91,10 @@ export default function HomePage() {
         <div className="hero" style={{ marginTop: 'var(--s12)' }}>
           <div>
             <h2>하려는 일로 바로 추천받기</h2>
-            <div className="paths" style={{ marginTop: 'var(--s4)', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))' }}>
+            {/* 12/13 형원: Claude에 묻듯이 적으면 추천받기 화면이 그 글을 바로 읽는다(글은 주소에 넣지 않고 화면 사이로만 넘김) */}
+            <PromptBox id="ask" value={ask} onChange={setAsk} onSubmit={text => navigate('/guide', { state: { text } })} />
+            <p className="mute" style={{ margin: 'var(--s6) 0 0', fontSize: 15 }}>또는 비슷한 상황을 골라도 돼요</p>
+            <div className="paths" style={{ marginTop: 'var(--s3)', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))' }}>
               {goals.map(g => (
                 <Link key={g.id} className="path" to={`/guide?goal=${g.id}`}>
                   <b>{g.label}</b>

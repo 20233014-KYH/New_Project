@@ -5,7 +5,54 @@ import AddButton from '../components/AddButton.jsx'
 import InstallSteps from '../components/InstallSteps.jsx'
 
 // 12/8 검수: "대화마다"가 메시지마다로 읽혀서 '켜 두면 드는 양'으로 바꿈. 많은 편인지는 빈 대화의 %가 아니라 잰 도구들 사이 순서로(12/13)
-const tokenLine = n => n == null ? '켜 두면 드는 토큰: 못 잼' : `켜 두면 드는 토큰 +${fmt(n)}${tokenRank(n) ? ` (${tokenRank(n)})` : ''}`
+function TokenLine({ n }) {
+  const rank = tokenRank(n)
+  return (
+    <p className="sc-tok">
+      <span className="mute">켜 두면 드는 토큰</span>
+      <b className="n">{n == null ? '못 잼' : `+${fmt(n)}`}</b>
+      {rank && <span className="mute">{rank}</span>}
+    </p>
+  )
+}
+// 12/13 형원 "설명이 길어서 안 보임": 카드에는 도구 설명 첫 문장만(나머지는 도구 상세에 그대로)
+const firstSentence = s => (String(s || '').match(/^.*?[요다]\.(?=\s|$)/) || [s])[0]
+
+// 도구 한 줄(12/13 형원 "오른쪽 여백이 많아서 가로로 긴 직사각형"): 이름·한 줄 설명 | 써 본 일과 결과 | 토큰·담기, 아래에 설치하는 법
+function StarterRow({ t, uses, box, onToggle }) {
+  return (
+    <div className="panel starter-card">
+      <div className="sc-head">
+        <h3><Link to={`/tool/${t.id}`} style={{ textDecoration: 'none' }}>{t.name}</Link></h3>
+        <p>{firstSentence(t.summary_ko || t.desc_en)}</p>
+      </div>
+      <div className="sc-uses">
+        {uses.map(u => (
+          <div key={u.key} className="use">
+            <b>{u.head}</b>
+            <div>{u.body}</div>
+            {u.cost && <div className="mute" style={{ fontSize: 13.5 }}>대신 {u.cost}</div>}
+          </div>
+        ))}
+      </div>
+      <div className="sc-side">
+        <TokenLine n={t.tokens} />
+        <AddButton id={t.id} box={box} onToggle={onToggle} />
+      </div>
+      <div className="sc-install"><InstallSteps id={t.id} name={t.name} repo={t.repo} /></div>
+    </div>
+  )
+}
+const usesOf = t => t.uses.map(u => ({
+  key: u.situation,
+  head: u.situation === 'tested' ? (u.label ? `이럴 때: ${u.label}` : '써 보니') : `써 본 일: ${u.label}`,
+  body: u.result,
+  cost: u.cost,
+}))
+const designUses = t => [
+  { key: 'how', head: '쓰는 법', body: t.traits.how },
+  ...(t.traits.points?.[0] ? [{ key: 'pt', head: '써 보니', body: plainFact(t.traits.points[0]) }] : []),
+]
 
 // 처음이에요(11/30 형원 "입문용 추천 목록 + 사용 예시"): 우리가 직접 시험해서 기본 기능보다 나았던 도구만 모아,
 // 그 도구를 어떤 일에 써 봤고 어땠는지(사용 예시)를 같이 보여 준다. 고르는 규칙은 api.js getStarters
@@ -49,26 +96,7 @@ export default function StartPage() {
             <h2 style={{ marginBottom: 'var(--s1)' }}>{g.name}</h2>
             <p className="mute" style={{ margin: '0 0 var(--s4)', fontSize: 15 }}>{g.desc}</p>
             <div className="starter">
-              {g.tools.map(t => (
-                <div key={t.id} className="panel starter-card">
-                  <h3><Link to={`/tool/${t.id}`} style={{ textDecoration: 'none' }}>{t.name}</Link></h3>
-                  <p style={{ margin: 0, fontSize: 15 }}>{t.summary_ko || t.desc_en}</p>
-                  {t.uses.map(u => (
-                    <div key={u.situation} className="use">
-                      {u.situation === 'tested'
-                        ? <>{u.label && <><b>이럴 때 쓰세요</b><div style={{ marginBottom: 'var(--s2)' }}>{u.label}</div></>}<b>써 보니</b></>
-                        : <b>써 본 일: {u.label}</b>}
-                      <div>{u.result}</div>
-                      {u.cost && <div className="mute" style={{ fontSize: 13.5 }}>대신 {u.cost}</div>}
-                    </div>
-                  ))}
-                  <p className="n mute" style={{ fontSize: 13.5, margin: 'var(--s3) 0 var(--s3)' }}>
-                    {tokenLine(t.tokens)}
-                  </p>
-                  <AddButton id={t.id} box={box} onToggle={toggleBox} />
-                  <InstallSteps id={t.id} name={t.name} repo={t.repo} />
-                </div>
-              ))}
+              {g.tools.map(t => <StarterRow key={t.id} t={t} uses={usesOf(t)} box={box} onToggle={toggleBox} />)}
             </div>
           </section>
         ))}
@@ -78,27 +106,7 @@ export default function StartPage() {
             <h2 style={{ marginBottom: 'var(--s1)' }}>화면 디자인</h2>
             <p className="mute" style={{ margin: '0 0 var(--s4)', fontSize: 15 }}>디자인은 좋아하는 게 사람마다 달라서 하나를 추천하지 않고, 직접 써 본 쓰는 법과 특징을 보여 드려요.</p>
             <div className="starter">
-              {starters.design.map(t => (
-                <div key={t.id} className="panel starter-card">
-                  <h3><Link to={`/tool/${t.id}`} style={{ textDecoration: 'none' }}>{t.name}</Link></h3>
-                  <p style={{ margin: 0, fontSize: 15 }}>{t.summary_ko || t.desc_en}</p>
-                  <div className="use">
-                    <b>쓰는 법</b>
-                    <div>{t.traits.how}</div>
-                  </div>
-                  {t.traits.points?.[0] && (
-                    <div className="use">
-                      <b>써 보니</b>
-                      <div>{plainFact(t.traits.points[0])}</div>
-                    </div>
-                  )}
-                  <p className="n mute" style={{ fontSize: 13.5, margin: 'var(--s3) 0 var(--s3)' }}>
-                    {tokenLine(t.tokens)}
-                  </p>
-                  <AddButton id={t.id} box={box} onToggle={toggleBox} />
-                  <InstallSteps id={t.id} name={t.name} repo={t.repo} />
-                </div>
-              ))}
+              {starters.design.map(t => <StarterRow key={t.id} t={t} uses={designUses(t)} box={box} onToggle={toggleBox} />)}
             </div>
           </section>
         )}
