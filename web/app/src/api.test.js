@@ -205,13 +205,14 @@ describe('12/8 검수 반영: 설치하는 법·토큰 기준·근거 수', () =
     }
   })
 
-  it('토큰 숫자는 빈 대화 대비 몇 %로도 보여 준다(기준 = compat.json criteria)', async () => {
-    const { EMPTY_SESSION, sessionShare } = await import('./api.js')
-    expect(EMPTY_SESSION).toBeGreaterThan(0)
-    expect(sessionShare(EMPTY_SESSION)).toBe('약 100%')
-    expect(sessionShare(100)).toBe('1% 미만')
-    expect(sessionShare(null)).toBe('')
-    expect(sessionShare(0)).toBe('0%')
+  it('토큰 숫자는 빈 대화의 %가 아니라 잰 도구들 사이의 순서로 보여 준다(빈 대화 크기는 앱·터미널마다 달라서, 12/13)', async () => {
+    const { tokenRank } = await import('./api.js')
+    const measured = (await getTools()).map(t => t.tokens).filter(x => x != null)
+    expect(tokenRank(Math.max(...measured))).toBe(`잰 도구 ${measured.length}개 중 가장 많아요`)
+    const second = [...measured].sort((a, b) => b - a)[1]
+    expect(tokenRank(second)).toBe(`잰 도구 ${measured.length}개 중 2번째로 많아요`)
+    expect(tokenRank(null)).toBe('')
+    expect(tokenRank(0)).toBe('')
   })
 
   it('전체 근거 수(직접 시험·사람 검토·AI 추정)를 더하면 판정 쌍 수와 같다', async () => {

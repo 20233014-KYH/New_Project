@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { getCategories, getStarters, fmt, plainFact, sessionShare } from '../api.js'
+import { getCategories, getStarters, fmt, plainFact, tokenRank } from '../api.js'
 import AddButton from '../components/AddButton.jsx'
 import InstallSteps from '../components/InstallSteps.jsx'
 
-// 12/8 검수: "대화마다"가 메시지마다로 읽혀서, 켜 두면 드는 양 + 빈 대화 대비 몇 %인지로 바꿈
-const tokenLine = n => n == null ? '켜 두면 드는 토큰: 못 잼' : `켜 두면 드는 토큰 +${fmt(n)} (도구 없는 빈 대화의 ${sessionShare(n)})`
+// 12/8 검수: "대화마다"가 메시지마다로 읽혀서 '켜 두면 드는 양'으로 바꿈. 많은 편인지는 빈 대화의 %가 아니라 잰 도구들 사이 순서로(12/13)
+const tokenLine = n => n == null ? '켜 두면 드는 토큰: 못 잼' : `켜 두면 드는 토큰 +${fmt(n)}${tokenRank(n) ? ` (${tokenRank(n)})` : ''}`
 
 // 처음이에요(11/30 형원 "입문용 추천 목록 + 사용 예시"): 우리가 직접 시험해서 기본 기능보다 나았던 도구만 모아,
 // 그 도구를 어떤 일에 써 봤고 어땠는지(사용 예시)를 같이 보여 준다. 고르는 규칙은 api.js getStarters

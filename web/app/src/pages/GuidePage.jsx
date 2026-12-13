@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { getGoals, getSituations, getCategories, getRecommend, judgeBox, getTools, getTool, fmt, PRIORITY_LABEL, plainFact, freeTextStatus, readFreeText, sessionShare } from '../api.js'
+import { getGoals, getSituations, getCategories, getRecommend, judgeBox, getTools, getTool, fmt, PRIORITY_LABEL, plainFact, freeTextStatus, readFreeText } from '../api.js'
 import InstallSteps from '../components/InstallSteps.jsx'
 
 // 객관식 대화로 추천받기. 11/30 형원 "상황·목적만이 아니라 사용 기간·사용 분야·토큰 제한량으로 세분화".
@@ -298,7 +298,7 @@ export default function GuidePage() {
             {result.final.length > 0 && (
               <p className="mute" style={{ fontSize: 14 }}>
                 같이 켜 두면 대화를 시작할 때 Claude가 도구 설명을 약 {fmt(result.tokens)}토큰 더 읽어요
-                (도구 없는 빈 대화의 {sessionShare(result.tokens)}, 하나씩 잰 값을 더한 참고값).
+                (하나씩 잰 값을 더한 참고값).
               </p>
             )}
             {result.dropped.map(d => (

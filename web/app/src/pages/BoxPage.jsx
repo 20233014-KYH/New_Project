@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getTools, getCategories, judgeBox, searchTools, fmt, EMPTY_SESSION, sessionShare } from '../api.js'
+import { getTools, getCategories, judgeBox, searchTools, fmt } from '../api.js'
 import Steps from '../components/Steps.jsx'
 import { PairRow } from '../components/Reason.jsx'
 import ToolItem from '../components/ToolItem.jsx'
@@ -131,14 +131,14 @@ export default function BoxPage() {
           <>
             <div className="status">
               <span>도구함 <b className="n">{box.length}</b>개</span>
-              <span className="n">같이 켜 두면 대화 시작에 최대 +{fmt(totalTokens)}토큰 <span className="mute">(도구 없는 빈 대화의 {sessionShare(totalTokens)}{unmeasured > 0 && `, 못 잰 도구 ${unmeasured}개 빼고`})</span></span>
+              <span className="n">같이 켜 두면 대화 시작에 최대 +{fmt(totalTokens)}토큰{unmeasured > 0 && <span className="mute"> (못 잰 도구 {unmeasured}개 빼고)</span>}</span>
               {count('overlap') > 0 && <span style={{ color: 'var(--accent)', fontWeight: 600 }}>겹침 {count('overlap')}쌍</span>}
               {archived.length > 0 && <span className="mute">{archived.join(', ')}은(는) 목록에서 빠져서 도구함에서도 뺐어요</span>}
             </div>
             <details style={{ margin: '0 0 var(--s6)' }}>
               <summary>"켜 두면 드는 토큰"이 뭐예요?</summary>
               <p>도구를 켜 두면 Claude가 대화를 시작할 때 도구 설명을 먼저 읽어요. 메시지를 보낼 때마다 그만큼씩 더 쌓이는 건 아니고, 대화 내내 그 설명이 자리를 차지해요. 도구를 하나씩만 켜고 첫 응답에서 늘어난 양을 우리가 직접 쟀어요.</p>
-              <p>도구 없는 빈 대화도 처음에 약 {fmt(EMPTY_SESSION)}토큰을 읽어요. '최대'는 하나씩 잰 값을 더한 것이라, 실제로 같이 켜면 이보다 적거나 같아요.</p>
+              <p>늘어나는 양은 Claude 앱에서 쓰든 터미널에서 쓰든 같아요. '최대'는 하나씩 잰 값을 더한 것이라, 실제로 같이 켜면 이보다 적거나 같아요.</p>
             </details>
 
             <div className="split">
