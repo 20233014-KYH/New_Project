@@ -8,10 +8,12 @@
 **비슷한 일을 하는 도구가 겹쳐서 토큰이 낭비되는지 알려 주고, 더 쓰면 좋은 도구는 추천**해 주는 한국어 웹 서비스.
 수업(오픈소스기반 기초설계) 팀 프로젝트(개발자 3명)이며, 오픈소스로 공개합니다.
 
-## 현재 상태 (2026-10-17 기준)
-- **기획 정리 단계**입니다. 서비스 코드는 아직 없고, `prototype/design_pilot/`에 파일럿 코드만 있습니다.
-- 상세 기획안은 [docs/proposal-ROH.md](docs/proposal-ROH.md)(v2), 판정 기준은 [docs/judgment-criteria.md](docs/judgment-criteria.md).
-- **팀원 검토와 남은 결정**(이름, 36개 최종 목록, 역할·일정 등)이 남아 있습니다. 목록은 기획안 9장.
+## 현재 상태 (2026-12-15 기준)
+- 사이트 공개 중: https://toolfit-kr.vercel.app (Vercel, `web/app` 폴더를 Vercel CLI로 배포). 서버(`server/app`, Spring Boot)는 같은 판정을 API로 줌.
+- 도구 47개(6개 분야) · 판정 1,081쌍. 관계 있는 208쌍 중 192쌍은 사람 검토 또는 직접 시험. 근거 표시 = 직접 시험 / 사람 검토 / AI 추정.
+- 새 도구는 `data/update/`(주간 새로 고침 → 분야별 상위 10개 유지 → Claude 3번 다수결 판정 초안 → 사람 검토 `apply_review.py`)로 들어옴.
+- 라이선스: 코드 MIT(`LICENSE`), 우리가 쓴 데이터·글 CC BY 4.0(`LICENSE-DATA.md`).
+- 기획안 [docs/proposal-ROH.md](docs/proposal-ROH.md), 판정 기준 [docs/judgment-criteria.md](docs/judgment-criteria.md).
 
 ## 이미 정한 것 (되돌리지 말 것)
 - 대상은 **Claude Code**만. 확장은 여유가 있을 때.
