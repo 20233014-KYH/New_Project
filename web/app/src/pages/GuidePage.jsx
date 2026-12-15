@@ -1,12 +1,14 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { getGoals, getSituations, getCategories, getRecommend, judgeBox, getTools, getTool, fmt, PRIORITY_LABEL, plainFact } from '../api.js'
+import { getGoals, getSituations, getCategories, getRecommend, judgeBox, getTools, getTool, fmt, PRIORITY_LABEL, plainFact, freeTextStatus, readFreeText } from '../api.js'
 
 // 객관식 대화로 추천받기. 11/30 형원 "상황·목적만이 아니라 사용 기간·사용 분야·토큰 제한량으로 세분화".
 // 엔진은 그대로 두고(상황 × 중요한 것 → 도구, 겹침 판정), 질문 네 개의 답을 엔진 입력으로 바꾼다:
 //   사용 기간 → 기간에 맞는 상황을 미리 고름 / 사용 분야 → 보여 줄 상황을 분야로 좁힘(디자인은 특징만)
 //   토큰 여유 → 무엇을 중요하게 고를지(아끼기·틀리지 않기·결과 품질·간단함) + 토큰이 빠듯하면 토큰 관련 상황을 미리 고름
-// AI는 쓰지 않는다(API 없이 동작). 첫 화면 상황 카드(?goal=hackathon)로 오면 네 질문을 미리 채운다
+// 버튼 답은 AI 없이 동작. 첫 화면 상황 카드(?goal=hackathon)로 오면 네 질문을 미리 채운다.
+// '기타: 직접 적기'(12/4 형원)만 서버 AI가 글을 읽고 네 질문의 답을 고른다. 도구는 AI가 아니라 같은 엔진이 고른다.
+// 서버 없이 도는 화면(Vercel)이나 키 없는 서버에서는 직접 적기 칸을 숨긴다
 const DESIGN_CAT = 4
 const DESIGN_TOOLS = ['ui-ux-pro-max-skill', 'taste-skill', 'impeccable', 'unslop-ui']
 const PERIODS = [
@@ -44,11 +46,20 @@ export default function GuidePage() {
   const [result, setResult] = useState(null)
   const [box, setBox] = useState(getBox)
   const appliedGoal = useRef(null)
+  // 직접 적기: ft = 서버 상태, ftNote = AI가 이해한 한 줄(답을 AI가 골랐다는 표시)
+  const [ft, setFt] = useState({ enabled: false })
+  const [ftText, setFtText] = useState('')
+  const [ftBusy, setFtBusy] = useState(false)
+  const [ftError, setFtError] = useState('')
+  const [ftNote, setFtNote] = useState('')
+  const [aiFilled, setAiFilled] = useState(false)   // 지금 답이 AI가 고른 그대로인지(버튼으로 하나라도 바꾸면 false)
+  const ftReq = useRef(0)   // 늦게 온 AI 답 버리기: 기다리는 사이 처음부터·상황 링크를 누르면 번호가 바뀜
 
   useEffect(() => {
     getGoals().then(setGoals)
     getSituations().then(setSits)
     getCategories().then(setCats)
+    freeTextStatus().then(setFt)
   }, [])
 
   const visible = new Set(sits.map(s => s.id))
@@ -61,6 +72,7 @@ export default function GuidePage() {
     const g = goals.find(x => x.id === goalParam)
     if (!g || !sits.length || appliedGoal.current === g.id) return
     appliedGoal.current = g.id
+    ftReq.current++; setFtBusy(false); setFtNote(''); setAiFilled(false)
     getRecommend([], { work: '', shell: '', logs: '', goal: g.id }).then(rec => {
       const gs = (rec.goal?.situations || []).map(c => c.id).filter(id => visible.has(id))
       const p = GOAL_PERIOD[g.id] || 'unknown'
@@ -75,20 +87,48 @@ export default function GuidePage() {
   }, [goals, sits, goalParam])   // eslint-disable-line react-hooks/exhaustive-deps
 
   function choosePeriod(p) {
-    setPeriod(p); setResult(null)
+    setPeriod(p); setResult(null); setAiFilled(false)
     if (step < 2) setStep(2)
     if (step >= 4) setPicked(defaults(p, token))
   }
   function toggleField(id) {
-    setResult(null)
+    setResult(null); setAiFilled(false)
     setFields(f => f.includes(id) ? f.filter(x => x !== id) : [...f, id].sort())
   }
   function chooseToken(t) {
-    setToken(t); setResult(null)
+    setToken(t); setResult(null); setAiFilled(false)
     setPicked(defaults(period, t))
     setStep(4)
   }
-  const toggle = id => { setResult(null); setPicked(p => p.includes(id) ? p.filter(x => x !== id) : [...p, id]) }
+  const toggle = id => { setResult(null); setAiFilled(false); setPicked(p => p.includes(id) ? p.filter(x => x !== id) : [...p, id]) }
+
+  // 직접 적은 글 → AI가 고른 답으로 네 질문을 채운다. 글에 없던 기간·토큰은 이미 고른 답(없으면 기본값)을 그대로 둔다
+  async function readText() {
+    const my = ++ftReq.current
+    setFtBusy(true); setFtError(''); setFtNote('')
+    try {
+      const r = await readFreeText(ftText)
+      if (my !== ftReq.current) return   // 기다리는 사이 처음부터·상황 링크를 눌렀으면 버림
+      const aiSits = (r.situations || []).filter(id => visible.has(id))
+      if (r.offTopic) { setFtError('Claude Code로 하려는 일을 적어 주세요. 예: 어떤 걸 만드는지, 얼마나 오래 하는지, 토큰이 어떤지'); return }
+      if (!r.period && !r.token && !(r.fields || []).length && !aiSits.length) {
+        setFtError('글에서 고를 답을 찾지 못했어요. 조금 더 자세히 적거나 아래 질문에 버튼으로 답해 주세요'); return
+      }
+      const p = r.period || period || 'unknown'
+      const t = r.token || token || 'normal'
+      const f = (r.fields || []).length ? r.fields : fields
+      setPeriod(p); setToken(t); setFields(f)
+      setPicked([...new Set([...aiSits, ...defaults(p, t)])])
+      setResult(null)
+      setStep(f.length ? 4 : 2)
+      setFtNote(r.understood || '글을 읽고 답을 골랐어요.')
+      setAiFilled(true)
+    } catch (e) {
+      if (my === ftReq.current) setFtError(e.message)
+    } finally {
+      if (my === ftReq.current) setFtBusy(false)
+    }
+  }
 
   // 4번 질문에 보여 줄 상황: 고른 분야의 상황 + 기간·토큰 답으로 미리 고른 상황
   const shown = sits.filter(s => fields.includes(s.category) || defaults(period, token).includes(s.id) || picked.includes(s.id))
@@ -133,10 +173,12 @@ export default function GuidePage() {
   }
   function restart() {
     setStep(1); setPeriod(null); setFields([]); setToken(null); setPicked([]); setResult(null)
+    ftReq.current++; setFtBusy(false)
+    setFtText(''); setFtError(''); setFtNote(''); setAiFilled(false)
   }
 
   const opt = (on, label, onClick, key) => (
-    <button key={key || label} className={`btn ${on ? 'btn-p' : ''}`} aria-pressed={on} onClick={onClick}
+    <button key={key || label} className={`btn ${on ? 'btn-p' : ''}`} aria-pressed={on} onClick={onClick} disabled={ftBusy}
       style={{ margin: '0 var(--s2) var(--s2) 0', textAlign: 'left' }}>{label}</button>
   )
   const panel = { marginBottom: 'var(--s4)' }
@@ -153,6 +195,34 @@ export default function GuidePage() {
           </p>
         )}
 
+        {ft.enabled && (
+          <div className="panel freetext" style={panel}>
+            <h2 style={{ marginTop: 0 }}>기타: 직접 적기 <span className="mute" style={{ fontSize: 15, fontWeight: 400 }}>(버튼에 맞는 답이 없으면)</span></h2>
+            <p className="mute" style={{ marginTop: 0, fontSize: 15 }}>
+              하려는 일을 글로 적으면 AI가 읽고 아래 질문의 답을 골라 드려요. 도구는 AI가 아니라 우리가 직접 써 본 결과로 골라요.
+            </p>
+            <label htmlFor="ft-text" className="mute" style={{ fontSize: 14 }}>하려는 일</label>
+            <textarea
+              id="ft-text" rows={3} maxLength={ft.maxChars || 300} value={ftText}
+              placeholder="예: 이틀짜리 해커톤에서 쇼핑몰 화면을 만들어요. 토큰이 자꾸 바닥나요"
+              onChange={e => setFtText(e.target.value)}
+            />
+            <div className="row-actions" style={{ marginTop: 'var(--s2)', alignItems: 'center' }}>
+              <button className="btn btn-p" disabled={!ftText.trim() || ftBusy} onClick={readText}>
+                {ftBusy ? 'AI가 읽는 중…' : 'AI로 답 고르기'}
+              </button>
+              <span className="mute n" style={{ fontSize: 13 }}>{ftText.length}/{ft.maxChars || 300}자</span>
+            </div>
+            {ftError && <p role="alert" style={{ margin: 'var(--s2) 0 0' }}>{ftError}</p>}
+            {ftNote && (
+              <p role="status" style={{ margin: 'var(--s2) 0 0' }}>
+                <b>AI가 이렇게 이해했어요</b> · {ftNote}{' '}
+                <span className="mute" style={{ fontSize: 14 }}>아래 답을 AI가 골라 뒀어요(글에 없던 건 기본값). 틀리면 버튼으로 고쳐 주세요.</span>
+              </p>
+            )}
+          </div>
+        )}
+
         <div className="panel" style={panel}>
           <h2 style={{ marginTop: 0 }}>1. 얼마나 오래 쓸 거예요?</h2>
           {PERIODS.map(p => opt(period === p.id, p.label, () => choosePeriod(p.id), p.id))}
@@ -164,7 +234,7 @@ export default function GuidePage() {
             {cats.map(c => opt(fields.includes(c.id), c.id === DESIGN_CAT ? '화면 디자인 (디자이너가 없어요)' : c.name, () => toggleField(c.id), c.id))}
             {step === 2 && (
               <div className="row-actions" style={{ marginTop: 'var(--s2)' }}>
-                <button className="btn btn-p" disabled={!fields.length} onClick={() => setStep(3)}>다음</button>
+                <button className="btn btn-p" disabled={!fields.length || ftBusy} onClick={() => setStep(3)}>다음</button>
               </div>
             )}
           </div>
@@ -184,7 +254,7 @@ export default function GuidePage() {
             {shown.length === 0 && <p className="mute">고른 분야에는 따로 고를 일이 없어요.{wantDesign ? ' 디자인 도구는 결과에서 특징을 보여 드려요.' : ''}</p>}
             {shown.map(s => opt(picked.includes(s.id), s.label, () => toggle(s.id), s.id))}
             <div className="row-actions" style={{ marginTop: 'var(--s2)' }}>
-              <button className="btn btn-p" disabled={!picked.length && !wantDesign} onClick={recommend}>추천 보기</button>
+              <button className="btn btn-p" disabled={(!picked.length && !wantDesign) || ftBusy} onClick={recommend}>추천 보기</button>
             </div>
           </div>
         )}
@@ -192,7 +262,10 @@ export default function GuidePage() {
         {step >= 5 && result && (
           <div className="panel" style={{ borderColor: 'var(--primary)' }}>
             <h2 style={{ marginTop: 0 }}>이렇게 쓰면 좋아요</h2>
-            <p className="mute" style={{ marginTop: 0, fontSize: 14 }}>'{PRIORITY_LABEL[priority]}'을(를) 가장 중요하게 보고 골랐어요.</p>
+            <p className="mute" style={{ marginTop: 0, fontSize: 14 }}>
+              '{PRIORITY_LABEL[priority]}'을(를) 가장 중요하게 보고 골랐어요.
+              {aiFilled && ' 질문의 답은 직접 적은 글을 AI가 읽고 골랐고(글에 없던 건 기본값), 도구는 직접 써 본 결과로 골랐어요.'}
+            </p>
             {result.final.length === 0 && picked.length > 0 && <p>고른 일은 Claude 기본 기능으로도 충분했어요. 따로 깔지 않아도 돼요.</p>}
             {result.final.map(c => (
               <div key={c.id} className="pair">

@@ -275,3 +275,7 @@ details p { margin: var(--s2) 0 0; color: var(--mute); font-size: 15px; }
 .starter-card h3 { margin: 0 0 var(--s1); font-size: 18px; }
 .starter-card .use { margin: var(--s3) 0 0; padding: var(--s3) var(--s4); border-radius: var(--r-sm); background: var(--bg); border: 1px solid var(--border); font-size: 14px; }
 .starter-card .use b { display: block; font-size: 13px; color: var(--mute); font-weight: 600; margin-bottom: 2px; }
+/* 추천받기 기타: 직접 적기(서버 AI가 켜져 있을 때만 보임) */
+.freetext label { display: block; margin-bottom: var(--s1); }
+.freetext textarea { display: block; width: 100%; font: inherit; font-size: 16px; line-height: 1.5; padding: 12px 14px; border: 2px solid var(--border); border-radius: var(--r-md); background: var(--bg); color: var(--text); resize: vertical; }
+.freetext textarea:focus-visible { border-color: var(--primary); }
