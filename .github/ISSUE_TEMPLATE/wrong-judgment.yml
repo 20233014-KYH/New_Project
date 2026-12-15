@@ -1,0 +1,26 @@
+name: 판정이 틀린 것 같아요
+description: 두 도구의 겹침 판정이나 소개 글이 사실과 다르면 알려 주세요
+title: "[판정] "
+labels: ["판정"]
+body:
+  - type: input
+    id: pair
+    attributes:
+      label: 도구 두 개 (또는 도구 하나)
+      placeholder: 예) superpowers × ecc
+    validations:
+      required: true
+  - type: dropdown
+    id: now
+    attributes:
+      label: 사이트에 나온 판정
+      options: [겹침, 상황따라, 보완, 관계 없음, 소개 글이 틀림]
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 왜 틀렸다고 보나요?
+      description: 도구 README·문서 주소나 직접 써 본 결과를 적어 주세요. 근거가 있으면 사람이 다시 확인해서 고쳐요.
+    validations:
+      required: true
