@@ -8,6 +8,7 @@ import testedRaw from './data/tested.json'
 import descRaw from './data/desc_en.json'
 import cardsRaw from './data/cards_ko.json'
 import traitsRaw from './data/tool_traits.json'
+import installRaw from './data/install_ko.json'
 import situationCsv from './data/situation_rules.csv?raw'
 import priorityCsv from './data/situation_priority.csv?raw'
 import goalsCsv from './data/situation_goals.csv?raw'
@@ -485,6 +486,55 @@ export async function getCategoryName(id) {
 
 // 숫자 포맷 (한국어 천 단위)
 export const fmt = n => n != null ? new Intl.NumberFormat('ko-KR').format(n) : '—'
+
+// 켜 두면 드는 토큰이 많은 편인지(12/8 검수 "+3,783이 많은 건지 모르겠다").
+// 예전엔 '빈 대화의 몇 %'로 적었지만, 빈 대화 크기가 쓰는 곳마다 달라서 뺐다(12/13 같은 버전으로 다시 잼: Claude 앱 안 32,913 · 터미널 18,675,
+// 앱은 버전·커넥터·설정마다 또 다름). 도구 하나가 늘리는 양은 어디서 쓰든 같으니, 잰 도구들 사이에서 몇 번째인지로 알려 준다.
+// 0(재 보니 늘지 않음)이나 못 잰 값은 빈 문자열
+export function tokenRank(n) {
+  if (n == null || n <= 0) return ''
+  const measured = getLocalData().tools.map(t => t.tokens).filter(x => x != null)
+  const rank = measured.filter(x => x > n).length + 1
+  return rank === 1 ? `잰 도구 ${measured.length}개 중 가장 많아요` : `잰 도구 ${measured.length}개 중 ${rank}번째로 많아요`
+}
+
+// 켜 두면 드는 토큰은 처음 읽는 양뿐이라, 일하는 동안 더 드는 양이 있는 도구에는 한 줄을 붙인다(12/13 #57 리뷰 3번:
+// 토큰 분야에만 붙이지 말고 훅·MCP가 있는 도구면 분야와 상관없이). 안 잰 도구는 숫자가 없으니 붙이지 않음.
+// SessionStart 훅은 대화 시작 때 한 번 돌아 그 결과가 첫 응답에 이미 들어가므로(잰 값에 포함) 일하는 동안 도는 훅으로 세지 않는다
+export function workHookCount(sc = {}) {
+  const ev = sc.hook_events
+  if (!ev) return sc.hooks_total || 0
+  return Object.entries(ev).filter(([k]) => k !== 'SessionStart').reduce((n, [, v]) => n + (v || 0), 0)
+}
+export function workCostNote(t) {
+  if (!t || t.tokens == null) return ''
+  const sc = t.scope || {}
+  const hooks = workHookCount(sc) > 0, mcp = (sc.mcp || 0) > 0
+  const base = '이 값은 켜 두기만 했을 때의 양이에요.'
+  if (t.category === 2) return `${base} 도구가 일하면서 토큰을 줄이거나 늘리는 양은 이것과 따로예요.`
+  if (hooks && mcp) return `${base} 이 도구는 훅과 MCP 도구가 있어서, 일하는 동안 훅이 돌거나 MCP 도구를 부르면 그 결과를 읽느라 토큰이 더 들 수 있어요.`
+  if (hooks) return `${base} 이 도구는 훅이 있어서, 일하는 동안 훅이 돌며 내놓는 결과를 읽느라 토큰이 더 들 수 있어요.`
+  if (mcp) return `${base} 이 도구는 MCP 도구가 있어서, 일하는 동안 MCP 도구를 부를 때마다 그 결과를 읽느라 토큰이 더 들어요.`
+  return ''
+}
+
+// 전체 판정이 무엇을 근거로 했는지 쌍 수(용어 풀이에 보여 줌, 12/8 검수: "직접 시험이 적다는 걸 먼저 드러내자").
+// 로컬 파일 판정 기준(서버 AI가 새로 한 판정은 서버 DB에만 있어서 여기 안 셈)
+export function evidenceTotals() {
+  const out = { total: 0, tested: 0, human_review: 0, ai_estimate: 0, ai_single: 0 }
+  for (const p of compatRaw.pairs || []) {
+    out.total++
+    const s = p.review_state || 'ai_estimate'
+    if (s in out) out[s]++
+  }
+  return out
+}
+
+// 설치하는 법(data/install_ko.json, 각 도구 README에서 옮김 12/8). 없는 도구는 null → 화면은 README 안내 한 줄만
+export function installOf(id) {
+  const t = installRaw.tools?.[id]
+  return t ? { ...t, checked_at: installRaw.checked_at, docs: installRaw.docs?.[t.kind] || '' } : null
+}
 
 // 시험용: 카탈로그에 없는 경우(안 잰 새 도구 등)를 만들어 로컬 규칙을 직접 확인할 때만 쓴다
 export const _internal = { getLocalData, buildIndex, normalizePair, recommendLocal }

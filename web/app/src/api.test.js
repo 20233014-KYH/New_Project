@@ -179,3 +179,65 @@ describe('판정 근거가 화면까지 전달됨', () => {
     expect(tools.filter(t => !t.desc_en)).toHaveLength(0)
   })
 })
+
+describe('12/8 검수 반영: 설치하는 법·토큰 기준·근거 수', () => {
+  it('처음이에요 카드와 추천받기 결과에 나올 수 있는 도구는 모두 설치하는 법이 있고, 원문 주소가 그 도구 저장소다', async () => {
+    const { getStarters, getSituations, installOf, PRIORITY_LABEL } = await import('./api.js')
+    const ids = new Set()
+    const st = await getStarters()
+    ;[...st.tools, ...st.design].forEach(t => ids.add(t.id))
+    // GuidePage recommend()와 같은 고르기: 중요한 것 기준 줄이 있으면 그 도구, 없으면 '추가' 규칙의 첫 도구
+    for (const s of await getSituations()) {
+      for (const priority of Object.keys(PRIORITY_LABEL)) {
+        const c = (await getRecommend([], { work: '', shell: '', logs: '', situation: s.id, priority })).situation
+        const t = c?.pick ? (c.pick.base ? null : c.pick.tools[0]) : (c?.resultType === '추가' ? c.tools[0] : null)
+        if (t) ids.add(t.id)
+      }
+    }
+    const tools = await getTools()
+    for (const id of ids) {
+      const ins = installOf(id)
+      expect(ins, id).not.toBeNull()
+      expect(ins.install.length, id).toBeGreaterThan(0)
+      expect(ins.install.every(c => ['claude', 'terminal'].includes(c.where) && c.cmd), id).toBe(true)
+      const repo = tools.find(t => t.id === id).repo
+      expect(ins.source.startsWith(`https://github.com/${repo}`), id).toBe(true)
+    }
+  })
+
+  it('토큰 숫자는 빈 대화의 %가 아니라 잰 도구들 사이의 순서로 보여 준다(빈 대화 크기는 앱·터미널마다 달라서, 12/13)', async () => {
+    const { tokenRank } = await import('./api.js')
+    const measured = (await getTools()).map(t => t.tokens).filter(x => x != null)
+    expect(tokenRank(Math.max(...measured))).toBe(`잰 도구 ${measured.length}개 중 가장 많아요`)
+    const second = [...measured].sort((a, b) => b - a)[1]
+    expect(tokenRank(second)).toBe(`잰 도구 ${measured.length}개 중 2번째로 많아요`)
+    expect(tokenRank(null)).toBe('')
+    expect(tokenRank(0)).toBe('')
+  })
+
+  it('훅·MCP가 있는 도구는 분야와 상관없이 "일하는 동안 더 들 수 있어요"를 붙인다(토큰 분야는 원래 문장, 12/13)', async () => {
+    const { workCostNote, workHookCount } = await import('./api.js')
+    const tools = await getTools()
+    expect(workHookCount({ hooks_total: 1, hook_events: { SessionStart: 1 } })).toBe(0)
+    expect(workHookCount({ hooks_total: 3, hook_events: { SessionStart: 1, PreToolUse: 2 } })).toBe(2)
+    for (const t of tools) {
+      const sc = t.scope || {}
+      const extra = workHookCount(sc) > 0 || (sc.mcp || 0) > 0
+      const note = workCostNote(t)
+      if (t.tokens == null) { expect(note, t.id).toBe(''); continue }
+      if (t.category === 2) expect(note, t.id).toContain('줄이거나 늘리는 양은 이것과 따로')
+      else if (extra) expect(note, t.id).toContain('일하는 동안')
+      else expect(note, t.id).toBe('')
+    }
+    expect(workCostNote(tools.find(t => t.id === 'superpowers'))).toBe('')   // 훅이 SessionStart 하나뿐
+    expect(workCostNote(tools.find(t => t.id === 'impeccable'))).toContain('훅이 있어서')
+  })
+
+  it('전체 근거 수(직접 시험·사람 검토·AI 추정)를 더하면 판정 쌍 수와 같다', async () => {
+    const { evidenceTotals } = await import('./api.js')
+    const ev = evidenceTotals()
+    const { pairs } = _internal.getLocalData()
+    expect(ev.total).toBe(pairs.length)
+    expect(ev.tested + ev.human_review + ev.ai_estimate).toBe(ev.total)
+  })
+})
