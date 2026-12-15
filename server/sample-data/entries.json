@@ -1718,8 +1718,7 @@
     "stars": 123167,
     "pushed": "2026-12-03",
     "date": "2026-12-07"
-   },
-   "review_pending": true
+   }
   },
   {
    "id": "archify",
@@ -1763,8 +1762,7 @@
     "stars": 104777,
     "pushed": "2026-12-07",
     "date": "2026-12-07"
-   },
-   "review_pending": true
+   }
   },
   {
    "id": "diagram-design",
@@ -1808,8 +1806,7 @@
     "stars": 80097,
     "pushed": "2026-12-06",
     "date": "2026-12-07"
-   },
-   "review_pending": true
+   }
   }
  ]
 }
