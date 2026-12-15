@@ -102,6 +102,38 @@ describe('디자인 도구는 추천 대신 특징만', () => {
   })
 })
 
+describe('11/30 피드백: 한국어 검색·처음이에요 목록·판정 쉬운 한 줄', () => {
+  it('한국어로도 찾는다(한국어 소개·분야 이름), 띄어 쓴 낱말은 모두 들어 있어야 한다', async () => {
+    const { searchTools } = await import('./api.js')
+    const qa = await searchTools('테스트')
+    expect(qa.length).toBeGreaterThan(0)
+    expect(qa.some(t => t.category === 6)).toBe(true)
+    expect(await searchTools('테스트 없는낱말xyz')).toHaveLength(0)
+  })
+
+  it('처음이에요 목록은 직접 시험해서 기본 기능보다 나았던 도구만, 사용 예시(써 본 일·결과)가 붙고 시험 숫자 괄호는 뺀다', async () => {
+    const { getStarters } = await import('./api.js')
+    const { tools, design } = await getStarters()
+    const ids = tools.map(t => t.id)
+    expect(ids).toEqual(expect.arrayContaining(['superpowers', 'headroom', 'dbhub', 'playwright-mcp', 'caveman']))
+    expect(ids).not.toContain('rtk')            // 시험에서 차이가 거의 없었음
+    expect(tools.every(t => t.uses.length > 0 && t.uses.every(u => u.result && !/\(\d+\/\d+\)/.test(u.result)))).toBe(true)
+    expect(design.map(t => t.id)).toContain('taste-skill')
+  })
+
+  it('겹침·상황따라·보완 판정은 모두 쉬운 한 줄이 있고, 날짜·검토자·판정 AI 이름이 없다', async () => {
+    const { easyReason } = await import('./components/Reason.jsx')
+    const all = (await getTools()).map(t => t.id)
+    const pairs = (await judgeBox(all)).filter(p => p.relation !== 'none')
+    expect(pairs.length).toBeGreaterThan(100)
+    for (const p of pairs) {
+      const line = easyReason(p)
+      expect(line, `${p.a}|${p.b}`).toBeTruthy()
+      expect(line).not.toMatch(/\d{4}-\d{2}-\d{2}|Codex|사람 검토|초안|README|features\.json/)
+    }
+  })
+})
+
 describe('도구 목록', () => {
   it('카테고리 1 필터 시 category=1 도구만 반환', async () => {
     const tools = await getTools({ categoryId: 1 })

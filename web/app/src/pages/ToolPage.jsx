@@ -1,10 +1,8 @@
 import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getTool, getTools, getCategories, fmt } from '../api.js'
-import Reason, { PLAIN, evidenceWord } from '../components/Reason.jsx'
-
-const KO = { overlap: 'ov', situational: 'si', complement: 'co', none: 'no', no_info: 'no' }
-const KO_LABEL = { overlap: '겹침', situational: '상황따라', complement: '보완', none: '관계 없음', no_info: '확인된 정보 없음' }
+import { PairRow } from '../components/Reason.jsx'
+import { owner, githubUrl } from '../components/ToolItem.jsx'
 
 function getBox() {
   try { return JSON.parse(sessionStorage.getItem('inv-box') || '[]') } catch { return [] }
@@ -19,10 +17,14 @@ export default function ToolPage() {
   const [catName, setCatName] = useState({})
   const [box, setBox] = useState(getBox)
   const [catOf, setCatOf] = useState({})
+  const [nameOf, setNameOf] = useState({})
 
   useEffect(() => {
     getTool(id).then(setTool)
-    getTools().then(ts => setCatOf(Object.fromEntries(ts.map(t => [t.id, t.category]))))
+    getTools().then(ts => {
+      setCatOf(Object.fromEntries(ts.map(t => [t.id, t.category])))
+      setNameOf(Object.fromEntries(ts.map(t => [t.id, t.name])))
+    })
     getCategories().then(cats => {
       const map = {}
       cats.forEach(c => { map[c.id] = c.name })
@@ -64,21 +66,16 @@ export default function ToolPage() {
         <div className="toolhead">
           <div>
             <h1 tabIndex={-1}>{tool.name}</h1>
-            {tool.review_pending && (
-              <p style={{ margin: 'var(--s1) 0 0' }}>
-                <span className="tag newtool">새로 넣음 · 사람 검토 전</span>
-                <span className="mute" style={{ fontSize: 13 }}> {tool.added_at} 넣음</span>
-              </p>
+            {tool.added_at && (
+              <p className="mute" style={{ margin: 'var(--s1) 0 0', fontSize: 14 }}>매주 하는 새 도구 찾기로 최근에 새로 들어온 도구예요.</p>
             )}
             {tool.summary_ko
               ? <>
                   <p className="lead" style={{ marginTop: 'var(--s2)' }}>{tool.summary_ko}</p>
                   {tool.when_ko && <p style={{ margin: 'var(--s1) 0 0' }}><b>이럴 때 쓰세요</b> · {tool.when_ko}</p>}
-                  <p className="mute" lang="en" style={{ fontSize: 13, margin: 'var(--s1) 0 0' }}>저장소 원문: {tool.desc_en}</p>
+                  <p className="mute" lang="en" style={{ fontSize: 13, margin: 'var(--s1) 0 0' }}>GitHub 원문: {tool.desc_en}</p>
                   <p className="mute" style={{ fontSize: 13, margin: 0 }}>
-                    {tool.summary_draft
-                      ? '한국어 소개는 처음 보는 사람도 알기 쉽게 AI가 저장소 원문을 보고 쓴 초안이에요(아직 사람이 확인하지 않았어요).'
-                      : '한국어 소개는 저장소 원문을 쉬운 말로 옮긴 것이에요(팀원 확인 완료).'}
+                    {tool.summary_draft ? '한국어 소개는 AI가 GitHub 원문을 읽고 쉽게 옮긴 거예요.' : '한국어 소개는 GitHub 원문을 쉬운 말로 옮긴 거예요.'}
                   </p>
                 </>
               : <>
@@ -104,29 +101,16 @@ export default function ToolPage() {
           <div>
             <h2>같은 분야 도구와 같이 켜면</h2>
             {samePairs.map(p => (
-              <div key={p.otherId} className="pair">
-                <div>
-                  <Link to={`/tool/${p.otherId}`}>{p.otherId}</Link>
-                  <small>{PLAIN[p.relation] || ''} · {evidenceWord(p)}</small>
-                  <Reason p={p} />
-                </div>
-                <span className={`tag ${KO[p.relation] || 'no'}`}>{KO_LABEL[p.relation] || p.label}</span>
-              </div>
+              <PairRow key={p.otherId} p={p} title={<Link to={`/tool/${p.otherId}`}>{nameOf[p.otherId] || p.otherId}</Link>} />
             ))}
             <h2 style={{ marginTop: 'var(--s8)' }}>다른 분야 도구와 같이 켜면</h2>
             {otherPairs.filter(p => p.relation !== 'none').map(p => (
-              <div key={p.otherId} className="pair">
-                <div>
-                  <Link to={`/tool/${p.otherId}`}>{p.otherId}</Link>
-                  <small>{catName[catOf[p.otherId]] || ''} · {PLAIN[p.relation] || ''} · {evidenceWord(p)}</small>
-                  <Reason p={p} />
-                </div>
-                <span className={`tag ${KO[p.relation] || 'no'}`}>{KO_LABEL[p.relation] || p.label}</span>
-              </div>
+              <PairRow key={p.otherId} p={p} extra={catName[catOf[p.otherId]] || ''}
+                title={<Link to={`/tool/${p.otherId}`}>{nameOf[p.otherId] || p.otherId}</Link>} />
             ))}
-            {otherNone > 0 && <p className="mute">나머지 다른 분야 도구 {otherNone}개와는 관계 없음으로 판정했어요.</p>}
+            {otherNone > 0 && <p className="mute">나머지 다른 분야 도구 {otherNone}개와는 서로 상관없어요. 같이 켜도 괜찮아요.</p>}
             <p className="note">
-              다른 분야 짝은 대부분 AI가 도구 설명을 읽고 판정한 추정이에요(직접 써 본 결과가 아니에요).{' '}
+              'AI 추정'은 AI가 두 도구의 설명을 읽고 정한 거예요(직접 써 본 결과가 아니에요).{' '}
               <Link to="/help">판정 낱말 풀이</Link>
             </p>
 
@@ -136,10 +120,10 @@ export default function ToolPage() {
                 <div className="panel" style={{ marginBottom: 'var(--s4)' }}>
                   <p style={{ marginTop: 0 }}><b>쓰는 법</b> · {tool.traits.how}</p>
                   <ul style={{ paddingLeft: '1.2em', listStyle: 'disc' }}>
-                    {tool.traits.points.map((p, i) => <li key={i}>{p}</li>)}
+                    {tool.traits.points.map((p, i) => <li key={i}>{p.replace(/,?\s*\d{1,2}\/\d{1,2} 시험 기준/g, '')}</li>)}
                   </ul>
                   <p><b>대신</b> · {tool.traits.cost}</p>
-                  <p className="mute" style={{ fontSize: 13, marginBottom: 0 }}>{tool.traits.note} 근거: {(tool.traits.tested || '').replace(/\s*·?\s*\d{4}-\d{2}-\d{2}/g, '').replace(/시험 \d+\s*·?\s*/g, '')}</p>
+                  <p className="mute" style={{ fontSize: 13, marginBottom: 0 }}>{tool.traits.note} 우리가 같은 과제로 직접 만들어 보고 비교했어요.</p>
                 </div>
               </>
             )}
@@ -166,7 +150,9 @@ export default function ToolPage() {
                 <p className="mute" style={{ fontSize: 13, margin: 'var(--s2) 0 0' }}>근거: {(s.evidence || '').replace(/\s*\(.*\)\s*$/, '')}</p>
               </div>
             ))}
-            <p className="mute" style={{ fontSize: 13 }}>설치 방법은 저장소({tool.repo}) README를 따라 주세요.</p>
+            <p className="mute" style={{ fontSize: 14 }}>
+              설치 방법은 <a href={githubUrl(tool.repo)} target="_blank" rel="noopener noreferrer">GitHub의 {tool.name} 페이지</a> 첫 화면 설명(README)을 따라 주세요.
+            </p>
           </div>
 
           <aside className="spec panel">
@@ -177,7 +163,7 @@ export default function ToolPage() {
             <div className="mute" style={{ fontSize: 13, margin: 'var(--s2) 0 var(--s6)' }}>
               {tool.tokens == null
                 ? `못 잰 이유: ${tool.token_note || '확인 안 됨'}`
-                : `도구 하나만 켜고 첫 응답에서 더 읽은 토큰 · ${(tool.token_note || '').match(/\d{4}-\d{2}-\d{2}/)?.[0] || tool.checked_at}`}
+                : '켜 두면 Claude가 대화를 시작할 때마다 이 도구 설명을 읽느라 더 쓰는 토큰이에요. 이 도구 하나만 켜고 직접 쟀어요.'}
             </div>
 
             <h2 style={{ fontSize: 16 }}>역할 범위</h2>
@@ -195,13 +181,17 @@ export default function ToolPage() {
             }
 
             <dl style={{ marginTop: 'var(--s6)' }}>
-              <dt>저장소</dt><dd>{tool.repo}</dd>
+              <dt>GitHub 주소</dt>
+              <dd>
+                <a href={githubUrl(tool.repo)} target="_blank" rel="noopener noreferrer">{tool.repo}</a>
+                <div className="mute" style={{ fontSize: 12.5 }}>앞부분({owner(tool.repo)})은 만든 사람·팀, 뒷부분({(tool.repo || '').split('/')[1]})은 저장소 이름이에요. 눌러서 설치 방법을 볼 수 있어요.</div>
+              </dd>
               <dt>우리가 확인한 버전</dt><dd className="n">{tool.version || '확인 안 됨'}</dd>
               {tool.latest_release && tool.latest_release !== tool.version && <>
-                <dt>지금 최신 버전</dt><dd className="n">{tool.latest_release} <span className="mute" style={{ fontSize: 12.5 }}>(확인한 뒤 새로 나옴 · {tool.refreshed_at} 확인)</span></dd>
+                <dt>지금 최신 버전</dt><dd className="n">{tool.latest_release} <span className="mute" style={{ fontSize: 12.5 }}>(우리가 확인한 뒤 새로 나왔어요)</span></dd>
               </>}
               <dt>라이선스</dt><dd>{tool.license || '확인 안 됨'}</dd>
-              <dt>별</dt><dd className="n">{fmt(tool.stars)}</dd>
+              <dt>GitHub 별</dt><dd className="n">{fmt(tool.stars)} <span className="mute" style={{ fontSize: 12.5 }}>(관심 있는 사람 수)</span></dd>
               <dt>최근 업데이트</dt><dd className="n">{tool.pushed_at ? tool.pushed_at.slice(0, 10) : '—'}</dd>
             </dl>
           </aside>

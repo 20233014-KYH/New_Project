@@ -263,3 +263,15 @@ details p { margin: var(--s2) 0 0; color: var(--mute); font-size: 15px; }
 :root {
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s8: 32px; --s12: 48px; --s24: 96px;
 }
+
+/* 11/30 피드백: 둘러보기 분야 버튼(눌린 것), 글자처럼 보이는 버튼, 판정 한 줄, 목록 업데이트 안내, 처음이에요 카드 */
+.opt[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.linkbtn { font: inherit; font-size: inherit; background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; cursor: pointer; }
+.pair small { color: var(--text); font-size: 14px; line-height: 1.55; margin-top: 2px; }
+.pair small .ev { color: var(--mute); font-size: 13px; }
+.flow { margin: var(--s3) 0 0; padding-left: 1.3em; display: grid; gap: var(--s2); }
+.flow li { color: var(--mute); font-size: 15px; }
+.flow li b { color: var(--text); margin-right: var(--s2); }
+.starter-card h3 { margin: 0 0 var(--s1); font-size: 18px; }
+.starter-card .use { margin: var(--s3) 0 0; padding: var(--s3) var(--s4); border-radius: var(--r-sm); background: var(--bg); border: 1px solid var(--border); font-size: 14px; }
+.starter-card .use b { display: block; font-size: 13px; color: var(--mute); font-weight: 600; margin-bottom: 2px; }

@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { getCategories, getTools, fmt } from '../api.js'
+import { Link } from 'react-router-dom'
+import { getCategories, getStarters, fmt, plainFact } from '../api.js'
 import AddButton from '../components/AddButton.jsx'
 
+// 처음이에요(11/30 형원 "입문용 추천 목록 + 사용 예시"): 우리가 직접 시험해서 기본 기능보다 나았던 도구만 모아,
+// 그 도구를 어떤 일에 써 봤고 어땠는지(사용 예시)를 같이 보여 준다. 고르는 규칙은 api.js getStarters
 function getBox() {
   try { return JSON.parse(sessionStorage.getItem('inv-box') || '[]') } catch { return [] }
 }
@@ -12,22 +14,13 @@ function saveBox(ids) {
 
 export default function StartPage() {
   const [categories, setCategories] = useState([])
-  const [picked, setPicked] = useState(null)
-  const [starters, setStarters] = useState([])
+  const [starters, setStarters] = useState({ tools: [], design: [] })
   const [box, setBox] = useState(getBox)
-  const navigate = useNavigate()
 
   useEffect(() => {
     getCategories().then(setCategories)
+    getStarters().then(setStarters)
   }, [])
-
-  useEffect(() => {
-    if (!picked) { setStarters([]); return }
-    getTools({ categoryId: picked }).then(tools => {
-      const sorted = tools.filter(t => t.tokens != null).sort((a, b) => a.tokens - b.tokens).slice(0, 3)
-      setStarters(sorted)
-    })
-  }, [picked])
 
   function toggleBox(id) {
     const next = box.includes(id) ? box.filter(x => x !== id) : [...box, id]
@@ -35,53 +28,79 @@ export default function StartPage() {
     saveBox(next)
   }
 
+  const groups = categories.map(c => ({ ...c, tools: starters.tools.filter(t => t.category === c.id) })).filter(g => g.tools.length)
+
   return (
     <main>
       <div className="c">
         <Link className="back" to="/home">← 처음으로</Link>
-        <h1 tabIndex={-1}>무슨 일에 Claude Code를 쓰나요?</h1>
-        <p className="lead">하나를 고르면 그 분야 도구를 보여 드려요. 나중에 언제든 바꿀 수 있어요.</p>
+        <h1 tabIndex={-1}>처음이라면 이 도구부터</h1>
+        <p className="lead">
+          우리가 직접 써 보고 Claude 기본 기능보다 나았던 도구만 모았어요. 어떤 일에 써 봤고 어땠는지도 같이 보여 드려요.
+          나머지 일은 직접 써 보니 기본 기능으로도 충분했어요.
+        </p>
 
-        <div className="cats">
-          {categories.map(c => (
-            <button
-              key={c.id}
-              className="cat"
-              data-start={c.id}
-              aria-pressed={picked === c.id}
-              onClick={() => setPicked(c.id)}
-            >
-              <b>{c.name}</b>
-              <span>{c.when}</span>
-            </button>
-          ))}
-        </div>
-
-        {picked && starters.length > 0 && (
-          <>
-            <h2 style={{ marginTop: 'var(--s8)' }}>
-              {categories.find(c => c.id === picked)?.name}: 켜 두면 드는 토큰이 적은 3개
-            </h2>
+        {groups.map(g => (
+          <section key={g.id} style={{ marginTop: 'var(--s8)' }}>
+            <h2 style={{ marginBottom: 'var(--s1)' }}>{g.name}</h2>
+            <p className="mute" style={{ margin: '0 0 var(--s4)', fontSize: 15 }}>{g.desc}</p>
             <div className="starter">
-              {starters.map(t => (
-                <div key={t.id} className="panel">
-                  <h3>
-                    <Link to={`/tool/${t.id}`} style={{ textDecoration: 'none' }}>{t.name}</Link>
-                  </h3>
-                  <p className="n">켜 두면 드는 토큰 +{fmt(t.tokens)} · 별 {fmt(t.stars)}</p>
+              {g.tools.map(t => (
+                <div key={t.id} className="panel starter-card">
+                  <h3><Link to={`/tool/${t.id}`} style={{ textDecoration: 'none' }}>{t.name}</Link></h3>
+                  <p style={{ margin: 0, fontSize: 15 }}>{t.summary_ko || t.desc_en}</p>
+                  {t.uses.map(u => (
+                    <div key={u.situation} className="use">
+                      {u.situation === 'tested'
+                        ? <>{u.label && <><b>이럴 때 쓰세요</b><div style={{ marginBottom: 'var(--s2)' }}>{u.label}</div></>}<b>써 보니</b></>
+                        : <b>써 본 일: {u.label}</b>}
+                      <div>{u.result}</div>
+                      {u.cost && <div className="mute" style={{ fontSize: 13.5 }}>대신 {u.cost}</div>}
+                    </div>
+                  ))}
+                  <p className="n mute" style={{ fontSize: 13.5, margin: 'var(--s3) 0 var(--s3)' }}>
+                    {t.tokens == null ? '켜 두면 드는 토큰: 못 잼' : `켜 두면 대화마다 +${fmt(t.tokens)}토큰`}
+                  </p>
                   <AddButton id={t.id} box={box} onToggle={toggleBox} />
                 </div>
               ))}
             </div>
-            <p className="note">
-              시작용 추천 목록은 아직 정하지 않았어요. 지금은 같은 분야에서 켜 두면 드는 토큰이 적은 3개를 보여 주는 예시예요.
-            </p>
-            <div className="row-actions">
-              <Link className="btn btn-p" to="/box">도구함 보기</Link>
-              <Link className="btn" to={`/browse/${picked}`}>이 분야 전체 보기</Link>
+          </section>
+        ))}
+
+        {starters.design.length > 0 && (
+          <section style={{ marginTop: 'var(--s8)' }}>
+            <h2 style={{ marginBottom: 'var(--s1)' }}>화면 디자인</h2>
+            <p className="mute" style={{ margin: '0 0 var(--s4)', fontSize: 15 }}>디자인은 좋아하는 게 사람마다 달라서 하나를 추천하지 않고, 직접 써 본 쓰는 법과 특징을 보여 드려요.</p>
+            <div className="starter">
+              {starters.design.map(t => (
+                <div key={t.id} className="panel starter-card">
+                  <h3><Link to={`/tool/${t.id}`} style={{ textDecoration: 'none' }}>{t.name}</Link></h3>
+                  <p style={{ margin: 0, fontSize: 15 }}>{t.summary_ko || t.desc_en}</p>
+                  <div className="use">
+                    <b>쓰는 법</b>
+                    <div>{t.traits.how}</div>
+                  </div>
+                  {t.traits.points?.[0] && (
+                    <div className="use">
+                      <b>써 보니</b>
+                      <div>{plainFact(t.traits.points[0])}</div>
+                    </div>
+                  )}
+                  <p className="n mute" style={{ fontSize: 13.5, margin: 'var(--s3) 0 var(--s3)' }}>
+                    {t.tokens == null ? '켜 두면 드는 토큰: 못 잼' : `켜 두면 대화마다 +${fmt(t.tokens)}토큰`}
+                  </p>
+                  <AddButton id={t.id} box={box} onToggle={toggleBox} />
+                </div>
+              ))}
             </div>
-          </>
+          </section>
         )}
+
+        <div className="row-actions" style={{ marginTop: 'var(--s8)' }}>
+          <Link className="btn btn-p" to="/guide">내 상황에 맞게 추천받기</Link>
+          <Link className="btn" to="/box">담은 도구 보기·더 둘러보기</Link>
+        </div>
       </div>
     </main>
   )
