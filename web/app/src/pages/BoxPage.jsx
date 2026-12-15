@@ -39,10 +39,24 @@ function getBox() {
 function saveBox(ids) {
   try { sessionStorage.setItem('inv-box', JSON.stringify(ids)) } catch {}
 }
+// 툴핏 플러그인(plugins/toolfit)이 알려 주는 주소 /box?ids=a,b,c 로 오면 그 도구들로 도구함을 채운다(12/15).
+// 한 번 읽고 주소에서 지워서, 새로 고침해도 그 뒤에 고친 도구함이 유지되게 한다. 요청당 40개까지(서버와 같은 한도)
+function boxFromUrl(search) {
+  const raw = new URLSearchParams(search).get('ids')
+  if (!raw) return null
+  return [...new Set(raw.split(',').map(s => s.trim()).filter(Boolean))].slice(0, 40)
+}
+function initialBox() {
+  const fromUrl = boxFromUrl(window.location.search)
+  if (!fromUrl) return getBox()
+  saveBox(fromUrl)
+  window.history.replaceState(window.history.state, '', window.location.pathname)
+  return fromUrl
+}
 
 export default function BoxPage() {
   const { categoryId } = useParams()
-  const [box, setBox] = useState(getBox)
+  const [box, setBox] = useState(initialBox)
   const [tools, setTools] = useState([])
   const [byId, setById] = useState({})
   const [categories, setCategories] = useState([])

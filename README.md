@@ -14,6 +14,7 @@ Claude Code에는 플러그인·스킬·MCP 서버 같은 도구를 더 설치�
 | **도구 찾기** | 6개 분야의 도구 47개를 한국어로 소개해요. 켜 두면 드는 토큰, GitHub 별, 최근 업데이트를 같이 보여 줘요 |
 | **내 도구함** | 쓰는 도구를 담으면 둘씩 짝지어 **겹침 · 보완 · 상황따라**를 알려 줘요 |
 | **추천받기** | 하려는 일을 글로 적거나 질문 4개에 답하면, 우리가 직접 써 본 결과로 도구 조합을 골라 줘요 |
+| **Claude Code 플러그인** | 내려받아 설치하면 Claude Code 안에서 `/toolfit:check`로 내가 설치한 도구를 바로 점검해요 ([아래](#claude-code-안에서-쓰기-플러그인)) |
 
 예를 들면 이런 걸 알려 줘요.
 
@@ -58,6 +59,25 @@ Claude Code에는 플러그인·스킬·MCP 서버 같은 도구를 더 설치�
 4. 팀원이 판정 초안을 도구 문서와 대조해 맞음·틀림을 적어요 ([judgment/review/](judgment/review/)).
 5. PR로 합치면 사이트에 반영돼요. 자동으로 바로 공개하지 않아요.
 
+## Claude Code 안에서 쓰기 (플러그인)
+
+사이트에 가지 않고도 Claude Code 안에서 **내가 설치해 둔 도구**를 바로 점검할 수 있어요. Claude Code 입력창에 차례로 적어요.
+
+```
+/plugin marketplace add 20233014-KYH/New_Project
+/plugin install toolfit@toolfit
+```
+
+(Claude Code 2.1.275 이상은 한 줄로: `/plugin install toolfit --marketplace 20233014-KYH/New_Project`)
+
+설치한 뒤 새 대화에서 `/toolfit:check`를 치거나 "툴핏으로 내 도구 겹치는지 봐 줘"라고 하면 돼요. 도구 이름을 붙이면 그 도구끼리만 봐요: `/toolfit:check superpowers ecc`
+
+- 이 컴퓨터의 설치 기록(`~/.claude/plugins/installed_plugins.json`, `~/.claude.json`, `.mcp.json`, 스킬 폴더)만 **읽고**, 아무 데도 보내지 않고, 설정도 고치지 않아요.
+- 꺼 둔 플러그인은 짝 판정에서 빼고, 툴핏 목록에 없는 도구는 "판정 정보 없음"으로 따로 알려 줘요.
+- 결과 맨 아래 주소를 열면 같은 도구들이 사이트 도구함에 담겨요.
+- Node.js 18 이상이 필요해요. 터미널에서 바로 돌려도 돼요: `node plugins/toolfit/scripts/check.mjs`
+- 판정 데이터는 사이트와 같아요. 사이트 데이터(`web/app/src/data/`)를 바꾸면 `node plugins/toolfit/scripts/build-data.mjs`로 다시 만들어요(안 하면 `npm test`가 알려 줘요).
+
 ## 직접 실행하기
 
 사이트 (Node 22 이상 권장):
@@ -79,6 +99,7 @@ npm test         # 시험
 |---|---|
 | `web/app/` | 사이트 (React 19 + Vite + Tailwind 4). `api/`는 Vercel 함수, `src/data/`는 도구·판정 데이터 |
 | `server/app/` | 같은 판정을 API로 주는 서버 (Spring Boot, H2·MySQL) |
+| `plugins/toolfit/` | Claude Code 플러그인(`/toolfit:check`). 마켓플레이스 목록은 `.claude-plugin/marketplace.json` |
 | `data/` | 도구 기능 목록, 수집·새로 고침 스크립트 (`data/update/`) |
 | `judgment/` | 판정 검수 기록, 직접 시험 기록 |
 | `docs/` | 기획안, 판정 기준, 일하는 방법 |
