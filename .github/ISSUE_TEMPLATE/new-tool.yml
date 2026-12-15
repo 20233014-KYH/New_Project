@@ -1,0 +1,36 @@
+name: 새 도구 넣어 주세요
+description: 툴핏에 없는 Claude Code 도구(플러그인·스킬·MCP)를 알려 주세요
+title: "[새 도구] "
+labels: ["새 도구"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        알려 주셔서 고마워요. 툴핏은 많이 모으기보다 **좋은 것만 골라** 보여 줘요.
+        분야마다 최근 90일 안에 업데이트된 도구 가운데 별(★)이 많은 순으로 상위 10개를 유지하고, 들어온 도구는 토큰을 직접 재고 다른 도구와 겹치는지 판정한 뒤에 보여 줘요.
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub 저장소
+      placeholder: owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 분야
+      options:
+        - 1. 기획·작업 방식
+        - 2. 토큰·컨텍스트
+        - 3. 코드 이해·검색
+        - 4. 디자인·프론트엔드
+        - 5. 백엔드·인프라
+        - 6. QA·테스트
+        - 잘 모르겠어요
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 어떤 일에 썼나요? (써 봤다면)
+      description: 비슷한 다른 도구와 비교한 경험이 있으면 같이 적어 주세요.
