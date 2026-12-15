@@ -3,6 +3,12 @@
 > Claude Code에 설치하는 도구(플러그인·스킬·MCP 서버)를 같이 켜면 겹치는지 알려 주는 한국어 사이트예요.
 > 오픈소스기반기초설계 1조 팀 프로젝트 · **사이트: https://toolfit-kr.vercel.app**
 
+[![site](https://img.shields.io/badge/site-toolfit--kr.vercel.app-0a7d5a)](https://toolfit-kr.vercel.app)
+[![code: MIT](https://img.shields.io/badge/code-MIT-1f6feb)](LICENSE)
+[![data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-6e7781)](LICENSE-DATA.md)
+
+**처음 오셨나요?** 사이트를 먼저 열어 보고, 어떻게 만들어졌는지는 [진행 기록](docs/진행-기록.md)(단계별 PR 60개 정리)에서 볼 수 있어요. 첫 공개판은 [v1.0.0](../../releases/tag/v1.0.0)이에요.
+
 ## 무엇을 하나요?
 
 Claude Code에는 플러그인·스킬·MCP 서버 같은 도구를 더 설치할 수 있어요.
@@ -143,10 +149,11 @@ npm test         # 시험
 
 | 문서 | 내용 |
 |---|---|
+| [docs/진행-기록.md](docs/진행-기록.md) | 단계별 진행 기록 (9월 기획 → 12월 공개, PR마다 누가 무엇을 했는지) |
 | [docs/proposal-ROH.md](docs/proposal-ROH.md) | 상세 기획안 (왜 이 주제인지, 기존 서비스와 차이, 내부 동작, 위험) |
 | [docs/judgment-criteria.md](docs/judgment-criteria.md) | 판정 기준 |
 | [docs/team-workflow.md](docs/team-workflow.md) | 일하는 방법 (브랜치, PR, 리뷰) |
 | [CLAUDE.md](CLAUDE.md) | Claude 같은 AI가 이 저장소를 이해하도록 쓴 안내 |
-| `CONTRIBUTING.md` | 수업 실습(팀원 계정 기록)용 파일 |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | 처음 기여하는 법 (제보, PR 순서) + 수업 실습 기록 |
 
 </details>
