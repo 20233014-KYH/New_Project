@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Nav from './components/Nav'
 import ServerBanner from './components/ServerBanner'
+import Footer from './components/Footer'
 import GuidePage from './pages/GuidePage.jsx'
 import HomePage from './pages/HomePage'
 import StartPage from './pages/StartPage'
@@ -36,6 +37,7 @@ export default function App() {
         <Route path="/result" element={<ResultPage />} />
         <Route path="/help" element={<HelpPage />} />
       </Routes>
+      <Footer />
     </BrowserRouter>
   )
 }

@@ -13,6 +13,7 @@ export default function PromptBox({ id, value, onChange, onSubmit, busy = false,
     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) send(e)
   }
   return (
+    <>
     <form className="prompt" onSubmit={send}>
       <label htmlFor={id} className="sr-only">{label}</label>
       <textarea
@@ -28,5 +29,8 @@ export default function PromptBox({ id, value, onChange, onSubmit, busy = false,
         </button>
       </div>
     </form>
+    {/* 12/15 고지: 글이 AI로 갈 수 있으니 개인 정보는 적지 않게(키가 없을 땐 화면 안 낱말로만 읽음) */}
+    <p className="prompt-note mute">적은 글은 AI(Anthropic의 Claude)가 읽을 수 있어요. 이름·연락처 같은 개인 정보는 적지 마세요.</p>
+    </>
   )
 }
