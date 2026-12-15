@@ -1,0 +1,47 @@
+{
+ "id": "diagram-design",
+ "repo": "cathrynlavery/diagram-design",
+ "version": "커밋 795eec4",
+ "release_at": null,
+ "commit": "795eec4",
+ "measured_at": "2026-12-07",
+ "install_how": [
+  "marketplace.json 플러그인 1개(전체 설치 기준)"
+ ],
+ "hooks": {},
+ "hook_commands": [],
+ "mcp_commands": [],
+ "status": "잼",
+ "needs_ok": false,
+ "tokens": 723,
+ "claude_code": "2.1.318",
+ "baseline": [
+  18572,
+  18572
+ ],
+ "runs": [
+  19295,
+  19295
+ ],
+ "spread": 0,
+ "scope": {
+  "skills": 1,
+  "agents": 0,
+  "commands": 8,
+  "mcp": 0,
+  "hooks_total": 0,
+  "hook_events": {}
+ },
+ "mcp_servers": [],
+ "hooks_bad": [],
+ "features": {
+  "diagram-design": "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric plan, Venn, pyramid/funnel, treemap and marimekko, unit grid, heatmap, bar and dumbbell, waterfa",
+  "doctor": "Run one-shot environment diagnostics for Diagram Design readiness",
+  "export-diagram": "Export a diagram-design HTML file to .svg, .png, and optionally .pdf next to the source",
+  "import-drawio": "Redraw a draw.io file as an editorial diagram at a chosen format, size, and detail level",
+  "import-excalidraw": "Redraw an Excalidraw board as an editorial diagram at a chosen format, size, and detail level",
+  "import-mermaid": "Redraw Mermaid as an editorial diagram at a chosen format, size, and detail level",
+  "import-plantuml": "Redraw PlantUML sequence and class diagrams as an editorial diagram at a chosen format, size, and detail level",
+  "profile": "Save, load, inspect, update, reset, or delete diagram-design client profiles"
+ }
+}

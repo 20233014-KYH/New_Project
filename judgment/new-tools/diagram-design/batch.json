@@ -1,0 +1,1958 @@
+{
+ "batch": "new_diagram-design",
+ "tools": [
+  {
+   "id": "diagram-design",
+   "분야": "디자인·프론트엔드",
+   "설명(원문)": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+   "한국어 소개": null,
+   "이럴 때": null,
+   "역할 범위": {
+    "skills": 1,
+    "agents": 0,
+    "commands": 8,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 723,
+   "기능 목록": [
+    "diagram-design: Create branded architecture, architecture delta, IT current-state, flowchart, sequence, st",
+    "doctor: Run one-shot environment diagnostics for Diagram Design readiness",
+    "export-diagram: Export a diagram-design HTML file to .svg, .png, and optionally .pdf next to the source",
+    "import-drawio: Redraw a draw.io file as an editorial diagram at a chosen format, size, and detail level",
+    "import-excalidraw: Redraw an Excalidraw board as an editorial diagram at a chosen format, size, and detail le",
+    "import-mermaid: Redraw Mermaid as an editorial diagram at a chosen format, size, and detail level",
+    "import-plantuml: Redraw PlantUML sequence and class diagrams as an editorial diagram at a chosen format, si",
+    "profile: Save, load, inspect, update, reset, or delete diagram-design client profiles"
+   ],
+   "README 앞부분": "\n\n  \n    \n    \n  \n\n**An agent skill that draws diagrams as one self-contained HTML + SVG file, in your brand.54 diagram types. No shadows. No Mermaid slop.**\n\n[](https://github.com/cathrynlavery/diagram-design/stargazers)\n[](https://skills.sh/cathrynlavery/diagram-design/diagram-design)\n[](https://github.com/cathrynlavery/diagram-design/actions/workflows/ci.yml)\n[](CHANGELOG.md)\n[](LICENSE)\n\n**[Website](https://diagramdesign.dev) · [Gallery](https://cathrynlavery.github.io/diagram-design/) · [Changelog](CHANGELOG.md)**\n\n[Install](#install) · [What it makes](#what-it-makes) · [Quickstart](#quickstart) · [Match your brand](#onboarding-make-it-look-like-your-brand) · [Import](#import-from-drawio-mermaid-excalidraw-or-plantuml) · [Export](#export-to-png--svg) · [Contributing](#contributing)\n\nnpx skills add cathrynlavery/diagram-design\n\n  \n  \n  \n\nAsk your agent in plain words:\n\n- *\"Make me an architecture diagram of my app: frontend, backend, database, Redis cache.\"*\n- *\"I need a quadrant showing Q2 projects by impact vs effort.\"*\n- *\"Give me a sequence of a bearer call with token refresh on 401.\"*\n- *\"Onboard diagram-design to https://yoursite.com\"* (pulls your palette and fonts so every diagram after this one matches your site)\n\nThe agent picks the type, states its plan, and writes one `.html` file you can open by double-clicking.\n\n---\n\n## Install\n\nWorks with any host that reads Agent Skills, including Cursor, Claude Code, Codex, Qoder, GitHub Copilot, Gemini CLI, Cline, Windsurf and Amp:\n\n```bash\nnpx skills add cathrynlavery/diagram-design\n```\n\nIn Claude Code, the plugin marketplace gets you updates and the slash commands:\n\n```text\n/plugin marketplace add cathrynlavery/diagram-design\n/plugin install diagram-design@diagram-design\n```\n\nOfficial builds come only from this repository. LittleMight, Cathryn Lavery's company, publishes the plugin directory listings; a listing under any other name is an unofficial copy. [PRIVACY.md](PRIVACY.md) lists what the skill sends over the network.\n\nClaude Code: turn on auto-update\n\nAfter installing, run `/plugin`, open **Marketplaces**, select **diagram-design**, and choose **Enable auto-update**. Claude Code disables auto-update by default for third-party marketplaces; after this toggle, it refreshes the marketplace and installed plugin in the background after startup. Run `/reload-plugins` when prompted, or let the next session load the update.\n\nClaude Desktop\n\nClaude Desktop's skill upload rejects a ZIP with more than 200 files, so the full `skills/diagram-design/` tree cannot be imported as-is. From a checkout, build a bounded ZIP:\n\n```bash\npython3 scripts/build-claude-skill-zip.py\n```\n\nThat writes `dist/diagram-design-claude-skill.zip` (gitignored). In Claude Desktop, open **Customize → Skills**, choose **Upload a skill**, and select that file. The archive is a top-level `diagram-design/` folder with `SKILL.md` at its root. It includes the references, packaged scripts, templates, and the default-light examples"
+  },
+  {
+   "id": "superpowers",
+   "분야": "기획·작업 방식",
+   "설명(원문)": "An agentic skills framework & software development methodology that works.",
+   "한국어 소개": "Claude가 질문으로 요구를 정리하고 계획부터 테스트까지 순서대로 일하게 해 줘요.",
+   "이럴 때": "무엇을 만들지 아직 흐릿해서 질문으로 요구를 정리하고, 계획부터 테스트까지 한 흐름으로 가고 싶을 때",
+   "역할 범위": {
+    "skills": 15,
+    "agents": 0,
+    "commands": 15,
+    "mcp": 0,
+    "hooks_total": 1,
+    "hook_events": {
+     "SessionStart": 1
+    }
+   },
+   "처음 읽는 양(토큰)": 2185,
+   "기능 목록": [
+    "brainstorming: You MUST use this before any creative work - creating features, building components, addin",
+    "diagnosing-superpowers: Use when a superpowers session went wrong and your human partner wants to know why — repea",
+    "dispatching-parallel-agents: Use when facing 2+ independent tasks that can be worked on without shared state or sequent",
+    "executing-plans: Use when executing an implementation plan in the current session as the implementer yourse",
+    "finishing-a-development-branch: Use when implementation is complete, all tests pass, and you need to decide how to integra",
+    "receiving-code-review: Use when receiving code review feedback, before implementing suggestions, especially if fe",
+    "requesting-code-review: Use when completing tasks, implementing major features, or before merging to verify work m",
+    "subagent-driven-development: Use when executing implementation plans with independent tasks in the current session",
+    "systematic-debugging: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixe",
+    "test-driven-development: Use when implementing any feature or bugfix, before writing implementation code",
+    "using-git-worktrees: Use when starting feature work that needs isolation from current workspace or before execu",
+    "using-superpowers: Use when starting any conversation - establishes how to find and use skills, requiring ski",
+    "verification-before-completion: Use when about to claim work is complete, fixed, or passing, before committing or creating",
+    "writing-plans: Use when you have a spec or requirements for a multi-step task, before touching code",
+    "writing-skills: Use when creating new skills, editing existing skills, or verifying skills work before dep"
+   ]
+  },
+  {
+   "id": "ecc",
+   "분야": "기획·작업 방식",
+   "설명(원문)": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+   "한국어 소개": "Claude가 프로그래밍 언어별 작성 규칙, 코드 리뷰, 보안 검사를 갖추고 지난 세션에서 배운 것을 이어 쓰게 해 줘요.",
+   "이럴 때": "언어·프레임워크별 규칙과 리뷰·보안 검사를 한 번에 갖추고, 지난 세션에서 배운 것을 자동으로 이어 쓰고 싶을 때",
+   "역할 범위": {
+    "skills": 313,
+    "agents": 71,
+    "commands": 397,
+    "mcp": 32,
+    "hooks_total": 27,
+    "hook_events": {
+     "PreToolUse": 10,
+     "UserPromptSubmit": 1,
+     "PreCompact": 1,
+     "SessionStart": 2,
+     "PostToolUse": 2,
+     "PostToolUseFailure": 2,
+     "Stop": 8,
+     "SessionEnd": 1
+    }
+   },
+   "처음 읽는 양(토큰)": 17491,
+   "기능 목록": [
+    "api-design",
+    "backend-patterns",
+    "coding-standards",
+    "continuous-learning",
+    "continuous-learning-v2",
+    "database-migrations",
+    "deployment-patterns",
+    "django-patterns",
+    "docker-patterns",
+    "e2e-testing",
+    "eval-harness",
+    "frontend-patterns",
+    "golang-patterns",
+    "golang-testing",
+    "jpa-patterns",
+    "kotlin-patterns",
+    "kotlin-testing",
+    "laravel-patterns",
+    "laravel-security",
+    "laravel-tdd",
+    "laravel-verification",
+    "nextjs-turbopack",
+    "postgres-patterns",
+    "python-patterns",
+    "python-testing",
+    "quarkus-patterns",
+    "quarkus-security",
+    "quarkus-tdd",
+    "quarkus-verification",
+    "rust-patterns",
+    "rust-testing",
+    "security-review",
+    "springboot-patterns",
+    "springboot-security",
+    "springboot-tdd",
+    "springboot-verification",
+    "tdd-workflow",
+    "verification-loop",
+    "accessibility",
+    "agent-architecture-audit",
+    "agent-eval",
+    "agent-harness-construction",
+    "agent-introspection-debugging",
+    "agent-payment-x402",
+    "agent-sort",
+    "agentic-engineering",
+    "agentic-os",
+    "ai-first-engineering",
+    "ai-regression-testing",
+    "android-clean-architecture",
+    "angular-developer",
+    "api-connector-builder",
+    "architecture-decision-records",
+    "article-writing",
+    "automation-audit-ops",
+    "autonomous-agent-harness",
+    "autonomous-loops",
+    "benchmark",
+    "blueprint",
+    "brand-voice",
+    "browser-qa",
+    "bun-runtime",
+    "canary-watch",
+    "carrier-relationship-management",
+    "cisco-ios-patterns",
+    "ck",
+    "claude-devfleet",
+    "click-path-audit",
+    "clickhouse-io",
+    "code-tour",
+    "codebase-onboarding",
+    "compose-multiplatform-patterns",
+    "configure-ecc",
+    "connections-optimizer",
+    "content-engine",
+    "content-hash-cache-pattern",
+    "context-budget",
+    "continuous-agent-loop",
+    "cost-aware-llm-pipeline",
+    "cost-tracking",
+    "... 외 361개"
+   ]
+  },
+  {
+   "id": "gstack",
+   "분야": "기획·작업 방식",
+   "설명(원문)": "Use Garry Tan's exact Claude Code setup: 23 opinionated tools that serve as CEO, Designer, Eng Manager, Release Manager, Doc Engineer, and QA",
+   "한국어 소개": "Claude가 CEO·디자이너·QA 등 여러 역할의 명령으로 제품 점검과 코드 변경 제출(PR)까지 돕게 해 줘요.",
+   "이럴 때": "제품 방향 점검(/office-hours), 실제 브라우저 QA, PR 만들기까지 단계마다 직접 명령을 골라 쓰고 싶을 때",
+   "역할 범위": {
+    "skills": 57,
+    "agents": 0,
+    "commands": 56,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 2047,
+   "기능 목록": [
+    "autoplan",
+    "benchmark",
+    "benchmark-models",
+    "browse",
+    "canary",
+    "careful",
+    "codex",
+    "context-restore",
+    "context-save",
+    "cso",
+    "design-consultation",
+    "design-html",
+    "design-review",
+    "design-shotgun",
+    "deslop-shared-libs",
+    "devex-review",
+    "diagram",
+    "document-generate",
+    "document-release",
+    "eval-plan",
+    "freeze",
+    "gstack",
+    "hackernews-frontpage",
+    "gstack-upgrade",
+    "guard",
+    "health",
+    "investigate",
+    "ios-clean",
+    "ios-design-review",
+    "ios-fix",
+    "ios-qa",
+    "ios-sync",
+    "land-and-deploy",
+    "landing-report",
+    "learn",
+    "make-pdf",
+    "office-hours",
+    "open-gstack-browser",
+    "gstack-openclaw-ceo-review",
+    "gstack-openclaw-investigate",
+    "gstack-openclaw-office-hours",
+    "gstack-openclaw-retro",
+    "pair-agent",
+    "plan-ceo-review",
+    "plan-design-review",
+    "plan-devex-review",
+    "plan-eng-review",
+    "plan-tune",
+    "qa",
+    "qa-only",
+    "retro",
+    "review",
+    "scrape",
+    "setup-browser-cookies",
+    "setup-deploy",
+    "setup-gbrain",
+    "ship",
+    "skillify",
+    "spec",
+    "sync-gbrain",
+    "alpha",
+    "beta",
+    "test-audit",
+    "unfreeze"
+   ]
+  },
+  {
+   "id": "gsd-core",
+   "분야": "기획·작업 방식",
+   "설명(원문)": "Git. Ship. Done - Core",
+   "한국어 소개": "Claude가 큰 프로젝트를 단계로 나눠, 진행 상황을 파일로 남기며 여러 날 이어 가게 해 줘요.",
+   "이럴 때": "여러 세션·여러 날에 걸친 큰 프로젝트를 단계별로 나눠 진행 상황을 파일로 이어 가고 싶을 때",
+   "역할 범위": {
+    "skills": 72,
+    "agents": 35,
+    "commands": 144,
+    "mcp": 0,
+    "hooks_total": 14,
+    "hook_events": {
+     "SessionStart": 2,
+     "PreToolUse": 6,
+     "PostToolUse": 2,
+     "SubagentStop": 1,
+     "Stop": 1,
+     "PreCompact": 1,
+     "FileChanged": 1
+    }
+   },
+   "처음 읽는 양(토큰)": 11320,
+   "기능 목록": [
+    "gsd-add-tests",
+    "gsd-ai-integration-phase",
+    "gsd-audit-fix",
+    "gsd-audit-milestone",
+    "gsd-audit-uat",
+    "gsd-autonomous",
+    "gsd-capture",
+    "gsd-cleanup",
+    "gsd-code-review",
+    "gsd-complete-milestone",
+    "gsd-config",
+    "gsd-debug",
+    "gsd-discuss-phase",
+    "gsd-docs-update",
+    "gsd-eval-review",
+    "gsd-execute-phase",
+    "gsd-explore",
+    "gsd-extract-learnings",
+    "gsd-fast",
+    "gsd-forensics",
+    "gsd-graphify",
+    "gsd-health",
+    "gsd-help",
+    "gsd-import",
+    "gsd-inbox",
+    "gsd-ingest-docs",
+    "gsd-manager",
+    "gsd-map-codebase",
+    "gsd-mempalace-capture",
+    "gsd-mempalace-recall",
+    "gsd-milestone-summary",
+    "gsd-mvp-phase",
+    "gsd-new-milestone",
+    "gsd-new-project",
+    "gsd-next",
+    "gsd-ns-context",
+    "gsd-ns-ideate",
+    "gsd-ns-manage",
+    "gsd-ns-project",
+    "gsd-ns-review",
+    "gsd-ns-workflow",
+    "gsd-onboard",
+    "gsd-pause-work",
+    "gsd-phase",
+    "gsd-plan-phase",
+    "gsd-plan-review-convergence",
+    "gsd-pr-branch",
+    "gsd-profile-user",
+    "gsd-progress",
+    "gsd-quick",
+    "gsd-quick-batch",
+    "gsd-resume-work",
+    "gsd-review",
+    "gsd-review-backlog",
+    "gsd-secure-phase",
+    "gsd-settings",
+    "gsd-ship",
+    "gsd-sketch",
+    "gsd-spec-phase",
+    "gsd-spike",
+    "gsd-stats",
+    "gsd-surface",
+    "gsd-thread",
+    "gsd-ui-phase",
+    "gsd-ui-review",
+    "gsd-ultraplan-phase",
+    "gsd-undo",
+    "gsd-update",
+    "gsd-validate-phase",
+    "gsd-verify-work",
+    "gsd-workspace",
+    "gsd-workstreams"
+   ]
+  },
+  {
+   "id": "planning-with-files",
+   "분야": "기획·작업 방식",
+   "설명(원문)": "Persistent file-based planning for AI coding agents and long-running tasks. Crash-proof markdown plans, session recovery after /clear and compaction, per-turn re-injection against context rot, deterministic completion gate. Manus-style. Install from npm, the Claude Code plugin marketplace, or npx skills. Codex, Cursor, OpenCode, 60+ agents.",
+   "한국어 소개": "계획을 파일로 남겨서 /clear나 압축 뒤에도 긴 작업을 이어 가게 해 줘요.",
+   "이럴 때": "절차 전체는 필요 없고, 긴 작업 중에 /clear나 압축을 해도 계획을 잃지 않게만 하고 싶을 때",
+   "역할 범위": {
+    "skills": 6,
+    "agents": 0,
+    "commands": 14,
+    "mcp": 0,
+    "hooks_total": 6,
+    "hook_events": {
+     "SessionStart": 1,
+     "UserPromptSubmit": 1,
+     "PreToolUse": 1,
+     "PostToolUse": 1,
+     "PreCompact": 1,
+     "Stop": 1
+    }
+   },
+   "처음 읽는 양(토큰)": 204,
+   "기능 목록": [
+    "planning-with-files-ar: تخطيط مستمر قائم على الملفات لعمل وكلاء الذكاء الاصطناعي متعدد الخطوات. يحتفظ بملفات task_",
+    "planning-with-files-de: Persistente dateibasierte Planung für mehrstufige Arbeit mit KI-Agenten. Hält task_plan.md",
+    "planning-with-files-es: Planificación persistente basada en archivos para tareas multipaso de agentes de IA. Manti",
+    "planning-with-files-zh: 用于多步骤 AI 代理工作的持久化文件规划系统。将 task_plan.md、findings.md 和 progress.md 保存在磁盘上，生命周期钩子会注入选定的项目规划上下",
+    "planning-with-files-zht: 用於多步驟 AI 代理工作的持久化檔案規劃。將 task_plan.md、findings.md 與 progress.md 保存在磁碟上，生命週期鉤子會注入選定的專案規劃內容。自",
+    "planning-with-files: Persistent file-based planning for multi-step AI-agent work. Keeps task_plan.md, findings.",
+    "plan-ar: بدء تخطيط الملفات بنمط Manus. إنشاء task_plan.md و findings.md و progress.md للمهام المعقد",
+    "plan-attest: Lock the current task_plan.md content with a SHA-256 attestation. Hooks then refuse to inj",
+    "plan-de: Starte Manus-artige Dateiplanung. Erstelle task_plan.md, findings.md, progress.md für komp",
+    "plan-doctor: Self-check for the planning-with-files mechanisms that fail silently: plan resolution, hoo",
+    "plan-es: Iniciar planificación de archivos estilo Manus. Crear task_plan.md, findings.md, progress.",
+    "plan-goal: Bridge Claude Code's /goal to the active plan. Derives a goal condition from task_plan.md ",
+    "plan-loop: Run a planning-aware cadence with Claude Code's /loop. Default tick checks plan status, ru",
+    "plan-zh: 启动 Manus 风格的文件规划。为复杂任务创建 task_plan.md、findings.md、progress.md。",
+    "plan-zht: 啟動 Manus 風格的檔案規劃。為複雜任務建立 task_plan.md、findings.md、progress.md。",
+    "plan: Start Manus-style file-based planning. Creates task_plan.md, findings.md, progress.md for ",
+    "pwf: Short alias for /plan. Starts Manus-style file-based planning: task_plan.md, findings.md, ",
+    "start: Implements Manus-style file-based planning for complex tasks. Creates task_plan.md, findin",
+    "status: Show current planning status at a glance - phases, progress, and any logged errors."
+   ]
+  },
+  {
+   "id": "pm-skills",
+   "분야": "기획·작업 방식",
+   "설명(원문)": "PM Skills Marketplace: 100+ agentic skills, commands, and plugins — from discovery to strategy, execution, launch, and growth.",
+   "한국어 소개": "Claude가 아이디어 검증, 제품 요구사항 문서(PRD) 작성, 출시 준비까지 제품 기획을 단계별로 돕게 해 줘요.",
+   "이럴 때": "코드를 짜기 전에 아이디어 검증, PRD 작성, 우선순위 정하기 같은 제품 기획을 단계별로 하고 싶을 때",
+   "역할 범위": {
+    "skills": 69,
+    "agents": 0,
+    "commands": 103,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 7881,
+   "기능 목록": [
+    "analyze-feature-requests",
+    "brainstorm-experiments-existing",
+    "brainstorm-experiments-new",
+    "brainstorm-ideas-existing",
+    "brainstorm-ideas-new",
+    "identify-assumptions-existing",
+    "identify-assumptions-new",
+    "interview-script",
+    "metrics-dashboard",
+    "opportunity-solution-tree",
+    "prioritize-assumptions",
+    "prioritize-features",
+    "summarize-interview",
+    "brainstorm",
+    "discover",
+    "interview",
+    "setup-metrics",
+    "triage-requests",
+    "ansoff-matrix",
+    "business-model",
+    "lean-canvas",
+    "monetization-strategy",
+    "pestle-analysis",
+    "porters-five-forces",
+    "pricing-strategy",
+    "product-strategy",
+    "product-vision",
+    "startup-canvas",
+    "swot-analysis",
+    "value-proposition",
+    "market-scan",
+    "pricing",
+    "strategy",
+    "brainstorm-okrs",
+    "create-prd",
+    "dummy-dataset",
+    "job-stories",
+    "outcome-roadmap",
+    "pre-mortem",
+    "prioritization-frameworks",
+    "release-notes",
+    "retro",
+    "sprint-plan",
+    "stakeholder-map",
+    "strategy-red-team",
+    "summarize-meeting",
+    "test-scenarios",
+    "user-stories",
+    "wwas",
+    "generate-data",
+    "meeting-notes",
+    "plan-okrs",
+    "red-team-prd",
+    "sprint",
+    "transform-roadmap",
+    "write-prd",
+    "write-stories",
+    "competitor-analysis",
+    "customer-journey-map",
+    "market-segments",
+    "market-sizing",
+    "sentiment-analysis",
+    "user-personas",
+    "user-segmentation",
+    "analyze-feedback",
+    "competitive-analysis",
+    "research-users",
+    "ab-test-analysis",
+    "cohort-analysis",
+    "sql-queries",
+    "analyze-cohorts",
+    "analyze-test",
+    "write-query",
+    "beachhead-segment",
+    "competitive-battlecard",
+    "growth-loops",
+    "gtm-motions",
+    "gtm-strategy",
+    "ideal-customer-profile",
+    "battlecard",
+    "... 외 23개"
+   ]
+  },
+  {
+   "id": "caveman",
+   "분야": "토큰·컨텍스트",
+   "설명(원문)": "🪨 why use many token when few token do trick. Viral skill + proxy for coding agents that cuts 65% of tokens by talking like a caveman.",
+   "한국어 소개": "Claude가 원시인처럼 짧게 답하게 해서 글자 수를 줄여 줘요. 제작자는 65% 감소를 주장해요.",
+   "이럴 때": "설명이 긴 답변이 부담되고, 디버깅 절차를 꼭 지키지 않아도 되는 일상 작업에서 답변을 짧게 받고 싶을 때",
+   "역할 범위": {
+    "skills": 22,
+    "agents": 3,
+    "commands": 23,
+    "mcp": 0,
+    "hooks_total": 4,
+    "hook_events": {
+     "SessionStart": 1,
+     "SubagentStart": 1,
+     "UserPromptSubmit": 1,
+     "SessionEnd": 1
+    }
+   },
+   "처음 읽는 양(토큰)": 3783,
+   "기능 목록": [
+    "cavecrew: When to delegate to `cavecrew-investigator` (locate code), `cavecrew-builder` (1-2 file ed",
+    "caveman: Activate caveman mode (off | status)",
+    "caveman-compress: Compress a markdown/text file into caveman format to save tokens",
+    "caveman-stats: Show available session usage without estimating savings",
+    "megacave: Activate megacave mode (caveman in Classical Chinese)",
+    "ultracave: Activate ultracave mode (caveman at maximum compression)",
+    "caveman-commit: Generate a terse caveman-style commit message for staged changes",
+    "caveman-discover: Find and label every LLM workflow in the repository so Caveman Cloud groups spend by workf",
+    "caveman-evidence-review: Read-only review of Caveman Cloud evidence: cost, Cave Score, workflows, traces, latency, ",
+    "caveman-explore: Read-only repository explorer for cold-start orientation, broad cross-file localization, o",
+    "caveman-help: Quick reference card for caveman modes, slash commands, and triggers",
+    "caveman-learn: Act on a Caveman learn report - review the ranked token sinks, apply cost-lowering fixes w",
+    "caveman-manage: Inspect Caveman Cloud's experiment lifecycle and block unsafe execution. Use when asked to",
+    "caveman-optimize: Turn a Caveman optimization observation into an operator-chosen candidate with a paired ba",
+    "caveman-review: Caveman-style code review — one-line findings with severity",
+    "caveman-setup: Wire a repository through the Caveman Cloud gateway so every LLM request is measured, with",
+    "investigate-first: Diagnose ambiguous failures before editing. Use for unknown causes, intermittent behavior,",
+    "lean-build: Build feature work with high overbuilding risk. Use for new behavior, product slices, or i",
+    "migration: Implement reversible compatibility-safe transitions. Use for schema, data, API, protocol, ",
+    "safe-refactor: Restructure code while preserving behavior. Use for extraction, consolidation, ownership m",
+    "surgical-patch: Fix bugs and small behavior changes at the narrowest responsible layer. Use when regressio",
+    "verify-and-stop: Prove existing work meets acceptance conditions without expanding scope. Use for validatio",
+    "caveman-init: Drop the always-on caveman activation rule into the current repo for every IDE agent"
+   ]
+  },
+  {
+   "id": "rtk",
+   "분야": "토큰·컨텍스트",
+   "설명(원문)": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies",
+   "한국어 소개": "자주 쓰는 개발 명령의 출력을 줄여 Claude가 읽는 양을 줄여 줘요. 제작자는 60~90% 감소를 주장해요.",
+   "이럴 때": "테스트 로그·git diff처럼 출력이 큰 명령을 자주 돌리는 작업에서 Claude가 읽는 양을 줄이고 싶을 때",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 0,
+    "mcp": 0,
+    "hooks_total": 1,
+    "hook_events": {
+     "PreToolUse": 1
+    }
+   },
+   "처음 읽는 양(토큰)": 19,
+   "기능 목록": []
+  },
+  {
+   "id": "headroom",
+   "분야": "토큰·컨텍스트",
+   "설명(원문)": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.",
+   "한국어 소개": "Claude에게 넘기기 전에 로그·파일 같은 긴 내용을 압축해 줘요. 제작자는 토큰 20%(JSON은 60~95%) 감소를 주장해요.",
+   "이럴 때": "긴 로그·JSON·파일을 많이 읽는 긴 세션에서, 실행 방식을 바꿔서라도 입력을 크게 줄이고 싶을 때",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 0,
+    "mcp": 0,
+    "hooks_total": 2,
+    "hook_events": {
+     "SessionStart": 1,
+     "PreToolUse": 1
+    }
+   },
+   "처음 읽는 양(토큰)": 21,
+   "기능 목록": []
+  },
+  {
+   "id": "claude-mem",
+   "분야": "토큰·컨텍스트",
+   "설명(원문)": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
+   "한국어 소개": "Claude가 지난 세션에서 한 일을 요약해 두었다가 다음 세션에서 떠올리게 해 줘요.",
+   "이럴 때": "같은 프로젝트를 여러 날 이어서 할 때, 지난 세션에서 한 일과 결정을 다음 세션이 자동으로 알게 하고 싶을 때",
+   "역할 범위": {
+    "skills": 30,
+    "agents": 0,
+    "commands": 30,
+    "mcp": 0,
+    "hooks_total": 17,
+    "hook_events": {
+     "Setup": 1,
+     "SessionStart": 4,
+     "UserPromptSubmit": 2,
+     "PostToolUse": 2,
+     "PostToolUseFailure": 1,
+     "PreToolUse": 2,
+     "Stop": 2,
+     "SessionEnd": 2,
+     "SubagentStop": 1
+    }
+   },
+   "처음 읽는 양(토큰)": 3128,
+   "기능 목록": [
+    "Agent Cost Report: Believable agent cost report for any period, default the last 7 full days PT, not counting",
+    "babysit: Watch a pull request or review cycle until it is ready to merge. Use when asked to babysit",
+    "build: Fully automate a coding task with make-plan, do, and babysit.",
+    "build-and-release: Fully automate building and releasing a coding task.",
+    "ccs-align: Run the CCS Align seat's hourly breathing cycle — prove the local claude-mem worker is hea",
+    "childhood: Babysit a shipped release after merge, publication, or deployment. Verify published packag",
+    "cloud-sync: Set up or check claude-mem cloud sync with cmem.ai Pro. Use when the user says \"set up clo",
+    "design-is: Audit a design against Dieter Rams' ten \"Good design is...\" principles, then hand off a /m",
+    "do: Execute a phased implementation plan using subagents. Use when asked to execute, run, or c",
+    "handoff: Generate a HANDOFF.md that captures goal, current state, files touched, failed attempts, a",
+    "how-it-works: Explain how claude-mem captures observations, when memory injection kicks in, and where da",
+    "knowledge-agent: Build and query AI-powered knowledge bases from claude-mem observations. Use when users wa",
+    "learn-codebase: Prime a codebase by reading every source file in full. Use when starting work on a new or ",
+    "make-plan: Create a detailed, phased implementation plan with documentation discovery. Use when asked",
+    "mem-search: This skill should be used when the user asks to \"search memory\", \"what do you remember abo",
+    "mode-creator: Interactively create, install, activate, and verify custom claude-mem modes, including dom",
+    "oh-my-issues: Cluster a GitHub issue backlog by root cause into a small set of plan-master issues, redir",
+    "pathfinder: Map a codebase into feature-grouped flowcharts, identify duplicated concerns across featur",
+    "release: Fully automate a release with version-bump and childhood.",
+    "screenpipe: Search screen and audio history recorded by Screenpipe and optionally save selected contex",
+    "smart-explore: Token-optimized structural code search using tree-sitter AST parsing. Use instead of readi",
+    "standup: Facilitate a read-only standup across git worktrees, branches, or PRs to compare changes a",
+    "timeline-report: Generate a \"Journey Into [Project]\" narrative report analyzing a project's entire developm",
+    "version-bump: Automated semantic versioning and release workflow for Claude Code plugins. Handles versio",
+    "weekly-digests: Generate a serial week-by-week narrative digest of a project's full claude-mem timeline. S",
+    "what-the: What the? Use when the user wants a plain-English breakdown of something technical — the w",
+    "wowerpoint: Turn one document into a kawaii NotebookLM slide deck. Use for \"wowerpoint this\", \"make a ",
+    "mem-setup: This skill should be used when the user asks to \"set up claude-mem\", \"pair claude-mem\", \"c"
+   ]
+  },
+  {
+   "id": "claude-hud",
+   "분야": "토큰·컨텍스트",
+   "설명(원문)": "A Claude Code plugin that shows what's happening - context usage, active tools, running agents, and todo progress",
+   "한국어 소개": "Claude가 대화 공간을 얼마나 썼는지, 쓰는 도구, 할 일 진행 상황을 화면에 계속 보여 줘요.",
+   "이럴 때": "작업 중에 컨텍스트가 얼마나 찼는지, 사용 한도가 얼마나 남았는지 계속 보면서 일하고 싶을 때",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 2,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 93,
+   "기능 목록": [
+    "configure: Configure HUD display options (layout, language, presets, display elements) while preservi",
+    "setup: Configure claude-hud as your statusline"
+   ]
+  },
+  {
+   "id": "ccusage",
+   "분야": "토큰·컨텍스트",
+   "설명(원문)": "npx ccusage",
+   "한국어 소개": "Claude Code를 쓰며 든 토큰과 비용을 날짜·세션별로 보여 주는 도구예요.",
+   "이럴 때": "지난 한 달 동안 어느 날·어느 세션·어느 모델에 토큰과 돈이 얼마나 들었는지 따져 보고 싶을 때",
+   "역할 범위": null,
+   "처음 읽는 양(토큰)": null,
+   "기능 목록": []
+  },
+  {
+   "id": "graphify",
+   "분야": "코드 이해·검색",
+   "설명(원문)": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+   "한국어 소개": "Claude가 코드와 문서·PDF를 하나의 지도처럼 엮어 물어보게 해 주는 /graphify 도구예요.",
+   "이럴 때": "내 코드 말고 설계 문서·PDF·이미지까지 같이 연결해서 찾아야 할 때",
+   "역할 범위": {
+    "skills": 1,
+    "agents": 0,
+    "commands": 1,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 795,
+   "기능 목록": [
+    "graphify: Use for any question about a codebase, its architecture, file relationships, or project co"
+   ]
+  },
+  {
+   "id": "codegraph",
+   "분야": "코드 이해·검색",
+   "설명(원문)": "Pre-indexed code knowledge graph, auto syncs on code changes, for Claude Code, Codex, Gemini, Cursor, OpenCode, AntiGravity, Kiro, CoPilot, and Hermes Agent — fewer tokens, fewer tool calls, 100% local",
+   "한국어 소개": "Claude가 미리 정리해 둔 코드 지도로, 파일을 하나씩 열지 않고 구조 질문에 답하게 해 줘요.",
+   "이럴 때": "큰 코드베이스에서 'X가 어떻게 Y까지 가는지' 같은 구조 질문을 파일을 하나씩 열지 않고 답하고 싶을 때",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 0,
+    "mcp": 1,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 1109,
+   "기능 목록": [
+    "mcp:codegraph_explore: "
+   ]
+  },
+  {
+   "id": "claude-context",
+   "분야": "코드 이해·검색",
+   "설명(원문)": "Code search MCP for Claude Code. Make entire codebase the context for any coding agent.",
+   "한국어 소개": "Claude가 함수 이름을 몰라도 뜻으로 내 프로젝트 코드를 찾게 해 줘요.",
+   "이럴 때": "함수 이름을 몰라도 '결제 실패를 다시 시도하는 코드'처럼 뜻으로 찾아야 하는 아주 큰 코드베이스일 때",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 0,
+    "mcp": 4,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 77,
+   "기능 목록": [
+    "mcp:clear_index: ",
+    "mcp:get_indexing_status: ",
+    "mcp:index_codebase: ",
+    "mcp:search_code: "
+   ]
+  },
+  {
+   "id": "context7",
+   "분야": "코드 이해·검색",
+   "설명(원문)": "Context7 Platform -- Up-to-date docs for AI agents",
+   "한국어 소개": "Claude가 라이브러리의 최신 문서를 보고 코드를 짜게 해 줘요.",
+   "이럴 때": "새 버전 라이브러리(예: Next.js 최신)를 쓰는데 Claude가 옛 API를 쓰거나 없는 함수를 지어낼 때",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 0,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 207,
+   "기능 목록": []
+  },
+  {
+   "id": "serena",
+   "분야": "코드 이해·검색",
+   "설명(원문)": "A powerful MCP toolkit for coding, providing semantic retrieval and editing capabilities  - the IDE for your agent",
+   "한국어 소개": "Claude가 코드의 뜻을 이해해서 찾고 고치게 해 줘요. 제작자는 '에이전트를 위한 IDE'라고 해요.",
+   "이럴 때": "여러 파일에 걸친 이름 바꾸기·옮기기처럼 IDE 수준의 정확한 리팩터링을 Claude에게 맡기고 싶을 때",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 0,
+    "mcp": 3,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 175,
+   "기능 목록": [
+    "mcp:activate_project: ",
+    "mcp:initial_instructions: ",
+    "mcp:serena_repl: "
+   ]
+  },
+  {
+   "id": "understand-anything",
+   "분야": "코드 이해·검색",
+   "설명(원문)": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. Works with Claude Code, Codex, Cursor, Copilot, Gemini CLI, and more.",
+   "한국어 소개": "내 코드를 눌러 보며 둘러보고 질문할 수 있는 지도로 바꿔 줘요.",
+   "이럴 때": "처음 맡은 큰 코드베이스를 사람이 직접 그래프로 둘러보며 구조와 업무 흐름을 익히고 싶을 때",
+   "역할 범위": {
+    "skills": 9,
+    "agents": 10,
+    "commands": 9,
+    "mcp": 0,
+    "hooks_total": 2,
+    "hook_events": {
+     "PostToolUse": 1,
+     "SessionStart": 1
+    }
+   },
+   "처음 읽는 양(토큰)": 1355,
+   "기능 목록": [
+    "understand: Analyze a codebase to produce an interactive knowledge graph for understanding architectur",
+    "understand-chat: Use when you need to ask questions about a codebase or understand code using a knowledge g",
+    "understand-dashboard: Launch the interactive web dashboard to visualize a codebase's knowledge graph",
+    "understand-diff: Use when you need to analyze git diffs or pull requests to understand what changed, affect",
+    "understand-domain: Extract business domain knowledge from a codebase and generate an interactive domain flow ",
+    "understand-explain: Use when you need a deep-dive explanation of a specific file, function, or module in the c",
+    "understand-figma: Analyze a Figma file via the Figma REST API and generate an interactive design knowledge g",
+    "understand-knowledge: Analyze a Karpathy-pattern LLM wiki knowledge base and generate an interactive knowledge g",
+    "understand-onboard: Use when you need to generate an onboarding guide for new team members joining a project"
+   ]
+  },
+  {
+   "id": "ui-ux-pro-max-skill",
+   "분야": "디자인·프론트엔드",
+   "설명(원문)": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+   "한국어 소개": "Claude가 서비스 업종에 어울리는 색·글꼴·화면 구조를 골라 화면을 만들게 해 줘요.",
+   "이럴 때": "만들 서비스의 업종이 분명하고, 그 업종에 어울리는 색·글꼴·화면 구조를 빠르게 정하고 싶을 때",
+   "역할 범위": {
+    "skills": 7,
+    "agents": 0,
+    "commands": 7,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 1115,
+   "기능 목록": [
+    "banner-design: Design banners for social media, ads, website heroes, creative assets, and print. Multiple",
+    "brand: Brand voice, visual identity, messaging frameworks, asset management, brand consistency. A",
+    "design: Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55",
+    "design-system: Token architecture, component specifications, and slide generation. Three-layer tokens (pr",
+    "slides: Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copy",
+    "ui-styling: Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI "
+   ]
+  },
+  {
+   "id": "taste-skill",
+   "분야": "디자인·프론트엔드",
+   "설명(원문)": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+   "한국어 소개": "Claude가 참고 이미지와 브라우저 확인으로 흔한 AI 티가 덜 나는 화면을 만들게 해 줘요.",
+   "이럴 때": "새 랜딩 페이지·브랜드 사이트를 남과 다른 분위기로 처음부터 만들고 싶을 때",
+   "역할 범위": {
+    "skills": 14,
+    "agents": 0,
+    "commands": 14,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 2271,
+   "기능 목록": [
+    "brandkit: Premium brand-kit image generation skill for creating high-end brand-guidelines boards, lo",
+    "industrial-brutalist-ui: Raw mechanical interfaces fusing Swiss typographic print with military terminal aesthetics",
+    "gpt-taste: Elite UX/UI & Advanced GSAP Motion Engineer. Enforces Python-driven true randomization for",
+    "image-to-code: Elite website image-to-code skill for Codex. For visually important web tasks, it must fir",
+    "imagegen-frontend-mobile: Elite mobile app image-generation skill for creating premium, app-native screen concepts a",
+    "imagegen-frontend-web: Elite frontend image-direction skill for generating premium, conversion-aware website desi",
+    "minimalist-ui: Clean editorial-style interfaces. Warm monochrome palette, typographic contrast, flat bent",
+    "full-output-enforcement: Overrides default LLM truncation behavior. Enforces complete code generation, bans placeho",
+    "redesign-existing-projects: Upgrades existing websites and apps to premium quality. Audits current design, identifies ",
+    "high-end-visual-design: Teaches the AI to design like a high-end agency. Defines the exact fonts, spacing, shadows",
+    "stitch-design-taste: Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files t",
+    "design-taste-frontend: tasteskill v2, the anti-slop frontend skill. Art direction for websites, distilled from a ",
+    "design-taste-frontend-v1: The original v1 taste-skill, preserved for projects depending on its exact behavior. The c",
+    "design-taste-frontend-v2-experimental: Old v2 (experimental) of taste-skill, the single-file dial-driven version, preserved for p"
+   ]
+  },
+  {
+   "id": "impeccable",
+   "분야": "디자인·프론트엔드",
+   "설명(원문)": "The design language that makes your AI harness better at design.",
+   "한국어 소개": "Claude가 이미 만든 화면의 간격·접근성·AI 티 나는 부분을 점검하고 다듬게 해 줘요.",
+   "이럴 때": "이미 만든 화면의 간격·접근성·AI 티 나는 패턴을 하나씩 점검하고 다듬고 싶을 때",
+   "역할 범위": {
+    "skills": 1,
+    "agents": 4,
+    "commands": 1,
+    "mcp": 0,
+    "hooks_total": 2,
+    "hook_events": {
+     "PostToolUse": 1,
+     "Stop": 1
+    }
+   },
+   "처음 읽는 양(토큰)": 662,
+   "기능 목록": [
+    "impeccable: Use when the user wants to design, redesign, shape, critique, audit, polish, clarify, dist"
+   ]
+  },
+  {
+   "id": "figma-context-mcp",
+   "분야": "디자인·프론트엔드",
+   "설명(원문)": "MCP server to provide Figma layout information to AI coding agents like Cursor",
+   "한국어 소개": "Claude가 Figma 화면의 배치 정보를 보고 코드로 옮기게 해 줘요.",
+   "이럴 때": "Figma 시안을 보고 코드로 옮기기만 하면 될 때(디자인을 고칠 필요는 없을 때)",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 0,
+    "mcp": 2,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 55,
+   "기능 목록": [
+    "mcp:download_figma_images: ",
+    "mcp:get_figma_data: "
+   ]
+  },
+  {
+   "id": "cursor-talk-to-figma-mcp",
+   "분야": "디자인·프론트엔드",
+   "설명(원문)": "TalkToFigma: MCP integration between AI Agent (Cursor, Claude Code, Codex) and Figma, allowing Agentic AI to communicate with Figma for reading designs and modifying them programmatically.",
+   "한국어 소개": "Claude가 Figma 디자인을 읽고 직접 고치게 해 줘요.",
+   "이럴 때": "반복적인 Figma 작업(여러 화면의 글자 바꾸기, 컴포넌트 일괄 수정)을 Claude에게 시키고 싶을 때",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 6,
+    "mcp": 40,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 784,
+   "기능 목록": [
+    "mcp:clone_node: ",
+    "mcp:create_component_instance: ",
+    "mcp:create_connections: ",
+    "mcp:create_frame: ",
+    "mcp:create_rectangle: ",
+    "mcp:create_text: ",
+    "mcp:delete_multiple_nodes: ",
+    "mcp:delete_node: ",
+    "mcp:export_node_as_image: ",
+    "mcp:get_annotations: ",
+    "mcp:get_document_info: ",
+    "mcp:get_instance_overrides: ",
+    "mcp:get_local_components: ",
+    "mcp:get_node_info: ",
+    "mcp:get_nodes_info: ",
+    "mcp:get_reactions: ",
+    "mcp:get_selection: ",
+    "mcp:get_styles: ",
+    "mcp:join_channel: ",
+    "mcp:move_node: ",
+    "mcp:read_my_design: ",
+    "mcp:resize_node: ",
+    "mcp:scan_nodes_by_types: ",
+    "mcp:scan_text_nodes: ",
+    "mcp:set_annotation: ",
+    "mcp:set_axis_align: ",
+    "mcp:set_corner_radius: ",
+    "mcp:set_default_connector: ",
+    "mcp:set_fill_color: ",
+    "mcp:set_focus: ",
+    "mcp:set_instance_overrides: ",
+    "mcp:set_item_spacing: ",
+    "mcp:set_layout_mode: ",
+    "mcp:set_layout_sizing: ",
+    "mcp:set_multiple_annotations: ",
+    "mcp:set_multiple_text_contents: ",
+    "mcp:set_padding: ",
+    "mcp:set_selections: ",
+    "mcp:set_stroke_color: ",
+    "mcp:set_text_content: "
+   ]
+  },
+  {
+   "id": "shadcn-ui-mcp-server",
+   "분야": "디자인·프론트엔드",
+   "설명(원문)": "A mcp server to allow LLMS gain context about shadcn ui component structure,usage and installation,compaitable with react,svelte 5,vue & React Native",
+   "한국어 소개": "Claude가 shadcn/ui 컴포넌트의 구조와 사용법을 알고 쓰게 해 줘요.",
+   "이럴 때": "shadcn/ui로 화면을 만들 때 Claude가 컴포넌트 코드를 기억으로 쓰지 않고 최신 원문을 보게 하고 싶을 때",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 5,
+    "mcp": 10,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 221,
+   "기능 목록": [
+    "mcp:apply_theme: ",
+    "mcp:get_block: ",
+    "mcp:get_component: ",
+    "mcp:get_component_demo: ",
+    "mcp:get_component_metadata: ",
+    "mcp:get_directory_structure: ",
+    "mcp:get_theme: ",
+    "mcp:list_blocks: ",
+    "mcp:list_components: ",
+    "mcp:list_themes: "
+   ]
+  },
+  {
+   "id": "dbhub",
+   "분야": "백엔드·인프라",
+   "설명(원문)": "Token conscious database MCP server for Postgres, MySQL, SQL Server, Oracle, MariaDB, SQLite.",
+   "한국어 소개": "Claude가 내 Postgres·MySQL 같은 DB에 붙어 표 구조를 보고 SQL을 돌려 보게 해 줘요.",
+   "이럴 때": "내 PostgreSQL·MySQL 같은 DB 하나에 Claude를 붙여 표 구조를 보고 SQL을 돌려 보고 싶을 때(플러그인이면 읽기 전용으로)",
+   "역할 범위": {
+    "skills": 2,
+    "agents": 0,
+    "commands": 2,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 301,
+   "기능 목록": [
+    "explore: Explore a database schema token-efficiently via the DBHub tools; use before writing SQL ag",
+    "setup: Connect DBHub to a database or fix a failing connection; also covers changing the DSN, wri"
+   ]
+  },
+  {
+   "id": "mcp-toolbox",
+   "분야": "백엔드·인프라",
+   "설명(원문)": "MCP Toolbox for Databases is an open source MCP server for databases.",
+   "한국어 소개": "Claude가 BigQuery·Cloud SQL 같은 Google Cloud DB를 정해 둔 쿼리로만 다루게 해 줘요.",
+   "이럴 때": "BigQuery·Spanner·Cloud SQL 같은 Google Cloud DB를 쓰거나, 운영 에이전트에 '정해 둔 쿼리만' 허용하고 싶을 때",
+   "역할 범위": null,
+   "처음 읽는 양(토큰)": null,
+   "기능 목록": []
+  },
+  {
+   "id": "supabase-mcp",
+   "분야": "백엔드·인프라",
+   "설명(원문)": "Connect Supabase to your AI assistants",
+   "한국어 소개": "Claude가 Supabase에 연결돼 DB 조회와 함수 배포 같은 작업을 하게 해 줘요.",
+   "이럴 때": "Supabase로 백엔드를 만들고 있고, DB 조회부터 Edge Function 배포까지 Claude에게 맡기고 싶을 때",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 0,
+    "mcp": 19,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 708,
+   "기능 목록": [
+    "mcp:confirm_cost: ",
+    "mcp:execute_sql: ",
+    "mcp:generate_typescript_types: ",
+    "mcp:get_advisors: ",
+    "mcp:get_cost: ",
+    "mcp:get_edge_function: ",
+    "mcp:get_organization: ",
+    "mcp:get_project: ",
+    "mcp:get_project_url: ",
+    "mcp:get_publishable_keys: ",
+    "mcp:list_branches: ",
+    "mcp:list_edge_functions: ",
+    "mcp:list_extensions: ",
+    "mcp:list_migrations: ",
+    "mcp:list_organizations: ",
+    "mcp:list_projects: ",
+    "mcp:list_tables: ",
+    "mcp:query_logs: ",
+    "mcp:search_docs: "
+   ]
+  },
+  {
+   "id": "kubernetes-mcp-server",
+   "분야": "백엔드·인프라",
+   "설명(원문)": "Model Context Protocol (MCP) server for Kubernetes and OpenShift",
+   "한국어 소개": "Claude가 Kubernetes·OpenShift 서버 묶음(클러스터)을 kubectl 없이 다루게 해 줘요.",
+   "이럴 때": "kubectl을 따로 깔지 않고 여러 클러스터(또는 OpenShift)를 다루며, 필요한 도구 묶음만 켜서 컨텍스트를 줄이고 싶을 때",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 0,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 215,
+   "기능 목록": []
+  },
+  {
+   "id": "mcp-server-kubernetes",
+   "분야": "백엔드·인프라",
+   "설명(원문)": "MCP Server for kubernetes management commands",
+   "한국어 소개": "Claude가 Kubernetes 서버 묶음을 조회하고 배포하게 해 줘요. 이미 쓰던 kubectl·Helm 환경을 그대로 써요.",
+   "이럴 때": "이미 kubectl·Helm을 쓰고 있고, 그 환경 그대로 Claude에게 클러스터 조회·배포를 맡기고 싶을 때",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 1,
+    "mcp": 23,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 469,
+   "기능 목록": [
+    "mcp:cleanup: ",
+    "mcp:exec_in_pod: ",
+    "mcp:explain_resource: ",
+    "mcp:install_helm_chart: ",
+    "mcp:kubectl_apply: ",
+    "mcp:kubectl_context: ",
+    "mcp:kubectl_create: ",
+    "mcp:kubectl_delete: ",
+    "mcp:kubectl_describe: ",
+    "mcp:kubectl_generic: ",
+    "mcp:kubectl_get: ",
+    "mcp:kubectl_logs: ",
+    "mcp:kubectl_patch: ",
+    "mcp:kubectl_reconnect: ",
+    "mcp:kubectl_rollout: ",
+    "mcp:kubectl_scale: ",
+    "mcp:list_api_resources: ",
+    "mcp:node_management: ",
+    "mcp:ping: ",
+    "mcp:port_forward: ",
+    "mcp:stop_port_forward: ",
+    "mcp:uninstall_helm_chart: ",
+    "mcp:upgrade_helm_chart: "
+   ]
+  },
+  {
+   "id": "terraform-mcp-server",
+   "분야": "백엔드·인프라",
+   "설명(원문)": "The Terraform MCP Server provides seamless integration with Terraform ecosystem, enabling advanced automation and interaction capabilities for Infrastructure as Code (IaC) development.",
+   "한국어 소개": "Claude가 Terraform(서버 설정을 코드로 쓰는 도구) 코드를 짤 때 공식 최신 문서를 보게 해 줘요.",
+   "이럴 때": "Terraform 코드를 짤 때 Claude가 오래된 프로바이더 문법 대신 Registry의 최신 문서를 보게 하고 싶을 때",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 0,
+    "mcp": 9,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 1739,
+   "기능 목록": [
+    "mcp:get_latest_module_version: ",
+    "mcp:get_latest_provider_version: ",
+    "mcp:get_module_details: ",
+    "mcp:get_policy_details: ",
+    "mcp:get_provider_capabilities: ",
+    "mcp:get_provider_details: ",
+    "mcp:search_modules: ",
+    "mcp:search_policies: ",
+    "mcp:search_providers: "
+   ]
+  },
+  {
+   "id": "playwright-mcp",
+   "분야": "테스트·보안·리뷰",
+   "설명(원문)": "Playwright MCP server",
+   "한국어 소개": "Claude가 Playwright로 실제 브라우저를 열고 누르고 확인하게 해 줘요.",
+   "이럴 때": "웹 앱의 로그인·결제 같은 흐름을 Claude가 실제 브라우저로 따라가며 확인하게 하고 싶을 때",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 0,
+    "mcp": 25,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 409,
+   "기능 목록": [
+    "mcp:browser_click: ",
+    "mcp:browser_close: ",
+    "mcp:browser_console_messages: ",
+    "mcp:browser_drag: ",
+    "mcp:browser_drop: ",
+    "mcp:browser_emulate_media: ",
+    "mcp:browser_evaluate: ",
+    "mcp:browser_file_upload: ",
+    "mcp:browser_fill_form: ",
+    "mcp:browser_find: ",
+    "mcp:browser_handle_dialog: ",
+    "mcp:browser_hover: ",
+    "mcp:browser_navigate: ",
+    "mcp:browser_navigate_back: ",
+    "mcp:browser_network_request: ",
+    "mcp:browser_network_requests: ",
+    "mcp:browser_press_key: ",
+    "mcp:browser_resize: ",
+    "mcp:browser_run_code_unsafe: ",
+    "mcp:browser_select_option: ",
+    "mcp:browser_snapshot: ",
+    "mcp:browser_tabs: ",
+    "mcp:browser_take_screenshot: ",
+    "mcp:browser_type: ",
+    "mcp:browser_wait_for: "
+   ]
+  },
+  {
+   "id": "chrome-devtools-mcp",
+   "분야": "테스트·보안·리뷰",
+   "설명(원문)": "Chrome DevTools for coding agents",
+   "한국어 소개": "Claude가 Chrome 개발자 도구로 웹페이지가 왜 느린지, 어떤 요청이 실패하는지 분석하게 해 줘요.",
+   "이럴 때": "페이지가 왜 느린지, 어떤 요청이 실패하는지 Chrome 개발자 도구 수준으로 Claude가 분석하게 하고 싶을 때",
+   "역할 범위": {
+    "skills": 7,
+    "agents": 0,
+    "commands": 7,
+    "mcp": 32,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 1417,
+   "기능 목록": [
+    "a11y-debugging: Uses Chrome DevTools MCP for accessibility (a11y) debugging and auditing based on web.dev ",
+    "chrome-devtools: Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser automati",
+    "chrome-devtools-cli: Use this skill to write shell scripts or run shell commands to automate tasks in the brows",
+    "cookie-debugging: Uses Chrome DevTools MCP for inspecting, debugging, and testing cookies, session state, au",
+    "debug-optimize-lcp: Guides debugging and optimizing Largest Contentful Paint (LCP) using Chrome DevTools MCP t",
+    "memory-leak-debugging: Diagnoses and resolves memory leaks in JavaScript/Node.js applications. Use when a user re",
+    "troubleshooting: Uses Chrome DevTools MCP and documentation to troubleshoot connection and target issues. T",
+    "mcp:click: ",
+    "mcp:close_page: ",
+    "mcp:drag: ",
+    "mcp:emulate: ",
+    "mcp:evaluate_script: ",
+    "mcp:fill: ",
+    "mcp:fill_form: ",
+    "mcp:get_console_message: ",
+    "mcp:get_css_styles: ",
+    "mcp:get_network_request: ",
+    "mcp:handle_dialog: ",
+    "mcp:hover: ",
+    "mcp:lighthouse_audit: ",
+    "mcp:list_console_messages: ",
+    "mcp:list_network_requests: ",
+    "mcp:list_pages: ",
+    "mcp:navigate_page: ",
+    "mcp:new_page: ",
+    "mcp:performance_analyze_insight: ",
+    "mcp:performance_start_trace: ",
+    "mcp:performance_stop_trace: ",
+    "mcp:press_key: ",
+    "mcp:resize_page: ",
+    "mcp:screencast_start: ",
+    "mcp:screencast_stop: ",
+    "mcp:select_page: ",
+    "mcp:take_heapsnapshot: ",
+    "mcp:take_screenshot: ",
+    "mcp:take_snapshot: ",
+    "mcp:type_text: ",
+    "mcp:upload_file: ",
+    "mcp:wait_for: "
+   ]
+  },
+  {
+   "id": "open-code-review",
+   "분야": "테스트·보안·리뷰",
+   "설명(원문)": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+   "한국어 소개": "정해진 검사 단계와 AI로 코드를 줄마다 리뷰해 주는 도구예요. 알리바바에서 쓰는 방식이라고 해요.",
+   "이럴 때": "큰 PR에서 Claude가 파일을 빼먹거나 줄 번호가 어긋나는 리뷰 문제를 겪고, 별도 리뷰 도구로 돌리고 싶을 때",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 2,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 109,
+   "기능 목록": [
+    "delegate-review: Run OCR in delegation mode — OCR handles file selection and rules, the host agent performs",
+    "review: Run OpenCodeReview (OCR) to review code changes and autonomously apply fixes."
+   ]
+  },
+  {
+   "id": "tdd-guard",
+   "분야": "테스트·보안·리뷰",
+   "설명(원문)": "Automated TDD enforcement for Claude Code",
+   "한국어 소개": "Claude가 테스트를 먼저 쓰도록 자동으로 막아 주는 도구예요.",
+   "이럴 때": "Claude가 테스트를 건너뛰고 구현부터 하는 걸 지시가 아니라 규칙으로 막고 싶을 때",
+   "역할 범위": {
+    "skills": 1,
+    "agents": 0,
+    "commands": 1,
+    "mcp": 0,
+    "hooks_total": 3,
+    "hook_events": {
+     "PreToolUse": 1,
+     "UserPromptSubmit": 1,
+     "SessionStart": 1
+    }
+   },
+   "처음 읽는 양(토큰)": 0,
+   "기능 목록": [
+    "setup: Set up or update TDD Guard for the current project. Detects the test framework, installs o"
+   ]
+  },
+  {
+   "id": "trailofbits-skills",
+   "분야": "테스트·보안·리뷰",
+   "설명(원문)": "Trail of Bits skills for security research, vulnerability detection, and audit workflows",
+   "한국어 소개": "Claude가 보안 회사 Trail of Bits 방식으로 취약점을 찾고 감사하게 해 줘요.",
+   "이럴 때": "스마트 계약, C/C++·Rust 메모리 안전, 의존성 공급망처럼 특정 분야를 보안 전문가 방식으로 깊게 감사하고 싶을 때",
+   "역할 범위": {
+    "skills": 84,
+    "agents": 30,
+    "commands": 91,
+    "mcp": 0,
+    "hooks_total": 8,
+    "hook_events": {
+     "SessionStart": 3,
+     "PreToolUse": 2,
+     "SessionEnd": 1,
+     "Stop": 1,
+     "SubagentStop": 1
+    }
+   },
+   "처음 읽는 양(토큰)": 11773,
+   "기능 목록": [
+    "audit-context-building",
+    "algorand-vulnerability-scanner",
+    "audit-prep-assistant",
+    "cairo-vulnerability-scanner",
+    "code-maturity-assessor",
+    "cosmos-vulnerability-scanner",
+    "guidelines-advisor",
+    "secure-workflow-guide",
+    "solana-vulnerability-scanner",
+    "substrate-vulnerability-scanner",
+    "token-integration-analyzer",
+    "ton-vulnerability-scanner",
+    "burpsuite-project-parser",
+    "burp-search",
+    "chrome-mcp-troubleshooting",
+    "constant-time-analysis",
+    "ct-check",
+    "interpreting-culture-index",
+    "devcontainer-setup",
+    "differential-review",
+    "diff-review",
+    "firebase-apk-scanner",
+    "scan-apk",
+    "gh-cli",
+    "dwarf-expert",
+    "entry-point-analyzer",
+    "entry-points",
+    "mutation-testing",
+    "post-patch-validation",
+    "property-based-testing",
+    "semgrep-rule-creator",
+    "semgrep-rule",
+    "semgrep-rule-variant-creator",
+    "sharp-edges",
+    "codeql",
+    "sarif-parsing",
+    "semgrep",
+    "spec-to-code-compliance",
+    "address-sanitizer",
+    "aflpp",
+    "atheris",
+    "cargo-fuzz",
+    "constant-time-testing",
+    "coverage-analysis",
+    "fuzzing-dictionary",
+    "fuzzing-obstacles",
+    "harness-writing",
+    "libafl",
+    "libfuzzer",
+    "ossfuzz",
+    "ruzzy",
+    "testing-handbook-generator",
+    "wycheproof",
+    "audit-augmentation",
+    "crypto-protocol-diagram",
+    "diagramming-code",
+    "genotoxic",
+    "graph-evolution",
+    "mermaid-to-proverif",
+    "slicing-code-context",
+    "trailmark",
+    "trailmark-finding-triage",
+    "trailmark-review-gate",
+    "trailmark-structural",
+    "trailmark-summary",
+    "trailmark-variant-neighborhood",
+    "vector-forge",
+    "variant-analysis",
+    "c-review",
+    "rust-review",
+    "modern-python",
+    "audit",
+    "review-walkthrough",
+    "second-opinion",
+    "yara-rule-authoring",
+    "git-cleanup",
+    "goal-prompt",
+    "supply-chain-risk-auditor",
+    "zeroize-audit",
+    "let-fate-decide",
+    "... 외 13개"
+   ]
+  },
+  {
+   "id": "claude-code-security-review",
+   "분야": "테스트·보안·리뷰",
+   "설명(원문)": "An AI-powered security review GitHub Action using Claude to analyze code changes for security vulnerabilities.",
+   "한국어 소개": "코드 변경을 올리면(PR) GitHub에서 Claude가 보안 문제를 검사해 줘요.",
+   "이럴 때": "팀 저장소의 모든 PR에 보안 리뷰 코멘트를 자동으로 달고 싶을 때(Claude Code 명령만 필요하면 기본 /security-review로 충분)",
+   "역할 범위": {
+    "skills": 0,
+    "agents": 0,
+    "commands": 0,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 22,
+   "기능 목록": [
+    "security-review: Complete a security review of the pending changes on the current branch"
+   ]
+  },
+  {
+   "id": "ponytail",
+   "분야": "기획·작업 방식",
+   "설명(원문)": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+   "한국어 소개": "Claude가 꼭 필요한 만큼만 고치고 짧게 답하게 하며, 코드 리뷰도 도와줘요.",
+   "이럴 때": "에이전트가 코드를 불필요하게 길게 짜거나 라이브러리를 마구 끌어오는 게 걱정될 때",
+   "역할 범위": {
+    "skills": 6,
+    "agents": 0,
+    "commands": 6,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 1103,
+   "기능 목록": [
+    "ponytail: Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy h",
+    "ponytail-audit: Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky co",
+    "ponytail-debt: List every `shortcut:` comment (and older `ponytail:` ones) as a debt ledger. One-shot rep",
+    "ponytail-gain: Show ponytail's measured savings (code, cost, speed) from the benchmark. One-shot display.",
+    "ponytail-help: Quick reference for ponytail levels, skills and commands. One-shot display. Use for /ponyt",
+    "ponytail-review: Quality review of a change: is the logic right, is it safe, does it hold under real load, "
+   ]
+  },
+  {
+   "id": "floorplan",
+   "분야": "코드 이해·검색",
+   "설명(원문)": "See how your app actually fits together. An interactive, plain-English map of your codebase, drawn by Claude or Codex.",
+   "한국어 소개": "Claude가 코드를 읽고 각 부분의 연결을 쉬운 영어로 보여 주는 지도를 그려 줘요.",
+   "이럴 때": "내가 만든 앱이 어떻게 맞물려 돌아가는지 코드를 읽지 않고 한눈에 파악하고 싶을 때",
+   "역할 범위": {
+    "skills": 1,
+    "agents": 0,
+    "commands": 1,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 300,
+   "기능 목록": [
+    "floorplan: Draw a floorplan of an app's codebase (one repo or several side by side), an interactive n"
+   ]
+  },
+  {
+   "id": "unslop-ui",
+   "분야": "디자인·프론트엔드",
+   "설명(원문)": "Agent skill that cuts AI tells from UI copy, charts and dashboards: eyebrows, numbering, botsplaining, decorative icons, badges and status dots. Opt-in surface rules.",
+   "한국어 소개": "Claude가 만든 화면 문구와 차트에서 AI 티 나는 장식을 지워 줘요.",
+   "이럴 때": "에이전트가 만든 화면이나 차트에 군더더기 문구와 장식이 가득해서 깔끔하게 정리하고 싶을 때",
+   "역할 범위": {
+    "skills": 1,
+    "agents": 0,
+    "commands": 1,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 256,
+   "기능 목록": [
+    "unslop-ui: Strip AI-generated UI copy, decorative chrome (eyebrows, 01/02/03 numbering, badges, dots,"
+   ]
+  },
+  {
+   "id": "omniroute",
+   "분야": "토큰·컨텍스트",
+   "설명(원문)": "Never stop coding. Free MIT AI gateway: one endpoint, 375 providers (150+ free), 1,400+ models Kimi, Claude, GPT, Gemini, GLM, DeepSeek, MiniMax. Works with Claude Code, Codex, Cursor, OpenCode, Cline & Copilot. Quota-aware auto-fallback, RTK+Caveman compression saves 15-95% tokens, MCP/A2A, Desktop/PWA. Built by 900+ contributors",
+   "한국어 소개": "하나의 주소로 여러 AI를 연결하고, 한도가 차면 다른 곳으로 자동 전환해 줘요.",
+   "이럴 때": "Claude Code 같은 코딩 도구에서 여러 AI 무료 한도를 한곳에 모아 끊김 없이 쓰고 싶을 때",
+   "역할 범위": {
+    "skills": 52,
+    "agents": 0,
+    "commands": 52,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 3789,
+   "기능 목록": [
+    "cli-a2a",
+    "cli-backup-sync",
+    "cli-batches",
+    "cli-chat",
+    "cli-compression",
+    "cli-contexts",
+    "cli-cost-usage",
+    "cli-eval",
+    "cli-health",
+    "cli-keys",
+    "cli-mcp",
+    "cli-models",
+    "cli-plugins-skills",
+    "cli-policy-audit",
+    "cli-providers",
+    "cli-resilience",
+    "cli-routing",
+    "cli-serve",
+    "cli-setup",
+    "cli-skill-collector",
+    "cli-tunnel",
+    "config-codex-cli",
+    "green-prs",
+    "merge-batch",
+    "merge-prs",
+    "omni-agents-a2a",
+    "omni-api-keys",
+    "omni-auth",
+    "omni-budget",
+    "omni-cache",
+    "omni-cli-tools",
+    "omni-combos-routing",
+    "omni-compression",
+    "omni-context-rtk",
+    "omni-db-backups",
+    "omni-github-skills",
+    "omni-inference",
+    "omni-mcp",
+    "omni-models",
+    "omni-providers",
+    "omni-proxies",
+    "omni-resilience",
+    "omni-settings",
+    "omni-sync-cloud",
+    "omni-tunnels",
+    "omni-usage-logs",
+    "omni-version-manager",
+    "omni-webhooks",
+    "ponytail",
+    "quality-scan",
+    "sweep-reds",
+    "validate-release-green"
+   ]
+  },
+  {
+   "id": "pg-aiguide",
+   "분야": "백엔드·인프라",
+   "설명(원문)": "MCP server and Claude plugin for Postgres skills and documentation. Helps AI coding tools generate better PostgreSQL code.",
+   "한국어 소개": "Claude가 Postgres 테이블 설계·인덱스 같은 모범 사례를 따라 코드를 짜게 해 줘요.",
+   "이럴 때": "AI가 만든 PostgreSQL 스키마에 제약조건이나 인덱스가 빠지거나 오래된 방식이 섞여 있을 때",
+   "역할 범위": {
+    "skills": 9,
+    "agents": 0,
+    "commands": 9,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 2749,
+   "기능 목록": [
+    "design-postgis-tables: Comprehensive PostGIS spatial table design reference covering geometry types, coordinate s",
+    "design-postgres-tables: Use this skill for general PostgreSQL table design. **Trigger when user asks to:** - Desig",
+    "find-hypertable-candidates: Use this skill to analyze an existing PostgreSQL database and identify which tables should",
+    "migrate-postgres-tables-to-hypertables: Use this skill to migrate identified PostgreSQL tables to Timescale/TimescaleDB hypertable",
+    "pgvector-semantic-search: Use this skill for setting up vector similarity search with pgvector for AI/ML embeddings,",
+    "postgres: Use this skill for any PostgreSQL database work — table design, indexing, data types, cons",
+    "postgres-database-migration: Use this skill for planning, testing, and safely executing PostgreSQL schema migrations — ",
+    "postgres-hybrid-text-search: Use this skill to implement hybrid search combining BM25 keyword search with semantic vect",
+    "setup-timescaledb-hypertables: Use this skill when creating database schemas or tables for Timescale, TimescaleDB, TigerD"
+   ]
+  },
+  {
+   "id": "cc-safety-net",
+   "분야": "테스트·보안·리뷰",
+   "설명(원문)": "A pre-execution guard for AI coding agents. It blocks destructive Git and file system commands, plus common attempts to access sensitive files, before a tool call runs. Supports Amp Code, Antigravity CLI, Claude Code, Codex, Cursor, DeepSeek Harness, Devin CLI, GitHub Copilot CLI, Grok Build, Hermes Agent, Kimi Code, OpenClaw, OpenCode, and Pi.",
+   "한국어 소개": "위험한 Git·삭제 명령과 비밀 파일 접근을 실행되기 전에 막아 줘요.",
+   "이럴 때": "AI 에이전트가 git reset --hard나 rm -rf 같은 위험한 명령을 실수로 실행하거나 비밀 파일을 건드리는 게 걱정될 때",
+   "역할 범위": {
+    "skills": 1,
+    "agents": 0,
+    "commands": 1,
+    "mcp": 0,
+    "hooks_total": 1,
+    "hook_events": {
+     "PreToolUse": 1
+    }
+   },
+   "처음 읽는 양(토큰)": 0,
+   "기능 목록": [
+    "cc-safety-net: Operate CC Safety Net: explain why a command was blocked, triage false positives, configur"
+   ]
+  },
+  {
+   "id": "context-mode",
+   "분야": "토큰·컨텍스트",
+   "설명(원문)": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+   "한국어 소개": "도구 결과가 길면 내 컴퓨터에 따로 보관하고, Claude에게는 필요한 부분만 보여 줘요.",
+   "이럴 때": "파일 읽기·명령 실행·웹 페이지 결과가 길어서 컨텍스트 창이 금방 차오를 때",
+   "역할 범위": {
+    "skills": 3,
+    "agents": 0,
+    "commands": 3,
+    "mcp": 9,
+    "hooks_total": 5,
+    "hook_events": {
+     "PostToolUse": 1,
+     "PostToolUseFailure": 1,
+     "PreToolUse": 1,
+     "SessionStart": 1,
+     "UserPromptSubmit": 1
+    }
+   },
+   "처음 읽는 양(토큰)": 404,
+   "기능 목록": [
+    "ctx-doctor: Check that context-mode is installed and working, as a table.",
+    "ctx-stats: Show how much context context-mode saved, as a detailed report.",
+    "ctx-upgrade: Update context-mode to the latest release.",
+    "mcp:ctx_batch: ",
+    "mcp:ctx_doctor: ",
+    "mcp:ctx_execute: ",
+    "mcp:ctx_index: ",
+    "mcp:ctx_purge: ",
+    "mcp:ctx_resume: ",
+    "mcp:ctx_search: ",
+    "mcp:ctx_stats: ",
+    "mcp:ctx_upgrade: "
+   ]
+  },
+  {
+   "id": "mcp-use",
+   "분야": "백엔드·인프라",
+   "설명(원문)": "The fullstack MCP framework to develop MCP Apps for ChatGPT / Claude & MCP Servers for AI Agents.",
+   "한국어 소개": "AI(ChatGPT·Claude)에 새 기능을 붙이는 프로그램을 TypeScript로 만들고 테스트·배포하게 도와줘요(개발자용).",
+   "이럴 때": "AI 에이전트나 ChatGPT·Claude에 붙일 MCP 서버·앱을 TypeScript로 직접 만들어 배포하고 싶을 때",
+   "역할 범위": {
+    "skills": 6,
+    "agents": 0,
+    "commands": 6,
+    "mcp": 3,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 1311,
+   "기능 목록": [
+    "purchasing: Create approved purchase orders with the create-purchase-order tool",
+    "refunds: Check refund eligibility and use the refund-order tool safely",
+    "chatgpt-app-builder: Build, modify, debug, migrate, review, or verify TypeScript MCP servers and MCP Apps with ",
+    "manufact-analytics: Query deployed MCP server usage, errors, latency, clients, and actors through the Manufact",
+    "manufact-cloud: Deploy and manage MCP servers on Manufact Cloud with the mcp-use CLI, including authentica",
+    "mcp-apps-builder: Build, modify, debug, migrate, review, or verify TypeScript MCP servers and MCP Apps with ",
+    "mcp-builder: Build, modify, debug, migrate, review, or verify TypeScript MCP servers and MCP Apps with ",
+    "openapi-to-mcp: Build and deploy an MCP server from an OpenAPI / Swagger spec using the mcp-use TypeScript",
+    "mcp:query_docs_filesystem_mcp_use: ",
+    "mcp:search_mcp_use: ",
+    "mcp:submit_feedback: "
+   ]
+  },
+  {
+   "id": "agent-skills",
+   "분야": "기획·작업 방식",
+   "설명(원문)": null,
+   "한국어 소개": null,
+   "이럴 때": null,
+   "역할 범위": {
+    "skills": 36,
+    "agents": 5,
+    "commands": 36,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 4024,
+   "기능 목록": [
+    "accessibility-engineering: Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found",
+    "api-and-interface-design: Guides stable API and interface design. Use when designing APIs, module boundaries, or any",
+    "browser-testing-with-devtools: Tests in real browsers via Chrome DevTools MCP. Use when building or debugging anything th",
+    "ci-cd-and-automation: Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipe",
+    "code-review-and-quality: Conducts multi-axis code review. Use before merging any change. Use when reviewing code wr",
+    "code-simplification: Simplifies code for clarity. Use when refactoring code for clarity without changing behavi",
+    "constraint-driven-development: Establishes a project's quality bar as a written contract and stops agents quietly lowerin",
+    "context-engineering: Optimizes agent context setup. Use when starting a new session, when agent output quality ",
+    "debugging-and-error-recovery: Guides systematic root-cause debugging. Use when tests fail, builds break, something that ",
+    "deprecation-and-migration: Manages deprecation and migration. Use when removing old systems, APIs, or features. Use w",
+    "documentation-and-adrs: Records decisions and documentation, and detects when documentation has drifted from the c",
+    "doubt-driven-development: Subjects every non-trivial decision to a fresh-context adversarial review before it stands",
+    "frontend-ui-engineering: Builds production-quality, accessible, responsive user-facing UIs. Use when building or mo",
+    "git-workflow-and-versioning: Structures git workflow practices. Use when making any code change. Use when committing, b",
+    "idea-refine: Refines raw ideas into sharp, actionable concepts through structured divergent and converg",
+    "incremental-implementation: Delivers changes incrementally in thin, verifiable slices. Use when implementing any featu",
+    "interview-me: Extracts what the user actually wants instead of what they think they should want. Achieve",
+    "observability-and-instrumentation: Instruments code so production behavior is visible and diagnosable. Use when adding loggin",
+    "performance-optimization: Optimizes application performance across frontend, backend, queries, and databases. Use wh",
+    "planning-and-task-breakdown: Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to",
+    "security-and-hardening: Hardens code against vulnerabilities. Use when auditing an input handler for vulnerabiliti",
+    "shipping-and-launch: Prepares production launches. Use when preparing to deploy to production, or when asking w",
+    "source-driven-development: Grounds every implementation decision in official documentation. Use when you want to veri",
+    "spec-driven-development: Creates specs before coding. Use when starting a new project, feature, or significant chan",
+    "test-driven-development: Drives development with tests using the red-green-refactor loop. Use when implementing any",
+    "using-agent-skills: Discovers and invokes agent skills. Use when starting a session, or when you need to decid",
+    "a11y: ",
+    "build: ",
+    "code-simplify: ",
+    "constraints: ",
+    "plan: ",
+    "review: ",
+    "ship: ",
+    "spec: ",
+    "test: ",
+    "webperf: "
+   ]
+  },
+  {
+   "id": "archify",
+   "분야": "코드 이해·검색",
+   "설명(원문)": null,
+   "한국어 소개": null,
+   "이럴 때": null,
+   "역할 범위": {
+    "skills": 2,
+    "agents": 0,
+    "commands": 2,
+    "mcp": 0,
+    "hooks_total": 0,
+    "hook_events": {}
+   },
+   "처음 읽는 양(토큰)": 522,
+   "기능 목록": [
+    "archify: Create validated architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class,",
+    "archify-pr: Explain git branch changes, diffs, and GitHub pull requests or GitLab merge requests with "
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "a": "diagram-design",
+   "b": "superpowers",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "ecc",
+   "비슷한 기능 후보": "export-diagram ~ instinct-export (0.30) | profile ~ save-session (0.17) | profile ~ auto-update (0.15)"
+  },
+  {
+   "a": "diagram-design",
+   "b": "gstack",
+   "비슷한 기능 후보": "export-diagram ~ diagram (0.35) | import-excalidraw ~ diagram (0.32) | profile ~ context-save (0.22)"
+  },
+  {
+   "a": "diagram-design",
+   "b": "gsd-core",
+   "비슷한 기능 후보": "profile ~ gsd-profile-user (0.15) | profile ~ gsd-docs-update (0.14) | profile ~ gsd-update (0.13)"
+  },
+  {
+   "a": "diagram-design",
+   "b": "planning-with-files",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "pm-skills",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "caveman",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "rtk",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "headroom",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "claude-mem",
+   "비슷한 기능 후보": "export-diagram ~ Agent Cost Report (0.10)"
+  },
+  {
+   "a": "diagram-design",
+   "b": "claude-hud",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "ccusage",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "graphify",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "codegraph",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "claude-context",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "context7",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "serena",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "understand-anything",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "ui-ux-pro-max-skill",
+   "비슷한 기능 후보": "export-diagram ~ design (0.12)",
+   "같은 분야": "예(하는 일이 겹치는지 기능 목록을 꼼꼼히 비교)"
+  },
+  {
+   "a": "diagram-design",
+   "b": "taste-skill",
+   "비슷한 기능 후보": "없음",
+   "같은 분야": "예(하는 일이 겹치는지 기능 목록을 꼼꼼히 비교)"
+  },
+  {
+   "a": "diagram-design",
+   "b": "impeccable",
+   "비슷한 기능 후보": "없음",
+   "같은 분야": "예(하는 일이 겹치는지 기능 목록을 꼼꼼히 비교)"
+  },
+  {
+   "a": "diagram-design",
+   "b": "figma-context-mcp",
+   "비슷한 기능 후보": "없음",
+   "같은 분야": "예(하는 일이 겹치는지 기능 목록을 꼼꼼히 비교)"
+  },
+  {
+   "a": "diagram-design",
+   "b": "cursor-talk-to-figma-mcp",
+   "비슷한 기능 후보": "export-diagram ~ mcp:export_node_as_image (0.27) | profile ~ mcp:delete_node (0.26) | profile ~ mcp:delete_multiple_nodes (0.21)",
+   "같은 분야": "예(하는 일이 겹치는지 기능 목록을 꼼꼼히 비교)"
+  },
+  {
+   "a": "diagram-design",
+   "b": "shadcn-ui-mcp-server",
+   "비슷한 기능 후보": "없음",
+   "같은 분야": "예(하는 일이 겹치는지 기능 목록을 꼼꼼히 비교)"
+  },
+  {
+   "a": "diagram-design",
+   "b": "dbhub",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "mcp-toolbox",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "supabase-mcp",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "kubernetes-mcp-server",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "mcp-server-kubernetes",
+   "비슷한 기능 후보": "profile ~ mcp:kubectl_delete (0.25) | diagram-design ~ mcp:install_helm_chart (0.12) | diagram-design ~ mcp:upgrade_helm_chart (0.11)"
+  },
+  {
+   "a": "diagram-design",
+   "b": "terraform-mcp-server",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "playwright-mcp",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "chrome-devtools-mcp",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "open-code-review",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "tdd-guard",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "trailofbits-skills",
+   "비슷한 기능 후보": "import-mermaid ~ mermaid-to-proverif (0.22) | profile ~ interpreting-culture-index (0.14) | import-plantuml ~ diagramming-code (0.13)"
+  },
+  {
+   "a": "diagram-design",
+   "b": "claude-code-security-review",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "ponytail",
+   "비슷한 기능 후보": "profile ~ ponytail-audit (0.14) | doctor ~ ponytail-help (0.10)"
+  },
+  {
+   "a": "diagram-design",
+   "b": "floorplan",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "unslop-ui",
+   "비슷한 기능 후보": "없음",
+   "같은 분야": "예(하는 일이 겹치는지 기능 목록을 꼼꼼히 비교)"
+  },
+  {
+   "a": "diagram-design",
+   "b": "omniroute",
+   "비슷한 기능 후보": "profile ~ cli-routing (0.18) | profile ~ cli-resilience (0.14)"
+  },
+  {
+   "a": "diagram-design",
+   "b": "pg-aiguide",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "cc-safety-net",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "context-mode",
+   "비슷한 기능 후보": "doctor ~ mcp:ctx_doctor (0.33) | doctor ~ ctx-doctor (0.20)"
+  },
+  {
+   "a": "diagram-design",
+   "b": "mcp-use",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "agent-skills",
+   "비슷한 기능 후보": "없음"
+  },
+  {
+   "a": "diagram-design",
+   "b": "archify",
+   "비슷한 기능 후보": "export-diagram ~ archify (0.14) | import-plantuml ~ archify (0.14)"
+  }
+ ]
+}
