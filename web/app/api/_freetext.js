@@ -3,6 +3,21 @@
 // 이름이 _로 시작해서 Vercel이 주소(함수)로 만들지 않는다
 
 export const MAX_CHARS = 300
+
+// AI 답 한도(12/15). Haiku 5.5는 생각(thinking)이 기본으로 켜져 있고 생각한 양도 이 한도에 들어가서,
+// 예전 1024로는 길게 생각하면 답(JSON)이 중간에 잘릴 수 있었다. 생각은 'low'로 줄이고 한도는 넉넉히 둔다.
+// 4000토큰을 다 써도 한 번에 약 0.002달러(출력 100만 토큰당 0.5달러)
+export const AI_MAX_TOKENS = 4000
+export const AI_EFFORT = 'low'
+
+// AI 답을 읽기 전에 왜 끝났는지 먼저 본다. 한도에서 잘렸거나(max_tokens) 거절했으면(refusal)
+// 글이 온전한 JSON이 아니므로 읽지 않고 실패로 돌린다(화면은 낱말로 고르기·버튼으로 넘어감)
+export function readMessage(msg) {
+  if (msg?.stop_reason !== 'end_turn') throw new Error(`AI 답이 끝까지 오지 않음(${msg?.stop_reason})`)
+  const block = msg.content?.find(b => b.type === 'text')
+  if (!block) throw new Error('AI 답에 글이 없음')
+  return JSON.parse(block.text)
+}
 const PERIODS = ['short', 'long']
 const TOKENS = ['tight', 'normal', 'plenty', 'simple']
 const MAX_UNDERSTOOD = 120

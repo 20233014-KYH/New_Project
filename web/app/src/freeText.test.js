@@ -3,7 +3,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { MAX_CHARS, buildSystem, readingSchema, cleanReading, takeSlot } from '../api/_freetext.js'
+import { MAX_CHARS, AI_MAX_TOKENS, buildSystem, readingSchema, cleanReading, readMessage, takeSlot } from '../api/_freetext.js'
 import handler from '../api/guide-free-text.js'
 import { CATEGORIES, parseRules, situationOptions } from './rules.js'
 import { getSituations, freeTextStatus } from './api.js'
@@ -49,6 +49,16 @@ describe('직접 적기 Vercel 함수', () => {
       .toEqual({ period: '', fields: [], token: '', situations: [], understood: '', offTopic: false })
     expect(cleanReading({ period: 'long', fields: [1], token: 'tight', situations: [sits[0].id], understood_ko: '요리', off_topic: true }, CATEGORIES, sits))
       .toMatchObject({ fields: [], situations: [], offTopic: true })
+  })
+
+  it('AI 답이 한도에서 잘렸거나 거절했으면 읽지 않고 실패로 돌린다(12/15)', () => {
+    const ok = { stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: '{"period":"short"}' }] }
+    expect(readMessage(ok)).toEqual({ period: 'short' })
+    expect(() => readMessage({ stop_reason: 'max_tokens', content: [{ type: 'text', text: '{"period":"sh' }] })).toThrow('max_tokens')
+    expect(() => readMessage({ stop_reason: 'refusal', content: [] })).toThrow('refusal')
+    expect(() => readMessage({ stop_reason: 'end_turn', content: [] })).toThrow()
+    // 생각한 양도 한도에 들어가므로 예전 1024보다 넉넉해야 한다
+    expect(AI_MAX_TOKENS).toBeGreaterThanOrEqual(4000)
   })
 
   it('지시문과 답 모양에 화면의 분야·할 일이 모두 들어간다', () => {

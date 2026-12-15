@@ -198,7 +198,9 @@ public class AiGuideService {
     Reading ask(String system, String text) {
         var builder = MessageCreateParams.builder()
                 .model(model)
-                .maxTokens(1024L)
+                // 12/15: Haiku 5.5는 생각(thinking)이 기본으로 켜져 있고 그 양도 한도에 들어가서 1024면 답이 잘릴 수 있었음.
+                // 잘리면 형식이 깨져 읽다가 예외 → read()가 잡아 503(버튼으로 고르기)로 넘어감. 한도를 넉넉히(화면 함수와 같은 4000)
+                .maxTokens(4000L)
                 .system(system);
         if (AiJudgeService.supportsServerFallback(model)) {
             builder.putAdditionalHeader("anthropic-beta", "server-side-fallback-2026-07-01")
