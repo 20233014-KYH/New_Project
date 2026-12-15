@@ -22,6 +22,28 @@
   "mcp-server",
   "agent-skills"
  ],
+ "_topics": "주제 검색: 쪽당 100개씩 max_pages쪽까지 끝까지 읽음(12/15 전에는 주제마다 50개만 봐서 그보다 별이 적은 도구를 놓쳤음)",
+ "keywords": [
+  "\"claude code\"",
+  "\"claude skills\"",
+  "\"claude skill\"",
+  "\"agent skills\"",
+  "\"claude plugin\""
+ ],
+ "_keywords": "낱말 검색(이름·설명): 주제를 안 단 저장소를 찾으려고(12/15 추가, 예: musistudio/claude-code-router ★3.8만은 주제가 없어 예전엔 안 보였음)",
+ "readme_keywords": [
+  {"q": "\"claude code\" plugin", "min_stars": 2000}
+ ],
+ "_readme_keywords": "설명 칸엔 안 적고 README에만 'Claude Code 플러그인'이라 적은 도구도 찾는다(예: BMAD-METHOD, GitNexus). README 검색은 결과가 많아서 별 2,000 이상만(12/15 기준 998개).",
+ "lists": {
+  "official_marketplace": "anthropics/claude-plugins-official",
+  "awesome": "hesreallyhim/awesome-claude-code"
+ },
+ "_lists": "사람이 고른 목록 두 곳에 있는 저장소도 후보로 봄(12/15 추가): Anthropic 공식 플러그인 마켓, awesome-claude-code. 예: mattpocock/skills ★34만은 주제도 없고 설명에 Claude도 없어 이 목록으로만 찾음",
+ "max_pages": 10,
+ "_max_pages": "검색 하나에 최대 몇 쪽(쪽당 100개)까지 읽을지. 10쪽이 GitHub 검색 한도(1,000개)",
+ "classify_max": 400,
+ "_classify_max": "한 번 돌 때 AI에게 '도구인지·분야'를 새로 묻는 후보 수 상한(별 많은 순). 결과는 저장해 두어 다음 주에는 그다음 후보를 물음",
  "pin": [
   "tested",
   "rules",
