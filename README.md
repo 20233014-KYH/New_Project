@@ -98,6 +98,7 @@ npm test         # 시험
 서버(선택, Java 25): `cd server/app` → `./gradlew bootRun` (Windows는 `gradlew.bat bootRun`) → `web/app/.env.example`을 `.env.local`로 복사하면 사이트가 서버에서 데이터를 받아요. 자세한 건 [server/README.md](server/README.md).
 
 추천받기의 '직접 적기'는 `ANTHROPIC_API_KEY` 환경 변수가 있을 때만 AI가 글을 읽어요. 없으면 정해 둔 낱말로 답을 골라요. 키는 절대 파일에 쓰지 말고 환경 변수로만 넣어요.
+AI가 답을 맞게 고르는지는 글 40개(쉬운 글 20 + 다른 도우미가 만든 어려운 글 20)를 2번씩 물어 쟀어요: **80번 중 78번 맞음**(12/15, [docs/ai-free-text-test](docs/ai-free-text-test/README.md)).
 
 ## 폴더
 

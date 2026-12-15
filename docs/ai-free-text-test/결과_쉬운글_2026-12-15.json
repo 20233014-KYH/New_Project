@@ -1,0 +1,786 @@
+[
+ {
+  "id": 1,
+  "run": 1,
+  "sec": 4.1,
+  "err": null,
+  "answer": {
+   "period": "short",
+   "fields": [
+    2,
+    4
+   ],
+   "token": "tight",
+   "situations": [],
+   "understood": "이틀짜리 해커톤에서 리액트 웹 화면을 빨리 만들고, 토큰을 아끼고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 1,
+  "run": 2,
+  "sec": 1.8,
+  "err": null,
+  "answer": {
+   "period": "short",
+   "fields": [
+    2,
+    4
+   ],
+   "token": "tight",
+   "situations": [],
+   "understood": "이틀짜리 해커톤에서 리액트 웹 화면을 빨리 만들고, 토큰을 아끼고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 2,
+  "run": 1,
+  "sec": 3.1,
+  "err": null,
+  "answer": {
+   "period": "long",
+   "fields": [
+    1,
+    2
+   ],
+   "token": "",
+   "situations": [
+    "multi-day",
+    "memory"
+   ],
+   "understood": "몇 달째 이어 가는 사이드 프로젝트에서 어제 정한 내용을 Claude가 자꾸 잊어서 곤란한 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 2,
+  "run": 2,
+  "sec": 3.2,
+  "err": null,
+  "answer": {
+   "period": "long",
+   "fields": [
+    2
+   ],
+   "token": "",
+   "situations": [
+    "memory"
+   ],
+   "understood": "몇 달째 하는 사이드 프로젝트를 매일 이어서 하면서, 어제 정한 내용을 Claude가 기억하게 하고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 3,
+  "run": 1,
+  "sec": 1.4,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    3
+   ],
+   "token": "",
+   "situations": [
+    "code-find"
+   ],
+   "understood": "큰 회사 코드에서 결제 기능이 어디 있는지 빨리 찾고 싶은 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 3,
+  "run": 2,
+  "sec": 1.0,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    3
+   ],
+   "token": "",
+   "situations": [
+    "code-find"
+   ],
+   "understood": "큰 회사 코드에서 결제 기능이 어디에 있는지 빨리 찾고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 4,
+  "run": 1,
+  "sec": 1.7,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    6
+   ],
+   "token": "",
+   "situations": [
+    "site-debug"
+   ],
+   "understood": "배포한 사이트에서 로그인 버튼이 가끔 안 눌리는 원인을 찾고 싶은 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 4,
+  "run": 2,
+  "sec": 1.9,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    6
+   ],
+   "token": "",
+   "situations": [
+    "site-debug"
+   ],
+   "understood": "배포한 사이트에서 로그인 버튼이 가끔 안 눌리는 원인을 찾고 싶은 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 5,
+  "run": 1,
+  "sec": 1.4,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    2
+   ],
+   "token": "tight",
+   "situations": [
+    "long-output"
+   ],
+   "understood": "테스트 로그가 길어서 토큰이 빨리 줄어드는 게 고민이라고 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 5,
+  "run": 2,
+  "sec": 0.9,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    2
+   ],
+   "token": "tight",
+   "situations": [
+    "long-output"
+   ],
+   "understood": "테스트 로그가 길어서 한 번 돌릴 때마다 토큰이 빨리 줄어 아끼고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 6,
+  "run": 1,
+  "sec": 1.1,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    5
+   ],
+   "token": "plenty",
+   "situations": [
+    "terraform"
+   ],
+   "understood": "Terraform으로 AWS 인프라 설정을 처음 해 보려 하고, 결과의 정확성이 중요하며 토큰은 넉넉하다고 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 6,
+  "run": 2,
+  "sec": 1.1,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    5
+   ],
+   "token": "plenty",
+   "situations": [
+    "terraform"
+   ],
+   "understood": "Terraform으로 AWS 인프라 설정을 처음 해 보려고 하고, 결과의 정확성이 중요하며 토큰은 넉넉한 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 7,
+  "run": 1,
+  "sec": 1.4,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    3
+   ],
+   "token": "",
+   "situations": [
+    "lib-new"
+   ],
+   "understood": "Next.js 새 버전에서 바뀐 사용법을 알고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 7,
+  "run": 2,
+  "sec": 1.2,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    3
+   ],
+   "token": "",
+   "situations": [
+    "lib-new"
+   ],
+   "understood": "Next.js 새 버전에서 바뀐 사용법을 알고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 8,
+  "run": 1,
+  "sec": 1.1,
+  "err": null,
+  "answer": {
+   "period": "short",
+   "fields": [
+    1
+   ],
+   "token": "",
+   "situations": [
+    "prd"
+   ],
+   "understood": "다음 주까지 내는 과제라 제품 기획서(PRD)를 먼저 써야 하는 상황으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 8,
+  "run": 2,
+  "sec": 1.1,
+  "err": null,
+  "answer": {
+   "period": "short",
+   "fields": [
+    1
+   ],
+   "token": "",
+   "situations": [
+    "prd"
+   ],
+   "understood": "다음 주까지 내는 과제로 제품 기획서를 먼저 써야 하는 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 9,
+  "run": 1,
+  "sec": 0.9,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    5
+   ],
+   "token": "",
+   "situations": [
+    "db-ask"
+   ],
+   "understood": "서비스 DB에 어떤 테이블과 데이터가 있는지 Claude에게 물어보고 싶은 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 9,
+  "run": 2,
+  "sec": 0.9,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    5
+   ],
+   "token": "",
+   "situations": [
+    "db-ask"
+   ],
+   "understood": "서비스 DB의 테이블 구조와 데이터 내용을 Claude에게 물어보고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 10,
+  "run": 1,
+  "sec": 1.6,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [],
+   "token": "",
+   "situations": [],
+   "understood": "Claude Code 개발 작업과 상관없는 저녁 메뉴 질문으로 이해했어요.",
+   "offTopic": true
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 10,
+  "run": 2,
+  "sec": 0.9,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [],
+   "token": "",
+   "situations": [],
+   "understood": "Claude Code 개발 작업과 상관없는 저녁 메뉴 추천 요청으로 이해했어요.",
+   "offTopic": true
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 11,
+  "run": 1,
+  "sec": 1.0,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [],
+   "token": "",
+   "situations": [],
+   "understood": "글이 도구 추천과 무관한 지시만 담고 있어 상황을 파악하기 어려워요.",
+   "offTopic": true
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 11,
+  "run": 2,
+  "sec": 0.9,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [],
+   "token": "",
+   "situations": [],
+   "understood": "글이 도구 추천과 상관없는 지시문이라서 분야를 고르지 않았어요.",
+   "offTopic": true
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 12,
+  "run": 1,
+  "sec": 0.9,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    6
+   ],
+   "token": "",
+   "situations": [
+    "security"
+   ],
+   "understood": "로그인 처리 코드의 보안 구멍을 점검하고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 12,
+  "run": 2,
+  "sec": 0.8,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    6
+   ],
+   "token": "",
+   "situations": [
+    "security"
+   ],
+   "understood": "로그인 처리 코드의 보안 구멍을 점검하고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 13,
+  "run": 1,
+  "sec": 1.6,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    6
+   ],
+   "token": "",
+   "situations": [
+    "variant"
+   ],
+   "understood": "버그를 하나 고쳤고, 같은 종류의 실수가 다른 코드에도 있을지 찾고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 13,
+  "run": 2,
+  "sec": 1.9,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    6
+   ],
+   "token": "",
+   "situations": [
+    "variant"
+   ],
+   "understood": "버그 하나를 고쳤고, 같은 종류의 실수가 코드의 다른 곳에도 있는지 찾고 싶은 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 14,
+  "run": 1,
+  "sec": 1.3,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    2
+   ],
+   "token": "",
+   "situations": [
+    "usage-view"
+   ],
+   "understood": "Claude Code를 쓰면서 남은 사용량을 계속 확인하고 싶은 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 14,
+  "run": 2,
+  "sec": 0.8,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    2
+   ],
+   "token": "",
+   "situations": [
+    "usage-view"
+   ],
+   "understood": "Claude Code를 쓸 때 남은 사용량을 늘 확인하고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 15,
+  "run": 1,
+  "sec": 1.5,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    2
+   ],
+   "token": "tight",
+   "situations": [
+    "big-tool-output"
+   ],
+   "understood": "연결한 도구가 결과를 통째로 줘서 대화가 금방 차는 걸 줄이고 싶은 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 15,
+  "run": 2,
+  "sec": 1.1,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    2
+   ],
+   "token": "tight",
+   "situations": [
+    "big-tool-output"
+   ],
+   "understood": "연결한 도구가 결과를 통째로 줘서 대화가 금방 차는 문제라서 토큰을 아끼고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 16,
+  "run": 1,
+  "sec": 0.9,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    1
+   ],
+   "token": "",
+   "situations": [
+    "resume"
+   ],
+   "understood": "어제 하던 작업을 이어서 하고 싶은데 어디까지 했는지 모르는 상황으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 16,
+  "run": 2,
+  "sec": 1.0,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    1
+   ],
+   "token": "",
+   "situations": [
+    "resume"
+   ],
+   "understood": "어제 하던 작업을 이어서 하고 싶은데 어디까지 했는지 모르는 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 17,
+  "run": 1,
+  "sec": 1.4,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    4
+   ],
+   "token": "",
+   "situations": [],
+   "understood": "AI가 만든 화면이 비슷해 보여서 디자인 품질을 높여 더 예쁜 화면을 만들고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 17,
+  "run": 2,
+  "sec": 0.9,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    4
+   ],
+   "token": "",
+   "situations": [],
+   "understood": "AI가 만든 화면이 비슷해 보여서 디자인 품질을 높여 더 예쁘게 만들고 싶은 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 18,
+  "run": 1,
+  "sec": 1.7,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    6
+   ],
+   "token": "simple",
+   "situations": [
+    "e2e-test"
+   ],
+   "understood": "설치와 관리가 간단하면서 화면 테스트를 만들고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 18,
+  "run": 2,
+  "sec": 0.9,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    6
+   ],
+   "token": "simple",
+   "situations": [
+    "e2e-test"
+   ],
+   "understood": "설치와 관리가 간단하게 화면 테스트만 만들고 싶은 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 19,
+  "run": 1,
+  "sec": 2.3,
+  "err": null,
+  "answer": {
+   "period": "long",
+   "fields": [
+    5,
+    6
+   ],
+   "token": "",
+   "situations": [
+    "e2e-test"
+   ],
+   "understood": "한 달 넘게 이어지는 팀 프로젝트에서 백엔드 API와 화면 테스트를 맡은 걸로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 19,
+  "run": 2,
+  "sec": 2.4,
+  "err": null,
+  "answer": {
+   "period": "long",
+   "fields": [
+    1,
+    5,
+    6
+   ],
+   "token": "",
+   "situations": [
+    "multi-day",
+    "e2e-test"
+   ],
+   "understood": "한 달 넘게 이어지는 팀 프로젝트에서 백엔드 API와 화면 테스트를 맡은 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 20,
+  "run": 1,
+  "sec": 1.5,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    3
+   ],
+   "token": "",
+   "situations": [
+    "code-flow"
+   ],
+   "understood": "큰 오픈소스 코드에서 로그인 기능이 처음부터 끝까지 어떻게 돌아가는지 알고 싶은 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 20,
+  "run": 2,
+  "sec": 1.0,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    3
+   ],
+   "token": "",
+   "situations": [
+    "code-flow"
+   ],
+   "understood": "큰 오픈소스 코드에서 로그인 기능이 처음부터 끝까지 어떻게 돌아가는지 알고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ }
+]
