@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { searchTools, getCategories, getGoals, fmt } from '../api.js'
+import PromptBox from '../components/PromptBox.jsx'
 
 // 'YYYY-MM-DD' → '2026년 11월 30일'
 const koDate = d => { if (!d) return ''; const [y, m, dd] = d.slice(0, 10).split('-'); return `${y}년 ${Number(m)}월 ${Number(dd)}일` }
@@ -21,6 +22,7 @@ export default function HomePage() {
   const [toolCount, setToolCount] = useState(0)
   const [catName, setCatName] = useState({})
   const [goals, setGoals] = useState([])
+  const [ask, setAsk] = useState('')
   const inputRef = useRef(null)
   const navigate = useNavigate()
 
@@ -62,22 +64,43 @@ export default function HomePage() {
   return (
     <main>
       <div className="c">
-        <div className="hero">
+        {/* 12/13 형원: 처음이에요·추천받기가 위 메뉴에만 작게 있어서 홈이 메인 기능처럼 보임 → 맨 위에 시작할 곳 세 개 */}
+        <h1 tabIndex={-1}>나에게 맞는 Claude Code 도구 찾기</h1>
+        <p className="lead">직접 써 본 결과로 도구를 골라 드리고, 같이 켜면 겹치는 도구도 알려 드려요. 어디서 시작할지 하나 고르세요.</p>
+        <div className="doors">
+          <Link className="door door-main" to="/start">
+            <span className="door-who">Claude Code 도구가 처음이면</span>
+            <b>처음이에요</b>
+            <span className="door-what">직접 시험해서 빠르기·토큰·결과 중 하나라도 기본 기능보다 나았던 도구만 모았어요.</span>
+            <span className="door-go">처음 쓸 도구 보기 →</span>
+          </Link>
+          <Link className="door" to="/guide">
+            <span className="door-who">하려는 일이 정해져 있으면</span>
+            <b>추천받기</b>
+            <span className="door-what">하려는 일을 글로 적거나 질문 네 개에 답하면 맞는 도구와 기본 기능으로 충분한 일을 알려 드려요.</span>
+            <span className="door-go">추천받기 →</span>
+          </Link>
+          <Link className="door" to="/box">
+            <span className="door-who">이미 쓰는 도구가 있으면</span>
+            <b>내 도구 점검</b>
+            <span className="door-what">도구함에 담으면 같이 켰을 때 겹치는 짝과 드는 토큰을 보여 드려요.</span>
+            <span className="door-go">도구함 열기 →</span>
+          </Link>
+        </div>
+
+        <div className="hero" style={{ marginTop: 'var(--s12)' }}>
           <div>
-            <h1 tabIndex={-1}>어떤 일을 하려고 하나요?</h1>
-            <p className="lead">
-              상황을 고르면 우리가 직접 써 본 결과로 Claude Code 도구 조합을 추천해 드려요. 같이 켜면 겹치는 도구도 알려 드려요.
-            </p>
-            <div className="paths" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))' }}>
+            <h2>하려는 일로 바로 추천받기</h2>
+            {/* 12/13 형원: Claude에 묻듯이 적으면 추천받기 화면이 그 글을 바로 읽는다(글은 주소에 넣지 않고 화면 사이로만 넘김) */}
+            <PromptBox id="ask" value={ask} onChange={setAsk} onSubmit={text => navigate('/guide', { state: { text } })} />
+            <p className="mute" style={{ margin: 'var(--s6) 0 0', fontSize: 15 }}>또는 비슷한 상황을 골라도 돼요</p>
+            <div className="paths" style={{ marginTop: 'var(--s3)', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))' }}>
               {goals.map(g => (
                 <Link key={g.id} className="path" to={`/guide?goal=${g.id}`}>
                   <b>{g.label}</b>
                   <span>{g.desc}</span>
                 </Link>
               ))}
-            </div>
-            <div className="row-actions" style={{ marginTop: 'var(--s4)' }}>
-              <Link className="btn btn-p" to="/guide">질문에 답하고 추천받기 →</Link>
             </div>
           </div>
 

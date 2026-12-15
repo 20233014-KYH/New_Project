@@ -10,6 +10,15 @@ import ToolItem from '../components/ToolItem.jsx'
 const DEMO_IDS = ['superpowers', 'ecc', 'caveman']
 // 펼쳐 둘 판정(꼭 알아야 할 것): 겹침(하나만 켜도 됨)·보완(같이 쓰면 좋음). 상황따라·관계 없음·정보 없음은 접어 둔다
 const IMPORTANT = ['overlap', 'complement']
+// 12/13 형원 "겹침 1 · 보완 0 · 상황따라 2 · 관계 없음 0 이 뭘 뜻하는지 모르겠음": 판정마다 뜻을 붙이고, 0쌍인 판정은 뺀다.
+// 뜻은 낱말 풀이(HelpPage)와 같은 말
+const REL_MEANING = [
+  ['overlap', 'ov', '겹침', '비슷한 일을 해요. 하나만 켜도 돼요'],
+  ['complement', 'co', '보완', '서로 다른 일을 해서 같이 쓰면 좋아요'],
+  ['situational', 'si', '상황따라', '기능이 일부 겹쳐요. 하려는 일에 따라 둘 다 쓰거나 하나만 써요'],
+  ['none', 'no', '관계 없음', '하는 일이 겹치지 않아요'],
+  ['no_info', 'no', '확인된 정보 없음', '아직 판정하지 않았어요. 안전하다는 뜻은 아니에요'],
+]
 const EV_FROM_LABEL = { '직접 시험': 'tested', '사람 검토': 'human_review', 'AI 추정': 'ai_estimate', 'AI 한 번 추정': 'ai_single' }
 const SORTS = [
   ['stars', 'GitHub 별 많은 순'],
@@ -180,13 +189,19 @@ export default function BoxPage() {
                       const situ = pairs.filter(p => rel(p) === 'situational')
                       const rest = pairs.filter(p => !IMPORTANT.includes(rel(p)) && rel(p) !== 'situational')
                       return <>
+                        <p style={{ fontSize: 15, margin: '0 0 var(--s2)' }}>담은 도구 {box.length}개를 둘씩 짝지으면 <b className="n">{pairs.length}쌍</b>이에요.</p>
+                        <ul className="rel-sum">
+                          {REL_MEANING.filter(([k]) => count(k) > 0).map(([k, cls, label, mean]) => (
+                            <li key={k}>
+                              <span className={`tag ${cls}`}>{label}</span>
+                              <b className="n">{count(k)}쌍</b>
+                              <span className="mute">{mean}</span>
+                            </li>
+                          ))}
+                        </ul>
                         <p className="n mute" style={{ fontSize: 14, margin: '0 0 var(--s3)' }}>
-                          겹침 {count('overlap')} · 보완 {count('complement')} · 상황따라 {count('situational')} · 관계 없음 {count('none')}
-                          {count('no_info') > 0 && ` · 확인된 정보 없음 ${count('no_info')}`}
-                        </p>
-                        <p className="n mute" style={{ fontSize: 14, margin: '0 0 var(--s3)' }}>
-                          판정 근거: 직접 시험 {evCount('tested')} · 사람 검토 {evCount('human_review')} · AI 추정 {evCount('ai_estimate')}
-                          {evCount('ai_single') > 0 && ` · AI 한 번 추정 ${evCount('ai_single')}`} <Link to="/help">근거 뜻</Link>
+                          어떻게 판정했나: 직접 시험 {evCount('tested')}쌍 · 사람 검토 {evCount('human_review')}쌍 · AI 추정 {evCount('ai_estimate')}쌍
+                          {evCount('ai_single') > 0 && ` · AI 한 번 추정 ${evCount('ai_single')}쌍`} <Link to="/help">근거 뜻</Link>
                         </p>
                         {main.length === 0 && <p className="mute">하나만 켜도 되는 짝이나 같이 쓰면 좋은 짝은 없어요.</p>}
                         {main.map(p => <PairRow key={`${p.a}-${p.b}`} p={p} title={title(p)} />)}
