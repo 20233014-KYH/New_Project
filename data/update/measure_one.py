@@ -194,6 +194,23 @@ def hooks_of(plugins):
     return ev, cmds
 
 
+# Claude 앱(데스크톱·VS Code 등) 안에서 이 스크립트를 돌리면 앱이 넣어 둔 환경 변수가 그대로 물려 들어가서
+# 잰 Claude Code도 "앱 안"처럼 켜진다 → 앱 전용 도구·스킬이 붙어 빈 세션이 커짐
+# (12/13 같은 CLI 2.1.318로 실측: 앱 안 32,913토큰·도구 26개 / 터미널 18,675토큰·도구 25개, 차이는 Artifact 도구+스킬 2개).
+# 도구 하나하나의 증가량은 같은 날 같은 환경의 빈 세션과 빼서 구하니 어디서 돌려도 거의 같지만,
+# 빈 세션 값 자체(compat.json criteria.empty_session_tokens)는 어디서 돌렸는지에 따라 달라진다.
+# 그래서 앱이 넣는 변수는 빼고, 로그인용(API 키·토큰·설정 폴더)만 남겨 늘 터미널과 같은 조건으로 잰다.
+KEEP_ENV = {"ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CONFIG_DIR"}
+
+
+def clean_env():
+    env = {k: v for k, v in os.environ.items()
+           if k in KEEP_ENV or not (k.upper().startswith(("CLAUDE", "ANTHROPIC", "MCP_"))
+                                    or k.upper() in ("DISABLE_MICROCOMPACT", "DISABLE_AUTOUPDATER"))}
+    env.update(MCP_CONNECTION_NONBLOCKING="0", DO_NOT_TRACK="1")
+    return env
+
+
 def run_once(cwd, plugins, mcp, label, rep):
     """measure36.run 과 같은 명령으로 한 번 잰다"""
     settings = {"enabledPlugins": {}}
@@ -204,7 +221,7 @@ def run_once(cwd, plugins, mcp, label, rep):
         cmd += ["--plugin-dir", d]
     if mcp:
         cmd += ["--mcp-config", json.dumps({"mcpServers": mcp})]
-    env = dict(os.environ, MCP_CONNECTION_NONBLOCKING="0", DO_NOT_TRACK="1")
+    env = clean_env()
     t0 = time.time()
     try:
         r = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
