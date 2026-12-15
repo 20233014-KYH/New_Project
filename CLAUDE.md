@@ -13,12 +13,14 @@
 - 도구 47개(6개 분야) · 판정 1,081쌍. 관계 있는 208쌍 중 192쌍은 사람 검토 또는 직접 시험. 근거 표시 = 직접 시험 / 사람 검토 / AI 추정.
 - 새 도구는 `data/update/`(주간 새로 고침 → 분야별 상위 10개 유지 → Claude 3번 다수결 판정 초안 → 사람 검토 `apply_review.py`)로 들어옴.
 - 라이선스: 코드 MIT(`LICENSE`), 우리가 쓴 데이터·글 CC BY 4.0(`LICENSE-DATA.md`).
+- Claude Code 플러그인 `plugins/toolfit`(`/toolfit:check`): 데이터는 `build-data.mjs`로 사이트 데이터에서 만들고, `web/app/src/plugin.test.js`가 같은지 확인.
 - 기획안 [docs/proposal-ROH.md](docs/proposal-ROH.md), 판정 기준 [docs/judgment-criteria.md](docs/judgment-criteria.md).
 
 ## 이미 정한 것 (되돌리지 말 것)
 - 대상은 **Claude Code**만. 확장은 여유가 있을 때.
 - 기술: **React + Tailwind**(화면) + **Spring**(서버). 데이터는 JSON으로 시작, 필요하면 DB.
 - 입력은 **도구함**(사용자가 직접 선택). 로컬 자동 스캔·설정 파일 업로드는 하지 않음.
+  - (2026-12-15 추가) 위는 **사이트** 기준. Claude Code 플러그인 `plugins/toolfit`은 사용자가 직접 실행할 때만 그 컴퓨터의 설치 기록을 **읽기만** 하고, 아무 데도 보내지 않고, 설정을 고치지 않음.
 - **판정은 미리 만들어 저장**하고, 저장되지 않은 조합일 때만 API로 판정. 결과는 재사용.
 - **"충돌" = 비슷한 일을 하는 도구를 동시에 켜서 토큰이 낭비되는 것(겹침)**. 같은 훅 시점만으로 충돌이라 하지 않음. 실제 오작동은 재현 기록이 있을 때만 `verified_issue`로 별도 표시.
 - **겹침으로 부르는 기준**: 직접 시험으로 확인됐거나, 같은 일을 하면서 **작은 쪽 "처음 읽는 양"이 기준값(빈 세션의 5%, 2026-11-21 기준 1,642토큰) 이상**일 때. 같은 일을 해도 작은 쪽이 기준 미만이면 `situational`(용도별). 같은 일을 하는 도구가 도구함에 3개 이상이면 합쳐서 판단(가장 큰 것을 남겨도 아끼는 양 ≥ 기준). 자세한 내용은 [docs/judgment-criteria.md](docs/judgment-criteria.md) 1-1.
