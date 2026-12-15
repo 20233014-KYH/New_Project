@@ -40,6 +40,8 @@
 | `GET /api/judgments?a=&b=` | 두 도구의 판정. 없으면 404("확인된 정보 없음") |
 | `POST /api/judge` (`/api/box/judge`도 같음) | `{"ids": [...]}` → 모든 짝의 판정. 판정이 없으면 `state: no_info` |
 | `POST /api/recommend` | `{"ids": [...], "answers": {"work","shell","logs"}}` → `pairs`·`remove`·`add`·`unknownCount` |
+| `GET /api/guide/free-text/status` | 추천받기 '기타: 직접 적기' 칸을 보여 줄지(`enabled`: 키가 있을 때만 true, `maxChars`: 300) |
+| `POST /api/guide/free-text` | `{"text": "…"}` → 서버 AI(Claude Haiku)가 글을 읽고 추천받기 질문 네 개의 답을 고름: `period`·`fields`·`token`·`situations`·`understood`·`offTopic`. **도구는 AI가 고르지 않고** 화면이 이 답으로 기존 추천 엔진을 부른다. 빈 글·300자 넘는 글은 400, 키가 없거나·하루 상한(`AI_GUIDE_DAILY_LIMIT`, 기본 200번)을 넘거나·AI가 답을 못 하면 503 |
 
 응답의 이름(`desc_en`, `summary_ko`, `review_state`, `otherId` 등)은 화면 로컬 모드와 같다. 자세한 모양은 `web/app/src/api.js`.
 

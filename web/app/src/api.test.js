@@ -102,6 +102,38 @@ describe('디자인 도구는 추천 대신 특징만', () => {
   })
 })
 
+describe('11/30 피드백: 한국어 검색·처음이에요 목록·판정 쉬운 한 줄', () => {
+  it('한국어로도 찾는다(한국어 소개·분야 이름), 띄어 쓴 낱말은 모두 들어 있어야 한다', async () => {
+    const { searchTools } = await import('./api.js')
+    const qa = await searchTools('테스트')
+    expect(qa.length).toBeGreaterThan(0)
+    expect(qa.some(t => t.category === 6)).toBe(true)
+    expect(await searchTools('테스트 없는낱말xyz')).toHaveLength(0)
+  })
+
+  it('처음이에요 목록은 직접 시험해서 기본 기능보다 나았던 도구만, 사용 예시(써 본 일·결과)가 붙고 시험 숫자 괄호는 뺀다', async () => {
+    const { getStarters } = await import('./api.js')
+    const { tools, design } = await getStarters()
+    const ids = tools.map(t => t.id)
+    expect(ids).toEqual(expect.arrayContaining(['superpowers', 'headroom', 'dbhub', 'playwright-mcp', 'caveman']))
+    expect(ids).not.toContain('rtk')            // 시험에서 차이가 거의 없었음
+    expect(tools.every(t => t.uses.length > 0 && t.uses.every(u => u.result && !/\(\d+\/\d+\)/.test(u.result)))).toBe(true)
+    expect(design.map(t => t.id)).toContain('taste-skill')
+  })
+
+  it('겹침·상황따라·보완 판정은 모두 쉬운 한 줄이 있고, 날짜·검토자·판정 AI 이름이 없다', async () => {
+    const { easyReason } = await import('./components/Reason.jsx')
+    const all = (await getTools()).map(t => t.id)
+    const pairs = (await judgeBox(all)).filter(p => p.relation !== 'none')
+    expect(pairs.length).toBeGreaterThan(100)
+    for (const p of pairs) {
+      const line = easyReason(p)
+      expect(line, `${p.a}|${p.b}`).toBeTruthy()
+      expect(line).not.toMatch(/\d{4}-\d{2}-\d{2}|Codex|사람 검토|초안|README|features\.json/)
+    }
+  })
+})
+
 describe('도구 목록', () => {
   it('카테고리 1 필터 시 category=1 도구만 반환', async () => {
     const tools = await getTools({ categoryId: 1 })
@@ -145,5 +177,93 @@ describe('판정 근거가 화면까지 전달됨', () => {
   it('도구 설명(영어 원문)이 비어 있지 않음', async () => {
     const tools = await getTools()
     expect(tools.filter(t => !t.desc_en)).toHaveLength(0)
+  })
+})
+
+describe('12/8 검수 반영: 설치하는 법·토큰 기준·근거 수', () => {
+  it('처음이에요 카드와 추천받기 결과에 나올 수 있는 도구는 모두 설치하는 법이 있고, 원문 주소가 그 도구 저장소다', async () => {
+    const { getStarters, getSituations, installOf, PRIORITY_LABEL } = await import('./api.js')
+    const ids = new Set()
+    const st = await getStarters()
+    ;[...st.tools, ...st.design].forEach(t => ids.add(t.id))
+    // GuidePage recommend()와 같은 고르기: 중요한 것 기준 줄이 있으면 그 도구, 없으면 '추가' 규칙의 첫 도구
+    for (const s of await getSituations()) {
+      for (const priority of Object.keys(PRIORITY_LABEL)) {
+        const c = (await getRecommend([], { work: '', shell: '', logs: '', situation: s.id, priority })).situation
+        const t = c?.pick ? (c.pick.base ? null : c.pick.tools[0]) : (c?.resultType === '추가' ? c.tools[0] : null)
+        if (t) ids.add(t.id)
+      }
+    }
+    const tools = await getTools()
+    for (const id of ids) {
+      const ins = installOf(id)
+      expect(ins, id).not.toBeNull()
+      expect(ins.install.length, id).toBeGreaterThan(0)
+      expect(ins.install.every(c => ['claude', 'terminal'].includes(c.where) && c.cmd), id).toBe(true)
+      const repo = tools.find(t => t.id === id).repo
+      expect(ins.source.startsWith(`https://github.com/${repo}`), id).toBe(true)
+    }
+  })
+
+  it('토큰 숫자는 빈 대화의 %가 아니라 잰 도구들 사이의 순서로 보여 준다(빈 대화 크기는 앱·터미널마다 달라서, 12/13)', async () => {
+    const { tokenRank } = await import('./api.js')
+    const measured = (await getTools()).map(t => t.tokens).filter(x => x != null)
+    expect(tokenRank(Math.max(...measured))).toBe(`잰 도구 ${measured.length}개 중 가장 많아요`)
+    const second = [...measured].sort((a, b) => b - a)[1]
+    expect(tokenRank(second)).toBe(`잰 도구 ${measured.length}개 중 2번째로 많아요`)
+    expect(tokenRank(null)).toBe('')
+    expect(tokenRank(0)).toBe('')
+  })
+
+  it('훅·MCP가 있는 도구는 분야와 상관없이 "일하는 동안 더 들 수 있어요"를 붙인다(토큰 분야는 원래 문장, 12/13)', async () => {
+    const { workCostNote, workHookCount } = await import('./api.js')
+    const tools = await getTools()
+    expect(workHookCount({ hooks_total: 1, hook_events: { SessionStart: 1 } })).toBe(0)
+    expect(workHookCount({ hooks_total: 3, hook_events: { SessionStart: 1, PreToolUse: 2 } })).toBe(2)
+    for (const t of tools) {
+      const sc = t.scope || {}
+      const extra = workHookCount(sc) > 0 || (sc.mcp || 0) > 0
+      const note = workCostNote(t)
+      if (t.tokens == null) { expect(note, t.id).toBe(''); continue }
+      if (t.category === 2) expect(note, t.id).toContain('줄이거나 늘리는 양은 이것과 따로')
+      else if (extra) expect(note, t.id).toContain('일하는 동안')
+      else expect(note, t.id).toBe('')
+    }
+    expect(workCostNote(tools.find(t => t.id === 'superpowers'))).toBe('')   // 훅이 SessionStart 하나뿐
+    expect(workCostNote(tools.find(t => t.id === 'impeccable'))).toContain('훅이 있어서')
+  })
+
+  it('전체 근거 수(직접 시험·사람 검토·AI 추정)를 더하면 판정 쌍 수와 같다', async () => {
+    const { evidenceTotals } = await import('./api.js')
+    const ev = evidenceTotals()
+    const { pairs } = _internal.getLocalData()
+    expect(ev.total).toBe(pairs.length)
+    expect(ev.tested + ev.human_review + ev.ai_estimate).toBe(ev.total)
+  })
+})
+
+describe('12/8 상황따라 아랫줄: 고르는 법·켜 두는 토큰', () => {
+  it('고르는 법(picks)은 상황따라 판정이고 윗줄이 있는 쌍에만 있고, 윗줄에 "하나를 고르면 돼요" 같은 빈 문장이 남지 않는다', async () => {
+    const easy = (await import('./data/reasons_easy.json')).default
+    const { pairs } = _internal.getLocalData()
+    const rel = Object.fromEntries(pairs.map(p => [[p.a, p.b].sort().join('|'), p.relation]))
+    const keys = Object.keys(easy.picks)
+    expect(keys.length).toBeGreaterThan(0)
+    for (const k of keys) {
+      expect(rel[k], k).toBe('situational')
+      expect(easy.reasons[k], k).toBeTruthy()
+      expect(easy.reasons[k], k).not.toMatch(/하나(를)? 고르면 돼요|어느 쪽을 쓸지 하나/)
+      expect(easy.picks[k].length, k).toBeLessThanOrEqual(80)
+    }
+  })
+
+  it('켜 두는 토큰 줄: 더 가벼운 쪽 / 둘 다 적음(빈 대화의 5% 아래) / 못 잰 도구는 안 보여 줌', async () => {
+    const { weightLine } = await import('./api.js')
+    expect(weightLine('ecc', 'impeccable')).toBe('처음 읽는 토큰은 impeccable(약 662토큰)이 ECC(약 17,491토큰)보다 적어요.')
+    expect(weightLine('rtk', 'headroom')).toMatch(/^처음 읽는 토큰은 둘 다 적어요/)
+    expect(weightLine('superpowers', 'planning-with-files')).not.toContain('가벼워요')
+    expect(weightLine('context-mode', 'claude-mem')).not.toContain('빠진 숫자')   // 단서는 목록마다 한 번만(줄마다 X)
+    expect(weightLine('ecc', 'ccusage')).toBe('')   // ccusage는 실행형이라 못 잼
+    expect(weightLine('ecc', 'no-such-tool')).toBe('')
   })
 })

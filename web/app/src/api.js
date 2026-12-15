@@ -8,9 +8,11 @@ import testedRaw from './data/tested.json'
 import descRaw from './data/desc_en.json'
 import cardsRaw from './data/cards_ko.json'
 import traitsRaw from './data/tool_traits.json'
+import installRaw from './data/install_ko.json'
 import situationCsv from './data/situation_rules.csv?raw'
 import priorityCsv from './data/situation_priority.csv?raw'
 import goalsCsv from './data/situation_goals.csv?raw'
+import { CATEGORIES, hiddenRule, splitCsv, parseRules, mainRulesOf, situationOptions } from './rules.js'
 
 // 서버 모드: VITE_API_BASE=http://localhost:8080/api (server/app, Spring). 같은 데이터·같은 규칙이라 결과 모양이 같다.
 const BASE = import.meta.env.VITE_API_BASE || ''
@@ -201,15 +203,8 @@ export async function getCategories() {
     const res = await apiFetch(`${BASE}/categories`)
     return res.json()
   }
-  // 로컬: data.js와 같은 카테고리 목록
-  return [
-    { id: 1, name: '기획·작업 방식', desc: 'Claude가 일하는 순서와 계획을 정해 줘요', when: 'Claude가 매번 제멋대로 일해서 순서와 규칙을 잡고 싶을 때' },
-    { id: 2, name: '토큰·컨텍스트', desc: '토큰을 아끼고 맥락을 이어 줘요', when: '토큰이 너무 빨리 줄거나, 대화가 길어져 앞 내용을 잊을 때' },
-    { id: 3, name: '코드 이해·검색', desc: '코드와 기술 문서를 찾고 이해하게 도와줘요', when: '큰 프로젝트에서 코드나 라이브러리 문서를 잘 찾게 하고 싶을 때' },
-    { id: 4, name: '디자인·프론트엔드', desc: '화면을 만들고 다듬어 줘요', when: '화면을 만들거나 디자인 품질을 높이고 싶을 때' },
-    { id: 5, name: '백엔드·인프라', desc: '서버·DB·클라우드 작업을 도와줘요', when: 'DB나 서버, 클라우드 작업을 Claude에게 시키고 싶을 때' },
-    { id: 6, name: 'QA·테스트', desc: '테스트·리뷰·보안을 점검해 줘요', when: '테스트와 코드 리뷰, 보안 점검을 빠뜨리지 않고 싶을 때' },
-  ]
+  // 로컬: data.js와 같은 카테고리 목록(rules.js)
+  return CATEGORIES
 }
 
 // 2. 도구 목록 (카테고리 필터, 검색어)
@@ -225,9 +220,14 @@ export async function getTools({ categoryId, q } = {}) {
   let list = tools
   if (categoryId) list = list.filter(t => t.category === Number(categoryId))
   if (q) {
-    const lq = q.toLowerCase()
-    list = list.filter(t => t.name.toLowerCase().includes(lq) || (t.desc_en || '').toLowerCase().includes(lq) ||
-      (t.summary_ko || '').toLowerCase().includes(lq))
+    // 한국어로도 찾게(11/30 형원 "검색이 영어로만 되면 필요 없음"): 이름·id·저장소·영어 설명에 더해 한국어 소개·'이럴 때'·분야 이름까지 보고,
+    // 띄어 쓴 낱말은 모두 들어 있어야 맞음으로 친다(예: "토큰 아끼기")
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean)
+    const cat = Object.fromEntries((await getCategories()).map(c => [c.id, `${c.name} ${c.desc}`]))
+    list = list.filter(t => {
+      const hay = [t.id, t.name, t.repo, t.desc_en, t.summary_ko, t.when_ko, cat[t.category]].join(' ').toLowerCase()
+      return words.every(w => hay.includes(w))
+    })
   }
   return list
 }
@@ -282,39 +282,15 @@ export async function getRecommend(ids, answers) {
 }
 
 // 6. 도구 검색 (홈 검색)
-// --- 상황별 추천 규칙 (data/situation_rules.csv = 용현 규칙 v1, 서버와 같은 파일) ---
-// 결과 종류: 추가(깔면 더 좋아요) / 기본충분(시험해 보니 기본 기능으로 충분) / 주의(같은 상황 카드에 붙는 주의).
-// 화면에서 빼는 줄: 근거가 제작자 설명(doc)뿐이거나 표시 수준에 '화면에 안 올림'이 있는 줄(팀 원칙 11-08, 블라인드 비교 대기)
-export const hiddenRule = r => r.evidenceType === 'doc' || (r.display || '').includes('화면에 안 올림')
-function splitCsv(line) {
-  const out = []; let cur = ''; let q = false
-  for (let i = 0; i < line.length; i++) {
-    const ch = line[i]
-    if (q) {
-      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++ }
-      else if (ch === '"') q = false
-      else cur += ch
-    } else if (ch === '"') q = true
-    else if (ch === ',') { out.push(cur); cur = '' }
-    else cur += ch
-  }
-  out.push(cur)
-  return out
-}
+// --- 상황별 추천 규칙 (data/situation_rules.csv = 용현 규칙 v1, 서버와 같은 파일). 읽는 규칙은 rules.js(Vercel 함수와 같이 씀) ---
+export { hiddenRule }
 let _rules = null
 function getRules() {
-  if (!_rules) {
-    const lines = situationCsv.replace(/\uFEFF/g, '').split(/\r?\n/).filter(l => l.trim())
-    _rules = lines.slice(1).map(l => {
-      const c = splitCsv(l)
-      return { ruleId: c[0], category: Number(c[1]), id: c[2], label: c[3], base: c[4], tools: c[5], better: c[6],
-        cost: c[7], evidenceType: c[8], source: c[9], review: c[10], resultType: c[11] || '추가', display: c[13] || '' }
-    }).filter(r => !hiddenRule(r))
-  }
+  if (!_rules) _rules = parseRules(situationCsv)
   return _rules
 }
 // 상황마다 대표 줄 하나(주의 줄 제외)
-const mainRules = () => getRules().filter(r => r.resultType !== '주의')
+const mainRules = () => mainRulesOf(getRules())
 // 상황 + 중요한 것 → 고를 도구 (data/situation_priority.csv, 서버와 같은 파일). 시험에서 차이가 확인된 조합만 있다
 export const PRIORITY_LABEL = { accurate: '틀리지 않는 것', quality: '결과 품질', save: '토큰·한도 아끼기', simple: '설치·관리가 간단한 것', safe: '실수로 망가뜨리지 않는 것', fast: '빨리 끝내기' }
 const PRIORITY_ORDER = ['accurate', 'quality', 'save', 'fast', 'simple', 'safe']
@@ -363,6 +339,37 @@ function toolSituations(id, tools) {
     }),
   }))
 }
+// 처음이에요(입문용 목록, 11/30): 우리가 직접 시험해서 기본 기능보다 나았던 도구만 고른다.
+// ① 상황+중요한 것 고르기(situation_priority.csv)에서 기본 기능 대신 뽑힌 도구('또는'은 첫 번째만)
+// ② 직접 시험 효과가 확인된 도구(tested.json, 차이가 거의 없던 rtk는 뺌) ③ 디자인은 취향이라 직접 써 본 특징(tool_traits.json)만
+// 사용 예시 = 그 도구를 직접 써 본 상황과 결과. 괄호 속 시험 숫자(9/9, 3번 중 2번 등)는 처음 보는 사람에게 뜻이 없어 뺀다
+const dropNums = s => (s || '').replace(/\s*\([^)]*\d[^)]*\)/g, '').replace(/\s*\d+\/\d+로?(?=\s)/g, '').replace(/\s{2,}/g, ' ').trim()
+export const plainFact = dropNums
+export async function getStarters() {
+  const { tools, tested } = getLocalData()
+  const byId = Object.fromEntries(tools.map(t => [t.id, t]))
+  const picked = new Map()
+  for (const [k, p] of Object.entries(getPicks())) {
+    if (p.tools === 'base') continue
+    const sid = k.split('|')[0]
+    const id = splitTools(p.tools)[0]
+    if (!byId[id]) continue
+    const rule = mainRules().find(r => r.id === sid)
+    const e = picked.get(id) || { ...byId[id], uses: [] }
+    const result = dropNums(p.reason)
+    if (!e.uses.find(u => u.situation === sid)) {
+      e.uses.push({ situation: sid, label: rule?.label || sid, result, cost: /대신|비용/.test(result) ? '' : dropNums(rule?.cost) })
+    }
+    picked.set(id, e)
+  }
+  for (const t of tested || []) {
+    if (!byId[t.tool] || picked.has(t.tool) || /거의 없/.test(t.effect || '')) continue
+    picked.set(t.tool, { ...byId[t.tool], uses: [{ situation: 'tested', label: byId[t.tool].when_ko || '', result: dropNums(t.effect), cost: '' }] })
+  }
+  const design = Object.entries(traitsRaw.traits || {}).filter(([id]) => byId[id]).map(([id, tr]) => ({ ...byId[id], traits: tr }))
+  return { tools: [...picked.values()].sort((a, b) => a.category - b.category), design }
+}
+
 // 고른 상황의 3칸 카드: 기본 기능으로도 / 이럴 땐 깔면 더 좋아요 / 대신. 안 골랐거나 없는 상황이면 null
 function situationCard(situationId, priority, ids, byId, pairMap) {
   if (!situationId) return null
@@ -437,7 +444,34 @@ export async function getSituations() {
     const res = await apiFetch(`${BASE}/situations`)
     return res.json()
   }
-  return mainRules().map(r => ({ id: r.id, category: r.category, label: r.label }))
+  return situationOptions(getRules())
+}
+
+// 추천받기 '기타: 직접 적기'(12/4 형원): 서버 AI가 글을 읽고 질문 네 개의 답을 고른다(도구는 위 추천 엔진이 고름).
+// 서버 모드는 Spring 서버(/api/guide/free-text), 서버 없는 공개 사이트(Vercel)는 같은 사이트의 Vercel 함수(web/app/api/guide-free-text.js).
+// 키가 없거나 함수가 없으면(vite 개발 서버 등) enabled=false → 칸을 숨긴다.
+// apiFetch를 안 쓰는 까닭: AI가 꺼져 있거나 답을 못 해서 오는 503을 '서버가 꺼졌다'는 안내 띠로 띄우지 않으려고
+const FT_URL = BASE ? `${BASE}/guide/free-text` : '/api/guide-free-text'
+export async function freeTextStatus() {
+  try {
+    const res = await fetch(BASE ? `${FT_URL}/status` : FT_URL)
+    return res.ok ? await res.json() : { enabled: false }
+  } catch {
+    return { enabled: false }
+  }
+}
+export async function readFreeText(text) {
+  let res
+  try {
+    res = await fetch(FT_URL, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }),
+    })
+  } catch {
+    throw new Error('서버에 닿지 않았어요. 아래 질문에 버튼으로 답해 주세요')
+  }
+  const body = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(body.message || 'AI가 답하지 못했어요. 아래 질문에 버튼으로 답해 주세요')
+  return body
 }
 
 export async function searchTools(q) {
@@ -452,6 +486,72 @@ export async function getCategoryName(id) {
 
 // 숫자 포맷 (한국어 천 단위)
 export const fmt = n => n != null ? new Intl.NumberFormat('ko-KR').format(n) : '—'
+
+// 켜 두면 드는 토큰이 많은 편인지(12/8 검수 "+3,783이 많은 건지 모르겠다").
+// 예전엔 '빈 대화의 몇 %'로 적었지만, 빈 대화 크기가 쓰는 곳마다 달라서 뺐다(12/13 같은 버전으로 다시 잼: Claude 앱 안 32,913 · 터미널 18,675,
+// 앱은 버전·커넥터·설정마다 또 다름). 도구 하나가 늘리는 양은 어디서 쓰든 같으니, 잰 도구들 사이에서 몇 번째인지로 알려 준다.
+// 0(재 보니 늘지 않음)이나 못 잰 값은 빈 문자열
+export function tokenRank(n) {
+  if (n == null || n <= 0) return ''
+  const measured = getLocalData().tools.map(t => t.tokens).filter(x => x != null)
+  const rank = measured.filter(x => x > n).length + 1
+  return rank === 1 ? `잰 도구 ${measured.length}개 중 가장 많아요` : `잰 도구 ${measured.length}개 중 ${rank}번째로 많아요`
+}
+
+// 켜 두면 드는 토큰은 처음 읽는 양뿐이라, 일하는 동안 더 드는 양이 있는 도구에는 한 줄을 붙인다(12/13 #57 리뷰 3번:
+// 토큰 분야에만 붙이지 말고 훅·MCP가 있는 도구면 분야와 상관없이). 안 잰 도구는 숫자가 없으니 붙이지 않음.
+// SessionStart 훅은 대화 시작 때 한 번 돌아 그 결과가 첫 응답에 이미 들어가므로(잰 값에 포함) 일하는 동안 도는 훅으로 세지 않는다
+export function workHookCount(sc = {}) {
+  const ev = sc.hook_events
+  if (!ev) return sc.hooks_total || 0
+  return Object.entries(ev).filter(([k]) => k !== 'SessionStart').reduce((n, [, v]) => n + (v || 0), 0)
+}
+export function workCostNote(t) {
+  if (!t || t.tokens == null) return ''
+  const sc = t.scope || {}
+  const hooks = workHookCount(sc) > 0, mcp = (sc.mcp || 0) > 0
+  const base = '이 값은 켜 두기만 했을 때의 양이에요.'
+  if (t.category === 2) return `${base} 도구가 일하면서 토큰을 줄이거나 늘리는 양은 이것과 따로예요.`
+  if (hooks && mcp) return `${base} 이 도구는 훅과 MCP 도구가 있어서, 일하는 동안 훅이 돌거나 MCP 도구를 부르면 그 결과를 읽느라 토큰이 더 들 수 있어요.`
+  if (hooks) return `${base} 이 도구는 훅이 있어서, 일하는 동안 훅이 돌며 내놓는 결과를 읽느라 토큰이 더 들 수 있어요.`
+  if (mcp) return `${base} 이 도구는 MCP 도구가 있어서, 일하는 동안 MCP 도구를 부를 때마다 그 결과를 읽느라 토큰이 더 들어요.`
+  return ''
+}
+
+// 전체 판정이 무엇을 근거로 했는지 쌍 수(용어 풀이에 보여 줌, 12/8 검수: "직접 시험이 적다는 걸 먼저 드러내자").
+// 로컬 파일 판정 기준(서버 AI가 새로 한 판정은 서버 DB에만 있어서 여기 안 셈)
+export function evidenceTotals() {
+  const out = { total: 0, tested: 0, human_review: 0, ai_estimate: 0, ai_single: 0 }
+  for (const p of compatRaw.pairs || []) {
+    out.total++
+    const s = p.review_state || 'ai_estimate'
+    if (s in out) out[s]++
+  }
+  return out
+}
+
+// 설치하는 법(data/install_ko.json, 각 도구 README에서 옮김 12/8). 없는 도구는 null → 화면은 README 안내 한 줄만
+export function installOf(id) {
+  const t = installRaw.tools?.[id]
+  return t ? { ...t, checked_at: installRaw.checked_at, docs: installRaw.docs?.[t.kind] || '' } : null
+}
+
+// 상황따라 쌍에서 켜 두는 토큰이 어느 쪽이 적은지 결론부터 쉽게(12/8 형원: "끄면 덜 읽는 양(토큰): A 약 X · B 약 Y"는 어려움).
+// 둘 다 잰 값이 있을 때만. 둘 다 겹침 기준(criteria.overlap_min_tokens, 지금 1,642토큰 고정값) 아래면 '둘 다 적어요',
+// 큰 쪽이 작은 쪽의 1.2배 안이면 '비슷해요'. 도구 이름 뒤에 조사를 붙이지 않는다(영어 이름은 이에요/예요가 갈림).
+// 12/13 #58 리뷰 1번: 잰 건 처음 읽는 양뿐이라 "가벼워요"처럼 단정하지 않고 무엇을 비교했는지 적는다.
+// 일하는 동안 드는 양이 빠졌다는 단서는 줄마다 붙이면 판정이 묻혀서(12/13 사용자 검수 3명) 목록마다 한 번만 적는다(ToolPage·BoxPage)
+export function weightLine(a, b) {
+  const { tools } = getLocalData()
+  const ta = tools.find(t => t.id === a)
+  const tb = tools.find(t => t.id === b)
+  if (!ta || !tb || ta.tokens == null || tb.tokens == null) return ''
+  const [light, heavy] = ta.tokens <= tb.tokens ? [ta, tb] : [tb, ta]
+  const num = n => (n === 0 ? '0' : `약 ${fmt(n)}`)
+  if (heavy.tokens < OVERLAP_MIN) return `처음 읽는 토큰은 둘 다 적어요(${light.name} ${num(light.tokens)} · ${heavy.name} ${num(heavy.tokens)}토큰).`
+  if (heavy.tokens <= light.tokens * 1.2) return `처음 읽는 토큰은 둘이 비슷해요(${light.name} ${num(light.tokens)} · ${heavy.name} ${num(heavy.tokens)}토큰).`
+  return `처음 읽는 토큰은 ${light.name}(${num(light.tokens)}토큰)이 ${heavy.name}(${num(heavy.tokens)}토큰)보다 적어요.`
+}
 
 // 시험용: 카탈로그에 없는 경우(안 잰 새 도구 등)를 만들어 로컬 규칙을 직접 확인할 때만 쓴다
 export const _internal = { getLocalData, buildIndex, normalizePair, recommendLocal }

@@ -20,7 +20,7 @@ export default function Nav() {
       <div className="c">
         <Link to="/home" className="logo">
           <span>🔧</span>
-          <span>도구 인벤토리</span>
+          <span>툴핏</span>
         </Link>
 
         <form className="hsearch" onSubmit={handleSearch}>
@@ -28,20 +28,21 @@ export default function Nav() {
           <input
             id="nav-search"
             type="search"
-            placeholder="도구 이름 검색…"
+            placeholder="도구 찾기 (예: 테스트, 토큰)"
             value={q}
             onChange={e => setQ(e.target.value)}
           />
         </form>
 
         <div className="nav-links">
+          {/* 12/13 형원: 추천받기·처음이에요가 작아서 홈이 메인처럼 보임 → 세 메뉴를 같은 무게로, 처음 온 사람 순서대로 */}
+          <NavLink to="/start">처음이에요</NavLink>
           <NavLink to="/guide">추천받기</NavLink>
-          <NavLink to="/start" aria-current={undefined}>처음이에요</NavLink>
-          <NavLink to="/browse/1">둘러보기</NavLink>
-          <Link to="/box" className="boxlink">
-            도구함
+          {/* 둘러보기와 도구함은 한 화면(11/30 형원) */}
+          <NavLink to="/box">
+            둘러보기·도구함
             {boxCount > 0 && <span className="pill">{boxCount}</span>}
-          </Link>
+          </NavLink>
         </div>
       </div>
     </nav>

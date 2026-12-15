@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { searchTools, getCategories, fmt } from '../api.js'
-import AddButton from '../components/AddButton.jsx'
+import { searchTools, getCategories } from '../api.js'
+import ToolItem from '../components/ToolItem.jsx'
 
 function getBox() {
   try { return JSON.parse(sessionStorage.getItem('inv-box') || '[]') } catch { return [] }
@@ -19,11 +19,7 @@ export default function FindPage() {
   const [total, setTotal] = useState(0)
 
   useEffect(() => {
-    getCategories().then(cats => {
-      const map = {}
-      cats.forEach(c => { map[c.id] = c.name })
-      setCatName(map)
-    })
+    getCategories().then(cats => setCatName(Object.fromEntries(cats.map(c => [c.id, c.name]))))
     searchTools('').then(all => setTotal(all.length))
   }, [])
 
@@ -42,36 +38,15 @@ export default function FindPage() {
     <main>
       <div className="c">
         <h1 tabIndex={-1}>"{q}" 찾은 결과 {results.length}개</h1>
-        <p className="lead">이름, 저장소, 영어 설명에서 찾았어요.</p>
+        <p className="lead">도구 이름과 한국어 소개, 분야 이름에서 찾았어요. 한국어로도 찾을 수 있어요(예: 테스트, 토큰, 화면).</p>
 
         {results.length === 0
           ? <div className="empty">
-              맞는 도구가 없어요. 지금은 측정한 {total}개 안에서만 찾아요.{' '}
-              <Link to="/browse/1">분야별로 둘러보기</Link>
+              맞는 도구가 없어요. 다른 말로 찾거나 지금 있는 {total}개를{' '}
+              <Link to="/browse/1">분야별로 둘러보세요</Link>.
             </div>
           : <div className="list">
-              {results.map(t => (
-                <div key={t.id} className="item">
-                  <div>
-                    <Link className="i-name" to={`/tool/${t.id}`}>{t.name}</Link>
-                    <div className="i-repo">{t.repo}</div>
-                    <div className="i-desc">{t.summary_ko || t.desc_en}</div>
-                  </div>
-                  <div className="i-tok">
-                    {t.tokens == null
-                      ? <><span className="n">—</span><small>측정 안 함</small></>
-                      : <><span className="n">+{fmt(t.tokens)}</span><small>켜 두면 드는 토큰</small></>
-                    }
-                  </div>
-                  <div className="i-meta">
-                    {catName[t.category] && <div>{catName[t.category]}</div>}
-                    {t.stars != null && <div>별 {fmt(t.stars)}</div>}
-                  </div>
-                  <div className="i-add">
-                    <AddButton id={t.id} box={box} onToggle={toggleBox} />
-                  </div>
-                </div>
-              ))}
+              {results.map(t => <ToolItem key={t.id} t={t} box={box} onToggle={toggleBox} catName={catName[t.category]} />)}
             </div>
         }
       </div>

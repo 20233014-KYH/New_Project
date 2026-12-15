@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Vercel CLI(연결 폴더·로컬 토큰)
+.vercel
+.env*
