@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getTool, getTools, getCategories, fmt, tokenRank, workCostNote } from '../api.js'
 import InstallSteps from '../components/InstallSteps.jsx'
-import { PairRow } from '../components/Reason.jsx'
+import { PairRow, evidenceWord } from '../components/Reason.jsx'
 import { owner, githubUrl } from '../components/ToolItem.jsx'
 
 function getBox() {
@@ -55,6 +55,7 @@ export default function ToolPage() {
   const samePairs = (tool.pairs || []).filter(p => !catOf[p.otherId] || catOf[p.otherId] === tool.category)
   const otherPairs = (tool.pairs || []).filter(p => catOf[p.otherId] && catOf[p.otherId] !== tool.category)
   const otherNone = otherPairs.filter(p => p.relation === 'none').length
+  const otherNoneAi = otherPairs.filter(p => p.relation === 'none' && evidenceWord(p) === 'AI 추정').length
   const clashes = (tool.pairs || []).filter(p => p.relation === 'overlap' && box.includes(p.otherId))
 
   return (
@@ -109,9 +110,10 @@ export default function ToolPage() {
               <PairRow key={p.otherId} p={p} extra={catName[catOf[p.otherId]] || ''}
                 title={<Link to={`/tool/${p.otherId}`}>{nameOf[p.otherId] || p.otherId}</Link>} />
             ))}
-            {otherNone > 0 && <p className="mute">나머지 다른 분야 도구 {otherNone}개와는 서로 상관없어요. 같이 켜도 괜찮아요.</p>}
+            {otherNone > 0 && <p className="mute">나머지 다른 분야 도구 {otherNone}개와는 하는 일이 겹치지 않아요{otherNoneAi > 0 && ` (그중 ${otherNoneAi}개는 AI 추정)`}.</p>}
             <p className="note">
-              'AI 추정'은 AI가 두 도구의 설명을 읽고 정한 거예요(직접 써 본 결과가 아니에요).{' '}
+              'AI 추정'은 AI가 두 도구의 설명을 읽고 정한 거예요(직접 써 본 결과가 아니에요).
+              토큰 비교는 켜 두면 처음 읽는 양이에요. 훅이나 MCP 도구가 일하는 동안 늘리거나 줄이는 양은 빠져 있어요.{' '}
               <Link to="/help">판정 낱말 풀이</Link>
             </p>
 

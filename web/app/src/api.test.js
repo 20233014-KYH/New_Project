@@ -241,3 +241,29 @@ describe('12/8 검수 반영: 설치하는 법·토큰 기준·근거 수', () =
     expect(ev.tested + ev.human_review + ev.ai_estimate).toBe(ev.total)
   })
 })
+
+describe('12/8 상황따라 아랫줄: 고르는 법·켜 두는 토큰', () => {
+  it('고르는 법(picks)은 상황따라 판정이고 윗줄이 있는 쌍에만 있고, 윗줄에 "하나를 고르면 돼요" 같은 빈 문장이 남지 않는다', async () => {
+    const easy = (await import('./data/reasons_easy.json')).default
+    const { pairs } = _internal.getLocalData()
+    const rel = Object.fromEntries(pairs.map(p => [[p.a, p.b].sort().join('|'), p.relation]))
+    const keys = Object.keys(easy.picks)
+    expect(keys.length).toBeGreaterThan(0)
+    for (const k of keys) {
+      expect(rel[k], k).toBe('situational')
+      expect(easy.reasons[k], k).toBeTruthy()
+      expect(easy.reasons[k], k).not.toMatch(/하나(를)? 고르면 돼요|어느 쪽을 쓸지 하나/)
+      expect(easy.picks[k].length, k).toBeLessThanOrEqual(80)
+    }
+  })
+
+  it('켜 두는 토큰 줄: 더 가벼운 쪽 / 둘 다 적음(빈 대화의 5% 아래) / 못 잰 도구는 안 보여 줌', async () => {
+    const { weightLine } = await import('./api.js')
+    expect(weightLine('ecc', 'impeccable')).toBe('처음 읽는 토큰은 impeccable(약 662토큰)이 ECC(약 17,491토큰)보다 적어요.')
+    expect(weightLine('rtk', 'headroom')).toMatch(/^처음 읽는 토큰은 둘 다 적어요/)
+    expect(weightLine('superpowers', 'planning-with-files')).not.toContain('가벼워요')
+    expect(weightLine('context-mode', 'claude-mem')).not.toContain('빠진 숫자')   // 단서는 목록마다 한 번만(줄마다 X)
+    expect(weightLine('ecc', 'ccusage')).toBe('')   // ccusage는 실행형이라 못 잼
+    expect(weightLine('ecc', 'no-such-tool')).toBe('')
+  })
+})

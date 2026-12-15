@@ -40,7 +40,7 @@ export default function StartPage() {
         <Link className="back" to="/home">← 처음으로</Link>
         <h1 tabIndex={-1}>처음이라면 이 도구부터</h1>
         <p className="lead">
-          우리가 직접 써 보고 Claude 기본 기능보다 나았던 도구만 모았어요. 어떤 일에 써 봤고 어땠는지도 같이 보여 드려요.
+          우리가 직접 시험해서 빠르기·토큰·결과 중 하나라도 Claude 기본 기능보다 나았던 도구만 모았어요. 무엇이 나았고 대신 무엇을 내줘야 하는지 같이 보여 드려요.
           나머지 일은 직접 써 보니 기본 기능으로도 충분했어요.
         </p>
 

@@ -193,12 +193,13 @@ export default function BoxPage() {
                         {situ.length > 0 && (
                           <details style={{ marginTop: 'var(--s3)' }}>
                             <summary>상황따라 {situ.length}쌍 · 기능이 일부 겹쳐요</summary>
+                            <p className="note" style={{ margin: 'var(--s2) 0' }}>토큰 비교는 켜 두면 처음 읽는 양이에요. 훅이나 MCP 도구가 일하는 동안 늘리거나 줄이는 양은 빠져 있어요.</p>
                             {situ.map(p => <PairRow key={`${p.a}-${p.b}`} p={p} title={title(p)} />)}
                           </details>
                         )}
                         {rest.length > 0 && (
                           <details style={{ marginTop: 'var(--s3)' }}>
-                            <summary>관계 없음 {rest.length}쌍 · 같이 켜도 괜찮아요</summary>
+                            <summary>관계 없음 {count('none')}쌍{count('no_info') > 0 && ` · 확인된 정보 없음 ${count('no_info')}쌍`}</summary>
                             {rest.map(p => <PairRow key={`${p.a}-${p.b}`} p={p} title={title(p)} />)}
                           </details>
                         )}

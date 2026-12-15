@@ -289,3 +289,7 @@ details p { margin: var(--s2) 0 0; color: var(--mute); font-size: 15px; }
 .cmd { display: flex; align-items: flex-start; gap: var(--s2); margin: 2px 0; }
 .cmd code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 13px; padding: 4px 8px; border-radius: var(--r-sm); background: var(--bg); border: 1px solid var(--border); }
 .cmd .linkbtn { font-size: 13px; white-space: nowrap; padding-top: 4px; }
+
+/* 12/8 상황따라 아랫줄: 고르는 법(윗줄과 같은 크기, 왼쪽 선으로 구분)·켜 두는 토큰(흐리게) */
+.pair small.pick { margin-top: var(--s1); padding-left: var(--s2); border-left: 3px solid var(--border); }
+.pair small.weight { color: var(--mute); font-size: 13px; margin-top: 2px; }
