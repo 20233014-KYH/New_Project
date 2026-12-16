@@ -321,33 +321,41 @@ export default function GuidePage() {
               {filledBy === 'ai' && ' 질문의 답은 적은 글을 AI가 읽고 골랐고(글에 없던 건 기본값), 도구는 직접 써 본 결과로 골랐어요.'}
               {filledBy === 'words' && ' 질문의 답은 적은 글의 낱말로 골랐고(글에 없던 건 기본값), 도구는 직접 써 본 결과로 골랐어요.'}
             </p>
+            {/* 12/16 가시성 검수: 깔 도구·토큰·안 깔아도 되는 일이 같은 회색 글로 섞여 있어서 세 덩어리로 나눔 */}
             {result.final.length === 0 && picked.length > 0 && <p>고른 일은 Claude 기본 기능으로도 충분했어요. 따로 깔지 않아도 돼요.</p>}
-            {result.final.map(c => (
-              <div key={c.id} className="pair">
-                <div style={{ flex: 1 }}>
-                  <Link to={`/tool/${c.id}`}><b>{c.name}</b></Link>
-                  <small>{c.why}{c.inBox ? ' · 이미 담겨 있어요' : ''}</small>
-                  {c.cost && <small className="ev">대신 {c.cost}</small>}
-                  {c.untested && <small className="ev">기본 기능과 비교한 시험은 아직 안 했어요.</small>}
-                  <InstallSteps id={c.id} name={c.name} repo={c.repo} />
+            {result.final.length > 0 && (
+              <div className="result-block">
+                <h3 className="result-h">깔 도구 {result.final.length}개</h3>
+                {result.final.map(c => (
+                  <div key={c.id} className="pair">
+                    <div style={{ flex: 1 }}>
+                      <Link to={`/tool/${c.id}`}><b>{c.name}</b></Link>
+                      <small>{c.why}{c.inBox ? ' · 이미 담겨 있어요' : ''}</small>
+                      {c.cost && <small className="ev"><b>대신</b> {c.cost}</small>}
+                      {c.untested && <small className="ev">기본 기능과 비교한 시험은 아직 안 했어요.</small>}
+                      <InstallSteps id={c.id} name={c.name} repo={c.repo} />
+                    </div>
+                  </div>
+                ))}
+                {result.dropped.map(d => (
+                  <p key={d.id} className="mute" style={{ fontSize: 14 }}>{d.name}은(는) {d.with}와 같은 일을 해서 하나만 추천했어요.</p>
+                ))}
+                <div className="result-tok">
+                  <span className="result-tok-n n">+{fmt(result.tokens)}토큰</span>
+                  <span className="mute">같이 켜 두면 대화를 시작할 때 Claude가 도구 설명을 이만큼 더 읽어요(하나씩 잰 값을 더한 참고값).</span>
                 </div>
               </div>
-            ))}
-            {result.final.length > 0 && (
-              <p className="mute" style={{ fontSize: 14 }}>
-                같이 켜 두면 대화를 시작할 때 Claude가 도구 설명을 약 {fmt(result.tokens)}토큰 더 읽어요
-                (하나씩 잰 값을 더한 참고값).
-              </p>
             )}
-            {result.dropped.map(d => (
-              <p key={d.id} className="mute" style={{ fontSize: 14 }}>{d.name}은(는) {d.with}와 같은 일을 해서 하나만 추천했어요.</p>
-            ))}
             {result.enough.length > 0 && (
-              <p className="mute" style={{ fontSize: 14 }}>{result.enough.join(', ')}: 직접 써 보니 기본 기능으로 충분해서 따로 추천하지 않았어요.</p>
+              <div className="result-skip">
+                <h3 className="result-h" style={{ marginTop: 0 }}>안 깔아도 되는 일</h3>
+                <p style={{ margin: 0 }}><b>{result.enough.join(', ')}</b></p>
+                <p className="mute" style={{ margin: 'var(--s1) 0 0', fontSize: 14 }}>직접 써 보니 Claude 기본 기능으로 충분해서 따로 추천하지 않았어요.</p>
+              </div>
             )}
             {result.design.length > 0 && (
               <>
-                <h3>화면 디자인은 직접 골라요</h3>
+                <h3 className="result-h" style={{ marginTop: 'var(--s8)' }}>화면 디자인은 직접 골라요</h3>
                 <p className="mute" style={{ fontSize: 14, marginTop: 0 }}>디자인은 좋아하는 게 사람마다 달라서, 직접 써 본 특징만 보여 드려요.</p>
                 {result.design.map(t => (
                   <div key={t.id} className="pair">

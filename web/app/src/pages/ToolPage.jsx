@@ -101,25 +101,9 @@ export default function ToolPage() {
 
         <div className="split">
           <div>
-            <h2>같은 분야 도구와 같이 켜면</h2>
-            {samePairs.map(p => (
-              <PairRow key={p.otherId} p={p} title={<Link to={`/tool/${p.otherId}`}>{nameOf[p.otherId] || p.otherId}</Link>} />
-            ))}
-            <h2 style={{ marginTop: 'var(--s8)' }}>다른 분야 도구와 같이 켜면</h2>
-            {otherPairs.filter(p => p.relation !== 'none').map(p => (
-              <PairRow key={p.otherId} p={p} extra={catName[catOf[p.otherId]] || ''}
-                title={<Link to={`/tool/${p.otherId}`}>{nameOf[p.otherId] || p.otherId}</Link>} />
-            ))}
-            {otherNone > 0 && <p className="mute">나머지 다른 분야 도구 {otherNone}개와는 하는 일이 겹치지 않아요{otherNoneAi > 0 && ` (그중 ${otherNoneAi}개는 AI 추정)`}.</p>}
-            <p className="note">
-              'AI 추정'은 AI가 두 도구의 설명을 읽고 정한 거예요(직접 써 본 결과가 아니에요).
-              토큰 비교는 켜 두면 처음 읽는 양이에요. 훅이나 MCP 도구가 일하는 동안 늘리거나 줄이는 양은 빠져 있어요.{' '}
-              <Link to="/help">판정 낱말 풀이</Link>
-            </p>
-
             {tool.traits && (
               <>
-                <h2 style={{ marginTop: 'var(--s12)' }}>직접 써 본 특징</h2>
+                <h2>직접 써 본 특징</h2>
                 <div className="panel" style={{ marginBottom: 'var(--s4)' }}>
                   <p style={{ marginTop: 0 }}><b>쓰는 법</b> · {tool.traits.how}</p>
                   <ul style={{ paddingLeft: '1.2em', listStyle: 'disc' }}>
@@ -131,7 +115,7 @@ export default function ToolPage() {
               </>
             )}
 
-            {((tool.situations || []).length > 0 || !tool.traits) && <h2 style={{ marginTop: 'var(--s12)' }}>Claude 기본 기능과 비교</h2>}
+            {((tool.situations || []).length > 0 || !tool.traits) && <h2 style={{ marginTop: tool.traits ? 'var(--s12)' : 0 }}>Claude 기본 기능과 비교</h2>}
             {(tool.situations || []).length === 0 && !tool.traits && (
               <div className="panel">이 도구는 아직 기본 기능과 비교해 시험하지 않았어요.</div>
             )}
@@ -153,6 +137,23 @@ export default function ToolPage() {
                 <p className="mute" style={{ fontSize: 13, margin: 'var(--s2) 0 0' }}>근거: {(s.evidence || '').replace(/\s*\(.*\)\s*$/, '')}</p>
               </div>
             ))}
+            {/* 12/16 가시성 검수: 직접 시험한 결과가 짝 목록 20여 줄 아래에 묻혀 있어서 위로 올림 */}
+            <h2 style={{ marginTop: 'var(--s12)' }}>같은 분야 도구와 같이 켜면</h2>
+            {samePairs.map(p => (
+              <PairRow key={p.otherId} p={p} title={<Link to={`/tool/${p.otherId}`}>{nameOf[p.otherId] || p.otherId}</Link>} />
+            ))}
+            <h2 style={{ marginTop: 'var(--s8)' }}>다른 분야 도구와 같이 켜면</h2>
+            {otherPairs.filter(p => p.relation !== 'none').map(p => (
+              <PairRow key={p.otherId} p={p} extra={catName[catOf[p.otherId]] || ''}
+                title={<Link to={`/tool/${p.otherId}`}>{nameOf[p.otherId] || p.otherId}</Link>} />
+            ))}
+            {otherNone > 0 && <p className="mute">나머지 다른 분야 도구 {otherNone}개와는 하는 일이 겹치지 않아요{otherNoneAi > 0 && ` (그중 ${otherNoneAi}개는 AI 추정)`}.</p>}
+            <p className="note">
+              'AI 추정'은 AI가 두 도구의 설명을 읽고 정한 거예요(직접 써 본 결과가 아니에요).
+              토큰 비교는 켜 두면 처음 읽는 양이에요. 훅이나 MCP 도구가 일하는 동안 늘리거나 줄이는 양은 빠져 있어요.{' '}
+              <Link to="/help">판정 낱말 풀이</Link>
+            </p>
+
             <InstallSteps id={tool.id} name={tool.name} repo={tool.repo} folded={false} />
           </div>
 
