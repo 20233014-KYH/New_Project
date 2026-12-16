@@ -61,7 +61,7 @@ export default function HelpPage() {
           <dd>서로 다른 일을 해서 같이 쓰면 좋아요.</dd>
 
           <dt><span className="tag no">관계 없음</span></dt>
-          <dd>하는 일이 겹치지 않는 쌍이에요. 같이 켜도 서로 방해하지 않는다는 뜻이지, 각 도구가 안전하다는 뜻은 아니에요.</dd>
+          <dd>하는 일이 겹치지 않는 쌍이에요. 같이 켜서 시험한 건 아니라서, 문제가 없다거나 안전하다는 뜻은 아니에요.</dd>
 
           <dt><span className="tag no">확인된 정보 없음</span></dt>
           <dd>아직 판정하지 않은 쌍이에요. 안전하다는 뜻이 아니에요.</dd>
