@@ -295,6 +295,8 @@ def report(pl, done, skipped, state, cands, apply):
          f"- 후보 {len(cands)}개 중 Claude Code 개발 도구로 본 것 {sum(1 for c in cands if state['classified'].get(c, {}).get('tool'))}개(분야는 AI 추정)",
          "- 후보를 찾은 곳(한 후보가 여러 곳에서 나오면 겹쳐 셈): " + " · ".join(
              f"{k} {v}개" for k, v in sorted(source_counts(cands).items(), key=lambda kv: -kv[1]))]
+    if FS.SEARCH_FAILS:
+        L += [f"- **주의: 검색이 중간에 멈춘 곳 {len(FS.SEARCH_FAILS)}개**(첫 이유: {FS.SEARCH_FAILS[0][:160]}). 그곳에서는 후보를 덜 찾았을 수 있어요."]
     if CLASSIFY_FAILS:
         L += [f"- **주의: AI 분류를 못 한 묶음 {len(CLASSIFY_FAILS)}개**(이유: {CLASSIFY_FAILS[0][:120]}). "
               "그 후보들은 이번에 판단하지 못했어요. 고친 뒤 다시 돌리세요"]

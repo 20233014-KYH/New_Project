@@ -33,8 +33,12 @@ def repo_of(url):
     return None if name.lower() in {"issues", "pulls", "discussions", "wiki"} else f"{m.group(1)}/{name}"
 
 
+SEARCH_FAILS = []   # 한도 초과·1,000개 끝이 아닌 이유로 검색이 멈춘 경우(로그인 만료·인터넷 끊김 등). 12/15 김용현 리뷰
+
+
 def search_all(q, max_pages, log=print):
-    """GitHub 저장소 검색을 쪽당 100개씩 끝까지 읽는다. 검색은 1분에 30번까지라 쪽마다 2.1초 쉬고, 한도에 걸리면 1분 기다린다."""
+    """GitHub 저장소 검색을 쪽당 100개씩 끝까지 읽는다. 검색은 1분에 30번까지라 쪽마다 2.1초 쉬고, 한도에 걸리면 1분 기다린다.
+    다른 오류로 멈추면 그때까지 찾은 것만 돌려주고, 이유를 SEARCH_FAILS에 남긴다."""
     items = []
     for page in range(1, max_pages + 1):
         for attempt in range(3):
@@ -48,8 +52,13 @@ def search_all(q, max_pages, log=print):
                 log("  검색 한도에 걸려 65초 기다려요")
                 time.sleep(65)
                 continue
-            return items   # 1,000개 넘는 쪽 등은 끝으로 봄
+            if "1000 search results" not in err:   # GitHub는 검색 결과를 1,000개까지만 줘요. 그건 정상 끝
+                why = (r.stderr or r.stdout).strip().splitlines()[-1:] or ["이유 없음"]
+                SEARCH_FAILS.append(f"{q} {page}쪽: {why[0][:120]}")
+                log(f"  검색이 멈췄어요({q} {page}쪽): {why[0][:120]}")
+            return items
         else:
+            SEARCH_FAILS.append(f"{q} {page}쪽: 한도 초과가 3번 이어짐")
             return items
         got = json.loads(r.stdout).get("items", [])
         items += got
