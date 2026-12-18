@@ -14,9 +14,9 @@
 {"id":113,"text":"we have a monorepo w/ like 2k files, 새로 온 팀원이라 로그인 기능이 전체적으로 어떻게 flow 되는지 파악해야됨","period":["","long"],"token":[""],"fields_must":[3],"fields_ok":[],"sits_must":["code-flow"],"sits_ok":["code-find"],"off":false},
 {"id":114,"text":"클로드 코드 써보고 싶은데 뭐부터 해야할지 모르겠어요 처음이라","period":[""],"token":["","simple","normal"],"fields_must":[],"fields_ok":[1],"sits_must":[],"sits_ok":[],"off":false},
 {"id":115,"text":"설치 복잡한거 싫어요 그냥 한번 깔고 끝나는게 좋음 토큰은 별로 신경 안씀","period":[""],"token":["simple"],"fields_must":[],"fields_ok":[2,1],"sits_must":[],"sits_ok":[],"off":false},
-{"id":116,"text":"내일모레 발표인데 PRD 급하게 써야됨 기획서 어케씀","period":["short"],"token":[""],"fields_must":[1],"fields_ok":[],"sits_must":["prd"],"sits_ok":[],"off":false},
+{"id":116,"text":"내일모레 발표인데 PRD 급하게 써야됨 기획서 어케씀","period":["short"],"token":["","fast"],"fields_must":[1],"fields_ok":[],"sits_must":["prd"],"sits_ok":[],"off":false},
 {"id":117,"text":"terraform으로 aws 인프라 코드 짜는 중. 몇 달짜리 프로젝트라 계속 이어서 할거임","period":["long"],"token":[""],"fields_must":[5],"fields_ok":[1],"sits_must":["terraform"],"sits_ok":["multi-day","memory","resume"],"off":false},
 {"id":118,"text":"MCP로 노션 연결했는데 결과를 통째로 가져와서 토큰이 확확 줄어듦. 남은 사용량도 보고싶음","period":["","short","long"],"token":["tight"],"fields_must":[2],"fields_ok":[],"sits_must":["big-tool-output","usage-view"],"sits_ok":[],"off":false},
 {"id":119,"text":"playwright 같은걸로 로그인 화면 e2e 테스트 만들고싶은데 이번 주말에 끝내야함","period":["short"],"token":[""],"fields_must":[6],"fields_ok":[4],"sits_must":["e2e-test"],"sits_ok":[],"off":false},
-{"id":120,"text":"회사 인턴인데 sql을 잘 못해서 DB에 어떤 테이블이 있는지 말로 물어보면서 알고싶어요. 오래 다닐 예정","period":["long",""],"token":[""],"fields_must":[5],"fields_ok":[],"sits_must":["db-ask"],"sits_ok":[],"off":false}
+{"id":120,"text":"회사 인턴인데 sql을 잘 못해서 DB에 어떤 테이블이 있는지 말로 물어보면서 알고싶어요. 오래 다닐 예정","period":["long",""],"token":["","safe"],"fields_must":[5],"fields_ok":[],"sits_must":["db-ask"],"sits_ok":[],"off":false}
 ]

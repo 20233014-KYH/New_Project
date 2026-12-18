@@ -27,6 +27,30 @@ describe('낱말 읽기', () => {
     expect(r).toEqual({ period: '', token: '', fields: [], situations: [], understood: '' })
   })
 
+  // 12/18 3번 질문에 '빨리 끝내기'·'실수로 망가뜨리지 않기'를 더함
+  it('일을 빨리 끝내고 싶다는 말은 fast, 망가뜨리면 안 된다는 말은 safe로 읽는다', async () => {
+    const sits = await getSituations(), cats = await getCategories()
+    const fast = readWords('남이 만든 큰 코드에서 결제 기능이 어디 있는지 빨리 찾고 싶어요', sits, cats)
+    expect(fast.token).toBe('fast')
+    expect(fast.situations).toContain('code-find')
+    expect(readWords('회사 코드에서 기능 찾는 게 너무 오래 걸려요', sits, cats).token).toBe('fast')
+    const safe = readWords('회사 DB에 어떤 테이블이 있는지 물어보고 싶어요. 실수로 지우면 안 돼요', sits, cats)
+    expect(safe.token).toBe('safe')
+    expect(safe.situations).toContain('db-ask')
+  })
+
+  it('"토큰이 빨리 줄어요"는 빨리 끝내기가 아니고, 토큰이 바닥난다는 말이 있으면 그걸 먼저 본다', async () => {
+    const sits = await getSituations(), cats = await getCategories()
+    expect(readWords('로그가 길어서 토큰이 빨리 줄어요', sits, cats).token).not.toBe('fast')
+    expect(readWords('화면을 빨리 만들어야 해요. 토큰이 자주 바닥나요', sits, cats).token).toBe('tight')
+  })
+
+  it('"토큰은 상관없고 빨리 끝내고 싶어요"는 토큰 분야를 켜지 않는다', async () => {
+    const r = readWords('토큰은 상관없고 화면을 빨리 끝내고 싶어요', await getSituations(), await getCategories())
+    expect(r.token).toBe('fast')
+    expect(r.fields).not.toContain(2)
+  })
+
   // 12/13 김용현 #62 리뷰에서 잘못 고른 글 3개
   it('"토큰이 넉넉해요"는 토큰 분야를 켜지 않는다', async () => {
     const r = readWords('토큰이 넉넉해요. 쇼핑몰 화면을 만들어요', await getSituations(), await getCategories())
