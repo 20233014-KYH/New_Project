@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { searchTools, getCategories, getGoals, fmt } from '../api.js'
+import { searchTools, getCategories, getGoals, fmt, freeTextStatus } from '../api.js'
 import PromptBox from '../components/PromptBox.jsx'
 
 // 'YYYY-MM-DD' → '2026년 11월 30일'
@@ -23,6 +23,7 @@ export default function HomePage() {
   const [catName, setCatName] = useState({})
   const [goals, setGoals] = useState([])
   const [ask, setAsk] = useState('')
+  const [aiOn, setAiOn] = useState(null)   // 추천받기 글을 AI가 읽는지(키가 없으면 false → AI 안내 숨김)
   const inputRef = useRef(null)
   const navigate = useNavigate()
 
@@ -32,6 +33,7 @@ export default function HomePage() {
       setToolCount(tools.length)
     })
     getGoals().then(setGoals)
+    freeTextStatus().then(st => setAiOn(!!st?.enabled))
     getCategories().then(cats => {
       const map = {}
       cats.forEach(c => { map[c.id] = c.name })
@@ -92,7 +94,7 @@ export default function HomePage() {
           <div>
             <h2>하려는 일로 바로 추천받기</h2>
             {/* 12/13 형원: Claude에 묻듯이 적으면 추천받기 화면이 그 글을 바로 읽는다(글은 주소에 넣지 않고 화면 사이로만 넘김) */}
-            <PromptBox id="ask" value={ask} onChange={setAsk} onSubmit={text => navigate('/guide', { state: { text } })} />
+            <PromptBox id="ask" value={ask} onChange={setAsk} onSubmit={text => navigate('/guide', { state: { text } })} aiNote={aiOn !== false} />
             <p className="mute" style={{ margin: 'var(--s6) 0 0', fontSize: 15 }}>또는 비슷한 상황을 골라도 돼요</p>
             <div className="paths" style={{ marginTop: 'var(--s3)', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))' }}>
               {goals.map(g => (
