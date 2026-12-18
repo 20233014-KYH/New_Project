@@ -3,10 +3,10 @@
 import easyRaw from '../data/reasons_easy.json'
 import { weightLine } from '../api.js'
 
-// 관계마다 한눈에 보는 한 줄
+// 관계마다 한눈에 보는 한 줄. 도구함(BoxPage)·용어 풀이(HelpPage)·플러그인(check.mjs)과 같은 말(12/13 김용현 #62 리뷰 3번, 12/15 AI 사용자 검수)
 export const PLAIN = {
-  overlap: '같은 일을 해요. 하나만 켜도 돼요.',
-  situational: '기능이 일부 겹쳐요. 하는 일에 따라 하나를 고르면 돼요.',
+  overlap: '비슷한 일을 해요. 같이 켜면 토큰만 늘 수 있어서 하나만 켜도 돼요.',
+  situational: '기능이 일부 겹쳐요. 하는 일에 따라 둘 다 쓰거나 하나만 써요.',
   complement: '같이 쓰면 서로 빈 곳을 채워 줘요.',
   none: '하는 일이 겹치지 않아요.',
   no_info: '아직 판정한 정보가 없어요.',

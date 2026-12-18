@@ -52,7 +52,7 @@ export default function HelpPage() {
           <dd>하나씩 잰 값을 더한 계산이에요. 실제로 같이 켜면 이보다 적거나 같아요.</dd>
 
           <dt><span className="tag ov">겹침</span></dt>
-          <dd>비슷한 일을 하는 도구 쌍이에요. 같이 켜면 설명을 둘 다 읽어서 토큰만 늘 수 있어요.</dd>
+          <dd>비슷한 일을 하는 도구 쌍이에요. 같이 켜면 설명을 둘 다 읽어서 토큰만 늘 수 있어서, 하나만 켜도 돼요.</dd>
 
           <dt><span className="tag si">상황따라</span></dt>
           <dd>하는 일에 따라 둘 다 쓸모 있거나 하나만 쓰일 수 있어요.</dd>

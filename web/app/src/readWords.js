@@ -2,19 +2,27 @@
 // AI가 아니라 정해 둔 낱말이 글에 있는지만 본다. 고른 답과 그 답을 고르게 한 낱말을 같이 돌려줘서 화면이 그대로 보여 준다.
 // 답 모양은 서버 AI(api/_freetext.js cleanReading)와 같다: { period, fields, token, situations, understood }
 
+// 기간: '며칠'·'몇 주'처럼 기간을 바로 말하는 낱말(strong)을 먼저, 그다음 '하루'·'주말'(mid), 마지막에 '과제'·'해커톤' 같은 낱말(words)을 본다.
+// 12/13 김용현 #62 리뷰: "과제로 몇 주 동안"을 '과제' 때문에 며칠로 읽었음
+// 12/16 김용현 #75 리뷰: "주말마다 몇 달째", "하루에 한 시간씩 몇 주 동안"을 며칠로 읽었음('하루'·'주말'은 기간보다 '얼마나 자주'일 때가 많음)
 const PERIOD = [
-  { id: 'short', to: '며칠 안에 끝나요', words: ['해커톤', '과제', '며칠', '하루', '이틀', '사흘', '주말', '마감', '급해', '급한'] },
-  { id: 'long', to: '몇 주 넘게 이어져요', words: ['몇 주', '몇주', '몇 달', '몇달', '장기', '오래 쓸', '오래 할', '꾸준히', '유지보수', '운영 중'] },
+  { id: 'short', to: '며칠 안에 끝나요', strong: ['며칠', '이틀', '사흘'], mid: ['하루', '주말'], words: ['해커톤', '과제', '마감', '급해', '급한', '시간이 부족', '시간이 없'] },
+  { id: 'long', to: '몇 주 넘게 이어져요', strong: ['몇 주', '몇주', '몇 달', '몇달', '개월'], mid: [], words: ['장기', '오래 쓸', '오래 할', '꾸준히', '유지보수', '운영 중'] },
 ]
+// 토큰: near 낱말('부족'·'넉넉' 등)은 같은 문장 안, 앞뒤 가까이에 토큰을 뜻하는 말이 있을 때만 센다.
+// 12/13 김용현 #62 리뷰: "시간이 부족해요"를 토큰이 바닥나는 걸로 읽었음
+// 12/16 김용현 #75 리뷰: "시간이 부족해요. 토큰은 넉넉해요"(마침표 너머를 봄), "토큰 한도는 여유 있어요"('한도'만으로 부족)를 바닥난다고 읽었음.
+//   "토큰이 너무 많이 들어요"·"토큰을 줄이고 싶어요"·"토큰 낭비가 심해요"는 아끼고 싶다는 말이라 바닥나요(아끼기)로 읽는다
+const TOKEN_NOUNS = ['토큰', '사용량', '컨텍스트', '요금', '한도']
 const TOKEN = [
-  { id: 'tight', to: '토큰이 자주 바닥나요', words: ['바닥', '한도', '부족', '모자라', '아끼', '아껴', '절약', '비싸'] },
-  { id: 'plenty', to: '토큰이 넉넉해요', words: ['넉넉', '여유', '품질', '결과가 좋'] },
+  { id: 'tight', to: '토큰이 자주 바닥나요', words: ['바닥'], near: ['부족', '모자라', '아끼', '아껴', '절약', '비싸', '초과', '많이 들', '많이 써', '많이 먹', '줄이', '줄여', '덜 쓰', '낭비'] },
+  { id: 'plenty', to: '토큰이 넉넉해요', words: ['품질', '퀄리티', '결과가 좋'], near: ['넉넉', '여유', '상관없'] },
   { id: 'simple', to: '설치·관리가 간단한 게 중요해요', words: ['간단', '관리가 쉬', '설치가 쉬', '복잡한 건 싫'] },
 ]
 // 분야 번호는 rules.js CATEGORIES
 const FIELD = [
   { id: 1, words: ['기획', '계획', 'prd', '요구사항', '순서', '설계'] },
-  { id: 2, words: ['토큰', '컨텍스트', '맥락', '대화가 길'] },
+  { id: 2, words: ['컨텍스트', '맥락', '대화가 길'] },   // '토큰'은 아래 readWords에서 따로 본다(넉넉하다고 읽으면 켜지 않음, #62·#75 리뷰)
   { id: 3, words: ['큰 코드', '남이 만든', '낯선', '레거시', '코드 찾', '라이브러리', '문서'] },
   { id: 4, words: ['화면', '디자인', 'ui', 'ux', '프론트', '웹', '랜딩', '페이지', '쇼핑몰'] },
   { id: 5, words: ['서버', 'db', '디비', '데이터베이스', 'sql', '백엔드', '인프라', '클라우드', '배포', 'api', '테라폼', 'terraform'] },
@@ -40,21 +48,35 @@ const SITUATION = [
   { id: 'terraform', words: ['terraform', '테라폼', '인프라 설정'] },
 ]
 
-const found = (t, words) => words.filter(w => t.includes(w))
+const found = (t, words = []) => words.filter(w => t.includes(w))
+// 같은 문장 안에서 w 바로 앞 10글자나 바로 뒤 6글자 안에 토큰을 뜻하는 말이 있으면 '토큰·부족'처럼 둘을 같이 돌려준다
+function foundNear(t, words = []) {
+  const out = []
+  for (const sentence of t.split(/[.!?。\n]+/)) {
+    for (const w of words) {
+      for (let i = sentence.indexOf(w); i !== -1; i = sentence.indexOf(w, i + 1)) {
+        const around = sentence.slice(Math.max(0, i - 10), i) + ' ' + sentence.slice(i + w.length, i + w.length + 6)
+        const noun = TOKEN_NOUNS.find(n => around.includes(n))
+        if (noun) { out.push(noun, w); break }
+      }
+    }
+  }
+  return [...new Set(out)]
+}
 
 // sits: 화면 4번 질문 보기 [{ id, category, label }], cats: [{ id, name }]
 export function readWords(text, sits, cats) {
   const t = String(text || '').toLowerCase()
   const hits = []   // [{ words: ['해커톤'], to: '며칠 안에 끝나요' }]
-  const first = list => {
+  const first = (list, look) => {
     for (const x of list) {
-      const w = found(t, x.words)
+      const w = look(x)
       if (w.length) { hits.push({ words: w, to: x.to }); return x.id }
     }
     return ''
   }
-  const period = first(PERIOD)
-  const token = first(TOKEN)
+  const period = first(PERIOD, x => found(t, x.strong)) || first(PERIOD, x => found(t, x.mid)) || first(PERIOD, x => found(t, x.words))
+  const token = first(TOKEN, x => [...found(t, x.words), ...foundNear(t, x.near)])
 
   const catName = Object.fromEntries((cats || []).map(c => [c.id, c.name]))
   const visible = new Map((sits || []).map(s => [s.id, s]))
@@ -64,6 +86,10 @@ export function readWords(text, sits, cats) {
     if (w.length && visible.has(s.id)) { situations.push(s.id); hits.push({ words: w, to: visible.get(s.id).label }) }
   }
   const fields = new Set(situations.map(id => visible.get(id).category))
+  // 토큰 분야: 바닥난다고 읽었거나, '토큰'을 말했는데 넉넉하다·설치가 더 중요하다고 하지 않았을 때 켠다(#75 리뷰: "토큰이 너무 많이 들어요")
+  const tokenWord = found(t, ['토큰'])
+  if (token === 'tight') { fields.add(2); hits.push({ words: hits.find(h => h.to === TOKEN[0].to).words, to: catName[2] || '분야 2' }) }
+  else if (tokenWord.length && token !== 'plenty' && token !== 'simple') { fields.add(2); hits.push({ words: tokenWord, to: catName[2] || '분야 2' }) }
   for (const f of FIELD) {
     const w = found(t, f.words)
     if (w.length && !fields.has(f.id)) { fields.add(f.id); hits.push({ words: w, to: catName[f.id] || `분야 ${f.id}` }) }
