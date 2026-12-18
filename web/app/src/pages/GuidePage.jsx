@@ -342,7 +342,7 @@ export default function GuidePage() {
                 ))}
                 <div className="result-tok">
                   <span className="result-tok-n n">+{fmt(result.tokens)}토큰</span>
-                  <span className="mute">같이 켜 두면 대화를 시작할 때 Claude가 도구 설명을 이만큼 더 읽어요(하나씩 잰 값을 더한 참고값).</span>
+                  <span className="mute">같이 켜 두면 대화를 시작할 때 Claude가 도구 설명을 이만큼 더 읽어요(하나씩 잰 값을 더한 참고값). 훅이나 MCP 도구가 일하는 동안 늘리거나 줄이는 양은 빠져 있어요.</span>
                 </div>
               </div>
             )}
