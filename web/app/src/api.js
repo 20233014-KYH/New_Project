@@ -339,6 +339,22 @@ function toolSituations(id, tools) {
     }),
   }))
 }
+// 추천받기 '안 깔아도 되는 일'(12/18 형원 "안 깔아도 돼요가 자주 보이면 의미 없어 보임"): 지금 기준으로는 기본 기능이면 충분해도
+// 다른 기준에서는 시험에서 도구가 나았던 줄(situation_priority.csv)을 돌려준다. 같은 도구는 먼저 오는 기준으로 한 번만.
+// 실수로 망가뜨리지 않기(safe)를 맨 앞에: 기본 기능이 지워 달라고 하면 실제로 지웠던 DB처럼 위험을 막는 줄이라서
+const ALT_ORDER = ['safe', 'accurate', 'quality', 'fast', 'save', 'simple']
+export function otherPicks(situationId, priority) {
+  const picks = getPicks()
+  const out = []
+  for (const pr of ALT_ORDER) {
+    const p = picks[`${situationId}|${pr}`]
+    if (pr === priority || !p || p.tools === 'base') continue
+    const tools = splitTools(p.tools)
+    if (out.some(o => o.tools[0] === tools[0])) continue
+    out.push({ priority: pr, label: PRIORITY_LABEL[pr], tools, reason: p.reason })
+  }
+  return out
+}
 // 처음이에요(입문용 목록, 11/30): 우리가 직접 시험해서 기본 기능보다 나았던 도구만 고른다.
 // ① 상황+중요한 것 고르기(situation_priority.csv)에서 기본 기능 대신 뽑힌 도구('또는'은 첫 번째만)
 // ② 직접 시험 효과가 확인된 도구(tested.json, 차이가 거의 없던 rtk는 뺌) ③ 디자인은 취향이라 직접 써 본 특징(tool_traits.json)만

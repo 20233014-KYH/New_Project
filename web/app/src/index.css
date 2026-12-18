@@ -344,3 +344,12 @@ details p { margin: var(--s2) 0 0; color: var(--mute); font-size: 15px; }
 .result-tok-n { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
 .result-tok .mute { font-size: 14px; flex: 1 1 260px; }
 .result-skip { margin-top: var(--s6); padding: var(--s4); border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--bg); }
+/* 안 깔아도 되는 일 한 줄씩: 기본 기능으로 / 깔아 보니 / 깔면 / 이럴 땐 깔아 보세요 (12/18 형원 "안 깔아도 돼요만 보이면 의미 없어 보임") */
+.skip-item { padding: var(--s3) 0 0; margin-top: var(--s3); border-top: 1px solid var(--border); }
+.skip-item > b { display: block; font-size: 15.5px; margin-bottom: var(--s1); }
+.skip-item small { display: block; font-size: 14px; line-height: 1.6; color: var(--text); }
+.skip-item small:has(> .k) { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); column-gap: var(--s2); }
+.skip-item .k { color: var(--mute); }
+@media (max-width: 520px) { .skip-item small:has(> .k) { grid-template-columns: minmax(0, 1fr); margin-top: var(--s1); } .skip-item .k { font-size: 13px; } }
+.skip-alt { margin-top: var(--s2); padding: var(--s2) var(--s3); border-radius: var(--r-sm); background: var(--surface); }
+.skip-alt .skip-alt-h { color: var(--mute); margin-bottom: 2px; }
