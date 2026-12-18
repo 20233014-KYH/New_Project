@@ -66,7 +66,7 @@ export default function HomePage() {
       <div className="c">
         {/* 12/13 형원: 처음이에요·추천받기가 위 메뉴에만 작게 있어서 홈이 메인 기능처럼 보임 → 맨 위에 시작할 곳 세 개 */}
         <h1 tabIndex={-1}>나에게 맞는 Claude Code 도구 찾기</h1>
-        <p className="lead">직접 써 본 결과로 도구를 골라 드리고, 같이 켜면 겹치는 도구도 알려 드려요. 어디서 시작할지 하나 고르세요.</p>
+        <p className="lead">직접 써 본 도구 중에서 골라 드리고, 같이 켜면 겹치는 도구도 알려 드려요. 어디서 시작할지 하나 고르세요.</p>
         <div className="doors">
           <Link className="door door-main" to="/start">
             <span className="door-who">Claude Code 도구가 처음이면</span>

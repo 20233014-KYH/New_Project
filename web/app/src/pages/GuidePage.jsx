@@ -239,7 +239,7 @@ export default function GuidePage() {
     <main>
       <div className="c" style={{ maxWidth: 760 }}>
         <h1 tabIndex={-1}>상황에 맞는 도구 추천받기</h1>
-        <p className="lead">하려는 일을 글로 적거나 질문 네 개에 버튼으로 답하면, 우리가 직접 써 본 결과로 도구 조합을 골라 드려요.</p>
+        <p className="lead">하려는 일을 글로 적거나 질문 네 개에 버튼으로 답하면, 우리가 직접 써 본 도구 중에서 조합을 골라 드려요.</p>
         {goals.length > 0 && step === 1 && (
           <p className="mute" style={{ fontSize: 14, marginTop: 0 }}>
             비슷한 상황이 있으면 바로 시작:{' '}

@@ -12,6 +12,12 @@ function saveBox(ids) {
   try { sessionStorage.setItem('inv-box', JSON.stringify(ids)) } catch {}
 }
 
+// 토큰을 잰 날·Claude Code 버전(token_note 안에 있음). 12/15 검수 "숫자에 잰 조건이 안 보여요"
+function measuredOn(note) {
+  const m = /(\d{4}-\d{2}-\d{2}),\s*Claude Code ([\d.]+)/.exec(note || '')
+  return m ? `${m[1]} · Claude Code ${m[2]}` : ''
+}
+
 export default function ToolPage() {
   const { id } = useParams()
   const [tool, setTool] = useState(null)
@@ -166,7 +172,8 @@ export default function ToolPage() {
                 ? `못 잰 이유: ${tool.token_note || '확인 안 됨'}`
                 : <>
                     대화를 시작하면 Claude가 이 도구 설명을 먼저 읽느라 늘어나는 양이에요(이 도구 하나만 켜고 첫 응답에서 직접 잼).
-                    {tokenRank(tool.tokens) && ` ${tokenRank(tool.tokens)}.`} Claude 앱에서 쓰든 터미널에서 쓰든 늘어나는 양은 같아요.
+                    {tokenRank(tool.tokens) && ` ${tokenRank(tool.tokens)}.`} 빈 대화 크기는 Claude 앱·터미널마다 달라서, 여기엔 이 도구가 더하는 양만 적었어요.
+                    {measuredOn(tool.token_note) && ` 잰 때: ${measuredOn(tool.token_note)}.`}
                     {workCostNote(tool) && ` ${workCostNote(tool)}`}
                   </>}
             </div>
