@@ -84,10 +84,11 @@ a {
 .c { max-width: 1160px; margin: 0 auto; padding-left: var(--s6); padding-right: var(--s6); }
 @media (max-width: 600px) { .c { padding-left: var(--s4); padding-right: var(--s4); } }
 main { padding-top: var(--s8); padding-bottom: var(--s24); min-height: 70vh; }
-h1 { margin: 0; font-size: clamp(26px,3.4vw,38px); line-height: 1.25; letter-spacing: -0.02em; }
+/* 제목 굵기: Tailwind 기본값이 제목을 보통 굵기(400)로 풀어서 본문·도구 이름보다 약했음(12/16 가시성 검수). Pretendard 한 가족, 굵기로 위계 */
+h1 { margin: 0; font-size: clamp(26px,3.4vw,38px); line-height: 1.25; letter-spacing: -0.02em; font-weight: 700; }
 .lead { margin: var(--s3) 0 var(--s8); color: var(--mute); max-width: 42em; font-size: 17px; }
-h2 { margin: 0 0 var(--s3); font-size: 20px; }
-h3 { margin: 0; font-size: 17px; }
+h2 { margin: 0 0 var(--s3); font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+h3 { margin: 0; font-size: 17px; font-weight: 650; }
 .mute { color: var(--mute); }
 .sr { position: absolute; left: -9999px; }
 .n { font-variant-numeric: tabular-nums; }
@@ -335,3 +336,11 @@ details p { margin: var(--s2) 0 0; color: var(--mute); font-size: 15px; }
 .foot { border-top: 1px solid var(--border); padding: var(--s6) 0 var(--s8); font-size: 13px; color: var(--mute); }
 .foot p { margin: 0 0 var(--s1); max-width: 60em; }
 .foot a { color: inherit; }
+
+/* 추천 결과 세 덩어리: 깔 도구 / 토큰 합계 / 안 깔아도 되는 일 (12/16 가시성 검수) */
+.result-h { margin: var(--s6) 0 var(--s2); font-size: 18px; }
+.result-block .pair a { font-size: 17px; }
+.result-tok { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); margin-top: var(--s4); padding-top: var(--s4); }
+.result-tok-n { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+.result-tok .mute { font-size: 14px; flex: 1 1 260px; }
+.result-skip { margin-top: var(--s6); padding: var(--s4); border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--bg); }
