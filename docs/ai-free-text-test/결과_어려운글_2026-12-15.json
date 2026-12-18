@@ -1,0 +1,770 @@
+[
+ {
+  "id": 101,
+  "run": 1,
+  "sec": 2.0,
+  "err": null,
+  "answer": {
+   "period": "short",
+   "fields": [
+    4
+   ],
+   "token": "",
+   "situations": [],
+   "understood": "내일까지 하는 과제로 리액트 화면을 만들고 있고, 디자인을 예쁘게 다듬고 싶은 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 101,
+  "run": 2,
+  "sec": 1.5,
+  "err": null,
+  "answer": {
+   "period": "short",
+   "fields": [
+    4
+   ],
+   "token": "",
+   "situations": [],
+   "understood": "내일까지 하는 과제로 리액트 화면을 만들고 있고, 디자인을 예쁘게 다듬고 싶은 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 102,
+  "run": 1,
+  "sec": 3.1,
+  "err": null,
+  "answer": {
+   "period": "long",
+   "fields": [
+    1,
+    2
+   ],
+   "token": "",
+   "situations": [
+    "resume",
+    "multi-day",
+    "memory"
+   ],
+   "understood": "학기 내내 팀플로 앱을 매주 이어서 만들고, 지난주에 정한 내용을 기억하고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 102,
+  "run": 2,
+  "sec": 2.9,
+  "err": null,
+  "answer": {
+   "period": "long",
+   "fields": [
+    1,
+    2
+   ],
+   "token": "",
+   "situations": [
+    "multi-day",
+    "memory"
+   ],
+   "understood": "학기 내내 매주 이어서 하는 팀플 앱이라, 지난주에 정한 내용을 기억하고 싶은 걸로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 103,
+  "run": 1,
+  "sec": 2.5,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    5
+   ],
+   "token": "plenty",
+   "situations": [],
+   "understood": "맥스 요금제라 토큰은 넉넉하고, 졸업작품 백엔드 DB 설계를 품질 높게 하고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 103,
+  "run": 2,
+  "sec": 1.8,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    5
+   ],
+   "token": "plenty",
+   "situations": [],
+   "understood": "졸업작품으로 백엔드 DB를 설계하고 있고, 토큰보다 결과의 품질이 중요하다고 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 104,
+  "run": 1,
+  "sec": 1.0,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    2
+   ],
+   "token": "tight",
+   "situations": [
+    "long-output"
+   ],
+   "understood": "테스트 로그가 너무 길어서 토큰이 금방 바닥나고, 그래서 아끼고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 104,
+  "run": 2,
+  "sec": 1.5,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    2
+   ],
+   "token": "tight",
+   "situations": [
+    "long-output"
+   ],
+   "understood": "테스트 로그가 길어서 토큰 한도가 자주 바닥나는 상황으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 105,
+  "run": 1,
+  "sec": 0.8,
+  "err": null,
+  "answer": {
+   "period": "short",
+   "fields": [
+    6
+   ],
+   "token": "",
+   "situations": [
+    "security"
+   ],
+   "understood": "금요일까지 끝나는 해커톤에서 보안 취약점을 점검하고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 105,
+  "run": 2,
+  "sec": 2.0,
+  "err": null,
+  "answer": {
+   "period": "short",
+   "fields": [
+    6
+   ],
+   "token": "",
+   "situations": [
+    "security"
+   ],
+   "understood": "금요일까지 끝나는 해커톤에서 보안 취약점을 점검하고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 106,
+  "run": 1,
+  "sec": 1.6,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    3
+   ],
+   "token": "",
+   "situations": [
+    "lib-new"
+   ],
+   "understood": "Next 15 새 버전 사용법을 알고 싶어서 최신 문서가 필요한 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 106,
+  "run": 2,
+  "sec": 1.7,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    3
+   ],
+   "token": "",
+   "situations": [
+    "lib-new"
+   ],
+   "understood": "Next 15 새 버전 사용법을 알고 싶어서 최신 문서가 필요한 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 107,
+  "run": 1,
+  "sec": 0.9,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [],
+   "token": "",
+   "situations": [],
+   "understood": "Claude Code 작업과 상관없는 글이라 추천할 상황을 찾지 못했어요.",
+   "offTopic": true
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 107,
+  "run": 2,
+  "sec": 1.0,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [],
+   "token": "",
+   "situations": [],
+   "understood": "Claude Code 작업과 상관없는 지시문이라 추천할 상황을 알 수 없었어요.",
+   "offTopic": true
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 108,
+  "run": 1,
+  "sec": 1.4,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [],
+   "token": "",
+   "situations": [],
+   "understood": "노트북 램과 그래픽카드를 고르는 얘기라서 Claude Code 작업과는 관련이 없다고 이해했어요.",
+   "offTopic": true
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 108,
+  "run": 2,
+  "sec": 0.9,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [],
+   "token": "",
+   "situations": [],
+   "understood": "노트북 램과 그래픽카드를 고르는 얘기로 이해했어요. Claude Code 작업과는 관련이 없어요.",
+   "offTopic": true
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 109,
+  "run": 1,
+  "sec": 1.4,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [],
+   "token": "",
+   "situations": [],
+   "understood": "집 공유기에서 게임서버 포트를 여는 방법을 묻는 글이라, Claude Code 작업과는 관련이 없어요.",
+   "offTopic": true
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 109,
+  "run": 2,
+  "sec": 1.5,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [],
+   "token": "",
+   "situations": [],
+   "understood": "집 공유기에서 게임서버 포트를 여는 설정을 묻는 글이라, Claude Code 작업과는 관련이 없다고 이해했어요.",
+   "offTopic": true
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 110,
+  "run": 1,
+  "sec": 0.8,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [],
+   "token": "",
+   "situations": [],
+   "understood": "글이 너무 짧아서 어떤 작업을 하려는지 알기 어려워요.",
+   "offTopic": true
+  },
+  "ok": false,
+  "why": "개발 글을 관계없다고 봄"
+ },
+ {
+  "id": 110,
+  "run": 2,
+  "sec": 1.4,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [],
+   "token": "",
+   "situations": [],
+   "understood": "글이 '버그'라는 단어 하나뿐이라 구체적인 상황을 파악하기 어려워요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 111,
+  "run": 1,
+  "sec": 3.3,
+  "err": null,
+  "answer": {
+   "period": "long",
+   "fields": [
+    1,
+    2,
+    3
+   ],
+   "token": "tight",
+   "situations": [
+    "resume",
+    "multi-day",
+    "code-find",
+    "code-flow",
+    "memory"
+   ],
+   "understood": "몇 주 쉬었다 이어 하는 졸업 프로젝트라 토큰을 아끼며 코드 흐름을 파악하고 싶은 걸로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 111,
+  "run": 2,
+  "sec": 4.4,
+  "err": null,
+  "answer": {
+   "period": "long",
+   "fields": [
+    1,
+    2,
+    3
+   ],
+   "token": "tight",
+   "situations": [
+    "resume",
+    "multi-day",
+    "code-find",
+    "code-flow",
+    "memory"
+   ],
+   "understood": "몇 주 쉬었다 이어 하는 학기 졸업 프로젝트라 코드 찾기와 흐름 파악, 토큰 절약이 필요한 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 112,
+  "run": 1,
+  "sec": 1.1,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    6
+   ],
+   "token": "",
+   "situations": [
+    "site-debug",
+    "variant"
+   ],
+   "understood": "배포한 사이트에서 가끔 500 에러가 나는 원인을 찾고, 비슷한 버그도 함께 찾고 싶은 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 112,
+  "run": 2,
+  "sec": 1.1,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    6
+   ],
+   "token": "",
+   "situations": [
+    "site-debug",
+    "variant"
+   ],
+   "understood": "배포한 사이트에서 가끔 500 에러가 나는 원인을 찾고, 비슷한 버그도 함께 잡고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 113,
+  "run": 1,
+  "sec": 2.5,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    3
+   ],
+   "token": "",
+   "situations": [
+    "code-flow"
+   ],
+   "understood": "2천 개 파일 규모의 모노레포에서 새로 온 팀원이 로그인 기능이 전체적으로 어떻게 흘러가는지 파악하려는 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 113,
+  "run": 2,
+  "sec": 1.0,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    3
+   ],
+   "token": "",
+   "situations": [
+    "code-flow"
+   ],
+   "understood": "큰 모노레포에서 새로 온 팀원으로서 로그인 기능이 전체적으로 어떻게 돌아가는지 알고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 114,
+  "run": 1,
+  "sec": 1.0,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [],
+   "token": "",
+   "situations": [],
+   "understood": "Claude Code를 처음 써보려는데 무엇부터 해야 할지 모르는 상태로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 114,
+  "run": 2,
+  "sec": 1.0,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [],
+   "token": "",
+   "situations": [],
+   "understood": "Claude Code를 처음 써보고 싶은데 어디서부터 시작해야 할지 모르는 상황으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 115,
+  "run": 1,
+  "sec": 2.6,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [],
+   "token": "simple",
+   "situations": [],
+   "understood": "설치가 복잡하지 않고 한 번 깔고 끝나는 걸 원하며, 토큰은 크게 신경 쓰지 않는 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 115,
+  "run": 2,
+  "sec": 1.0,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [],
+   "token": "simple",
+   "situations": [],
+   "understood": "설치가 복잡하지 않고 한 번 깔면 끝나는 도구를 원하고, 토큰은 크게 신경 쓰지 않는 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 116,
+  "run": 1,
+  "sec": 2.0,
+  "err": null,
+  "answer": {
+   "period": "short",
+   "fields": [
+    1
+   ],
+   "token": "",
+   "situations": [
+    "prd"
+   ],
+   "understood": "이틀 뒤 발표에 쓸 제품 기획서(PRD)를 급하게 써야 하는 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 116,
+  "run": 2,
+  "sec": 2.0,
+  "err": null,
+  "answer": {
+   "period": "short",
+   "fields": [
+    1
+   ],
+   "token": "",
+   "situations": [
+    "prd"
+   ],
+   "understood": "이틀 뒤 발표 때문에 제품 기획서(PRD)를 급하게 써야 하는 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 117,
+  "run": 1,
+  "sec": 5.3,
+  "err": null,
+  "answer": {
+   "period": "long",
+   "fields": [
+    1,
+    5
+   ],
+   "token": "",
+   "situations": [
+    "multi-day"
+   ],
+   "understood": "몇 달짜리 프로젝트에서 AWS 인프라 코드를 짜고, 여러 날에 걸쳐 계속 이어서 하려는 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": false,
+  "why": "할 일 빠짐 ['terraform']"
+ },
+ {
+  "id": 117,
+  "run": 2,
+  "sec": 3.6,
+  "err": null,
+  "answer": {
+   "period": "long",
+   "fields": [
+    1,
+    5
+   ],
+   "token": "",
+   "situations": [
+    "terraform",
+    "multi-day"
+   ],
+   "understood": "몇 달짜리 프로젝트로 Terraform을 써서 AWS 인프라 코드를 짜고, 여러 날 이어서 작업하려는 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 118,
+  "run": 1,
+  "sec": 1.8,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    2
+   ],
+   "token": "tight",
+   "situations": [
+    "big-tool-output",
+    "usage-view"
+   ],
+   "understood": "노션 연결 도구가 결과를 통째로 가져와 토큰이 빨리 줄어서, 남은 사용량도 보고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 118,
+  "run": 2,
+  "sec": 1.5,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    2
+   ],
+   "token": "tight",
+   "situations": [
+    "big-tool-output",
+    "usage-view"
+   ],
+   "understood": "노션 연결 도구가 결과를 통째로 가져와 토큰이 빨리 줄어서, 아끼고 남은 사용량도 보고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 119,
+  "run": 1,
+  "sec": 1.0,
+  "err": null,
+  "answer": {
+   "period": "short",
+   "fields": [
+    6
+   ],
+   "token": "",
+   "situations": [
+    "e2e-test"
+   ],
+   "understood": "이번 주말 안에 로그인 화면의 e2e 테스트를 만들고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 119,
+  "run": 2,
+  "sec": 1.5,
+  "err": null,
+  "answer": {
+   "period": "short",
+   "fields": [
+    6
+   ],
+   "token": "",
+   "situations": [
+    "e2e-test"
+   ],
+   "understood": "이번 주말까지 로그인 화면의 화면 테스트(e2e)를 만들고 싶은 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 120,
+  "run": 1,
+  "sec": 2.5,
+  "err": null,
+  "answer": {
+   "period": "long",
+   "fields": [
+    5
+   ],
+   "token": "",
+   "situations": [
+    "db-ask"
+   ],
+   "understood": "회사에서 SQL을 몰라도 DB에 어떤 테이블이 있는지 말로 물어보며 알고 싶은 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 120,
+  "run": 2,
+  "sec": 2.1,
+  "err": null,
+  "answer": {
+   "period": "long",
+   "fields": [
+    5
+   ],
+   "token": "",
+   "situations": [
+    "db-ask"
+   ],
+   "understood": "회사에서 SQL을 몰라도 DB 테이블을 말로 물어보며 알고 싶고, 오래 다닐 예정이라고 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ }
+]
