@@ -7,7 +7,7 @@
 [![code: MIT](https://img.shields.io/badge/code-MIT-1f6feb)](LICENSE)
 [![data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-6e7781)](LICENSE-DATA.md)
 
-**처음 오셨나요?** 사이트를 먼저 열어 보고, 어떻게 만들어졌는지는 [진행 기록](docs/진행-기록.md)(단계별 PR 60개 정리)에서 볼 수 있어요. 첫 공개판은 [v1.0.0](../../releases/tag/v1.0.0)이에요.
+**처음 오셨나요?** 사이트를 먼저 열어 보고, 어떻게 만들어졌는지는 [진행 기록](docs/진행-기록.md)(단계별 PR 60개 정리)에서, 팀원이 서로 리뷰하며 무엇을 짚고 고쳤는지는 [리뷰로 바뀐 것](docs/리뷰로-바뀐-것.md)에서 볼 수 있어요. 첫 공개판은 [v1.0.0](../../releases/tag/v1.0.0)이에요.
 
 ## 무엇을 하나요?
 
@@ -151,6 +151,7 @@ AI가 답을 맞게 고르는지는 글 40개(쉬운 글 20 + 다른 도우미�
 | 문서 | 내용 |
 |---|---|
 | [docs/진행-기록.md](docs/진행-기록.md) | 단계별 진행 기록 (9월 기획 → 12월 공개, PR마다 누가 무엇을 했는지) |
+| [docs/리뷰로-바뀐-것.md](docs/리뷰로-바뀐-것.md) | 팀원 리뷰에서 누가 무엇을 짚었고 그래서 무엇이 바뀌었는지 (숫자·판정, 정직한 표시, 일하는 방식) |
 | [docs/proposal-ROH.md](docs/proposal-ROH.md) | 상세 기획안 (왜 이 주제인지, 기존 서비스와 차이, 내부 동작, 위험) |
 | [docs/judgment-criteria.md](docs/judgment-criteria.md) | 판정 기준 |
 | [docs/team-workflow.md](docs/team-workflow.md) | 일하는 방법 (브랜치, PR, 리뷰) |
