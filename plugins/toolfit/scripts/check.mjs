@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 const HERE = dirname(fileURLToPath(import.meta.url))
 export const SITE = 'https://toolfit-kr.vercel.app'
 const REL_ORDER = { overlap: 0, complement: 1, situational: 2 }
-const REL_WORD = { overlap: '겹침', complement: '보완', situational: '상황따라' }
+const REL_WORD = { overlap: '겹쳐요', complement: '같이 쓰면 좋아요', situational: '일부 겹쳐요' }
 // 사이트(web/app/src/components/Reason.jsx PLAIN)와 같은 말
 const REL_PLAIN = {
   overlap: '비슷한 일을 해요. 같이 켜면 토큰만 늘 수 있어서 하나만 켜도 돼요.',

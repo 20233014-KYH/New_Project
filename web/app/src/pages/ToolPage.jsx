@@ -80,7 +80,10 @@ export default function ToolPage() {
             {tool.summary_ko
               ? <>
                   <p className="lead" style={{ marginTop: 'var(--s2)' }}>{tool.summary_ko}</p>
-                  {tool.when_ko && <p style={{ margin: 'var(--s1) 0 0' }}><b>이럴 때 쓰세요</b> · {tool.when_ko}</p>}
+                  {/* 12/19 형원: '이럴 때 쓰세요'만으론 그냥 Claude와 뭐가 다른지 모름 → Claude만 쓸 때보다 나은 점 한 줄(data/vs_base.json) */}
+                  {tool.vs_base?.gain
+                    ? <p className="vs-gain"><b>Claude만 쓸 때보다</b> {tool.vs_base.gain}</p>
+                    : tool.when_ko && <p style={{ margin: 'var(--s1) 0 0' }}><b>이럴 때 쓰세요</b> · {tool.when_ko}</p>}
                   <p className="mute" lang="en" style={{ fontSize: 13, margin: 'var(--s1) 0 0' }}>GitHub 원문: {tool.desc_en}</p>
                   <p className="mute" style={{ fontSize: 13, margin: 0 }}>
                     {tool.summary_draft ? '한국어 소개는 AI가 GitHub 원문을 읽고 쉽게 옮긴 거예요.' : '한국어 소개는 GitHub 원문을 쉬운 말로 옮긴 거예요.'}
@@ -122,8 +125,16 @@ export default function ToolPage() {
             )}
 
             {((tool.situations || []).length > 0 || !tool.traits) && <h2 style={{ marginTop: tool.traits ? 'var(--s12)' : 0 }}>Claude 기본 기능과 비교</h2>}
-            {(tool.situations || []).length === 0 && !tool.traits && (
-              <div className="panel">이 도구는 아직 기본 기능과 비교해 시험하지 않았어요.</div>
+            {(tool.situations || []).length === 0 && !tool.traits && (tool.vs_base?.compare
+              ? <div className="panel">
+                  <dl>
+                    <dt style={{ fontWeight: 600 }}>기본 기능으로도</dt><dd style={{ margin: '0 0 var(--s2)' }}>{tool.vs_base.compare.base}</dd>
+                    <dt style={{ fontWeight: 600 }}>이 도구를 깔면</dt><dd style={{ margin: '0 0 var(--s2)' }}>{tool.vs_base.compare.adds}</dd>
+                    <dt style={{ fontWeight: 600 }}>대신</dt><dd style={{ margin: 0 }}>{tool.vs_base.compare.cost}</dd>
+                  </dl>
+                  <p className="mute" style={{ fontSize: 13, marginBottom: 0 }}>도구 문서와 Claude Code 공식 문서를 나란히 놓고 비교했어요.</p>
+                </div>
+              : <div className="panel">이 도구는 아직 기본 기능과 비교해 시험하지 않았어요.</div>
             )}
             {(tool.situations || []).map(s => (
               <div key={s.id} className="panel" style={{ marginBottom: 'var(--s4)' }}>
@@ -155,7 +166,7 @@ export default function ToolPage() {
             ))}
             {otherNone > 0 && <p className="mute">나머지 다른 분야 도구 {otherNone}개와는 하는 일이 겹치지 않아요{otherNoneAi > 0 && ` (그중 ${otherNoneAi}개는 AI 추정)`}.</p>}
             <p className="note">
-              'AI 추정'은 AI가 두 도구의 설명을 읽고 정한 거예요(직접 써 본 결과가 아니에요).
+              'AI 추정'은 Claude와 Codex가 따로, 또는 Claude가 세 번 도구 문서를 읽고 모두 같은 답을 낸 판정이에요. 사람이 다시 본 158쌍에서 AI가 겹침을 놓친 경우는 없었어요.
               토큰 비교는 켜 두면 처음 읽는 양이에요. 훅이나 MCP 도구가 일하는 동안 늘리거나 줄이는 양은 빠져 있어요.{' '}
               <Link to="/help">판정 낱말 풀이</Link>
             </p>

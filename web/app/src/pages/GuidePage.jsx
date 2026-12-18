@@ -4,6 +4,9 @@ import { getGoals, getSituations, getCategories, getRecommend, judgeBox, getTool
 import InstallSteps from '../components/InstallSteps.jsx'
 import PromptBox, { PROMPT_MAX } from '../components/PromptBox.jsx'
 import { readWords } from '../readWords.js'
+import skipWhyRaw from '../data/skip_why.json'
+
+const SKIP_WHY = skipWhyRaw.why || {}
 
 // 객관식 대화로 추천받기. 11/30 형원 "상황·목적만이 아니라 사용 기간·사용 분야·토큰 제한량으로 세분화".
 // 엔진은 그대로 두고(상황 × 중요한 것 → 도구, 겹침 판정), 질문 네 개의 답을 엔진 입력으로 바꾼다:
@@ -431,15 +434,24 @@ export default function GuidePage() {
             )}
             {result.enough.length > 0 && (
               <div className="result-skip">
-                <h3 className="result-h" style={{ marginTop: 0 }}>안 깔아도 되는 일</h3>
-                <p className="mute" style={{ margin: 0, fontSize: 14 }}>직접 써 보니 Claude 기본 기능으로 충분해서 따로 추천하지 않았어요. 깔면 무엇이 달라지는지, 언제는 깔 만한지도 같이 적었어요.</p>
-                {result.enough.map(e => (
+                {/* 12/19 형원: '토큰이 빨리 줄어요'만 보이면 왜 안 깔아도 되는지 모름 → 고민 + "안 깔아도 돼요" 결론 한 줄을 먼저, 시험 숫자는 접어 둠 */}
+                <h3 className="result-h" style={{ marginTop: 0 }}>이 고민은 안 깔아도 돼요</h3>
+                <p className="mute" style={{ margin: 0, fontSize: 14 }}>같은 일을 직접 시켜 보니 Claude 기본 기능으로 해결됐어요.</p>
+                {result.enough.map(e => {
+                  const why = SKIP_WHY[e.id] || plainFact(e.basePick) || plainFact(e.base)
+                  return (
                   <div key={e.id} className="skip-item">
                     <b>{e.label}</b>
-                    {e.base && <small><span className="k">기본 기능으로</span>{plainFact(e.base)}</small>}
-                    {e.better && <small><span className="k">깔아 보니</span>{plainFact(e.better)}</small>}
-                    {!e.better && e.basePick && <small><span className="k">이번 기준</span><span><b>{PRIORITY_LABEL[result.priority]}</b>: {plainFact(e.basePick)}</span></small>}
-                    {e.cost && <small><span className="k">깔면</span>{plainFact(e.cost)}</small>}
+                    <p className="skip-why"><strong>안 깔아도 돼요.</strong> {why}</p>
+                    {(e.base || e.better || e.cost) && (
+                      <details className="skip-more">
+                        <summary>시험 결과 자세히</summary>
+                        {e.base && <small><span className="k">기본 기능으로</span>{plainFact(e.base)}</small>}
+                        {e.better && <small><span className="k">깔아 보니</span>{plainFact(e.better)}</small>}
+                        {e.basePick && SKIP_WHY[e.id] && <small><span className="k">이번 기준</span><span><b>{PRIORITY_LABEL[result.priority]}</b>: {plainFact(e.basePick)}</span></small>}
+                        {e.cost && <small><span className="k">깔면</span>{plainFact(e.cost)}</small>}
+                      </details>
+                    )}
                     {e.alts.length > 0 && (
                       <div className="skip-alt">
                         <small className="skip-alt-h">이럴 땐 깔아 보세요</small>
@@ -454,7 +466,8 @@ export default function GuidePage() {
                       </div>
                     )}
                   </div>
-                ))}
+                  )
+                })}
               </div>
             )}
             {result.design.length > 0 && (
@@ -474,7 +487,7 @@ export default function GuidePage() {
             )}
             <div className="row-actions">
               {result.final.length > 0 && <button className="btn btn-p" onClick={addAll}>추천 도구 도구함에 담기</button>}
-              <Link className="btn" to="/box">도구함에서 겹침 확인하기</Link>
+              <Link className="btn" to="/box">도구함에서 겹치는지 확인하기</Link>
               <button className="btn" onClick={restart}>처음부터</button>
             </div>
           </div>

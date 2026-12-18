@@ -78,7 +78,7 @@ export default function Reason({ p }) {
 
 // 판정 한 줄(도구함·도구 상세 공통): 이름 · 쉬운 한 줄 · 근거(직접 써 봄/AI 추정) · 관계 태그
 const TAG = { overlap: 'ov', situational: 'si', complement: 'co', none: 'no', no_info: 'no' }
-export const KO_LABEL = { overlap: '겹침', situational: '상황따라', complement: '보완', none: '관계 없음', no_info: '확인된 정보 없음' }
+export const KO_LABEL = { overlap: '겹쳐요', situational: '일부 겹쳐요', complement: '같이 쓰면 좋아요', none: '안 겹쳐요', no_info: '확인된 정보 없음' }
 export function PairRow({ p, title, extra }) {
   const rel = p.state === 'no_info' ? 'no_info' : p.relation
   const ev = evidenceWord(p)

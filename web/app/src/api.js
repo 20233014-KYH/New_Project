@@ -8,6 +8,7 @@ import testedRaw from './data/tested.json'
 import descRaw from './data/desc_en.json'
 import cardsRaw from './data/cards_ko.json'
 import traitsRaw from './data/tool_traits.json'
+import vsBaseRaw from './data/vs_base.json'
 import installRaw from './data/install_ko.json'
 import situationCsv from './data/situation_rules.csv?raw'
 import priorityCsv from './data/situation_priority.csv?raw'
@@ -74,7 +75,8 @@ function getLocalData() {
 
 // --- 로컬 판정·추천 로직 (logic.js 포팅) ---
 
-const KO = { overlap: '겹침', situational: '상황따라', complement: '보완', none: '관계 없음' }
+// 12/19 형원 '겹침·상황따라가 읽는 사람에게 애매함' → 하는 일 기준의 쉬운 말로(데이터 값 overlap·situational 등은 그대로)
+const KO = { overlap: '겹쳐요', situational: '일부 겹쳐요', complement: '같이 쓰면 좋아요', none: '안 겹쳐요' }
 // ai_single = 서버 AI가 한 번만 판정(두 AI 교차 전). 로컬 파일 판정에는 없고 서버 DB에만 생긴다
 const RS = { tested: '직접 시험', human_review: '사람 검토', ai_estimate: 'AI 추정', ai_single: 'AI 한 번 추정' }
 
@@ -234,9 +236,12 @@ export async function getTools({ categoryId, q } = {}) {
 
 // 3. 도구 상세
 export async function getTool(id) {
+  // 12/19 형원: 도구마다 'Claude만 쓸 때보다' 한 줄과, 시험 줄이 없는 도구의 문서 비교(data/vs_base.json, 서버 모드도 화면 문구라 여기서 붙임)
+  const vsBase = vsBaseRaw.tools?.[id] || null
   if (BASE) {
     const res = await apiFetch(`${BASE}/tools/${id}`)
-    return res.json()
+    const t = await res.json()
+    return t ? { ...t, vs_base: vsBase } : t
   }
   const { tools, pairs } = getLocalData()
   const tool = tools.find(t => t.id === id)
@@ -247,7 +252,7 @@ export async function getTool(id) {
     label: KO[p.relation],
     review: RS[p.review_state],
   }))
-  return { ...tool, pairs: relatedPairs, situations: toolSituations(id, tools), traits: traitsRaw.traits?.[id] || null }
+  return { ...tool, pairs: relatedPairs, situations: toolSituations(id, tools), traits: traitsRaw.traits?.[id] || null, vs_base: vsBase }
 }
 
 // 4. 도구함 쌍 판정 (저장된 판정만, no_info 포함)
@@ -445,7 +450,7 @@ function goalPlan(ans, ids, byId, pairMap, testedMap) {
     const inBoxPick = p.tools.filter(t => t.inBox)
     for (const t of (inBoxPick.length ? inBoxPick : p.tools.slice(0, 1))) {
       if (t.inBox) { mergePlan(keep, t, c.label, p.reason, []); continue }
-      const warnings = [...t.overlapWith.map(o => `도구함의 ${o}와 겹쳐요`), ...t.similarTo.map(o => `도구함의 ${o}와 비슷한 역할이에요(상황따라)`)]
+      const warnings = [...t.overlapWith.map(o => `도구함의 ${o}와 겹쳐요`), ...t.similarTo.map(o => `도구함의 ${o}와 기능이 일부 겹쳐요`)]
       const tt = testedMap[t.id]
       if (tt && ((tt.caution_work && tt.caution_work === ans.work) || (tt.caution_shell && tt.caution_shell === ans.shell))) warnings.push(tt.caution)
       mergePlan(add, t, c.label, p.reason, warnings)

@@ -267,3 +267,18 @@ describe('12/8 상황따라 아랫줄: 고르는 법·켜 두는 토큰', () => 
     expect(weightLine('ecc', 'no-such-tool')).toBe('')
   })
 })
+
+describe('12/19 도구 상세: Claude만 쓸 때보다·기본 기능과 비교', () => {
+  it('모든 도구에 "Claude만 쓸 때보다" 한 줄이 있고, 시험 줄·특징이 없는 도구는 문서 비교가 있어 "아직 시험하지 않았어요"가 안 나온다', async () => {
+    const { tools } = _internal.getLocalData()
+    for (const t of tools) {
+      const tool = await getTool(t.id)
+      expect(tool.vs_base?.gain, t.id).toBeTruthy()
+      expect(tool.vs_base.gain, t.id).not.toMatch(/—/)
+      if ((tool.situations || []).length === 0 && !tool.traits) {
+        const c = tool.vs_base.compare
+        expect(c && c.base && c.adds && c.cost, `${t.id} 문서 비교`).toBeTruthy()
+      }
+    }
+  })
+})

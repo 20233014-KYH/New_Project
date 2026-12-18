@@ -59,7 +59,7 @@ function SituationCardView({ s, priority }) {
         ))}
         {s.tools.filter(t => t.similarTo?.length).map(t => (
           <p key={`si-${t.id}`} className="mute" style={{ margin: 'var(--s2) 0 0' }}>
-            {t.name} · 도구함의 {t.similarTo.join(', ')}와 비슷한 역할이에요(상황따라). 더 깔기 전에 이미 있는 도구로 되는지 먼저 확인해 보세요.
+            {t.name} · 도구함의 {t.similarTo.join(', ')}와 기능이 일부 겹쳐요. 더 깔기 전에 이미 있는 도구로 되는지 먼저 확인해 보세요.
           </p>
         ))}
       </div>
