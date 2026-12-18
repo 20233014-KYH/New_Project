@@ -9,7 +9,7 @@ import { readWords } from '../readWords.js'
 // 엔진은 그대로 두고(상황 × 중요한 것 → 도구, 겹침 판정), 질문 네 개의 답을 엔진 입력으로 바꾼다:
 //   사용 기간 → 기간에 맞는 상황을 미리 고름 / 사용 분야 → 보여 줄 상황을 분야로 좁힘(디자인은 특징만)
 //   토큰 여유 → 무엇을 중요하게 고를지(아끼기·틀리지 않기·결과 품질·간단함) + 토큰이 빠듯하면 토큰 관련 상황을 미리 고름
-// 버튼 답은 AI 없이 동작. 첫 화면 상황 카드(?goal=hackathon)로 오면 네 질문을 미리 채운다.
+// 버튼 답은 AI 없이 동작. 첫 화면 상황 카드(?goal=hackathon)로 오면 네 질문을 미리 채우고 추천까지 바로 보여 준다.
 // 글로 적기(12/4 형원 '기타: 직접 적기' → 12/13 "클로드 쓰는 것처럼" 맨 위 입력 칸): 서버 AI가 글을 읽고 네 질문의 답을 고른다.
 // 도구는 AI가 아니라 같은 엔진이 고른다. AI가 꺼져 있거나(키 없음) 답하지 못하면 정해 둔 낱말로 고르고(readWords.js) 그렇다고 보여 준다.
 // 홈의 입력 칸에서 적고 오면(state.text) 바로 읽는다
@@ -64,7 +64,7 @@ export default function GuidePage() {
   const [ftBusy, setFtBusy] = useState(false)
   const [ftError, setFtError] = useState('')
   const [ftNote, setFtNote] = useState('')
-  const [filledBy, setFilledBy] = useState('')   // 버튼으로 하나라도 바꾸면 ''
+  const [filledBy, setFilledBy] = useState('')   // 'ai' | 'words' | 'goal'(첫 화면 상황 카드). 버튼으로 하나라도 바꾸면 ''
   const [fellBack, setFellBack] = useState(false)   // AI가 켜져 있었지만 답하지 못해 낱말로 골랐는지
   const [readNo, setReadNo] = useState(0)   // 글을 읽어 답을 채운 횟수. 채우면 추천까지 바로 보여 준다(클로드에 묻듯 적으면 답이 나오게)
   const resultRef = useRef(null)
@@ -82,7 +82,8 @@ export default function GuidePage() {
   const catOfSit = Object.fromEntries(sits.map(s => [s.id, s.category]))
   const defaults = (p, t) => [...new Set([...(PERIODS.find(x => x.id === p)?.sits || []), ...(TOKENS.find(x => x.id === t)?.sits || [])])].filter(id => visible.has(id))
 
-  // 첫 화면 상황 카드(?goal=…)로 들어오면 그 목적의 상황으로 네 질문을 미리 채운다
+  // 첫 화면 상황 카드(?goal=…)로 들어오면 그 목적의 상황으로 네 질문을 미리 채우고, 글로 적었을 때처럼 추천까지 바로 보여 준다
+  // (12/18 형원: 카드를 눌러도 화면 위쪽이 똑같고 '추천 보기'를 또 눌러야 해서 무엇을 눌러도 같은 화면으로 보였음)
   const goalParam = params.get('goal')
   useEffect(() => {
     const g = goals.find(x => x.id === goalParam)
@@ -99,6 +100,8 @@ export default function GuidePage() {
       setPicked([...new Set([...gs, ...defaults(p, t)])])
       setResult(null)
       setStep(4)
+      setFilledBy('goal')
+      setReadNo(n => n + 1)
     })
   }, [goals, sits, goalParam])   // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -162,7 +165,7 @@ export default function GuidePage() {
     readText(text)
   }, [ft, sits, cats])   // eslint-disable-line react-hooks/exhaustive-deps
 
-  // 글로 답을 채웠으면(4번까지 왔으면) 추천을 바로 보여 주고 결과로 내려간다. 위 답은 그대로라 버튼으로 고치면 결과가 지워진다
+  // 글이나 상황 카드로 답을 채웠으면(4번까지 왔으면) 추천을 바로 보여 주고 결과로 내려간다. 위 답은 그대로라 버튼으로 고치면 결과가 지워진다
   useEffect(() => {
     if (!readNo || step !== 4 || (!picked.length && !fields.includes(DESIGN_CAT))) return
     scrollToResult.current = true
@@ -320,6 +323,7 @@ export default function GuidePage() {
               )}
               {filledBy === 'ai' && ' 질문의 답은 적은 글을 AI가 읽고 골랐고(글에 없던 건 기본값), 도구는 직접 써 본 결과로 골랐어요.'}
               {filledBy === 'words' && ' 질문의 답은 적은 글의 낱말로 골랐고(글에 없던 건 기본값), 도구는 직접 써 본 결과로 골랐어요.'}
+              {filledBy === 'goal' && ` 질문의 답은 '${goals.find(g => g.id === goalParam)?.label || '고른 상황'}'에 맞춰 골라 뒀어요.`}
             </p>
             {/* 12/16 가시성 검수: 깔 도구·토큰·안 깔아도 되는 일이 같은 회색 글로 섞여 있어서 세 덩어리로 나눔 */}
             {result.final.length === 0 && picked.length > 0 && <p>고른 일은 Claude 기본 기능으로도 충분했어요. 따로 깔지 않아도 돼요.</p>}
