@@ -136,7 +136,8 @@ export default function GuidePage() {
         try { r = await readFreeText(text); by = 'ai' } catch { failed = true }
       }
       if (my !== ftReq.current) return   // 기다리는 사이 처음부터·상황 링크를 눌렀으면 버림
-      if (!r) r = readWords(text, sits, cats)
+      // 낱말로 고른 이유 한 줄에도 2번 버튼과 같은 말을 쓴다(괄호 설명은 뺌)
+      if (!r) r = readWords(text, sits, cats.map(c => ({ ...c, name: (FIELD_LABEL[c.id] || c.name).replace(/ \(.*\)$/, '') })))
       const aiSits = (r.situations || []).filter(id => visible.has(id))
       if (r.offTopic) { setFtError('Claude Code로 하려는 일을 적어 주세요. 예: 어떤 걸 만드는지, 얼마나 오래 하는지, 토큰이 어떤지'); return }
       if (!r.period && !r.token && !(r.fields || []).length && !aiSits.length) {
