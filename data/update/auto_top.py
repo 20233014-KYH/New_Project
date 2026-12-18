@@ -27,6 +27,7 @@ sys.path.insert(0, HERE)
 import new_tool as NT
 import measure_one as MO
 import review_queue as RQ
+import find_sources as FS
 
 D = os.path.join(ROOT, "web", "app", "src", "data")
 S = os.path.join(ROOT, "server", "sample-data")
@@ -84,19 +85,18 @@ def load_state():
 def find_candidates(entries):
     since = (TODAY - datetime.timedelta(days=RULES["active_days"])).isoformat()
     have = {e["repo"].lower() for e in entries} | {a.lower() for e in entries for a in (e.get("aliases") or [])}
+    # 12/15: 주제마다 50개만 보던 것을 다섯 출처(주제 여러 쪽 · 낱말 · README 낱말 · 공식 마켓 · awesome 목록)로 넓힘 → find_sources.py
+    pool = FS.collect(RULES["min_stars"], since, RULES["topics"], RULES.get("keywords", []), RULES.get("lists"),
+                      RULES.get("max_pages", 10),
+                      readme=RULES.get("readme_keywords", []))
     found = {}
-    for t in RULES["topics"]:
-        q = f"topic:{t} stars:>={RULES['min_stars']} pushed:>={since}"
-        r = subprocess.run(["gh", "api", "-X", "GET", "search/repositories", "-f", f"q={q}", "-f", "sort=stars", "-f", "per_page=50"],
-                           capture_output=True, text=True, encoding="utf-8")
-        for it in (json.loads(r.stdout).get("items", []) if r.returncode == 0 else []):
-            n = it["full_name"]
-            if n.lower() in have or it.get("archived") or n in RULES.get("exclude", []):
-                continue
-            if days_ago(it.get("created_at")) < RULES.get("min_age_days", 0):
-                continue   # 생긴 지 얼마 안 된 반짝 저장소는 순위에 안 넣음
-            found[n] = {"repo": n, "stars": it["stargazers_count"], "pushed": it["pushed_at"][:10], "created": (it.get("created_at") or "")[:10],
-                        "desc": (it.get("description") or "")[:300], "topics": it.get("topics", [])[:10]}
+    for c in pool.values():
+        n = c["repo"]
+        if n.lower() in have or c["archived"] or n in RULES.get("exclude", []):
+            continue
+        if days_ago(c["created"]) < RULES.get("min_age_days", 0):
+            continue   # 생긴 지 얼마 안 된 반짝 저장소는 순위에 안 넣음
+        found[n] = {k: c[k] for k in ("repo", "stars", "pushed", "created", "desc", "topics")} | {"sources": sorted(c["sources"])}
     return found
 
 
@@ -109,12 +109,18 @@ PROMPT_HEAD = ("아래 GitHub 저장소마다 두 가지를 정하세요. 우리
                "**딱 맞는 분야가 없으면 억지로 넣지 말고 claude_code_tool을 false로.**\n")
 
 
+CLASSIFY_FAILS = []   # AI 분류에 실패한 묶음의 이유(보고서·화면에 알림)
+
+
 def classify(cands, state):
-    """Claude Code에 넣어 쓰는 도구인지·분야를 AI가 정함(새 후보만, 결과는 저장해 다시 안 물음. 지시문이 바뀌면 처음부터 다시)"""
+    """Claude Code에 넣어 쓰는 도구인지·분야를 AI가 정함(새 후보만, 결과는 저장해 다시 안 물음. 지시문이 바뀌면 처음부터 다시)
+    12/15 고침: 실패한 묶음을 소리 없이 넘기던 것을 이유와 함께 알림(로그인이 끝나 14묶음이 다 실패한 걸 모르고 지나감)"""
     ph = hashlib.sha1(PROMPT_HEAD.encode("utf-8")).hexdigest()[:10]
     if state.get("prompt_hash") != ph:
         state["classified"], state["prompt_hash"] = {}, ph
-    todo = [c for c in cands.values() if c["repo"] not in state["classified"]]
+    # 별 많은 순으로 classify_max개까지만 새로 물음(후보가 수천 개라 한 번에 다 묻지 않음. 나머지는 다음에)
+    todo = sorted((c for c in cands.values() if c["repo"] not in state["classified"]), key=lambda c: -c["stars"])
+    todo = todo[:RULES.get("classify_max", len(todo))]
     cats = load(os.path.join(S, "categories.json"))["categories"]
     cat_txt = "\n".join(f"{c['id']}. {c['name']}: {c.get('desc') or ''} ({c.get('when') or ''})" for c in cats)
     for i in range(0, len(todo), 30):
@@ -125,10 +131,13 @@ def classify(cands, state):
         p = (PROMPT_HEAD + f"## 분야\n{cat_txt}\n"
              "JSON 배열만 출력: [{\"repo\": \"owner/name\", \"claude_code_tool\": true, \"category\": 3, \"why\": \"한 문장\"}]\n\n## 저장소\n"
              + json.dumps([{k: c.get(k) for k in ("repo", "desc", "topics", "readme")} for c in chunk], ensure_ascii=False))
+        err = ""
         for attempt in range(2):
             try:
                 text, _ = NT.RJ.run_claude(p, "sonnet")
                 s, e = text.find("["), text.rfind("]")
+                if s < 0 or e < s:
+                    raise ValueError(text.strip()[:200] or "빈 답")
                 for x in json.loads(text[s:e + 1]):
                     if x.get("repo") in cands:
                         try:
@@ -138,8 +147,12 @@ def classify(cands, state):
                         state["classified"][x["repo"]] = {"tool": bool(x.get("claude_code_tool")) and cat in range(1, 7),
                                                          "category": cat, "why": x.get("why", ""), "date": TODAY.isoformat()}
                 break
-            except Exception:
+            except Exception as ex:
+                err = str(ex)
                 continue
+        else:
+            CLASSIFY_FAILS.append(err)
+            print(f"  AI 분류 실패({i // 30 + 1}번째 묶음): {err[:150]}")
     return state
 
 
@@ -264,13 +277,30 @@ def queue_writable():
         return False
 
 
+def source_counts(cands):
+    """출처 종류별 후보 수(주제 검색·낱말 검색은 하나로 묶어 셈)"""
+    out = {}
+    for c in cands.values():
+        for k in {s.split(" ")[0] if s.startswith(("주제", "낱말")) else s for s in c.get("sources", [])}:
+            out[k] = out.get(k, 0) + 1
+    return out
+
+
 def report(pl, done, skipped, state, cands, apply):
     cats = {c["id"]: c["name"] for c in load(os.path.join(S, "categories.json"))["categories"]}
     L = [f"# 분야별 상위 {N}개 유지 보고서 ({TODAY})", "",
          f"- 규칙: 최근 {RULES['active_days']}일 안에 업데이트 + 생긴 지 {RULES.get('min_age_days', 0)}일 넘은 것 중 별 많은 순 · "
          f"꽉 찼으면 별 {int(RULES['replace_margin'] * 100)}% 이상 많아야 교체 · 한 번에 최대 {RULES['max_new_per_run']}개 · 고정 도구는 안 빠짐",
          f"- {'실제로 넣고 뺐어요' if apply else '미리보기예요(아직 아무것도 바꾸지 않음)'}. 아래 분야별 표와 계획은 돌리기 전 상태예요.",
-         f"- 후보 {len(cands)}개 중 Claude Code 개발 도구로 본 것 {sum(1 for c in cands if state['classified'].get(c, {}).get('tool'))}개(분야는 AI 추정)", ""]
+         f"- 후보 {len(cands)}개 중 Claude Code 개발 도구로 본 것 {sum(1 for c in cands if state['classified'].get(c, {}).get('tool'))}개(분야는 AI 추정)",
+         "- 후보를 찾은 곳(한 후보가 여러 곳에서 나오면 겹쳐 셈): " + " · ".join(
+             f"{k} {v}개" for k, v in sorted(source_counts(cands).items(), key=lambda kv: -kv[1]))]
+    if FS.SEARCH_FAILS:
+        L += [f"- **주의: 검색이 중간에 멈춘 곳 {len(FS.SEARCH_FAILS)}개**(첫 이유: {FS.SEARCH_FAILS[0][:160]}). 그곳에서는 후보를 덜 찾았을 수 있어요."]
+    if CLASSIFY_FAILS:
+        L += [f"- **주의: AI 분류를 못 한 묶음 {len(CLASSIFY_FAILS)}개**(이유: {CLASSIFY_FAILS[0][:120]}). "
+              "그 후보들은 이번에 판단하지 못했어요. 고친 뒤 다시 돌리세요"]
+    L += [""]
     if done:
         L += ["## 넣은 것 / 뺀 것", "| 한 일 | 도구 | 분야 | 이유 |", "|---|---|---|---|"] + \
              [f"| {d['what']} | {d['id']} | {cats.get(d['cat'], d['cat'])} | {d['why']} |" for d in done] + [""]
@@ -340,7 +370,8 @@ def main():
                     continue
                 budget -= 1
                 done.append({"what": "넣음" + (" (보관에서 복귀)" if rec else ""), "id": r["id"], "cat": cat,
-                             "why": f"{why} · 별 {c['stars']:,} · {c['pushed']} 업데이트 · 판정 {r['pairs']}쌍 · 검토 대기 {r['queue']}줄"})
+                             "why": f"{why} · 별 {c['stars']:,} · {c['pushed']} 업데이트 · 찾은 곳 {', '.join(c.get('sources', []))} · "
+                                    f"판정 {r['pairs']}쌍 · 검토 대기 {r['queue']}줄"})
                 if arch_file:   # 복귀: 지금 카탈로그에 없는 상대와의 사람 판정은 보관 기록에 남겨 둠
                     have = {e["id"] for e in load(os.path.join(D, "entries.json"))["entries"]}
                     left = [p for p in rec.get("pairs", []) if p.get("review_state") in ("human_review", "tested") and not {p["a"], p["b"]} <= have]
