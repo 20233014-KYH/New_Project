@@ -53,4 +53,32 @@ describe('낱말 읽기', () => {
     expect(readWords('사용량을 최대한 아껴야 해요', sits, cats).token).toBe('tight')
     expect(readWords('여유 시간에 만드는 앱이에요', sits, cats).token).toBe('')
   })
+
+  // 12/16 김용현 #75 리뷰
+  it('토큰이 많이 든다·줄이고 싶다는 글은 토큰 분야를 켜고 아끼는 쪽으로 읽는다', async () => {
+    const cats = await getCategories(), sits = await getSituations()
+    for (const text of ['토큰이 너무 많이 들어요', '토큰을 줄이고 싶어요', '토큰을 덜 쓰고 싶어요', '토큰 낭비가 심해요']) {
+      const r = readWords(text, sits, cats)
+      expect(r.fields, text).toContain(2)
+      expect(r.token, text).toBe('tight')
+    }
+    expect(readWords('토큰 얘기는 처음 들어요. 웹을 만들어요', sits, cats).fields).toEqual([2, 4])
+  })
+
+  it('부족·여유는 같은 문장 안에서만 토큰과 묶고, "한도"만으로는 바닥난다고 읽지 않는다', async () => {
+    const cats = await getCategories(), sits = await getSituations()
+    const r = readWords('시간이 부족해요. 토큰은 넉넉해요', sits, cats)
+    expect(r.token).toBe('plenty')
+    expect(r.period).toBe('short')
+    expect(r.fields).not.toContain(2)
+    expect(readWords('토큰 한도는 여유 있어요', sits, cats).token).toBe('plenty')
+    expect(readWords('토큰보다 설치가 간단한 게 중요해요', sits, cats).fields).not.toContain(2)
+  })
+
+  it('"몇 주"·"몇 달"은 "주말"·"하루"보다 먼저 본다', async () => {
+    const cats = await getCategories(), sits = await getSituations()
+    expect(readWords('주말마다 몇 달째 만드는 앱이에요', sits, cats).period).toBe('long')
+    expect(readWords('하루에 한 시간씩 몇 주 동안 만들어요', sits, cats).period).toBe('long')
+    expect(readWords('주말 해커톤에 나가요', sits, cats).period).toBe('short')
+  })
 })
