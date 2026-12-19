@@ -13,7 +13,7 @@
       "source": "data/features.json (affaan-m/ECC) · https://github.com/affaan-m/ECC · https://code.claude.com/docs/en/commands · https://code.claude.com/docs/en/memory · web/app/src/data/entries.json",
       "compare": {
         "base": "기본 기능으로도 /code-review·/security-review로 검사하고, CLAUDE.md에 규칙을 적어 둬요",
-        "adds": "깔면 일을 나눠 맡는 도우미 AI(전문 에이전트)와 지난 대화에서 배운 것을 이어 쓰는 기록이 붙고, 언어별 규칙은 저장소에서 골라 복사해 넣어요",
+        "adds": "깔면 일을 나눠 맡는 도우미 AI와 지난 대화에서 배운 것을 이어 쓰는 기록이 붙고, 언어별 규칙은 저장소에서 골라 복사해 넣어요",
         "cost": "켜 두기만 해도 대화마다 약 17,491토큰을 더 읽어요(잰 도구 중 가장 많아요)"
       },
       "check": "시험3 v4(결과_v4_남은도구.md 1절)에서 기획 과제는 시험함: 점수 93/99(기본 95), 토큰 약 1.5배. situation_rules에 줄이 없어 doc로 둠"

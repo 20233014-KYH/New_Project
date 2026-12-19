@@ -829,7 +829,7 @@
    "b": "caveman",
    "relation": "situational",
    "state": "tested",
-   "easy": "옛 버전 caveman(4.0.1)은 같이 켜면 superpowers의 디버깅 순서를 3번 모두 건너뛰었어요. 4.1.0은 순서를 지켰고 토큰은 줄었어요. 다만 버그 한 종류로만 써 봤어요.",
+   "easy": "옛 버전 caveman(4.0.1)은 같이 켜면 superpowers의 디버깅 순서를 3번 모두 건너뛰었어요. 4.1.0은 순서를 지켰고 토큰은 줄었어요. 이 시험은 caveman 4.1.0·superpowers 7.0.2로 했고, 버그 한 종류로만 써 봤어요.",
    "pick": ""
   },
   {
@@ -1061,7 +1061,7 @@
    "b": "serena",
    "relation": "situational",
    "state": "human_review",
-   "easy": "claude-context와 serena 둘 다 코드를 찾아 줘요. 같이 켜면 어느 쪽을 쓸지 갈릴 수 있고, 코드 수정까지는 serena가 해요.",
+   "easy": "claude-context와 serena 둘 다 코드를 찾아 줘요. 같이 켜면 코드를 찾을 때 Claude가 둘 중 하나를 골라 써요. 코드를 고치는 일까지 하려면 serena예요.",
    "pick": ""
   },
   {
@@ -1429,7 +1429,7 @@
    "b": "gsd-core",
    "relation": "situational",
    "state": "human_review",
-   "easy": "ECC와 gsd-core 둘 다 작업 흐름을 정해 줘서, 어느 쪽을 중심으로 쓰느냐에 따라 겹치는 정도가 달라요.",
+   "easy": "ECC와 gsd-core 둘 다 작업 순서를 정해 주는 기능이 있어서, 작업 순서를 잡을 때 일부 겹쳐요.",
    "pick": "큰 프로젝트를 단계로 나눠 가려면 gsd-core, 리뷰·보안까지 갖추려면 ECC예요."
   },
   {
@@ -1495,6 +1495,14 @@
    "state": "human_review",
    "easy": "ECC에도 클릭·스크린샷 같은 브라우저 조작 도구가 있어 playwright-mcp와 겹쳐요.",
    "pick": "ECC를 켜 뒀다면 먼저 ECC의 브라우저 도구로 해 보고, 모자랄 때 playwright-mcp를 더해요."
+  },
+  {
+   "a": "ecc",
+   "b": "pm-skills",
+   "relation": "situational",
+   "state": "human_review",
+   "easy": "둘 다 기획서(PRD) 쓰기, 코드 리뷰, 시장 조사 기능이 있어서 이런 일을 할 때 일부 겹쳐요.",
+   "pick": "고객 인터뷰 질문지·시장 크기 계산까지 제품 기획을 깊게 하려면 pm-skills, 기획서를 쓰고 바로 개발 계획으로 넘어가려면 ECC예요."
   },
   {
    "a": "ponytail",
@@ -1961,20 +1969,20 @@
    "pick": ""
   },
   {
-   "a": "playwright-mcp",
-   "b": "trailofbits-skills",
-   "relation": "situational",
-   "state": "human_review",
-   "easy": "trailofbits-skills 기능 목록에서 playwright-mcp처럼 브라우저를 조작하는 기능은 찾지 못했어요. 처음 판정 때 확신이 낮아 조심스럽게 '일부 겹쳐요'로 둔 쌍이에요.",
-   "pick": ""
-  },
-  {
    "a": "ponytail",
    "b": "pm-skills",
    "relation": "situational",
    "state": "human_review",
    "easy": "pm-skills에도 코드 결함을 찾는 코드 리뷰 기능이 있어서, 코드를 리뷰할 때 ponytail과 겹쳐요.",
    "pick": ""
+  },
+  {
+   "a": "superpowers",
+   "b": "pm-skills",
+   "relation": "situational",
+   "state": "human_review",
+   "easy": "새 기능을 구상할 때와 코드를 리뷰할 때 둘 다 비슷한 기능이 있어 일부 겹쳐요. superpowers는 새로 만들기 전에 구상 단계를 스스로 먼저 돌려요.",
+   "pick": "기획서·시장 분석처럼 무엇을 만들지 정하는 일은 pm-skills, 정한 것을 테스트부터 쓰며 만드는 일은 superpowers예요."
   },
   {
    "a": "pm-skills",

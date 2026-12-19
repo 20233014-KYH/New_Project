@@ -1,5 +1,5 @@
 {
- "_note": "같이 켜면 알아 둘 판정(겹침·상황따라·보완)을 사용자가 한눈에 알게 쓴 한 줄. compat.json의 판정 메모(reason_ko)만 근거로 다시 썼고(날짜·버전·시험 번호·AI 이름·검토자는 뺌), 초안을 안 본 다른 도우미가 원문과 대조함(169개 중 3개 고침). 키 = 두 도구 id를 사전순으로 | 로 이음. 판정이 바뀌거나 새 도구가 들어오면 이 줄도 고쳐야 함(없으면 화면은 관계마다 정한 기본 문장을 씀). 2026-11-30 2026-12-13: #60 검수 반영으로 판정이 바뀐 것에 맞춰 4줄 추가·1줄 고침·5줄 뺌(관계 없음이 된 쌍, 그 쌍의 picks도 뺌). 2026-12-13: '같이 켜도 손해는 크지 않아요' 꼬리 3줄과 caveman 쌍 6줄의 '짧은 말투가 ○○ 결과를 바꿀 수 있어요' 꼬리를 뺌(#48 리뷰 2번). 2026-12-15: #63 검수 반영 뒤 새 도구 3개(agent-skills·archify·diagram-design)의 판정 40줄 추가(판정 메모만 근거, 초안을 안 본 도우미 대조 37줄 그대로·3줄 고침).",
+ "_note": "같이 켜면 알아 둘 판정(겹침·상황따라·보완)을 사용자가 한눈에 알게 쓴 한 줄. compat.json의 판정 메모(reason_ko)만 근거로 다시 썼고(날짜·버전·시험 번호·AI 이름·검토자는 뺌), 초안을 안 본 다른 도우미가 원문과 대조함(169개 중 3개 고침). 키 = 두 도구 id를 사전순으로 | 로 이음. 판정이 바뀌거나 새 도구가 들어오면 이 줄도 고쳐야 함(없으면 화면은 관계마다 정한 기본 문장을 씀). 2026-11-30 2026-12-13: #60 검수 반영으로 판정이 바뀐 것에 맞춰 4줄 추가·1줄 고침·5줄 뺌(관계 없음이 된 쌍, 그 쌍의 picks도 뺌). 2026-12-13: '같이 켜도 손해는 크지 않아요' 꼬리 3줄과 caveman 쌍 6줄의 '짧은 말투가 ○○ 결과를 바꿀 수 있어요' 꼬리를 뺌(#48 리뷰 2번). 2026-12-15: #63 검수 반영 뒤 새 도구 3개(agent-skills·archify·diagram-design)의 판정 40줄 추가(판정 메모만 근거, 초안을 안 본 도우미 대조 37줄 그대로·3줄 고침). 2026-12-19: 다시 재기(judgment/review/2026-12-19-rejudge) 반영으로 playwright-mcp|trailofbits-skills 뺌(관계 없음), ecc|pm-skills·pm-skills|superpowers 이유·고르는 법 더함, caveman|superpowers에 시험 버전을 적음.",
  "reasons": {
   "caveman|ccusage": "ccusage를 보고 명령으로만 쓰면 상관없지만, ccusage 상태줄 기능을 켜면 caveman 표시와 상태줄 자리를 두고 겹쳐요.",
   "caveman|claude-code-security-review": "둘 다 바뀐 코드를 리뷰해 일부 겹쳐요.",
@@ -18,7 +18,7 @@
   "caveman|ponytail": "둘 다 코드 리뷰 기능이 있고, 둘 다 답을 짧게 줄이게 해서 말투 지시도 겹쳐요.",
   "caveman|rtk": "caveman을 플러그인으로만 깔면 말만 줄여서 rtk와 겹치지 않아요. CLI로 전부 깔면 명령 출력 줄이기가 켜져서 그 부분이 rtk와 겹쳐요.",
   "caveman|serena": "caveman에도 동작을 바꾸지 않고 코드를 다시 짜는 기능이 있어서 serena의 코드 편집과 일부 겹쳐요.",
-  "caveman|superpowers": "옛 버전 caveman(4.0.1)은 같이 켜면 superpowers의 디버깅 순서를 3번 모두 건너뛰었어요. 4.1.0은 순서를 지켰고 토큰은 줄었어요. 다만 버그 한 종류로만 써 봤어요.",
+  "caveman|superpowers": "옛 버전 caveman(4.0.1)은 같이 켜면 superpowers의 디버깅 순서를 3번 모두 건너뛰었어요. 4.1.0은 순서를 지켰고 토큰은 줄었어요. 이 시험은 caveman 4.1.0·superpowers 7.0.2로 했고, 버그 한 종류로만 써 봤어요.",
   "caveman|taste-skill": "caveman은 최대한 짧게, taste-skill은 코드를 생략하지 말라고 해서 두 지시가 정면으로 부딪쳐요.",
   "caveman|trailofbits-skills": "caveman의 리뷰 기능과 trailofbits-skills의 감사·리뷰가 일부 겹쳐요.",
   "caveman|understand-anything": "caveman의 코드 파악 기능이 Understand-Anything과 일부 겹쳐요. 코드 구조 설명도 caveman 때문에 짧아질 수 있어요.",
@@ -47,7 +47,7 @@
   "claude-context|context-mode": "둘 다 색인을 만들어 검색하는 기능이 있어 겹쳐요.",
   "claude-context|context7": "claude-context는 내 코드를 뜻으로 찾고, context7은 외부 라이브러리의 최신 문서를 봐서 서로 빈 곳을 채워요.",
   "claude-context|graphify": "둘 다 필요한 코드만 찾아 줘요. 문서·PDF까지는 graphify, 뜻으로 찾기는 claude-context가 맞아요.",
-  "claude-context|serena": "claude-context와 serena 둘 다 코드를 찾아 줘요. 같이 켜면 어느 쪽을 쓸지 갈릴 수 있고, 코드 수정까지는 serena가 해요.",
+  "claude-context|serena": "claude-context와 serena 둘 다 코드를 찾아 줘요. 같이 켜면 코드를 찾을 때 Claude가 둘 중 하나를 골라 써요. 코드를 고치는 일까지 하려면 serena예요.",
   "claude-context|understand-anything": "코드 이해 부분이 일부 겹쳐요. AI가 찾게 하려면 claude-context, 사람이 그림으로 보려면 Understand-Anything이에요.",
   "claude-mem|codegraph": "claude-mem에도 코드 구조를 찾는 기능이 있어 codegraph와 겹쳐요.",
   "claude-mem|context-mode": "둘 다 지난 내용을 정리해 두었다가 다시 찾아 주는 기능이 있어 겹쳐요.",
@@ -92,7 +92,7 @@
   "dbhub|pg-aiguide": "pg-aiguide는 좋은 설계 방법을, dbhub는 실제 DB의 지금 표 구조를 알려 줘서 서로 빈 곳을 채워요.",
   "dbhub|supabase-mcp": "Supabase DB도 Postgres라 dbhub와 supabase-mcp 둘 다 조회할 수 있어 겹쳐요. 함수 배포까지 하려면 supabase-mcp가 맞아요.",
   "ecc|floorplan": "ECC에도 낯선 코드의 구조 지도와 시작점을 정리해 주는 기능이 있어서, 새 코드를 파악할 때 floorplan과 겹쳐요.",
-  "ecc|gsd-core": "ECC와 gsd-core 둘 다 작업 흐름을 정해 줘서, 어느 쪽을 중심으로 쓰느냐에 따라 겹치는 정도가 달라요.",
+  "ecc|gsd-core": "ECC와 gsd-core 둘 다 작업 순서를 정해 주는 기능이 있어서, 작업 순서를 잡을 때 일부 겹쳐요.",
   "ecc|gstack": "ECC와 gstack에는 점검·PR 리뷰처럼 거의 같은 기능이 있어요.",
   "ecc|impeccable": "ECC의 디자인 방향·디자인 시스템 기능이 impeccable의 화면 점검·다듬기와 겹치고, 둘 다 같은 때 자동으로 실행될 수 있어요.",
   "ecc|mcp-use": "둘 다 MCP 서버(Claude에 기능을 붙이는 프로그램) 만드는 법을 안내해서 겹쳐요.",
@@ -159,7 +159,6 @@
   "open-code-review|understand-anything": "둘 다 코드 변경을 살펴서 일부 겹쳐요. 변경을 이해하려면 Understand-Anything, 줄마다 리뷰 의견을 받으려면 open-code-review예요.",
   "pg-aiguide|supabase-mcp": "pg-aiguide는 좋은 설계 방법을 알려 주고, supabase-mcp는 실제 Supabase DB를 보고 SQL을 실행해서 서로 빈 곳을 채워요.",
   "planning-with-files|superpowers": "둘 다 계획 문서를 만들어요. 계획 쓰는 순서는 superpowers, 계획을 남겨 이어 가기는 planning-with-files예요.",
-  "playwright-mcp|trailofbits-skills": "trailofbits-skills 기능 목록에서 playwright-mcp처럼 브라우저를 조작하는 기능은 찾지 못했어요. 처음 판정 때 확신이 낮아 조심스럽게 '일부 겹쳐요'로 둔 쌍이에요.",
   "pm-skills|ponytail": "pm-skills에도 코드 결함을 찾는 코드 리뷰 기능이 있어서, 코드를 리뷰할 때 ponytail과 겹쳐요.",
   "pm-skills|trailofbits-skills": "둘 다 처음 의도·명세대로 구현됐는지 확인하는 기능이 있어 그 부분이 겹쳐요.",
   "pm-skills|ui-ux-pro-max-skill": "둘 다 제품·브랜드 메시지를 쓰는 기능이 있어 겹쳐요. 그 밖엔 제품 기획과 화면 디자인으로 나뉘어요.",
@@ -209,7 +208,9 @@
   "agent-skills|archify": "PR을 살필 때 archify의 PR 설명 그림과 agent-skills의 코드 리뷰가 일부 겹쳐요.",
   "diagram-design|gstack": "둘 다 설명이나 Mermaid로 다이어그램을 그려 줘서 그 부분이 겹쳐요.",
   "archify|diagram-design": "둘 다 아키텍처·순서 다이어그램을 그려 줘요. archify는 코드·계획을 바로 그림으로 바꾸고, diagram-design은 브랜드 스타일에 맞춰 그려요.",
-  "ui-ux-pro-max-skill|unslop-ui": "둘 다 이미 만든 화면을 다듬어요. 시험에서 숨겨 둔 문제 7개 중 둘 다 5~6개를 고쳤어요."
+  "ui-ux-pro-max-skill|unslop-ui": "둘 다 이미 만든 화면을 다듬어요. 시험에서 숨겨 둔 문제 7개 중 둘 다 5~6개를 고쳤어요.",
+  "ecc|pm-skills": "둘 다 기획서(PRD) 쓰기, 코드 리뷰, 시장 조사 기능이 있어서 이런 일을 할 때 일부 겹쳐요.",
+  "pm-skills|superpowers": "새 기능을 구상할 때와 코드를 리뷰할 때 둘 다 비슷한 기능이 있어 일부 겹쳐요. superpowers는 새로 만들기 전에 구상 단계를 스스로 먼저 돌려요."
  },
  "picks": {
   "caveman|claude-code-security-review": "PR 보안 검사는 claude-code-security-review, 짧은 답은 caveman이에요.",
@@ -289,7 +290,9 @@
   "agent-skills|ecc": "개발 단계를 명령으로 차례로 밟으려면 agent-skills, 도우미 AI 70여 개와 지난 대화에서 배운 것 이어 쓰기까지 원하면 ECC예요.",
   "agent-skills|gstack": "스펙→구현→테스트를 명령으로 밟으려면 agent-skills, 아이디어 따져 묻기·브라우저 버그 재현까지 하려면 gstack이에요.",
   "agent-skills|gsd-core": "단계별 명령으로 만들려면 agent-skills, 큰 일을 단계로 나눠 진행 상황을 파일에 남기며 여러 날 이어 가려면 gsd-core예요.",
-  "ui-ux-pro-max-skill|unslop-ui": "다듬기 시험 결과는 비슷했어요. 새 화면까지 만들려면 ui-ux-pro-max-skill, 다듬기만 하려면 더 가벼운 unslop-ui예요."
+  "ui-ux-pro-max-skill|unslop-ui": "다듬기 시험 결과는 비슷했어요. 새 화면까지 만들려면 ui-ux-pro-max-skill, 다듬기만 하려면 더 가벼운 unslop-ui예요.",
+  "ecc|pm-skills": "고객 인터뷰 질문지·시장 크기 계산까지 제품 기획을 깊게 하려면 pm-skills, 기획서를 쓰고 바로 개발 계획으로 넘어가려면 ECC예요.",
+  "pm-skills|superpowers": "기획서·시장 분석처럼 무엇을 만들지 정하는 일은 pm-skills, 정한 것을 테스트부터 쓰며 만드는 일은 superpowers예요."
  },
  "_note_picks": "picks = 상황따라 쌍 아랫줄 \"어느 쪽을 켜면 되는지\" 한 줄(2026-12-08). 윗줄만으로 고르는 법을 알 수 없는 쌍에만 둔다. judgment/2026-12-08-situational-guide 의 검수 통과 줄(문서 대조)을 쉬운 말로 줄였고, 초안을 안 본 도우미가 다시 대조함. 판정이 바뀌면 이 줄도 고쳐야 함. 2026-12-19: 겹쳐요 7쌍에도 고르는 법을 더함(형원 \"무작정 하나만 켜라가 아니라 어떤 상황엔 어느 쪽인지\"). 도구 README(superpowers 자동 실행, agent-skills 단계 명령, gstack /office-hours·/qa, ECC 에이전트 70여 개·배운 것 이어 쓰기)와 cards_ko 요약 대조. 윗줄의 \"하나만 켜면 돼요\"는 뺌. 같은 날 다른 Claude가 README와 대조: 지어낸 차이 6쌍 고침(agent-skills에도 리뷰·보안 도우미가 있음, gstack에도 /review가 있음 등), ecc|gstack 윗줄의 \"배운 것 기록\"은 근거가 약해 뺌. gsd-core는 README 원문이 없어 cards_ko로만 확인. 12/19 허준서 검수: ui-ux-pro-max×unslop-ui를 시험 결과대로 상황따라로 고치며 한 줄·고르는 법 더함, impeccable×ui-ux-pro-max의 '다듬을 땐 impeccable'은 시험 8(ui-ux-pro-max 6·6, impeccable 6·4)과 반대라 고침."
 }

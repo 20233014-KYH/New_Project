@@ -208,7 +208,7 @@ export default function ToolPage() {
             </div>
             <div className="mute" style={{ fontSize: 13, margin: 'var(--s2) 0 var(--s6)' }}>
               {tool.tokens == null
-                ? `못 잰 이유: ${tool.token_note || '확인 안 됨'}`
+                ? `재지 않은 이유: ${tool.token_note || '기록 없음'}`
                 : <>
                     대화를 시작하면 Claude가 이 도구 설명을 먼저 읽느라 늘어나는 양이에요(이 도구 하나만 켜고 첫 응답에서 직접 잼).
                     {tokenRank(tool.tokens) && ` ${tokenRank(tool.tokens)}.`} 빈 대화 크기는 Claude 앱·터미널마다 달라서, 여기엔 이 도구가 더하는 양만 적었어요.
@@ -229,7 +229,7 @@ export default function ToolPage() {
                     <span className="n">{v || 0}</span>
                   </div>
                 ))
-              : <p className="mute">측정하지 않아서 확인 안 됨</p>
+              : <p className="mute">켜 두면 불러오는 것도 재지 않았어요(이유는 위에 적었어요)</p>
             }
             {tool.scope && tool.scope_note && <p className="mute" style={{ fontSize: 13 }}>{tool.scope_note}</p>}
 
@@ -239,9 +239,10 @@ export default function ToolPage() {
                 <a href={githubUrl(tool.repo)} target="_blank" rel="noopener noreferrer">{tool.repo}</a>
                 <div className="mute" style={{ fontSize: 12.5 }}>앞부분({owner(tool.repo)})은 만든 사람·팀, 뒷부분({(tool.repo || '').split('/')[1]})은 저장소 이름이에요. 눌러서 설치 방법을 볼 수 있어요.</div>
               </dd>
-              <dt>우리가 확인한 버전</dt><dd className="n">{ourVer && (!latestVer || ourVer.pkg === latestVer.pkg) ? ourVer.num : (tool.version || '기록 없음')}</dd>
+              {/* 12/19 다시 보기: '우리가 확인한 버전'은 짝 시험 버전(caveman 4.1.0)과 헷갈려서, 토큰을 잰 도구는 무엇을 잰 버전인지 적는다 */}
+              <dt>{tool.tokens != null ? '토큰을 잰 버전' : '우리가 확인한 버전'}</dt><dd className="n">{ourVer && (!latestVer || ourVer.pkg === latestVer.pkg) ? ourVer.num : (tool.version || '기록 없음')}</dd>
               {showLatest && <>
-                <dt>GitHub 최신 버전</dt><dd className="n">{latestVer.num}{isNewer && <span className="mute" style={{ fontSize: 12.5 }}> (우리가 확인한 뒤 새로 나왔어요)</span>}</dd>
+                <dt>GitHub 최신 버전</dt><dd className="n">{latestVer.num}{isNewer && <span className="mute" style={{ fontSize: 12.5 }}> (우리가 잰 뒤 새로 나왔어요)</span>}</dd>
               </>}
               <dt>라이선스</dt>
               <dd>
