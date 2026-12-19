@@ -243,14 +243,14 @@ describe('12/8 검수 반영: 설치하는 법·토큰 기준·근거 수', () =
 })
 
 describe('12/8 상황따라 아랫줄: 고르는 법·켜 두는 토큰', () => {
-  it('고르는 법(picks)은 상황따라 판정이고 윗줄이 있는 쌍에만 있고, 윗줄에 "하나를 고르면 돼요" 같은 빈 문장이 남지 않는다', async () => {
+  it('고르는 법(picks)은 상황따라·겹침 판정(12/19부터 겹침도)이고 윗줄이 있는 쌍에만 있고, 윗줄에 "하나를 고르면 돼요" 같은 빈 문장이 남지 않는다', async () => {
     const easy = (await import('./data/reasons_easy.json')).default
     const { pairs } = _internal.getLocalData()
     const rel = Object.fromEntries(pairs.map(p => [[p.a, p.b].sort().join('|'), p.relation]))
     const keys = Object.keys(easy.picks)
     expect(keys.length).toBeGreaterThan(0)
     for (const k of keys) {
-      expect(rel[k], k).toBe('situational')
+      expect(['situational', 'overlap'], k).toContain(rel[k])
       expect(easy.reasons[k], k).toBeTruthy()
       expect(easy.reasons[k], k).not.toMatch(/하나(를)? 고르면 돼요|어느 쪽을 쓸지 하나/)
       expect(easy.picks[k].length, k).toBeLessThanOrEqual(80)

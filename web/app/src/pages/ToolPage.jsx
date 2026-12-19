@@ -118,7 +118,7 @@ export default function ToolPage() {
                   <ul style={{ paddingLeft: '1.2em', listStyle: 'disc' }}>
                     {tool.traits.points.map((p, i) => <li key={i}>{p.replace(/,?\s*\d{1,2}\/\d{1,2} 시험 기준/g, '')}</li>)}
                   </ul>
-                  <p><b>대신</b> · {tool.traits.cost}</p>
+                  <p><b>알아 둘 점</b> · {tool.traits.cost}</p>
                   <p className="mute" style={{ fontSize: 13, marginBottom: 0 }}>{tool.traits.note} 우리가 같은 과제로 직접 만들어 보고 비교했어요.</p>
                 </div>
               </>
@@ -130,7 +130,7 @@ export default function ToolPage() {
                   <dl>
                     <dt style={{ fontWeight: 600 }}>기본 기능으로도</dt><dd style={{ margin: '0 0 var(--s2)' }}>{tool.vs_base.compare.base}</dd>
                     <dt style={{ fontWeight: 600 }}>이 도구를 깔면</dt><dd style={{ margin: '0 0 var(--s2)' }}>{tool.vs_base.compare.adds}</dd>
-                    <dt style={{ fontWeight: 600 }}>대신</dt><dd style={{ margin: 0 }}>{tool.vs_base.compare.cost}</dd>
+                    <dt style={{ fontWeight: 600 }}>알아 둘 점</dt><dd style={{ margin: 0 }}>{tool.vs_base.compare.cost}</dd>
                   </dl>
                   <p className="mute" style={{ fontSize: 13, marginBottom: 0 }}>도구 문서와 Claude Code 공식 문서를 나란히 놓고 비교했어요.</p>
                 </div>
@@ -142,7 +142,7 @@ export default function ToolPage() {
                 <dl>
                   <dt style={{ fontWeight: 600 }}>기본 기능으로도</dt><dd style={{ margin: "0 0 var(--s2)" }}>{s.base}</dd>
                   <dt style={{ fontWeight: 600 }}>{s.resultType === '기본충분' ? '시험 결과: 기본 기능으로 충분했어요' : s.resultType === '주의' ? '주의 (직접 시험)' : '이 도구를 깔면 더 좋은 때'}</dt><dd style={{ margin: "0 0 var(--s2)" }}>{s.better}</dd>
-                  <dt style={{ fontWeight: 600 }}>대신</dt><dd style={{ margin: 0 }}>{s.cost}</dd>
+                  <dt style={{ fontWeight: 600 }}>알아 둘 점</dt><dd style={{ margin: 0 }}>{s.cost}</dd>
                 </dl>
                 {s.picks.length > 0 && (
                   <ul style={{ margin: 'var(--s2) 0 0', paddingLeft: '1.2em' }}>
@@ -166,7 +166,7 @@ export default function ToolPage() {
             ))}
             {otherNone > 0 && <p className="mute">나머지 다른 분야 도구 {otherNone}개와는 하는 일이 겹치지 않아요{otherNoneAi > 0 && ` (그중 ${otherNoneAi}개는 AI 추정)`}.</p>}
             <p className="note">
-              'AI 추정'은 Claude와 Codex가 따로, 또는 Claude가 세 번 도구 문서를 읽고 모두 같은 답을 낸 판정이에요. 사람이 다시 본 158쌍에서 AI가 겹침을 놓친 경우는 없었어요.
+              'AI 추정'은 Claude와 Codex가 따로(새 도구는 Claude가 세 번) 도구 문서를 읽고 모두 같은 답을 낸 판정이에요. 같은 분야 도구끼리는 모두 팀원이 확인하거나 직접 써 봤고, AI 판정만으로 올린 건 분야가 다른 짝뿐이에요. 팀원이 다시 본 158쌍에서 겹치는 짝을 AI가 '안 겹쳐요'라고 한 적은 없었어요.
               토큰 비교는 켜 두면 처음 읽는 양이에요. 훅이나 MCP 도구가 일하는 동안 늘리거나 줄이는 양은 빠져 있어요.{' '}
               <Link to="/help">판정 낱말 풀이</Link>
             </p>

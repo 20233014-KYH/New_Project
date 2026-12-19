@@ -1,26 +1,26 @@
 {
-  "_note": "도구마다 \"Claude만 쓸 때보다 뭐가 좋아요?\"에 답하는 한 줄(gain)과, 기본 기능과 비교한 시험 줄이 화면에 없는 도구의 비교(compare)예요. 2026-12-19 작성. basis=tested는 팀 직접 시험(situation_rules.csv, tested.json, tool_traits.json, prototype/tool-tests-2026-11)에 있는 사실만 썼고, 시험에서 기본 기능으로 충분했던 도구는 시험에서 본 좁은 차이만 적었어요. basis=doc는 시험 줄이 없거나 화면에서 숨긴 도구로, 기능 사실(data/features.json, 각 GitHub README)과 Claude Code 공식 문서(code.claude.com/docs/en/commands, memory, permissions, checkpointing, mcp, llm-gateway, tools-reference)만 썼고 성능 주장은 넣지 않았어요. 토큰 수는 entries.json의 always_on_tokens_est(켜 두면 대화마다 처음 읽는 양)예요. check는 사람이 확인할 점이에요. 12/19 다른 Claude가 출처와 하나씩 대조해 16곳을 고침(숫자·설치 조건·기본 명령 빠짐 등).",
+  "_note": "도구마다 \"Claude만 쓸 때보다 뭐가 좋아요?\"에 답하는 한 줄(gain)과, 기본 기능과 비교한 시험 줄이 화면에 없는 도구의 비교(compare)예요. 2026-12-19 작성. basis=tested는 팀 직접 시험(situation_rules.csv, tested.json, tool_traits.json, prototype/tool-tests-2026-11)에 있는 사실만 썼고, 시험에서 기본 기능으로 충분했던 도구는 시험에서 본 좁은 차이만 적었어요. basis=doc는 시험 줄이 없거나 화면에서 숨긴 도구로, 기능 사실(data/features.json, 각 GitHub README)과 Claude Code 공식 문서(code.claude.com/docs/en/commands, memory, permissions, checkpointing, mcp, llm-gateway, tools-reference)만 썼고 성능 주장은 넣지 않았어요. 토큰 수는 entries.json의 always_on_tokens_est(켜 두면 대화마다 처음 읽는 양)예요. check는 사람이 확인할 점이에요. 12/19 다른 Claude가 출처와 하나씩 대조해 16곳을 고침(숫자·설치 조건·기본 명령 빠짐 등). 2026-12-19 오후: 형원 \"처음 보는 사람에겐 어렵다\" → gain 36줄을 낱말만 풀어 다시 씀(사실·숫자는 그대로, ECC 에이전트 수는 README 72개·우리가 확인한 v2.2.3 기능 목록 71개라 70여 개로 씀). 바꾸기 전 = scratchpad vs_base.before_plain.json 같은 날 다른 Claude가 옛 문장·출처와 대조해 7줄 고침(시험 맥락 살리기, 과장 빼기).",
   "tools": {
     "superpowers": {
       "basis": "tested",
-      "gain": "질문→계획→테스트 순서를 스킬로 정해 줘요. 여러 날 작업 시험 결과는 기본과 비슷했어요",
+      "gain": "질문으로 할 일을 먼저 정리하고 계획→테스트 순서를 지키게 해요. 여러 날 작업 시험은 기본과 비슷했어요",
       "source": "web/app/src/data/situation_rules.csv (S1-05) · prototype/tool-tests-2026-11/시험5_재설계/결과.md (R5) · https://github.com/obra/superpowers",
       "check": "앞 문장(질문→계획→테스트 순서)은 제작자 README 설명, 시험한 건 뒤 문장뿐"
     },
     "ecc": {
       "basis": "doc",
-      "gain": "리뷰·보안 검사 명령과 전문 에이전트를 한 번에 더해요",
+      "gain": "검토·보안 등 일을 나눠 맡는 도우미 AI 70여 개와, 지난 대화에서 배운 걸 이어 쓰는 기능이 붙어요",
       "source": "data/features.json (affaan-m/ECC) · https://github.com/affaan-m/ECC · https://code.claude.com/docs/en/commands · https://code.claude.com/docs/en/memory · web/app/src/data/entries.json",
       "compare": {
         "base": "기본 기능으로도 /code-review·/security-review로 검사하고, CLAUDE.md에 규칙을 적어 둬요",
-        "adds": "깔면 전문 에이전트와 지난 세션에서 배운 것을 이어 쓰는 기록이 붙고, 언어별 규칙은 저장소에서 골라 복사해 넣어요",
+        "adds": "깔면 일을 나눠 맡는 도우미 AI(전문 에이전트)와 지난 대화에서 배운 것을 이어 쓰는 기록이 붙고, 언어별 규칙은 저장소에서 골라 복사해 넣어요",
         "cost": "켜 두기만 해도 대화마다 약 17,491토큰을 더 읽어요(잰 도구 중 가장 많아요)"
       },
       "check": "시험3 v4(결과_v4_남은도구.md 1절)에서 기획 과제는 시험함: 점수 93/99(기본 95), 토큰 약 1.5배. situation_rules에 줄이 없어 doc로 둠"
     },
     "gstack": {
       "basis": "doc",
-      "gain": "/office-hours로 아이디어를 따져 묻고, /qa로 실제 브라우저에서 버그를 재현해 고쳐요",
+      "gain": "아이디어를 따져 묻는 명령(/office-hours)과, 실제 브라우저로 눌러 보며 버그를 찾아 고치는 명령(/qa)이 생겨요",
       "source": "https://github.com/garrytan/gstack · data/features.json (garrytan/gstack) · https://code.claude.com/docs/en/commands · web/app/src/data/situation_rules.csv (S1-02, 화면에 안 올림) · prototype/tool-tests-2026-11/시험5_재설계/결과.md (R4)",
       "compare": {
         "base": "기본 기능으로도 /plan으로 계획부터 세우고, /code-review로 검토하고, /ship으로 PR까지 열어요",
@@ -31,37 +31,37 @@
     },
     "gsd-core": {
       "basis": "tested",
-      "gain": "새 세션에서 계획 파일을 보고 다음 단계를 바로 말해요. 결과는 기본과 같았어요",
+      "gain": "대화를 새로 열어도 계획 파일을 보고 다음 단계를 바로 말해요. 이어 하기 시험 결과는 기본과 같았어요",
       "source": "web/app/src/data/situation_rules.csv (S1-04) · prototype/tool-tests-2026-11/시험3_기획/결과_v4_남은도구.md (3절)"
     },
     "planning-with-files": {
       "basis": "tested",
-      "gain": "새 세션에서도 계획 파일을 보고 다음 단계를 바로 이어요. 이어 하기 시험 결과는 기본과 같았어요",
+      "gain": "대화를 새로 열어도 계획 파일을 보고 다음 단계를 바로 이어요. 이어 하기 시험 결과는 기본과 같았어요",
       "source": "web/app/src/data/situation_rules.csv (S1-04, S2-04) · prototype/tool-tests-2026-11/시험3_기획/결과_v4_남은도구.md (3절)"
     },
     "pm-skills": {
       "basis": "tested",
-      "gain": "PRD를 정해진 양식으로 빨리 써요(44초, 기본 101초). 꼼꼼함은 기본이 조금 나았어요",
+      "gain": "기획서(PRD)를 정해진 양식으로 빨리 써요(44초, 기본 101초). 꼼꼼함은 기본이 조금 나았어요",
       "source": "web/app/src/data/situation_rules.csv (S1-03) · prototype/tool-tests-2026-11/시험3_기획/결과_v4_남은도구.md (2절)"
     },
     "caveman": {
       "basis": "tested",
-      "gain": "답을 짧게 줄여 출력 토큰이 18~38%, 걸린 시간이 17~27% 줄었어요",
+      "gain": "답을 짧게 줄여서, Claude가 쓰는 글의 토큰이 18~38%, 걸린 시간이 17~27% 줄었어요",
       "source": "web/app/src/data/tested.json (caveman) · web/app/src/data/situation_rules.csv (S2-02b)"
     },
     "rtk": {
       "basis": "tested",
-      "gain": "긴 명령 출력이 34~69% 줄었어요. 대화 전체 토큰은 거의 같았어요",
+      "gain": "긴 터미널 명령 결과를 줄여서 Claude에게 넘겨요(34~69% 줄어듦). 대화 전체 토큰은 거의 같았어요",
       "source": "web/app/src/data/tested.json (rtk) · web/app/src/data/situation_rules.csv (S2-01)"
     },
     "headroom": {
       "basis": "tested",
-      "gain": "도구가 큰 결과를 통째로 줄 때 정답은 그대로, 전체 토큰은 약 절반이었어요",
+      "gain": "도구가 긴 결과를 통째로 넘길 때 줄여 줘요. 답은 그대로 맞히고 전체 토큰은 약 절반이었어요",
       "source": "web/app/src/data/situation_rules.csv (S2-02) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-4c·6-4d)"
     },
     "claude-mem": {
       "basis": "tested",
-      "gain": "지난 세션에 한 일을 요약해 다음 세션에 넣어 줘요. 시험 결과는 기본과 같았어요",
+      "gain": "지난 대화에서 한 일을 요약해 다음 대화에 넣어 줘요. 시험 결과는 기본과 같았어요",
       "source": "web/app/src/data/situation_rules.csv (S2-04) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-5) · web/app/src/data/desc_en.json"
     },
     "claude-hud": {
@@ -77,7 +77,7 @@
     },
     "ccusage": {
       "basis": "tested",
-      "gain": "날짜·세션·모델별 토큰과 비용을 보고서로 보여 주고, Codex 사용량도 함께 모아요",
+      "gain": "날짜·대화·모델별로 쓴 토큰과 비용을 표로 보여 주고, Codex 사용량도 함께 모아요",
       "source": "web/app/src/data/situation_rules.csv (S2-03) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-6) · https://code.claude.com/docs/en/commands · web/app/src/data/entries.json (token_note) · https://github.com/ccusage/ccusage",
       "compare": {
         "base": "기본 기능으로도 /usage로 이번 세션 비용, 남은 한도, 활동 통계를 볼 수 있어요",
@@ -93,12 +93,12 @@
     },
     "codegraph": {
       "basis": "tested",
-      "gain": "큰 코드에서 흐름 질문의 답이 15~30% 빨랐어요. 정확도는 같아요",
+      "gain": "큰 코드의 흐름을 묻는 질문에 15~30% 빨리 답했어요. 정확도는 같아요",
       "source": "web/app/src/data/situation_rules.csv (S3-03) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-3b·6-3c)"
     },
     "claude-context": {
       "basis": "doc",
-      "gain": "코드를 미리 뜻으로 색인해 두고, 설명만으로 비슷한 코드 조각을 찾아 줘요",
+      "gain": "코드를 미리 뜻으로 정리해 두고, 이름을 몰라도 설명만으로 비슷한 코드를 찾아 줘요",
       "source": "https://github.com/zilliztech/claude-context · data/features.json (zilliztech/claude-context) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-3) · https://code.claude.com/docs/en/tools-reference",
       "compare": {
         "base": "기본 검색으로도 35만 줄 코드에서 이름 없이 뜻으로 묻는 질문까지 다 맞혔어요(우리 시험)",
@@ -113,7 +113,7 @@
     },
     "serena": {
       "basis": "tested",
-      "gain": "코드 뜻을 아는 찾기·고치기 도구를 더해요. 이름 바꾸기 시험 결과는 기본과 같았어요",
+      "gain": "코드 구조를 알고 찾고 고치는 도구를 더해요. 이름 바꾸기 시험 결과는 기본과 같았어요",
       "source": "web/app/src/data/situation_rules.csv (S3-02) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-3b) · web/app/src/data/desc_en.json"
     },
     "understand-anything": {
@@ -128,7 +128,7 @@
     },
     "ui-ux-pro-max-skill": {
       "basis": "tested",
-      "gain": "이미 만든 화면 다듬기에서 숨긴 결함 7개 중 2번 모두 6개를 찾았어요(기본 4~5개)",
+      "gain": "이미 만든 화면 다듬기 시험에서 일부러 숨긴 문제 7개 중 두 번 모두 6개를 찾았어요(기본은 4~5개)",
       "source": "web/app/src/data/tool_traits.json (ui-ux-pro-max-skill)"
     },
     "taste-skill": {
@@ -153,7 +153,7 @@
     },
     "cursor-talk-to-figma-mcp": {
       "basis": "doc",
-      "gain": "Figma 안의 글자·컴포넌트를 Claude가 직접 고쳐요. 여러 화면 글자 일괄 교체도 돼요",
+      "gain": "Figma 안의 글자와 부품을 Claude가 직접 고쳐요. 여러 화면의 글자를 한 번에 바꿀 수도 있어요",
       "source": "https://github.com/grab/cursor-talk-to-figma-mcp · data/features.json (grab/cursor-talk-to-figma-mcp) · https://code.claude.com/docs/en/tools-reference",
       "compare": {
         "base": "기본 기능으로도 Figma 캡처를 붙여 넣으면 읽지만, 기본 도구에 Figma를 고치는 기능은 없어요",
@@ -163,7 +163,7 @@
     },
     "shadcn-ui-mcp-server": {
       "basis": "doc",
-      "gain": "shadcn/ui 컴포넌트 원본·예시·블록을 기억 대신 최신 원문에서 가져와요",
+      "gain": "shadcn/ui 부품·화면 조각(블록)의 코드와 예시를, AI 기억이 아니라 최신 원본에서 가져와요",
       "source": "https://github.com/Jpisnice/shadcn-ui-mcp-server · data/features.json (Jpisnice/shadcn-ui-mcp-server) · https://code.claude.com/docs/en/tools-reference",
       "compare": {
         "base": "기본 기능으로도 shadcn 코드를 기억으로 쓰고, WebFetch로 공식 문서를 읽어 와요",
@@ -173,12 +173,12 @@
     },
     "dbhub": {
       "basis": "tested",
-      "gain": "읽기 전용으로 걸면 지워 달라고 해도 DB를 바꾸지 않아요(3번 모두 막음)",
+      "gain": "읽기만 하게 걸어 두면, 지워 달라고 해도 DB를 바꾸지 않아요(3번 모두 막음)",
       "source": "web/app/src/data/situation_rules.csv (S5-01) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-1·6-1b)"
     },
     "mcp-toolbox": {
       "basis": "doc",
-      "gain": "BigQuery·Cloud SQL 같은 구글 클라우드 DB를 회사 계정(IAM)으로 붙여요",
+      "gain": "BigQuery·Cloud SQL 같은 구글 클라우드 DB를 회사 계정 권한(IAM) 그대로 연결해요",
       "source": "https://github.com/googleapis/mcp-toolbox · web/app/src/data/situation_rules.csv (S5-01b, 화면에 안 올림) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-1b) · web/app/src/data/entries.json (token_note)",
       "compare": {
         "base": "기본 기능으로도 파이썬으로 SQLite DB를 정확히 읽어요(우리 시험 8/8 ×3)",
@@ -189,7 +189,7 @@
     },
     "supabase-mcp": {
       "basis": "doc",
-      "gain": "Supabase 표 조회, SQL 실행, Edge Function 배포, 로그 확인을 한곳에서 해요",
+      "gain": "Supabase의 표 보기, SQL 실행, 서버 함수(Edge Function) 배포, 로그 확인을 Claude에게 바로 시켜요",
       "source": "data/features.json (supabase/mcp) · https://github.com/supabase/mcp · https://code.claude.com/docs/en/tools-reference",
       "compare": {
         "base": "기본 기능으로도 Supabase CLI나 psql이 깔려 있으면 Bash로 다뤄요",
@@ -199,7 +199,7 @@
     },
     "kubernetes-mcp-server": {
       "basis": "doc",
-      "gain": "kubectl을 깔지 않아도 여러 클러스터를 다루고, 필요한 도구 묶음만 켜요",
+      "gain": "kubectl(쿠버네티스 명령 도구)을 깔지 않아도 여러 클러스터를 다루고, 필요한 기능만 켜요",
       "source": "https://github.com/containers/kubernetes-mcp-server · https://code.claude.com/docs/en/tools-reference",
       "compare": {
         "base": "기본 기능으로도 kubectl이 깔려 있으면 Bash로 클러스터를 조회·배포해요",
@@ -209,7 +209,7 @@
     },
     "mcp-server-kubernetes": {
       "basis": "doc",
-      "gain": "쓰던 kubectl·Helm 그대로, 삭제는 막고 조회·배포만 하게 걸 수 있어요",
+      "gain": "쓰던 kubectl·Helm을 그대로 쓰면서, 지우기는 막고 보기·배포만 하게 할 수 있어요",
       "source": "https://github.com/Flux159/mcp-server-kubernetes · data/features.json (Flux159/mcp-server-kubernetes) · https://code.claude.com/docs/en/tools-reference",
       "compare": {
         "base": "기본 기능으로도 kubectl이 깔려 있으면 Bash로 클러스터를 조회·배포해요",
@@ -219,12 +219,12 @@
     },
     "terraform-mcp-server": {
       "basis": "tested",
-      "gain": "최신 provider 버전을 3번 모두 맞혔어요. 기본은 옛 버전을 썼어요",
+      "gain": "클라우드 연결 부품(provider)의 최신 버전을 3번 모두 맞혔어요. 기본은 옛 버전을 썼어요",
       "source": "web/app/src/data/situation_rules.csv (S5-02) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-8)"
     },
     "playwright-mcp": {
       "basis": "tested",
-      "gain": "실제로 눌러 보고 확인해요. 압축된 배포 사이트에선 테스트가 조금 더 정확했어요",
+      "gain": "브라우저를 직접 눌러 보며 확인해요. 코드가 압축된 배포 사이트에선 테스트가 조금 더 정확했어요",
       "source": "web/app/src/data/situation_rules.csv (S6-01, S6-02) · prototype/tool-tests-2026-11/시험5_재설계/결과.md (R3) · prototype/tool-tests-2026-11/시험4_보안리뷰/결과.md (4-2)"
     },
     "chrome-devtools-mcp": {
@@ -234,7 +234,7 @@
     },
     "open-code-review": {
       "basis": "doc",
-      "gain": "널 참조·스레드·XSS·SQL 주입 같은 언어별 규칙을 정해진 단계로 대어 줄마다 리뷰해요",
+      "gain": "언어마다 자주 나는 버그와 보안 구멍(예: SQL 주입) 목록을 정해진 순서로 대어 보며 줄마다 검토해요",
       "source": "https://github.com/alibaba/open-code-review · data/features.json (alibaba/open-code-review) · https://code.claude.com/docs/en/commands · prototype/tool-tests-2026-11/시험4_보안리뷰/결과.md (4-3)",
       "compare": {
         "base": "기본 기능으로도 /code-review가 바뀐 코드의 버그를 찾아요(우리 시험 3개 중 3개). --comment를 붙이면 PR에 남겨요",
@@ -244,7 +244,7 @@
     },
     "tdd-guard": {
       "basis": "doc",
-      "gain": "테스트 없이 구현부터 고치려 하면 실행 전에 막고, 무엇부터 할지 알려 줘요",
+      "gain": "테스트를 쓰기 전에 코드부터 고치려 하면 실행 전에 막고, 무엇부터 할지 알려 줘요",
       "source": "https://github.com/nizos/tdd-guard · https://github.com/nizos/tdd-guard/blob/main/docs/validation-model.md · https://code.claude.com/docs/en/memory",
       "compare": {
         "base": "기본 기능으로도 CLAUDE.md에 '테스트 먼저'를 적을 수 있지만, CLAUDE.md는 강제 설정이 아니라고 문서에 있어요",
@@ -254,19 +254,19 @@
     },
     "trailofbits-skills": {
       "basis": "tested",
-      "gain": "스마트 계약·C/C++ 같은 분야별 보안 감사 절차를 더해요. 같은 버그 찾기 시험은 기본과 같았어요",
+      "gain": "스마트 계약·C/C++ 같은 분야별 보안 점검 순서를 더해요. 같은 버그 찾기 시험은 기본과 같았어요",
       "source": "web/app/src/data/situation_rules.csv (S6-04) · prototype/tool-tests-2026-11/시험5_재설계/결과.md (R1) · data/features.json (trailofbits)",
       "check": "앞 문장(분야별 감사 절차)은 제작자 설명(S6-04b, 화면에 안 올림). 시험한 건 뒤 문장뿐"
     },
     "claude-code-security-review": {
       "basis": "tested",
-      "gain": "PR마다 GitHub에서 자동 보안 검사를 걸어요. 명령 파일은 기본 /security-review와 같았어요",
+      "gain": "코드 변경 요청(PR)이 올라올 때마다 GitHub에서 보안 검사를 자동으로 돌려요. 검사 명령의 내용은 기본 /security-review와 같았어요",
       "source": "web/app/src/data/situation_rules.csv (S6-03) · prototype/tool-tests-2026-11/시험4_보안리뷰/결과.md (4-1) · https://code.claude.com/docs/en/commands",
       "check": "GitHub 자동 검사(Action)는 제작자 설명(S6-03b, 화면에 안 올림). 시험한 건 명령 파일이 기본과 같다는 것뿐"
     },
     "ponytail": {
       "basis": "doc",
-      "gain": "꼭 필요한 만큼만 고치게 하고, 미뤄 둔 지름길(shortcut:)을 목록으로 모아 줘요",
+      "gain": "꼭 필요한 만큼만 고치게 하고, 나중에 고칠 임시 처리(shortcut:)를 목록으로 모아 줘요",
       "source": "https://github.com/DietrichGebert/ponytail · data/features.json (DietrichGebert/ponytail) · https://code.claude.com/docs/en/commands",
       "compare": {
         "base": "기본 기능으로도 /simplify가 바뀐 코드에서 군더더기를 찾아 고쳐요",
@@ -276,7 +276,7 @@
     },
     "floorplan": {
       "basis": "doc",
-      "gain": "앱의 부분·파일·웹 요청을 쉬운 이름으로 이은 클릭형 지도를 HTML 한 장으로 그려요",
+      "gain": "앱의 부분·파일·웹 요청을 쉬운 이름으로 이어, 눌러 보는 지도를 웹 페이지 한 장으로 그려요",
       "source": "https://github.com/haydenschmitty/floorplan · web/app/src/data/situation_rules.csv (S3-03) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-3c)",
       "compare": {
         "base": "기본 검색으로도 큰 코드의 흐름 질문을 다 맞히고 구조를 글로 설명해요(우리 시험)",
@@ -286,7 +286,7 @@
     },
     "unslop-ui": {
       "basis": "tested",
-      "gain": "이미 만든 화면 다듬기에서 숨긴 결함 7개 중 6·5개를 찾았어요(기본 4·5개)",
+      "gain": "이미 만든 화면 다듬기 시험에서 일부러 숨긴 문제 7개 중 6·5개를 찾았어요(기본은 4·5개)",
       "source": "web/app/src/data/tool_traits.json (unslop-ui)",
       "check": "tool_traits에 \"사람 검토 전\" 기준점 비교로 적혀 있음"
     },
@@ -302,7 +302,7 @@
     },
     "pg-aiguide": {
       "basis": "doc",
-      "gain": "Postgres 표 설계·인덱스·pgvector 모범 사례 스킬과 공식 문서 검색을 더해요",
+      "gain": "Postgres DB의 표 설계·인덱스·AI 검색(pgvector) 모범 사례와 공식 문서 찾기를 더해요",
       "source": "https://github.com/timescale/pg-aiguide · data/features.json (timescale/pg-aiguide) · https://code.claude.com/docs/en/tools-reference",
       "compare": {
         "base": "기본 기능으로도 Postgres 스키마·SQL을 짜고, WebFetch로 공식 문서를 읽어 와요",
@@ -312,7 +312,7 @@
     },
     "cc-safety-net": {
       "basis": "doc",
-      "gain": "git reset --hard·rm -rf 같은 위험 명령을 규칙을 안 써도 실행 전에 막아요",
+      "gain": "파일 지우기(rm -rf)·고친 내용 날리기(git reset --hard) 같은 위험한 명령을 따로 설정하지 않아도 실행 전에 막아요",
       "source": "https://github.com/kenryu42/cc-safety-net · https://code.claude.com/docs/en/permissions · https://code.claude.com/docs/en/checkpointing · web/app/src/data/entries.json (token_note)",
       "compare": {
         "base": "기본 기능으로도 막을 명령을 설정에 적으면 막아요. 단 bash -c로 감싼 명령은 못 잡는다고 문서에 있어요",
@@ -332,7 +332,7 @@
     },
     "mcp-use": {
       "basis": "doc",
-      "gain": "MCP 서버·앱 뼈대를 바로 만들고, 검사 화면에서 눌러 보며 시험하고 배포해요",
+      "gain": "MCP 서버를 바로 만들 수 있는 뼈대를 주고, 화면에서 눌러 보며 시험한 뒤 배포까지 해요",
       "source": "https://github.com/mcp-use/mcp-use · data/features.json (mcp-use/mcp-use) · https://code.claude.com/docs/en/mcp",
       "compare": {
         "base": "기본 기능으로도 MCP 서버 코드를 짜고, claude mcp add로 붙여 써 볼 수 있어요",
@@ -352,7 +352,7 @@
     },
     "archify": {
       "basis": "doc",
-      "gain": "구조·흐름·PR 변경을 열어 보는 그림이나 한 장짜리 설명 페이지로 만들어요",
+      "gain": "코드 구조·흐름·PR 변경 내용을 그림이나 한 장짜리 설명 페이지로 만들어요",
       "source": "https://github.com/tt-a1i/archify · data/features.json (tt-a1i/archify) · https://code.claude.com/docs/en/tools-reference",
       "compare": {
         "base": "기본 기능으로도 그림을 HTML·SVG 파일로 직접 써서 만들 수 있어요",
@@ -362,7 +362,7 @@
     },
     "diagram-design": {
       "basis": "doc",
-      "gain": "다이어그램 54종을 내 사이트 색·글꼴에 맞춰 HTML+SVG 한 파일로 그려요",
+      "gain": "도표 54종을 내 사이트의 색·글꼴에 맞춰 웹 파일(HTML+SVG) 하나로 그려요",
       "source": "https://github.com/cathrynlavery/diagram-design · data/features.json (cathrynlavery/diagram-design) · https://code.claude.com/docs/en/tools-reference",
       "compare": {
         "base": "기본 기능으로도 그림을 HTML·SVG 파일로 직접 써서 만들 수 있어요",

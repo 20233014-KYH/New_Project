@@ -453,16 +453,16 @@
    "b": "ecc",
    "relation": "overlap",
    "state": "human_review",
-   "easy": "둘 다 코드 리뷰·테스트 먼저 개발·보안 점검 절차를 갖춘 큰 스킬 묶음이라 같은 일을 해요.",
-   "pick": ""
+   "easy": "둘 다 코드 리뷰·테스트 먼저 개발·보안 점검 절차를 갖춘 큰 스킬 묶음이에요.",
+   "pick": "개발 단계를 명령으로 차례로 밟으려면 agent-skills, 도우미 AI 70여 개와 지난 대화에서 배운 것 이어 쓰기까지 원하면 ECC예요."
   },
   {
    "a": "agent-skills",
    "b": "gsd-core",
    "relation": "overlap",
    "state": "human_review",
-   "easy": "둘 다 스펙 → 계획 → 배포 단계를 명령으로 진행해서 같은 일을 해요.",
-   "pick": ""
+   "easy": "둘 다 스펙 → 계획 → 배포 단계를 명령으로 진행해요.",
+   "pick": "단계별 명령으로 만들려면 agent-skills, 큰 일을 단계로 나눠 진행 상황을 파일에 남기며 여러 날 이어 가려면 gsd-core예요."
   },
   {
    "a": "agent-skills",
@@ -470,7 +470,7 @@
    "relation": "overlap",
    "state": "human_review",
    "easy": "둘 다 스펙·리뷰·배포 명령이 있어서 기획부터 배포까지 같은 일을 해요.",
-   "pick": ""
+   "pick": "스펙→구현→테스트를 명령으로 밟으려면 agent-skills, 아이디어 따져 묻기·브라우저 버그 재현까지 하려면 gstack이에요."
   },
   {
    "a": "agent-skills",
@@ -525,8 +525,8 @@
    "b": "superpowers",
    "relation": "overlap",
    "state": "human_review",
-   "easy": "둘 다 계획 → 테스트 먼저 → 디버깅 → 리뷰로 이어지는 개발 절차 묶음이라 같은 일을 해요.",
-   "pick": ""
+   "easy": "둘 다 계획 → 테스트 먼저 → 디버깅 → 리뷰로 이어지는 개발 절차 묶음이에요.",
+   "pick": "단계마다 명령을 직접 골라 쓰려면 agent-skills, 명령 없이 질문부터 테스트까지 정해진 순서를 따르게 하려면 superpowers예요."
   },
   {
    "a": "agent-skills",
@@ -1437,8 +1437,8 @@
    "b": "gstack",
    "relation": "overlap",
    "state": "human_review",
-   "easy": "ECC와 gstack에는 점검·배운 것 기록·PR 리뷰처럼 거의 같은 기능이 있어요. 둘 다 큰 도구 모음이라 하나만 켜도 돼요.",
-   "pick": ""
+   "easy": "ECC와 gstack에는 점검·PR 리뷰처럼 거의 같은 기능이 있어요.",
+   "pick": "아이디어 따져 묻기·실제 브라우저 QA는 gstack, 보안 검사와 여러 분야 도우미 AI(70여 개)는 ECC예요."
   },
   {
    "a": "ecc",
@@ -1509,8 +1509,8 @@
    "b": "ecc",
    "relation": "overlap",
    "state": "tested",
-   "easy": "superpowers와 ECC 둘 다 계획·테스트·리뷰 순서를 정해요. 같이 켜면 겹치는 기능은 안 쓰이고 토큰만 더 들어서 하나면 돼요.",
-   "pick": ""
+   "easy": "superpowers와 ECC 둘 다 계획·테스트·리뷰 순서를 정해요. 같이 켜 보니 겹치는 기능은 안 쓰이고 토큰만 더 들었어요.",
+   "pick": "작업 순서만 잡으려면 superpowers, 검토·보안을 나눠 맡는 도우미 AI까지 쓰려면 ECC예요."
   },
   {
    "a": "ecc",
@@ -1685,8 +1685,8 @@
    "b": "gsd-core",
    "relation": "overlap",
    "state": "human_review",
-   "easy": "superpowers와 gsd-core 둘 다 계획부터 실행까지 작업 순서 전체를 정해요. 같은 일이라 하나만 켜면 돼요.",
-   "pick": ""
+   "easy": "superpowers와 gsd-core 둘 다 계획부터 실행까지 작업 순서 전체를 정해요.",
+   "pick": "질문·계획·테스트 순서대로 만들려면 superpowers, 큰 일을 단계로 나눠 진행 상황을 파일에 남기며 이어 가려면 gsd-core예요."
   },
   {
    "a": "gsd-core",
