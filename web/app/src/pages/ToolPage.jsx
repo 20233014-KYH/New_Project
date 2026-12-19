@@ -72,12 +72,13 @@ export default function ToolPage() {
 
   const inBox = box.includes(tool.id)
   const scope = tool.scope || {}
+  // 12/20 형원 "역할 범위가 무슨 말인지, 아래 것들도 무슨 말인지 모름" → 이름 아래에 한 줄 뜻(낱말 풀이와 같은 말)
   const parts = [
-    ['스킬', scope.skills],
-    ['명령', scope.commands],
-    ['에이전트', scope.agents],
-    ['MCP 도구', scope.mcp],
-    ['훅', scope.hooks_total],
+    ['스킬', scope.skills, '일하는 방법을 적어 둔 설명서'],
+    ['명령', scope.commands, '/로 부르는 단축 명령'],
+    ['에이전트', scope.agents, '일을 나눠 맡는 도우미 AI'],
+    ['MCP 도구', scope.mcp, 'Claude가 다른 프로그램(브라우저·DB 등)을 쓰게 해 주는 기능'],
+    ['훅', scope.hooks_total, '정해진 순간에 저절로 도는 작은 프로그램'],
   ]
   const pm = Math.max(1, ...parts.map(p => p[1] || 0))
   const ourVer = splitVer(tool.version), latestVer = splitVer(tool.latest_release)
@@ -218,15 +219,19 @@ export default function ToolPage() {
                   </>}
             </div>
 
-            <h2 style={{ fontSize: 16 }}>역할 범위 <Link to="/help" style={{ fontSize: 13, fontWeight: 400 }}>낱말 뜻</Link></h2>
+            <h2 style={{ fontSize: 16, marginBottom: 'var(--s1)' }}>이 도구에 들어 있는 것 <Link to="/help" style={{ fontSize: 13, fontWeight: 400 }}>낱말 뜻</Link></h2>
+            {tool.scope && <p className="mute" style={{ fontSize: 13, margin: 0 }}>켜 두면 Claude가 쓸 수 있게 되는 것의 개수예요. 직접 켜서 셌어요.</p>}
             {tool.scope
-              ? parts.map(([k, v]) => (
-                  <div key={k} className="sb-row">
-                    <span>{k}</span>
-                    <div className="sb-track">
-                      <div className="sb-fill" style={{ width: `${(v || 0) / pm * 100}%` }} />
+              ? parts.map(([k, v, d]) => (
+                  <div key={k}>
+                    <div className="sb-row">
+                      <span>{k}</span>
+                      <div className="sb-track">
+                        <div className="sb-fill" style={{ width: `${(v || 0) / pm * 100}%` }} />
+                      </div>
+                      <span className="n">{v || 0}</span>
                     </div>
-                    <span className="n">{v || 0}</span>
+                    <div className="mute" style={{ fontSize: 12.5, marginTop: 2 }}>{d}</div>
                   </div>
                 ))
               : <p className="mute">켜 두면 불러오는 것도 재지 않았어요(이유는 위에 적었어요)</p>
@@ -247,6 +252,7 @@ export default function ToolPage() {
               <dt>라이선스</dt>
               <dd>
                 {tool.license || (tool.license_unknown ? 'GitHub가 종류를 알아보지 못했어요. 저장소의 LICENSE 파일을 확인해 주세요' : '확인 안 됨')}
+                {tool.license && <span className="mute" style={{ fontSize: 12.5 }}> (이 도구를 쓰고 고쳐도 되는 조건)</span>}
                 {tool.license_note && <div className="mute" style={{ fontSize: 12.5 }}>{tool.license_note}</div>}
               </dd>
               <dt>GitHub 별</dt><dd className="n">{fmt(tool.stars)} <span className="mute" style={{ fontSize: 12.5 }}>(관심 있는 사람 수)</span></dd>

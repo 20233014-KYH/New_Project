@@ -273,6 +273,8 @@ export default function GuidePage() {
     // '중요한 것' 기준으로 따로 시험한 줄(situation_priority.csv)이 있는 상황 수 / 없어서 규칙의 결과로 고른 상황 수.
     // 결과 위 문장을 사실대로 쓰려고 센다(12/8 검수: '빨리 끝내기' 줄이 거의 없는데 "가장 중요하게 보고 골랐어요"라고 나왔음)
     let byPick = 0, byResult = 0
+    // 12/20 형원 "추천해 주고 안 깔아도 된다고 하면 이상하다": 고민마다 따로 본다는 걸 결과 첫 줄에 숫자로 말하려고 센다
+    let withTool = 0
     for (const sid of picked) {
       const rec = await getRecommend(box, { ...ans, situation: sid, priority: pr })
       const c = rec.situation
@@ -285,6 +287,7 @@ export default function GuidePage() {
           cost: skipCost ? '' : c.cost, basePick: c.pick?.base ? c.pick.reason : '', alts: otherPicks(c.id, pr) })
         continue
       }
+      withTool++
       // '또는'으로 묶인 도구는 하나만. 대신 드는 것(규칙의 비용 칸)과 기본 기능과 비교 전인지도 같이 보여 준다.
       // 비용 칸은 규칙의 도구 목록 전체 이야기라, 중요한 것 기준으로 여러 도구 중 하나를 골랐을 때는 붙이지 않는다(엉뚱한 도구 비용이 붙지 않게)
       const costFits = !c.pick || c.tools.length === 1
@@ -308,7 +311,7 @@ export default function GuidePage() {
     const nameOf = id => tools.find(t => t.id === id)?.name || id
     enough.forEach(e => { e.alts = e.alts.map(a => ({ ...a, names: a.tools.map(nameOf) })) })
     const design = wantDesign ? await Promise.all(DESIGN_TOOLS.map(id => getTool(id))) : []
-    setResult({ final, dropped, enough, byPick, byResult, priority: pr, design: design.filter(Boolean), tokens: final.reduce((s, c) => s + (tok(c.id) || 0), 0) })
+    setResult({ final, dropped, enough, withTool, byPick, byResult, priority: pr, design: design.filter(Boolean), tokens: final.reduce((s, c) => s + (tok(c.id) || 0), 0) })
     setStep(5)
   }
 
@@ -363,20 +366,25 @@ export default function GuidePage() {
           {ftNote && filledBy === 'ai' && (
             <p role="status" style={{ margin: 'var(--s3) 0 0' }}>
               <b>AI가 이렇게 이해했어요</b> · {ftNote}{' '}
-              <span className="mute" style={{ fontSize: 14 }}>아래 답을 AI가 골라 뒀어요.{ftDefaults && ` ${ftDefaults}`} 틀리면 버튼으로 고쳐 주세요.</span>
+              {/* 12/20 형원: '틀리면 버튼으로'에서 버튼이 뭔지 모름 → 아래 질문에 ✓로 표시된 답이 AI가 고른 것이라고 바로 말함 */}
+              <span className="mute" style={{ fontSize: 14 }}>아래 질문에서 ✓ 표시된 답이 AI가 고른 거예요.{ftDefaults && ` ${ftDefaults}`} 틀리면 맞는 답을 눌러 바꿔 주세요.</span>
             </p>
           )}
           {ftNote && filledBy === 'words' && (
             <p role="status" style={{ margin: 'var(--s3) 0 0' }}>
               <b>글에서 찾은 낱말로 골랐어요</b> · {ftNote}{' '}
               <span className="mute" style={{ fontSize: 14 }}>
-                {fellBack ? 'AI가 답하지 못해서 ' : ''}글에 있는 낱말을 보고 골랐어요.{ftDefaults && ` ${ftDefaults}`} 틀리면 아래 버튼으로 고쳐 주세요.
+                {fellBack ? 'AI가 답하지 못해서 ' : ''}글에 있는 낱말을 보고 골랐어요. 아래 질문에서 ✓ 표시된 답이 고른 거예요.{ftDefaults && ` ${ftDefaults}`} 틀리면 맞는 답을 눌러 바꿔 주세요.
               </span>
             </p>
           )}
           {(filledBy === 'ai' || filledBy === 'words') && !picked.length && (
             <p role="status" style={{ margin: 'var(--s2) 0 0', fontSize: 15 }}>
-              {wantDesign ? '디자인 말고 다른 도구는 ' : ''}아래 <b>{fields.length ? '4번' : '2번'}</b>에서 하려는 일{tokenHint ? '이나 토큰이 많이 드는 곳(긴 명령 출력, 연결한 도구의 큰 결과, 사용량 보기 등)' : ''}을 하나 골라 주시면 맞는 도구를 골라 드려요.
+              {/* 12/20 형원: 이 줄이 어렵다 → 할 일 하나만 말함. 디자인은 따로 보여 준다는 것, 토큰 도구는 어디서 토큰이 드는지에 따라 다르다는 것만 */}
+              {wantDesign ? '디자인 도구는 결과 아래에 따로 보여 드려요. ' : ''}
+              {tokenHint
+                ? <>토큰을 아끼는 도구는 토큰이 어디서 많이 드는지에 따라 달라요. 아래 <b>{fields.length ? '4번' : '2번'}</b>에서 그곳을 눌러 주세요.</>
+                : <>아래 <b>{fields.length ? '4번' : '2번'}</b>에서 하려는 일을 눌러 주시면 맞는 도구를 골라 드려요.</>}
             </p>
           )}
         </div>
@@ -454,6 +462,12 @@ export default function GuidePage() {
               {filledBy === 'goal' && ` 질문의 답은 '${goals.find(g => g.id === goalParam)?.label || '고른 상황'}'에 맞춰 골라 뒀어요.`}
             </p>
             {tokenHint && <p style={{ fontSize: 15 }}>토큰을 아끼는 도구는 어디서 토큰이 많이 드는지에 따라 달라서 아직 고르지 않았어요. 위 4번에서 골라 주세요.</p>}
+            {/* 12/20 형원: 도구를 추천하면서 안 깔아도 된다고 하면 헷갈림 → 고른 고민마다 따로 봤다는 것을 먼저 말함 */}
+            {result.final.length > 0 && result.enough.length > 0 && (
+              <p style={{ fontSize: 16 }}>
+                고른 고민 {result.withTool + result.enough.length}개를 하나씩 봤어요. <b>{result.withTool}개</b>는 도구를 깔면 나아지고, <b>{result.enough.length}개</b>는 지금 상황에선 Claude만으로 충분해요.
+              </p>
+            )}
             {/* 12/16 가시성 검수: 깔 도구·토큰·안 깔아도 되는 일이 같은 회색 글로 섞여 있어서 세 덩어리로 나눔 */}
             {result.final.length === 0 && picked.length > 0 && (
               <p>고른 일은 Claude 기본 기능으로도 충분했어요. 따로 깔지 않아도 돼요.
@@ -466,8 +480,9 @@ export default function GuidePage() {
                   <div key={c.id} className="pair">
                     <div style={{ flex: 1 }}>
                       <Link to={`/tool/${c.id}`}><b>{c.name}</b></Link>
-                      <small>{c.why}{c.inBox ? ' · 이미 담겨 있어요' : ''}</small>
-                      {c.good && <small className="ev"><b>좋은 점</b> {c.good}</small>}
+                      {/* 12/20 형원: 고민 문장만 있으면 이 도구가 토큰을 빨리 줄인다는 말로 읽힘 → '이 고민에'를 붙임 */}
+                      <small><b>이 고민에</b> {c.why}{c.inBox ? ' · 이미 담겨 있어요' : ''}</small>
+                      {c.good && <small className="ev"><b>깔면 좋은 점</b> {c.good}</small>}
                       {c.cost && <small className="ev"><b>알아 둘 점</b> {c.cost}</small>}
                       {c.untested && <small className="ev">기본 기능과 비교한 시험은 아직 안 했어요.</small>}
                       <InstallSteps id={c.id} name={c.name} repo={c.repo} />
@@ -486,7 +501,7 @@ export default function GuidePage() {
             {result.enough.length > 0 && (
               <div className="result-skip">
                 {/* 12/19 형원: '토큰이 빨리 줄어요'만 보이면 왜 안 깔아도 되는지 모름 → 고민 + "안 깔아도 돼요" 결론 한 줄을 먼저, 시험 숫자는 접어 둠 */}
-                <h3 className="result-h" style={{ marginTop: 0 }}>이 고민은 안 깔아도 돼요</h3>
+                <h3 className="result-h" style={{ marginTop: 0 }}>지금 상황에선 안 깔아도 되는 고민</h3>
                 <p className="mute" style={{ margin: 0, fontSize: 14 }}>같은 일을 직접 시켜 보니 Claude 기본 기능으로 해결됐어요.</p>
                 {result.enough.map(e => {
                   const why = (SKIP_WHY[e.id] || plainFact(e.basePick) || plainFact(e.base)).replace(/([^.])$/, '$1.')

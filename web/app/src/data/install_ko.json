@@ -37,8 +37,8 @@
         { "where": "terminal", "cmd": "uv tool install --python 3.13 \"headroom-ai[all]\"" },
         { "where": "terminal", "cmd": "headroom wrap claude" }
       ],
-      "note": "플러그인이 아니라, 내 컴퓨터에 프록시를 띄우고 Claude Code를 그 뒤에 두는 방식이에요.",
-      "needs": "Python 3.11 이상, uv",
+      "note": "Claude Code 플러그인이 아니라 내 컴퓨터에서 따로 도는 프로그램이에요. 두 번째 명령으로 Claude Code를 켜면, 주고받는 내용을 이 프로그램이 먼저 줄여 줘요.",
+      "needs": "Python 3.11 이상, uv(파이썬 프로그램을 까는 도구)",
       "check": { "where": "terminal", "cmd": "headroom doctor", "text": "제대로 연결됐는지 점검해 줘요." },
       "off": { "where": "terminal", "cmd": "headroom unwrap claude", "text": "" },
       "source": "https://github.com/headroomlabs-ai/headroom#start-here"
