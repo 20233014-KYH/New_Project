@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getTool, getTools, getCategories, fmt, tokenRank, workCostNote } from '../api.js'
+import { getTool, getTools, getCategories, fmt, tokenRank, workCostNote, aiNoneFixedCount } from '../api.js'
 import InstallSteps from '../components/InstallSteps.jsx'
 import { PairRow, evidenceWord } from '../components/Reason.jsx'
 import { owner, githubUrl } from '../components/ToolItem.jsx'
+import { josa, joinJosa } from '../josa.js'
 
 function getBox() {
   try { return JSON.parse(sessionStorage.getItem('inv-box') || '[]') } catch { return [] }
@@ -18,16 +19,32 @@ function measuredOn(note) {
   return m ? `${m[1]} · Claude Code ${m[2]}` : ''
 }
 
+// 버전 표시(12/19 다시 보기): 'chrome-devtools-mcp-v1.11.0'처럼 패키지 이름이 붙은 태그는 번호만 보여 주고,
+// 다른 패키지 태그끼리(ctx7@… vs @upstash/context7-mcp@…)는 비교하지 않는다. 우리 버전이 없으면 '새로 나왔어요'라고 하지 않는다
+function splitVer(s) {
+  const m = /^(.*?)(v?\d+(?:\.\d+)+(?:-[\w.]+)?)$/.exec(String(s || '').trim())
+  return m ? { pkg: m[1].replace(/[-@_]+$/, ''), num: m[2] } : null
+}
+function newerVer(a, b) {
+  const pa = a.replace(/^v/, '').split('-')[0].split('.').map(Number)
+  const pb = b.replace(/^v/, '').split('-')[0].split('.').map(Number)
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0)
+  }
+  return false
+}
+
 export default function ToolPage() {
   const { id } = useParams()
-  const [tool, setTool] = useState(null)
+  const [tool, setTool] = useState(undefined)   // undefined = 불러오는 중, null = 없는 도구
   const [catName, setCatName] = useState({})
   const [box, setBox] = useState(getBox)
   const [catOf, setCatOf] = useState({})
   const [nameOf, setNameOf] = useState({})
 
   useEffect(() => {
-    getTool(id).then(setTool)
+    setTool(undefined)
+    getTool(id).then(t => setTool(t || null), () => setTool(null))
     getTools().then(ts => {
       setCatOf(Object.fromEntries(ts.map(t => [t.id, t.category])))
       setNameOf(Object.fromEntries(ts.map(t => [t.id, t.name])))
@@ -45,7 +62,13 @@ export default function ToolPage() {
     saveBox(next)
   }
 
-  if (!tool) return <main><div className="c"><p className="mute">불러오는 중…</p></div></main>
+  if (tool === undefined) return <main><div className="c"><p className="mute" role="status">불러오는 중…</p></div></main>
+  if (!tool) return (
+    <main><div className="c">
+      <h1 tabIndex={-1}>찾는 도구가 없어요</h1>
+      <p className="mute">주소가 틀렸거나 목록에서 빠진 도구예요. <Link to="/box">둘러보기</Link>에서 다시 찾아 주세요.</p>
+    </div></main>
+  )
 
   const inBox = box.includes(tool.id)
   const scope = tool.scope || {}
@@ -57,6 +80,10 @@ export default function ToolPage() {
     ['훅', scope.hooks_total],
   ]
   const pm = Math.max(1, ...parts.map(p => p[1] || 0))
+  const ourVer = splitVer(tool.version), latestVer = splitVer(tool.latest_release)
+  const showLatest = latestVer && tool.latest_release !== tool.version && (!ourVer || ourVer.pkg === latestVer.pkg)
+  const isNewer = ourVer && latestVer && ourVer.pkg === latestVer.pkg && newerVer(latestVer.num, ourVer.num)
+  const zeroNote = tool.tokens === 0 && (/-(\d[\d,]*)토큰/.exec(tool.token_note || '') || /(\d[\d,]*)토큰 줄었/.exec(tool.token_note || ''))
 
   const samePairs = (tool.pairs || []).filter(p => !catOf[p.otherId] || catOf[p.otherId] === tool.category)
   const otherPairs = (tool.pairs || []).filter(p => catOf[p.otherId] && catOf[p.otherId] !== tool.category)
@@ -86,7 +113,7 @@ export default function ToolPage() {
                     : tool.when_ko && <p style={{ margin: 'var(--s1) 0 0' }}><b>이럴 때 쓰세요</b> · {tool.when_ko}</p>}
                   <p className="mute" lang="en" style={{ fontSize: 13, margin: 'var(--s1) 0 0' }}>GitHub 원문: {tool.desc_en}</p>
                   <p className="mute" style={{ fontSize: 13, margin: 0 }}>
-                    {tool.summary_draft ? '한국어 소개는 AI가 GitHub 원문을 읽고 쉽게 옮긴 거예요.' : '한국어 소개는 GitHub 원문을 쉬운 말로 옮긴 거예요.'}
+                    {tool.summary_draft ? '한국어 소개는 AI가 GitHub 원문을 읽고 쉽게 옮긴 거예요.' : '한국어 소개는 GitHub 원문을 바탕으로 쉬운 말로 다시 쓴 거예요.'}
                   </p>
                 </>
               : <>
@@ -104,7 +131,7 @@ export default function ToolPage() {
 
         {clashes.length > 0 && (
           <div className="banner" role="status">
-            <b>도구함의 {clashes.map(p => p.otherId).join(', ')}와 겹쳐요.</b> 같이 켜면 비슷한 일을 하는 설명을 둘 다 읽어요.
+            <b>도구함의 {joinJosa(clashes.map(p => nameOf[p.otherId] || p.otherId), '와')} 겹쳐요.</b> 같이 켜면 비슷한 일을 하는 설명을 둘 다 읽어요.
           </div>
         )}
 
@@ -142,12 +169,12 @@ export default function ToolPage() {
                 <dl>
                   <dt style={{ fontWeight: 600 }}>기본 기능으로도</dt><dd style={{ margin: "0 0 var(--s2)" }}>{s.base}</dd>
                   <dt style={{ fontWeight: 600 }}>{s.resultType === '기본충분' ? '시험 결과: 기본 기능으로 충분했어요' : s.resultType === '주의' ? '주의 (직접 시험)' : '이 도구를 깔면 더 좋은 때'}</dt><dd style={{ margin: "0 0 var(--s2)" }}>{s.better}</dd>
-                  <dt style={{ fontWeight: 600 }}>알아 둘 점</dt><dd style={{ margin: 0 }}>{s.cost}</dd>
+                  <dt style={{ fontWeight: 600 }}>알아 둘 점</dt><dd style={{ margin: 0 }}>{s.cost && s.cost.trim() !== '-' ? s.cost : '따로 없어요'}</dd>
                 </dl>
                 {s.picks.length > 0 && (
                   <ul style={{ margin: 'var(--s2) 0 0', paddingLeft: '1.2em' }}>
                     {s.picks.map(p => (
-                      <li key={p.priority}><b>{p.label}</b>이 중요하면 → {p.chosen === tool.name ? <b>{p.chosen}</b> : p.chosen} · {p.reason}</li>
+                      <li key={p.priority}><b>{p.label}</b>{josa(p.label, '이').slice(p.label.length)} 중요하면 → {p.chosen === tool.name ? <b>{p.chosen}</b> : p.chosen} · {p.reason}</li>
                     ))}
                   </ul>
                 )}
@@ -164,9 +191,9 @@ export default function ToolPage() {
               <PairRow key={p.otherId} p={p} extra={catName[catOf[p.otherId]] || ''}
                 title={<Link to={`/tool/${p.otherId}`}>{nameOf[p.otherId] || p.otherId}</Link>} />
             ))}
-            {otherNone > 0 && <p className="mute">나머지 다른 분야 도구 {otherNone}개와는 하는 일이 겹치지 않아요{otherNoneAi > 0 && ` (그중 ${otherNoneAi}개는 AI 추정)`}.</p>}
+            {otherNone > 0 && <p className="mute">{otherPairs.some(p => p.relation !== 'none') ? '나머지 ' : ''}다른 분야 도구 {otherNone}개와는 하는 일이 겹치지 않아요{otherNoneAi > 0 && (otherNoneAi === otherNone ? ' (모두 AI 추정)' : ` (그중 ${otherNoneAi}개는 AI 추정)`)}.</p>}
             <p className="note">
-              'AI 추정'은 Claude와 Codex가 따로(새 도구는 Claude가 세 번) 도구 문서를 읽고 모두 같은 답을 낸 판정이에요. 같은 분야 도구끼리는 모두 팀원이 확인하거나 직접 써 봤고, AI 판정만으로 올린 건 분야가 다른 짝뿐이에요. 팀원이 다시 본 158쌍에서 겹치는 짝을 AI가 '안 겹쳐요'라고 한 적은 없었어요.
+              'AI 추정'은 Claude와 Codex가 따로(새 도구는 Claude가 세 번) 도구 문서를 읽고 모두 같은 답을 낸 판정이에요. 같은 분야 도구끼리는 모두 팀원이 확인하거나 직접 써 봤고, AI 판정만으로 올린 건 분야가 다른 짝뿐이에요. 다만 팀원이 다시 본 짝 중 {aiNoneFixedCount()}쌍은 AI가 '안 겹쳐요'라고 한 것을 팀원이 '일부 겹쳐요'로 고쳤어요. AI 추정인 '안 겹쳐요'는 덜 단단한 판정이에요.
               토큰 비교는 켜 두면 처음 읽는 양이에요. 훅이나 MCP 도구가 일하는 동안 늘리거나 줄이는 양은 빠져 있어요.{' '}
               <Link to="/help">판정 낱말 풀이</Link>
             </p>
@@ -185,6 +212,7 @@ export default function ToolPage() {
                 : <>
                     대화를 시작하면 Claude가 이 도구 설명을 먼저 읽느라 늘어나는 양이에요(이 도구 하나만 켜고 첫 응답에서 직접 잼).
                     {tokenRank(tool.tokens) && ` ${tokenRank(tool.tokens)}.`} 빈 대화 크기는 Claude 앱·터미널마다 달라서, 여기엔 이 도구가 더하는 양만 적었어요.
+                    {zeroNote && ` 재 보니 늘지 않았어요(도구 없을 때보다 오히려 ${zeroNote[1]}토큰 적게 나왔지만 왜 줄었는지는 확인하지 못해 0으로 적었어요).`}
                     {measuredOn(tool.token_note) && ` 잰 때: ${measuredOn(tool.token_note)}.`}
                     {workCostNote(tool) && ` ${workCostNote(tool)}`}
                   </>}
@@ -203,6 +231,7 @@ export default function ToolPage() {
                 ))
               : <p className="mute">측정하지 않아서 확인 안 됨</p>
             }
+            {tool.scope && tool.scope_note && <p className="mute" style={{ fontSize: 13 }}>{tool.scope_note}</p>}
 
             <dl style={{ marginTop: 'var(--s6)' }}>
               <dt>GitHub 주소</dt>
@@ -210,11 +239,15 @@ export default function ToolPage() {
                 <a href={githubUrl(tool.repo)} target="_blank" rel="noopener noreferrer">{tool.repo}</a>
                 <div className="mute" style={{ fontSize: 12.5 }}>앞부분({owner(tool.repo)})은 만든 사람·팀, 뒷부분({(tool.repo || '').split('/')[1]})은 저장소 이름이에요. 눌러서 설치 방법을 볼 수 있어요.</div>
               </dd>
-              <dt>우리가 확인한 버전</dt><dd className="n">{tool.version || '확인 안 됨'}</dd>
-              {tool.latest_release && tool.latest_release !== tool.version && <>
-                <dt>지금 최신 버전</dt><dd className="n">{tool.latest_release} <span className="mute" style={{ fontSize: 12.5 }}>(우리가 확인한 뒤 새로 나왔어요)</span></dd>
+              <dt>우리가 확인한 버전</dt><dd className="n">{ourVer && (!latestVer || ourVer.pkg === latestVer.pkg) ? ourVer.num : (tool.version || '기록 없음')}</dd>
+              {showLatest && <>
+                <dt>GitHub 최신 버전</dt><dd className="n">{latestVer.num}{isNewer && <span className="mute" style={{ fontSize: 12.5 }}> (우리가 확인한 뒤 새로 나왔어요)</span>}</dd>
               </>}
-              <dt>라이선스</dt><dd>{tool.license || '확인 안 됨'}</dd>
+              <dt>라이선스</dt>
+              <dd>
+                {tool.license || (tool.license_unknown ? 'GitHub가 종류를 알아보지 못했어요. 저장소의 LICENSE 파일을 확인해 주세요' : '확인 안 됨')}
+                {tool.license_note && <div className="mute" style={{ fontSize: 12.5 }}>{tool.license_note}</div>}
+              </dd>
               <dt>GitHub 별</dt><dd className="n">{fmt(tool.stars)} <span className="mute" style={{ fontSize: 12.5 }}>(관심 있는 사람 수)</span></dd>
               <dt>최근 업데이트</dt><dd className="n">{tool.pushed_at ? tool.pushed_at.slice(0, 10) : '—'}</dd>
             </dl>

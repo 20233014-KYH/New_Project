@@ -180,7 +180,7 @@ export default function BoxPage() {
                                   <Link to={`/tool/${id}`}>{nameOf(id)}</Link>
                                   <span>
                                     <span className="n mute" style={{ fontSize: 14 }}>
-                                      {byId[id]?.tokens == null ? '토큰 못 잼' : `+${fmt(byId[id].tokens)}`}
+                                      {byId[id]?.tokens == null ? '토큰 안 잼' : `+${fmt(byId[id].tokens)}`}
                                     </span>{' '}
                                     <button className="add" aria-pressed="true" aria-label={`${nameOf(id)} 빼기`} onClick={() => toggleBox(id)}>빼기</button>
                                   </span>
@@ -221,7 +221,7 @@ export default function BoxPage() {
                         {main.map(p => <PairRow key={`${p.a}-${p.b}`} p={p} title={title(p)} />)}
                         {situ.length > 0 && (
                           <details style={{ marginTop: 'var(--s3)' }}>
-                            <summary>일부 겹쳐요 {situ.length}쌍 · 하는 일에 따라 하나를 골라 켜요</summary>
+                            <summary>일부 겹쳐요 {situ.length}쌍 · 하는 일에 따라 둘 다 쓰거나 하나만 써요</summary>
                             <p className="note" style={{ margin: 'var(--s2) 0' }}>토큰 비교는 켜 두면 처음 읽는 양이에요. 훅이나 MCP 도구가 일하는 동안 늘리거나 줄이는 양은 빠져 있어요.</p>
                             {situ.map(p => <PairRow key={`${p.a}-${p.b}`} p={p} title={title(p)} />)}
                           </details>
@@ -241,7 +241,7 @@ export default function BoxPage() {
             </div>
 
             <div className="row-actions">
-              <Link className="btn btn-p" to="/ask/situation">다음: 질문 세 가지 →</Link>
+              <Link className="btn btn-p" to="/ask/situation">다음: 질문 네 가지 →</Link>
               <button className="btn" onClick={clearBox}>도구함 비우기</button>
             </div>
           </>

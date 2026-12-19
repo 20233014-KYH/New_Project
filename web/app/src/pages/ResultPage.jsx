@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { getTools, getRecommend, fmt, PRIORITY_LABEL } from '../api.js'
 import Steps from '../components/Steps.jsx'
 import Reason from '../components/Reason.jsx'
+import { josa, joinJosa } from '../josa.js'
 
 const WORK_LABEL = { bugfix: '버그 고치기', feature: '새 기능 만들기', unknown: '잘 모르겠어요' }
 const SHELL_LABEL = { bash: 'bash / zsh', powershell: 'PowerShell', unknown: '잘 모르겠어요' }
@@ -20,7 +21,7 @@ function SituationCardView({ s, priority }) {
     <>
     {s.pick && (
       <div className="banner" role="status" style={{ marginBottom: 'var(--s4)' }}>
-        <b>{s.pick.label}이 중요하다면 → </b>
+        <b>{josa(s.pick.label, '이')} 중요하다면 → </b>
         {s.pick.base
           ? <b>기본 기능으로 충분해요</b>
           : s.pick.tools.map((t, i) => (
@@ -54,12 +55,12 @@ function SituationCardView({ s, priority }) {
         <p>{s.better}</p>
         {s.tools.filter(t => t.overlapWith?.length).map(t => (
           <p key={`ov-${t.id}`} className="banner" role="status" style={{ margin: 'var(--s2) 0 0' }}>
-            <b>{t.name} · 도구함의 {t.overlapWith.join(', ')}와 겹쳐요.</b> 같이 켜면 비슷한 설명을 둘 다 읽어서 토큰만 늘 수 있어요.
+            <b>{t.name} · 도구함의 {joinJosa(t.overlapWith.map(o => byId[o]?.name || o), '와')} 겹쳐요.</b> 같이 켜면 비슷한 설명을 둘 다 읽어서 토큰만 늘 수 있어요.
           </p>
         ))}
         {s.tools.filter(t => t.similarTo?.length).map(t => (
           <p key={`si-${t.id}`} className="mute" style={{ margin: 'var(--s2) 0 0' }}>
-            {t.name} · 도구함의 {t.similarTo.join(', ')}와 기능이 일부 겹쳐요. 더 깔기 전에 이미 있는 도구로 되는지 먼저 확인해 보세요.
+            {t.name} · 도구함의 {joinJosa(t.similarTo.map(o => byId[o]?.name || o), '와')} 기능이 일부 겹쳐요. 더 깔기 전에 이미 있는 도구로 되는지 먼저 확인해 보세요.
           </p>
         ))}
       </div>
@@ -199,7 +200,7 @@ export default function ResultPage() {
                     <p>
                       {x.group
                         ? <>같은 일을 하는 {x.group.map(id => byId[id]?.name || id).join(', ')} 중 {byId[x.keep]?.name || x.keep}만 남겨요</>
-                        : <>{byId[x.keep]?.name || x.keep}와 겹쳐요</>}
+                        : <>{josa(byId[x.keep]?.name || x.keep, '와')} 겹쳐요</>}
                       ({x.review}).{' '}
                       이 도구를 끄면 대화를 시작할 때 읽는 양이 약 <b className="n">{fmt(x.save)}</b>토큰 줄어요(하나만 켜서 잰 값이라 참고용이에요).
                     </p>
@@ -226,10 +227,10 @@ export default function ResultPage() {
                     ))}
                     {!x.warnings.length && <p className="mute">주의: {x.caution}</p>}
                     {x.unknown.length > 0 && (
-                      <p className="mute">{x.unknown.map(id => byId[id]?.name || id).join(', ')}와는 아직 판정하지 않았어요.</p>
+                      <p className="mute">{joinJosa(x.unknown.map(id => byId[id]?.name || id), '와')}는 아직 판정하지 않았어요.</p>
                     )}
                     <p>
-                      <span className={`tag ${x.blocked || x.warnings.length ? 'ov' : 'si'}`}>{x.verdict}</span>{' '}
+                      <span className={`tag ${x.blocked || x.warnings.length ? 'ov' : /거의 없/.test(x.verdict) ? 'no' : 'si'}`}>{x.verdict}</span>{' '}
                       <span className="mute" style={{ fontSize: 13 }}>직접 시험 · {x.date}</span>
                     </p>
                   </div>

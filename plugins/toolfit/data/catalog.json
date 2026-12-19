@@ -605,7 +605,7 @@
    "b": "archify",
    "relation": "situational",
    "state": "ai_estimate",
-   "easy": "둘 다 아키텍처·순서 다이어그램을 그려 주는 같은 일을 해요.",
+   "easy": "둘 다 아키텍처·순서 다이어그램을 그려 줘요. archify는 코드·계획을 바로 그림으로 바꾸고, diagram-design은 브랜드 스타일에 맞춰 그려요.",
    "pick": ""
   },
   {
@@ -621,7 +621,7 @@
    "b": "floorplan",
    "relation": "situational",
    "state": "human_review",
-   "easy": "둘 다 코드를 읽어 앱 구조 지도를 그려 주는 같은 일을 해요.",
+   "easy": "둘 다 코드를 읽어 앱 구조 지도를 그려 줘요. archify는 공유할 다이어그램, floorplan은 부분마다 쉬운 영어 설명이 붙은 지도예요.",
    "pick": ""
   },
   {
@@ -813,7 +813,7 @@
    "b": "rtk",
    "relation": "situational",
    "state": "tested",
-   "easy": "caveman을 플러그인으로만 깔면 말만 줄여서 rtk와 겹치지 않아요. CLI로 전부 깔면 명령 출력 줄이기가 켜져 rtk와 같은 일을 해요.",
+   "easy": "caveman을 플러그인으로만 깔면 말만 줄여서 rtk와 겹치지 않아요. CLI로 전부 깔면 명령 출력 줄이기가 켜져서 그 부분이 rtk와 겹쳐요.",
    "pick": ""
   },
   {
@@ -829,7 +829,7 @@
    "b": "caveman",
    "relation": "situational",
    "state": "tested",
-   "easy": "같이 켜도 superpowers의 디버깅 순서를 지켰고, caveman 덕분에 토큰은 줄었어요. 다만 쉬운 버그로만 써 봤어요.",
+   "easy": "옛 버전 caveman(4.0.1)은 같이 켜면 superpowers의 디버깅 순서를 3번 모두 건너뛰었어요. 4.1.0은 순서를 지켰고 토큰은 줄었어요. 다만 버그 한 종류로만 써 봤어요.",
    "pick": ""
   },
   {
@@ -926,7 +926,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "ECC에도 chrome-devtools-mcp와 같은 브라우저 조작 도구가 들어 있어 그 부분이 겹쳐요. 겹치는 건 ECC 기능 중 일부예요.",
-   "pick": "ECC를 켜 뒀다면 chrome-devtools-mcp는 안 켜도 돼요."
+   "pick": "ECC를 켜 뒀다면 먼저 ECC의 브라우저 도구로 해 보고, 모자랄 때 chrome-devtools-mcp를 더해요."
   },
   {
    "a": "gstack",
@@ -974,7 +974,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "gstack의 보안 점검·리뷰 기능이 claude-code-security-review의 보안 검사와 겹쳐요.",
-   "pick": "gstack을 켜 뒀다면 claude-code-security-review는 안 켜도 돼요."
+   "pick": "gstack을 켜 뒀다면 GitHub PR 자동 검사가 필요할 때만 claude-code-security-review를 켜요."
   },
   {
    "a": "open-code-review",
@@ -1237,7 +1237,7 @@
    "b": "serena",
    "relation": "situational",
    "state": "human_review",
-   "easy": "codegraph와 serena 둘 다 코드를 뜻 단위로 찾아 줘서 겹쳐요. 코드를 고치는 일까지 하려면 serena가 맞아요.",
+   "easy": "codegraph와 serena 둘 다 코드를 함수·클래스 단위로 찾아 줘서 겹쳐요. 코드를 고치는 일까지 하려면 serena가 맞아요.",
    "pick": ""
   },
   {
@@ -1470,7 +1470,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 코드 변경을 리뷰해서 겹쳐요. 같이 켜면 리뷰 의견이 중복될 수 있어요.",
-   "pick": "ECC를 켜 뒀다면 open-code-review는 안 켜도 돼요."
+   "pick": "ECC를 켜 뒀다면 먼저 ECC 리뷰로 해 보고, 큰 PR에서 파일을 빼먹을 때 open-code-review를 켜요."
   },
   {
    "a": "pg-aiguide",
@@ -1494,7 +1494,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "ECC에도 클릭·스크린샷 같은 브라우저 조작 도구가 있어 playwright-mcp와 겹쳐요.",
-   "pick": "ECC를 켜 뒀다면 playwright-mcp는 안 켜도 돼요."
+   "pick": "ECC를 켜 뒀다면 먼저 ECC의 브라우저 도구로 해 보고, 모자랄 때 playwright-mcp를 더해요."
   },
   {
    "a": "ponytail",
@@ -1598,7 +1598,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 코드를 눌러 보며 둘러보는 지도를 만들어요.",
-   "pick": "Understand-Anything을 켜 뒀다면 floorplan은 안 켜도 돼요."
+   "pick": "코드 지도만 보려면 둘 중 하나면 돼요. 지도에 질문하거나 PR 변경 분석까지 쓰려면 Understand-Anything이에요."
   },
   {
    "a": "gsd-core",
@@ -1654,7 +1654,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 코드 리뷰 명령이 있어 리뷰 단계에서 겹쳐요.",
-   "pick": "gsd-core를 켜 뒀다면 open-code-review는 안 켜도 돼요."
+   "pick": "gsd-core를 켜 뒀다면 먼저 그 리뷰로 해 보고, 큰 PR에서 파일을 빼먹을 때 open-code-review를 켜요."
   },
   {
    "a": "gsd-core",
@@ -1845,7 +1845,7 @@
    "b": "impeccable",
    "relation": "situational",
    "state": "human_review",
-   "easy": "둘 다 화면의 AI 티를 줄이는 지침이라 섞일 수 있어요. 만들 땐 taste-skill, 다듬을 땐 impeccable이에요.",
+   "easy": "둘 다 화면의 AI 티를 줄이는 지침이라 섞일 수 있어요. taste-skill은 새 화면 만들기용, impeccable은 이미 만든 화면 점검용이에요. 다듬기 시험에선 둘 다 결과가 들쭉날쭉했어요.",
    "pick": ""
   },
   {
@@ -1853,7 +1853,7 @@
    "b": "impeccable",
    "relation": "situational",
    "state": "human_review",
-   "easy": "둘 다 화면 디자인 지침이라 결과가 섞일 수 있어요. 새로 만들 땐 ui-ux-pro-max-skill, 다듬을 땐 impeccable이 맞아요.",
+   "easy": "둘 다 화면 디자인 지침이라 결과가 섞일 수 있어요. 이미 만든 화면 다듬기 시험에서는 ui-ux-pro-max-skill이 더 고르게 고쳤어요(두 번 모두 6개, impeccable은 6개·4개).",
    "pick": ""
   },
   {
@@ -1893,7 +1893,7 @@
    "b": "ponytail",
    "relation": "situational",
    "state": "human_review",
-   "easy": "OmniRoute 안에 ponytail이 들어 있어 같은 스킬이 두 번 잡혀요. 둘 다 켜면 같은 설명을 두 번 읽게 돼요.",
+   "easy": "OmniRoute 안에 ponytail이 들어 있어 같은 스킬이 두 번 잡혀요. 둘 다 켜면 ponytail 설명을 두 번 읽지만, 그 양(약 1,103토큰)이 겹침 기준(1,642토큰)보다 적어서 '일부 겹쳐요'로 뒀어요.",
    "pick": ""
   },
   {
@@ -1965,7 +1965,7 @@
    "b": "trailofbits-skills",
    "relation": "situational",
    "state": "human_review",
-   "easy": "trailofbits-skills는 보안 분석·테스트 스킬 모음이라 playwright-mcp와 겹치는 부분이 있을 수 있지만, 어느 기능인지는 확인되지 않았어요.",
+   "easy": "trailofbits-skills 기능 목록에서 playwright-mcp처럼 브라우저를 조작하는 기능은 찾지 못했어요. 처음 판정 때 확신이 낮아 조심스럽게 '일부 겹쳐요'로 둔 쌍이에요.",
    "pick": ""
   },
   {
@@ -1997,7 +1997,7 @@
    "b": "understand-anything",
    "relation": "situational",
    "state": "human_review",
-   "easy": "PR을 살필 때 understand-anything의 변경 분석과 pm-skills의 코드 리뷰가 일부 겹쳐요.",
+   "easy": "PR을 살필 때 Understand-Anything의 변경 분석과 pm-skills의 코드 리뷰가 일부 겹쳐요.",
    "pick": ""
   },
   {
@@ -2021,7 +2021,7 @@
    "b": "understand-anything",
    "relation": "situational",
    "state": "human_review",
-   "easy": "PR을 살필 때 understand-anything의 변경 분석과 ponytail의 코드 리뷰가 일부 겹쳐요.",
+   "easy": "PR을 살필 때 Understand-Anything의 변경 분석과 ponytail의 코드 리뷰가 일부 겹쳐요.",
    "pick": ""
   },
   {
@@ -2055,6 +2055,14 @@
    "state": "human_review",
    "easy": "둘 다 코드와 변경 내용을 이해하는 기능이 있어 겹쳐요. 코드를 배우려면 Understand-Anything, 보안 감사를 하려면 trailofbits-skills가 맞아요.",
    "pick": ""
+  },
+  {
+   "a": "unslop-ui",
+   "b": "ui-ux-pro-max-skill",
+   "relation": "situational",
+   "state": "human_review",
+   "easy": "둘 다 이미 만든 화면을 다듬어요. 시험에서 숨겨 둔 문제 7개 중 둘 다 5~6개를 고쳤어요.",
+   "pick": "다듬기 시험 결과는 비슷했어요. 새 화면까지 만들려면 ui-ux-pro-max-skill, 다듬기만 하려면 더 가벼운 unslop-ui예요."
   }
  ]
 }

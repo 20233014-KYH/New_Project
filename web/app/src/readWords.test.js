@@ -10,7 +10,7 @@ describe('낱말 읽기', () => {
     expect(r.token).toBe('tight')
     expect(r.fields).toEqual([2, 4])
     expect(r.understood).toContain("'이틀'")   // 기간을 바로 말한 낱말을 먼저 봄(#62 리뷰)
-    expect(r.understood).toContain('토큰이 자주 바닥나요')
+    expect(r.understood).toContain('토큰을 아끼고 싶어요')   // 12/19 재검수: 3번 버튼 글과 같게(전에는 '토큰이 자주 바닥나요')
   })
 
   it('할 일 낱말이 있으면 화면에 있는 할 일을 고르고 그 분야도 켠다', async () => {
@@ -104,5 +104,65 @@ describe('낱말 읽기', () => {
     expect(readWords('주말마다 몇 달째 만드는 앱이에요', sits, cats).period).toBe('long')
     expect(readWords('하루에 한 시간씩 몇 주 동안 만들어요', sits, cats).period).toBe('long')
     expect(readWords('주말 해커톤에 나가요', sits, cats).period).toBe('short')
+  })
+
+  // 12/19 재검수
+  it('넉넉·여유가 부정되면 아끼기로 읽는다', async () => {
+    const cats = await getCategories(), sits = await getSituations()
+    for (const text of ['토큰은 넉넉하지 않아요', '토큰이 여유가 없어요', '토큰 한도가 넉넉하지 않아요']) {
+      const r = readWords(text, sits, cats)
+      expect(r.token, text).toBe('tight')
+      expect(r.fields, text).toContain(2)
+    }
+    const r = readWords('48시간 해커톤에서 혼자 쇼핑몰 화면이랑 결제 테스트까지 만들어야 해요. 토큰은 넉넉하지 않아요', sits, cats)
+    expect(r.token).not.toBe('plenty')
+    expect(r.token).toBe('tight')
+    expect(r.period).toBe('short')
+  })
+
+  it('바로 부정된 낱말은 세지 않고, 고장 났다는 말은 그대로 센다', async () => {
+    const cats = await getCategories(), sits = await getSituations()
+    expect(readWords('MCP를 안 쓰는데 토큰이 빨리 줄어요', sits, cats).situations).not.toContain('big-tool-output')
+    expect(readWords('DB는 안 써요', sits, cats).situations).not.toContain('db-ask')
+    expect(readWords('DB는 안 써요', sits, cats).fields).not.toContain(5)
+    expect(readWords('보안은 신경 안 써도 돼요', sits, cats).situations).not.toContain('security')
+    expect(readWords('사용량은 상관없고', sits, cats).situations).not.toContain('usage-view')
+    expect(readWords('배포된 사이트가 안 열려요', sits, cats).situations).toContain('site-debug')
+    expect(readWords('DB 연결이 안 돼요', sits, cats).situations).toContain('db-ask')
+    expect(readWords('테스트가 통과하지 않아요', sits, cats).fields).toContain(6)
+  })
+
+  it('다른 말 속에 든 낱말은 세지 않는다', async () => {
+    const cats = await getCategories(), sits = await getSituations()
+    const none = { '자료구조 과제예요': 'code-flow', '자바 프로그램 과제': 'long-output', '블로그': 'long-output', '로그인 기능': 'long-output',
+      '카탈로그': 'long-output', 'feedback': 'db-ask', 'HTML 테이블': 'db-ask', '위치 기반 앱': 'code-find' }
+    for (const [text, sit] of Object.entries(none)) expect(readWords(text, sits, cats).situations, text).not.toContain(sit)
+    for (const text of ['next.js build 에러', 'linux 서버', '웹 크롤러', '페이지가 느려요']) expect(readWords(text, sits, cats).fields, text).not.toContain(4)
+    expect(readWords('feedback', sits, cats).fields).not.toContain(5)
+    // 진짜 낱말은 그대로 센다
+    expect(readWords('에러 로그가 너무 길어요', sits, cats).situations).toContain('long-output')
+    expect(readWords('MongoDB 테이블을 봐요', sits, cats).situations).toContain('db-ask')
+    expect(readWords('UI를 다듬고 싶어요', sits, cats).fields).toContain(4)
+    expect(readWords('코드 구조가 어떻게 돌아가는지 알고 싶어요', sits, cats).situations).toContain('code-flow')
+  })
+
+  it('"빨리 쓰"·"빨리 하"·"빠르게 만들"·"서둘러"는 빨리 끝내기, "토큰이 빠르게 줄어요"는 아니다', async () => {
+    const cats = await getCategories(), sits = await getSituations()
+    for (const text of ['기획서를 빨리 쓰고 싶어요', '빨리 하고 싶어요', '빠르게 만들어야 해요', '서둘러 끝내야 해요']) {
+      expect(readWords(text, sits, cats).token, text).toBe('fast')
+    }
+    expect(readWords('토큰이 빠르게 줄어요', sits, cats).token).not.toBe('fast')
+  })
+
+  it('이유 한 줄은 같은 낱말 묶음을 한 번만, 버튼과 같은 글로, 잘리지 않은 말로 적는다', async () => {
+    const cats = (await getCategories()).map(c => c.id === 2 ? { ...c, name: '토큰 아끼기·긴 대화 이어 가기' } : c)
+    const r = readWords('토큰이 너무 많이 들어요', await getSituations(), cats)
+    expect(r.understood).toBe("'토큰'·'많이 들어요' → 토큰을 아끼고 싶어요 / 토큰 아끼기·긴 대화 이어 가기")
+    expect(readWords('토큰은 넉넉하지 않아요', await getSituations(), cats).understood).toContain("'넉넉하지 않아요'")
+  })
+  it('12/19 재검수: "토큰이 빨리 줄어요"도 아끼고 싶은 것으로 읽고, 찾은 낱말은 쓴 그대로 보여 준다', async () => {
+    const sits = await getSituations(), cats = await getCategories()
+    expect(readWords('로그 때문에 토큰이 빨리 줄어요', sits, cats).token).toBe('tight')
+    expect(readWords('회사 DB에 어떤 테이블이 있는지 물어보고 싶어요', sits, cats).understood).toContain("'DB'")
   })
 })

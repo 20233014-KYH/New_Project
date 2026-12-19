@@ -36,7 +36,7 @@
     },
     "planning-with-files": {
       "basis": "tested",
-      "gain": "대화를 새로 열어도 계획 파일을 보고 다음 단계를 바로 이어요. 이어 하기 시험 결과는 기본과 같았어요",
+      "gain": "대화를 새로 열어도 계획 파일을 보고 다음 단계를 바로 이어요. 이어 하기 시험 결과는 기본과 같았어요. 기억 시험에서는 3번 중 1번 오히려 낮았어요(10점, 기본 16점)",
       "source": "web/app/src/data/situation_rules.csv (S1-04, S2-04) · prototype/tool-tests-2026-11/시험3_기획/결과_v4_남은도구.md (3절)"
     },
     "pm-skills": {
@@ -51,7 +51,7 @@
     },
     "rtk": {
       "basis": "tested",
-      "gain": "긴 터미널 명령 결과를 줄여서 Claude에게 넘겨요(34~69% 줄어듦). 대화 전체 토큰은 거의 같았어요",
+      "gain": "긴 터미널 명령 결과를 줄여서 Claude에게 넘겨요(두 번 시험해서 명령 출력이 34%, 69% 줄어듦). 대화 전체 토큰은 거의 같았어요",
       "source": "web/app/src/data/tested.json (rtk) · web/app/src/data/situation_rules.csv (S2-01)"
     },
     "headroom": {
@@ -98,7 +98,7 @@
     },
     "claude-context": {
       "basis": "doc",
-      "gain": "코드를 미리 뜻으로 정리해 두고, 이름을 몰라도 설명만으로 비슷한 코드를 찾아 줘요",
+      "gain": "코드를 미리 뜻으로 정리해 두고, 이름을 몰라도 설명으로 찾게 해요. 다만 우리 시험(35만 줄)에선 기본 검색도 다 맞혔어요",
       "source": "https://github.com/zilliztech/claude-context · data/features.json (zilliztech/claude-context) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-3) · https://code.claude.com/docs/en/tools-reference",
       "compare": {
         "base": "기본 검색으로도 35만 줄 코드에서 이름 없이 뜻으로 묻는 질문까지 다 맞혔어요(우리 시험)",
@@ -148,7 +148,7 @@
       "compare": {
         "base": "기본 기능으로도 Figma 화면 캡처를 붙여 넣으면 그림으로 보고 코드로 옮겨요",
         "adds": "깔면 Figma 파일의 배치·간격·색 값을 API로 읽고, 들어간 이미지도 내려받아요",
-        "cost": "Figma 개인 접근 토큰이 필요해요. 켜 두면 대화마다 약 55토큰을 더 읽어요"
+        "cost": "Figma 개인 접근 키(Personal access token)가 필요해요. 켜 두면 대화마다 약 55토큰을 더 읽어요"
       }
     },
     "cursor-talk-to-figma-mcp": {
@@ -181,7 +181,7 @@
       "gain": "BigQuery·Cloud SQL 같은 구글 클라우드 DB를 회사 계정 권한(IAM) 그대로 연결해요",
       "source": "https://github.com/googleapis/mcp-toolbox · web/app/src/data/situation_rules.csv (S5-01b, 화면에 안 올림) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-1b) · web/app/src/data/entries.json (token_note)",
       "compare": {
-        "base": "기본 기능으로도 파이썬으로 SQLite DB를 정확히 읽어요(우리 시험 8/8 ×3)",
+        "base": "기본 기능으로도 파이썬으로 SQLite DB를 정확히 읽어요(우리 시험에서 8개 모두, 3번 모두 맞힘)",
         "adds": "깔면 구글 클라우드 DB 연결, 정해 둔 쿼리만 허용하는 도구 만들기가 생겨요",
         "cost": "기본 설정은 지우기를 막지 않아요(우리 시험). 실행 파일이 약 294MB예요"
       },
@@ -229,7 +229,7 @@
     },
     "chrome-devtools-mcp": {
       "basis": "tested",
-      "gain": "코드 없이 사이트만 있을 때 실제로 눌러 원인을 확인해요. 맞힌 수는 기본과 같았어요",
+      "gain": "사이트를 실제로 눌러 보며 원인을 확인해요(기본 기능은 사이트 코드를 받아 읽어요). 맞힌 수는 기본과 같았어요",
       "source": "web/app/src/data/situation_rules.csv (S6-01) · prototype/tool-tests-2026-11/시험4_보안리뷰/결과.md (4-2)"
     },
     "open-code-review": {
@@ -346,7 +346,7 @@
       "source": "https://github.com/addyosmani/agent-skills · data/features.json (addyosmani/agent-skills) · https://code.claude.com/docs/en/commands",
       "compare": {
         "base": "기본 기능으로도 /plan으로 계획부터 세우고, /code-review로 검토해요",
-        "adds": "깔면 명세·작업 쪼개기·테스트 먼저·성능·접근성 같은 단계별 스킬 26개와 명령 10개가 생겨요",
+        "adds": "깔면 명세·작업 쪼개기·테스트 먼저·성능·접근성 같은 단계별 스킬과 명령이 생겨요(개수는 역할 범위 칸)",
         "cost": "켜 두면 대화마다 약 4,024토큰을 더 읽어요. 기본 명령과 이름이 같은 건 /agent-skills:review처럼 불러요"
       }
     },

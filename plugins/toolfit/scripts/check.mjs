@@ -22,7 +22,7 @@ const REL_PLAIN = {
   complement: '같이 쓰면 서로 빈 곳을 채워 줘요.',
   situational: '기능이 일부 겹쳐요. 하는 일에 따라 둘 다 쓰거나 하나만 써요.',
 }
-const STATE_WORD = { tested: '직접 써 봄', ai_estimate: 'AI 추정' }
+const STATE_WORD = { tested: '직접 시험', ai_estimate: 'AI 추정' }
 const KIND_WORD = { plugin: '플러그인', mcp: 'MCP', skill: '스킬', typed: '직접 적음' }
 // 저장소 이름이 이렇게 흔하면 이름만으로는 맞추지 않는다(예: trailofbits/skills, supabase/mcp)
 const GENERIC = new Set(['skills', 'mcp', 'server', 'plugin', 'plugins', 'tools'])

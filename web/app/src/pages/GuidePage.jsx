@@ -4,6 +4,7 @@ import { getGoals, getSituations, getCategories, getRecommend, judgeBox, getTool
 import InstallSteps from '../components/InstallSteps.jsx'
 import PromptBox, { PROMPT_MAX } from '../components/PromptBox.jsx'
 import { readWords } from '../readWords.js'
+import { josa, joinJosa } from '../josa.js'
 import skipWhyRaw from '../data/skip_why.json'
 
 const SKIP_WHY = skipWhyRaw.why || {}
@@ -23,13 +24,16 @@ const FIELD_LABEL = { 1: '일 순서·계획 잡기', 2: '토큰 아끼기·긴 
 const PERIODS = [
   // 짧은 일은 미리 고를 상황 대신 '빨리 끝내기'를 중요하게 본다(토큰이 보통일 때). 아이디어·계획 상황은 근거가 제작자 설명뿐이라 화면에 없음
   { id: 'short', label: '며칠 안에 끝나요 (해커톤·과제)', sits: [] },
-  { id: 'long', label: '몇 주 넘게 이어져요', sits: ['multi-day', 'resume', 'memory'] },
+  // sits = 4번에 보여 줄 일, check = 그중 미리 ✓할 일. 12/19 허준서 검수: 말하지 않은 일(끊긴 작업·기억)까지 ✓하지 않게 '여러 날 작업'만 미리 고름
+  { id: 'long', label: '몇 주 넘게 이어져요', sits: ['multi-day', 'resume', 'memory'], check: ['multi-day'] },
   { id: 'unknown', label: '아직 몰라요', sits: [] },
 ]
 // 3번 질문 = 무엇을 가장 중요하게 보고 고를지. 12/18 형원 "안 깔아도 돼요가 자주 보임": 토큰만 물어서 '빨리 끝내기'·'실수로 망가뜨리지 않기'처럼
 // 시험에서 도구가 나았던 기준을 고를 수가 없었음 → 두 답을 더함. 값 이름(token)은 AI(api/_freetext.js)·서버(AiGuideService)와 맞추려고 그대로 둔다
 const TOKENS = [
-  { id: 'tight', label: '토큰을 아끼고 싶어요 (자주 바닥나요)', priority: 'save', sits: ['long-output', 'big-tool-output', 'usage-view'] },
+  // 12/19 허준서 검수: '토큰이 많이 들어요'만 적어도 세 가지(긴 출력·연결한 도구의 큰 결과·사용량)를 다 ✓해서, MCP 얘기가 없는데도 headroom을 추천했음
+  // → 셋은 4번에 보여만 주고, 어디서 토큰이 드는지는 사용자가 고르게(글에 적힌 일은 AI·낱말 읽기가 따로 ✓함)
+  { id: 'tight', label: '토큰을 아끼고 싶어요 (자주 바닥나요)', priority: 'save', sits: ['long-output', 'big-tool-output', 'usage-view'], check: [] },
   { id: 'fast', label: '빨리 끝내는 게 중요해요', priority: 'fast', sits: [] },
   { id: 'safe', label: '실수로 망가뜨리면 안 돼요 (회사 DB·운영 중인 서비스)', priority: 'safe', sits: [] },
   { id: 'plenty', label: '결과가 좋은 쪽으로 (토큰은 넉넉해요)', priority: 'quality', sits: [] },
@@ -51,6 +55,12 @@ const GOAL_TOKEN = { 'save-limit': 'tight' }
 // 목적에 미리 켤 분야(상황에서 나오는 분야에 더함). 해커톤은 목적에 든 아이디어·계획 상황이 화면에 안 올라가서(블라인드 비교 대기)
 // 분야가 토큰·코드·QA만 켜졌다 → 화면과 서버를 같이 만드는 일이 많아 디자인·백엔드를 켜 둠(12/8 검수, 형원 확인)
 const GOAL_FIELDS = { hackathon: [DESIGN_CAT, 5] }
+// 상황 카드로 왔을 때 미리 ✓할 일(12/19 허준서 검수 뒤 다시 보기: 목적에 든 일을 전부 ✓해서 해커톤에도 MCP 결과 줄이기(headroom)·사용량 보기가 붙었음).
+// 목적의 나머지 일은 4번에 보여만 주고 사용자가 고른다. 토큰 아끼기는 어디서 토큰이 드는지 사람마다 달라서 미리 고르지 않는다
+const GOAL_CHECK = { hackathon: ['lib-new', 'e2e-test'], 'long-project': ['multi-day'], legacy: ['code-find', 'code-flow'],
+  backend: ['db-ask', 'terraform'], 'save-limit': [], release: ['security', 'e2e-test'] }
+const TOKEN_SITS = TOKENS.find(x => x.id === 'tight').sits
+const shortLabel = s => (s || '').replace(/ \(.*\)$/, '')
 // 규칙의 '기본 기능으로도' 칸이 아직 비교 전이라고 적힌 상황(예: 사용량 보기). 이런 상황의 추천 도구에는 시험 전이라고 붙인다
 const UNTESTED = /시험하지 않았/
 
@@ -89,6 +99,8 @@ export default function GuidePage() {
   const [readNo, setReadNo] = useState(0)   // 글을 읽어 답을 채운 횟수. 채우면 추천까지 바로 보여 준다(클로드에 묻듯 적으면 답이 나오게)
   const [beginner, setBeginner] = useState(false)   // 적은 글에 '처음이라' 같은 말이 있었는지
   const [ftHint, setFtHint] = useState(false)   // 글에서 답을 못 찾았을 때 예시 글을 보여 줄지
+  const [ftDefaults, setFtDefaults] = useState('')   // 글에 없어서 기본값으로 채운 답 한 줄
+  const resultHead = useRef(null)
   const resultRef = useRef(null)
   const scrollToResult = useRef(false)
   const ftReq = useRef(0)   // 늦게 온 AI 답 버리기: 기다리는 사이 처음부터·상황 링크를 누르면 번호가 바뀜
@@ -103,6 +115,7 @@ export default function GuidePage() {
   const visible = new Set(sits.map(s => s.id))
   const catOfSit = Object.fromEntries(sits.map(s => [s.id, s.category]))
   const defaults = (p, t) => [...new Set([...(PERIODS.find(x => x.id === p)?.sits || []), ...(TOKENS.find(x => x.id === t)?.sits || [])])].filter(id => visible.has(id))
+  const prechecked = (p, t) => [...new Set([...(PERIODS.find(x => x.id === p)?.check || []), ...(TOKENS.find(x => x.id === t)?.check || [])])].filter(id => visible.has(id))
 
   // 첫 화면 상황 카드(?goal=…)로 들어오면 그 목적의 상황으로 네 질문을 미리 채우고, 글로 적었을 때처럼 추천까지 바로 보여 준다
   // (12/18 형원: 카드를 눌러도 화면 위쪽이 똑같고 '추천 보기'를 또 눌러야 해서 무엇을 눌러도 같은 화면으로 보였음)
@@ -118,37 +131,56 @@ export default function GuidePage() {
       const t = GOAL_TOKEN[g.id] || 'normal'
       setPeriod(p)
       setToken(t)
-      setFields([...new Set([...gs.map(id => catOfSit[id]), ...(GOAL_FIELDS[g.id] || [])])].sort())
-      setPicked([...new Set([...gs, ...defaults(p, t)])])
+      const chk = GOAL_CHECK[g.id] ? gs.filter(id => GOAL_CHECK[g.id].includes(id)) : gs
+      // 12/19 재검수: 분야도 미리 ✓한 일에서만 켠다(해커톤에 말하지 않은 토큰 분야까지 켜졌음). ✓할 일이 없는 카드(한도 바닥)는 목적의 일 전체로
+      setFields([...new Set([...(chk.length ? chk : gs).map(id => catOfSit[id]), ...(GOAL_FIELDS[g.id] || [])])].sort())
+      setPicked([...new Set([...chk, ...prechecked(p, t)])])
       setResult(null)
       setStep(4)
+      setFtDefaults('')
       setFilledBy('goal')
       setAskOpen(true)
       setReadNo(n => n + 1)
     })
   }, [goals, sits, goalParam])   // eslint-disable-line react-hooks/exhaustive-deps
 
+  // 답을 바꿔도 4번에서 직접 고른 일은 지우지 않는다(12/19 다시 보기: 전엔 1·3번 답을 바꾸면 고른 일이 다 지워졌음).
+  // 이전 답 때문에 미리 ✓된 일만 빼고, 새 답의 미리 ✓할 일을 더한다
+  const reprecheck = (oldP, oldT, newP, newT) => setPicked(prev => {
+    const before = prechecked(oldP, oldT), after = prechecked(newP, newT)
+    return [...new Set([...prev.filter(id => !before.includes(id) || after.includes(id)), ...after])]
+  })
   function choosePeriod(p) {
-    setPeriod(p); setResult(null); setFilledBy('')
+    if (p === period) { if (step < 2) setStep(2); return }   // 같은 답을 다시 누르면 아무것도 바꾸지 않음
+    setPeriod(p); setResult(null); setFilledBy(''); setFtDefaults('')
     if (step < 2) setStep(2)
-    if (step >= 4) setPicked(defaults(p, token))
+    if (step >= 4) reprecheck(period, token, p, token)
   }
   function toggleField(id) {
-    setResult(null); setFilledBy('')
-    setFields(f => f.includes(id) ? f.filter(x => x !== id) : [...f, id].sort())
-    if (step < 3 && !fields.includes(id)) setStep(3)   // 1·3번처럼 고르면 바로 다음 질문이 열린다. 여러 개 더 골라도 됨
+    setResult(null); setFilledBy(''); setFtDefaults('')
+    const off = fields.includes(id)
+    setFields(f => off ? f.filter(x => x !== id) : [...f, id].sort())
+    // 분야를 끄면 그 분야에서 고른 일도 뺀다(기간·중요한 것 답으로 미리 고른 일은 남김)
+    if (off) setPicked(p => p.filter(s => catOfSit[s] !== id || defaults(period, token).includes(s)))
+    // 1·3번처럼 고르면 바로 다음 질문이 열린다. 3번까지 답했으면 4번을 연다. 여러 개 더 골라도 됨
+    else if (token && step < 4) setStep(4)
+    else if (step < 3) setStep(3)
   }
   function chooseToken(t) {
-    setToken(t); setResult(null); setFilledBy('')
-    setPicked(defaults(period, t))
+    if (t === token) { if (step < 4) setStep(4); return }
+    setToken(t); setResult(null); setFilledBy(''); setFtDefaults('')
+    reprecheck(period, token, period, t)
     setStep(4)
   }
-  const toggle = id => { setResult(null); setFilledBy(''); setPicked(p => p.includes(id) ? p.filter(x => x !== id) : [...p, id]) }
+  const toggle = id => { setResult(null); setFilledBy(''); setFtDefaults(''); setPicked(p => p.includes(id) ? p.filter(x => x !== id) : [...p, id]) }
 
   // 적은 글 → AI(꺼져 있거나 실패하면 낱말)가 고른 답으로 네 질문을 채운다. 글에 없던 기간·토큰은 이미 고른 답(없으면 기본값)을 그대로 둔다
   async function readText(text = ftText) {
     const my = ++ftReq.current
-    setFtBusy(true); setFtError(''); setFtNote(''); setFellBack(false); setFtHint(false); setFilledBy('')
+    // 지금 답이 상황 카드나 앞서 적은 글로 채워진 채 그대로면 새 글을 읽을 때 처음 상태에서 시작한다(12/19 다시 보기: 해커톤 카드 뒤에 글을 적으면
+    // 글에 없던 기간·분야가 카드의 답으로 남았음). 버튼으로 직접 고친 답은 그대로 둔다
+    const keep = filledBy === ''
+    setFtBusy(true); setFtError(''); setFtNote(''); setFellBack(false); setFtHint(false); setFilledBy(''); setFtDefaults('')
     setBeginner(BEGINNER.test(text))
     try {
       let r = null, by = 'words', failed = false
@@ -163,11 +195,16 @@ export default function GuidePage() {
       if (!r.period && !r.token && !(r.fields || []).length && !aiSits.length) {
         setFtError('글에서 고를 답을 찾지 못했어요. 무엇을 하려는지, 얼마나 오래 하는지, 무엇이 중요한지 적거나 아래 질문에 버튼으로 답해 주세요.'); setFtHint(true); setAskOpen(true); return
       }
-      const p = r.period || period || 'unknown'
-      const t = r.token || token || 'normal'
-      const f = (r.fields || []).length ? r.fields : fields
+      const p = r.period || (keep && period) || 'unknown'
+      const t = r.token || (keep && token) || 'normal'
+      const f = (r.fields || []).length ? r.fields : keep ? fields : []
+      // 글에 없어서 채운 답을 바로 말해 준다(전엔 '글에 없던 건 기본값'이라고만 적어서 무엇이 기본값인지 몰랐음)
+      const kept = [], dflt = []
+      if (!r.period) (keep && period ? kept : dflt).push(`기간 '${shortLabel(PERIODS.find(x => x.id === p)?.label)}'`)
+      if (!r.token) (keep && token ? kept : dflt).push(`중요한 것 '${shortLabel(TOKENS.find(x => x.id === t)?.label)}'`)
+      setFtDefaults([kept.length && `글에 없던 ${joinJosa(kept, '은')} 전에 고른 답 그대로예요.`, dflt.length && `글에 없던 ${joinJosa(dflt, '은')} 기본값으로 뒀어요.`].filter(Boolean).join(' '))
       setPeriod(p); setToken(t); setFields(f)
-      setPicked([...new Set([...aiSits, ...defaults(p, t)])])
+      setPicked([...new Set([...aiSits, ...prechecked(p, t)])])
       setResult(null)
       setStep(f.length ? 4 : 2)
       setFtNote(r.understood || '글을 읽고 답을 골랐어요.')
@@ -203,12 +240,19 @@ export default function GuidePage() {
     scrollToResult.current = false
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     resultRef.current?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
+    resultHead.current?.focus({ preventScroll: true })   // 화면 읽기 프로그램도 결과가 나온 걸 알게(12/19 다시 보기)
   }, [result])
 
   // 4번 질문에 보여 줄 상황: 고른 분야의 상황 + 기간·토큰 답으로 미리 고른 상황
   const shown = sits.filter(s => fields.includes(s.category) || defaults(period, token).includes(s.id) || picked.includes(s.id))
   const priority = priorityOf(token, period)
   const wantDesign = fields.includes(DESIGN_CAT)
+  // 토큰을 아끼고 싶다고 했는데 어디서 토큰이 드는지는 아직 안 골랐을 때 알려 준다(디자인을 같이 골라도)
+  const tokenHint = token === 'tight' && !picked.some(id => TOKEN_SITS.includes(id))
+  // 결과 머리글의 기준 이름: '딱히 없어요'를 골랐는데 '틀리지 않는 것' 기준이라고만 하면 고르지 않은 답처럼 보여서 이유를 붙인다
+  const basisLine = pr => token === 'normal'
+    ? (pr === 'fast' ? ' 며칠 안에 끝나는 일이라 빨리 끝나는 쪽을 먼저 봤어요.' : " 3번이 '딱히 없어요'라서 결과가 정확한 쪽을 먼저 봤어요.")
+    : ` ('${PRIORITY_LABEL[pr]}' 기준 시험도 반영)`
   // 결과의 '이 기준으로 다시 보기': 3번 답 하나로 그 기준이 되는 경우만 버튼을 보여 준다(며칠 안에 끝내는 일의 '딱히 없어요'는 빨리 끝내기가 됨)
   const tokenFor = pr => TOKENS.find(x => x.priority === pr)?.id
   const canSwitch = pr => Boolean(tokenFor(pr)) && priorityOf(tokenFor(pr), period) === pr
@@ -244,7 +288,9 @@ export default function GuidePage() {
       // '또는'으로 묶인 도구는 하나만. 대신 드는 것(규칙의 비용 칸)과 기본 기능과 비교 전인지도 같이 보여 준다.
       // 비용 칸은 규칙의 도구 목록 전체 이야기라, 중요한 것 기준으로 여러 도구 중 하나를 골랐을 때는 붙이지 않는다(엉뚱한 도구 비용이 붙지 않게)
       const costFits = !c.pick || c.tools.length === 1
-      for (const t of tools.slice(0, 1)) if (!chosen.find(x => x.id === t.id)) chosen.push({ id: t.id, name: t.name, why: c.label, inBox: t.inBox,
+      // 12/19 재검수: 카드에 상황 이름과 '대신'만 있어서 왜 골랐는지(예: 읽기 전용이라 지우기를 막음)가 안 보였음 → 고른 기준의 시험 결과(없으면 규칙의 '깔면 더 좋아요' 칸)
+      const good = plainFact(c.pick ? c.pick.reason : (c.resultType === '추가' ? c.better : ''))
+      for (const t of tools.slice(0, 1)) if (!chosen.find(x => x.id === t.id)) chosen.push({ id: t.id, name: t.name, why: c.label, inBox: t.inBox, good,
         cost: costFits && c.cost && c.cost.trim() !== '-' ? plainFact(c.cost) : '', untested: UNTESTED.test(c.base || '') })
     }
     // 추천끼리, 또는 도구함과 겹치면 하나만(먼저 고른 상황의 도구를 남김)
@@ -274,7 +320,7 @@ export default function GuidePage() {
   function restart() {
     setStep(1); setPeriod(null); setFields([]); setToken(null); setPicked([]); setResult(null)
     ftReq.current++; setFtBusy(false)
-    setFtText(''); setFtError(''); setFtNote(''); setFilledBy(''); setFellBack(false); setFtHint(false); setBeginner(false)
+    setFtText(''); setFtError(''); setFtNote(''); setFilledBy(''); setFellBack(false); setFtHint(false); setBeginner(false); setFtDefaults('')
     setAskOpen(false); appliedGoal.current = null
     if (goalParam) navigate('/guide', { replace: true })   // 같은 상황 카드를 다시 눌러도 채워지게
   }
@@ -302,7 +348,7 @@ export default function GuidePage() {
           {ftError && <p role="alert" style={{ margin: 'var(--s3) 0 0' }}>{ftError}</p>}
           {beginner && !ftBusy && (
             <p role="note" style={{ margin: 'var(--s3) 0 0' }}>
-              Claude Code 도구가 처음이면 <Link to="/start"><b>처음이에요</b></Link>부터 보세요. 직접 시험해서 기본 기능보다 나았던 도구만 모아 뒀어요.
+              Claude Code 도구가 처음이면 <Link to="/start"><b>처음이에요</b></Link> 화면부터 보세요. 직접 시험해서 결과는 기본 기능만큼 내면서 빠르기·토큰·결과 중 하나라도 나았던 도구만 모아 뒀어요.
             </p>
           )}
           {ftHint && !ftBusy && (
@@ -317,20 +363,20 @@ export default function GuidePage() {
           {ftNote && filledBy === 'ai' && (
             <p role="status" style={{ margin: 'var(--s3) 0 0' }}>
               <b>AI가 이렇게 이해했어요</b> · {ftNote}{' '}
-              <span className="mute" style={{ fontSize: 14 }}>아래 답을 AI가 골라 뒀어요(글에 없던 건 기본값). 틀리면 버튼으로 고쳐 주세요.</span>
+              <span className="mute" style={{ fontSize: 14 }}>아래 답을 AI가 골라 뒀어요.{ftDefaults && ` ${ftDefaults}`} 틀리면 버튼으로 고쳐 주세요.</span>
             </p>
           )}
           {ftNote && filledBy === 'words' && (
             <p role="status" style={{ margin: 'var(--s3) 0 0' }}>
               <b>글에서 찾은 낱말로 골랐어요</b> · {ftNote}{' '}
               <span className="mute" style={{ fontSize: 14 }}>
-                {fellBack ? 'AI가 답하지 못해서 ' : '지금은 AI 대신 '}정해 둔 낱말로 골랐어요(글에 없던 건 기본값). 틀리면 아래 버튼으로 고쳐 주세요.
+                {fellBack ? 'AI가 답하지 못해서 ' : '지금은 AI 대신 '}정해 둔 낱말로 골랐어요.{ftDefaults && ` ${ftDefaults}`} 틀리면 아래 버튼으로 고쳐 주세요.
               </span>
             </p>
           )}
-          {(filledBy === 'ai' || filledBy === 'words') && !picked.length && !wantDesign && (
+          {(filledBy === 'ai' || filledBy === 'words') && !picked.length && (
             <p role="status" style={{ margin: 'var(--s2) 0 0', fontSize: 15 }}>
-              어떤 일을 하려는지 글에 없어서 아직 도구를 고르지 못했어요. 아래 <b>{fields.length ? '4번' : '2번'}</b>에서 하려는 일을 골라 주세요.
+              글에서 하려는 일을 딱 집어내지 못해서 {wantDesign ? '디자인 말고 다른 도구는 ' : ''}아직 고르지 못했어요. 아래 <b>{fields.length ? '4번' : '2번'}</b>에서 하려는 일{tokenHint ? '이나 토큰이 많이 드는 곳(긴 명령 출력, 연결한 도구의 큰 결과, 사용량 보기 등)' : ''}을 골라 주세요.
             </p>
           )}
         </div>
@@ -372,6 +418,7 @@ export default function GuidePage() {
           <div className="panel" style={panel}>
             <h2 style={{ marginTop: 0 }}>3. 무엇이 가장 중요해요?</h2>
             {TOKENS.map(t => opt(token === t.id, t.label, () => chooseToken(t.id), t.id))}
+            {token === 'normal' && period === 'short' && <p className="mute" style={{ fontSize: 14, margin: 'var(--s2) 0 0' }}>며칠 안에 끝나는 일이라 '빨리 끝내기'를 기준으로 골라요.</p>}
           </div>
         )}
 
@@ -385,6 +432,7 @@ export default function GuidePage() {
             </p>
             {shown.length === 0 && <p className="mute">고른 분야에는 따로 고를 일이 없어요.</p>}
             {wantDesign && <p className="mute" style={{ fontSize: 15 }}>화면 디자인 도구는 좋아하는 게 사람마다 달라서, 결과 아래에 따로 보여 드려요.</p>}
+            {tokenHint && <p style={{ fontSize: 15 }}>토큰을 아끼려면 어디서 토큰이 많이 드는지 골라 주세요. 그 일에 맞는 도구를 골라 드려요.</p>}
             {shown.map(s => opt(picked.includes(s.id), s.label, () => toggle(s.id), s.id))}
             <div className="row-actions" style={{ marginTop: 'var(--s2)' }}>
               <button className="btn btn-p" disabled={(!picked.length && !wantDesign) || ftBusy} onClick={() => { scrollToResult.current = true; recommend() }}>추천 보기</button>
@@ -396,14 +444,16 @@ export default function GuidePage() {
 
         {step >= 5 && result && (
           <div ref={resultRef} className="panel" style={{ borderColor: 'var(--primary)', scrollMarginTop: 'var(--s6)' }}>
-            <h2 style={{ marginTop: 0 }}>이렇게 쓰면 좋아요</h2>
+            <h2 ref={resultHead} tabIndex={-1} style={{ marginTop: 0 }}>이렇게 쓰면 좋아요</h2>
             <p className="mute" style={{ marginTop: 0, fontSize: 14 }}>
               {/* 12/18 형원 "쓰기 어렵다": 기준 설명이 길어서 한 줄로. 중요한 것 기준으로 따로 시험한 일이 있을 때만 그 기준을 덧붙인다(12/8 검수: 시험 안 한 기준을 썼다고 하지 않기) */}
-              {result.byPick + result.byResult > 0 && `직접 써 본 결과로 골랐어요${result.byPick > 0 ? ` ('${PRIORITY_LABEL[result.priority]}' 기준 시험도 반영)` : ''}.`}
-              {filledBy === 'ai' && ' 질문의 답은 적은 글을 AI가 읽고 골랐어요(글에 없던 건 기본값).'}
-              {filledBy === 'words' && ' 질문의 답은 적은 글의 낱말로 골랐어요(글에 없던 건 기본값).'}
+              {result.byPick + result.byResult > 0 && (token === 'normal' && result.byPick > 0 ? `직접 써 본 결과로 골랐어요.${basisLine(result.priority)}` : `직접 써 본 결과로 골랐어요${result.byPick > 0 ? basisLine(result.priority) : ''}.`)}
+              {filledBy === 'ai' && ' 질문의 답은 적은 글을 AI가 읽고 골랐어요.'}
+              {filledBy === 'words' && ' 질문의 답은 적은 글의 낱말로 골랐어요.'}
+              {(filledBy === 'ai' || filledBy === 'words') && ftDefaults && ` ${ftDefaults}`}
               {filledBy === 'goal' && ` 질문의 답은 '${goals.find(g => g.id === goalParam)?.label || '고른 상황'}'에 맞춰 골라 뒀어요.`}
             </p>
+            {tokenHint && <p style={{ fontSize: 15 }}>토큰을 아끼는 도구는 어디서 토큰이 많이 드는지에 따라 달라서 아직 고르지 않았어요. 위 4번에서 골라 주세요.</p>}
             {/* 12/16 가시성 검수: 깔 도구·토큰·안 깔아도 되는 일이 같은 회색 글로 섞여 있어서 세 덩어리로 나눔 */}
             {result.final.length === 0 && picked.length > 0 && (
               <p>고른 일은 Claude 기본 기능으로도 충분했어요. 따로 깔지 않아도 돼요.
@@ -417,18 +467,19 @@ export default function GuidePage() {
                     <div style={{ flex: 1 }}>
                       <Link to={`/tool/${c.id}`}><b>{c.name}</b></Link>
                       <small>{c.why}{c.inBox ? ' · 이미 담겨 있어요' : ''}</small>
-                      {c.cost && <small className="ev"><b>대신</b> {c.cost}</small>}
+                      {c.good && <small className="ev"><b>좋은 점</b> {c.good}</small>}
+                      {c.cost && <small className="ev"><b>알아 둘 점</b> {c.cost}</small>}
                       {c.untested && <small className="ev">기본 기능과 비교한 시험은 아직 안 했어요.</small>}
                       <InstallSteps id={c.id} name={c.name} repo={c.repo} />
                     </div>
                   </div>
                 ))}
                 {result.dropped.map(d => (
-                  <p key={d.id} className="mute" style={{ fontSize: 14 }}>{d.name}은(는) {d.with}와 같은 일을 해서 하나만 추천했어요.</p>
+                  <p key={d.id} className="mute" style={{ fontSize: 14 }}>{josa(d.name, '은')} {josa(d.with, '와')} 같은 일을 해서 하나만 추천했어요.</p>
                 ))}
                 <div className="result-tok">
                   <span className="result-tok-n n">+{fmt(result.tokens)}토큰</span>
-                  <span className="mute">같이 켜 두면 대화를 시작할 때 Claude가 도구 설명을 이만큼 더 읽어요(하나씩 잰 값을 더한 참고값). 훅이나 MCP 도구가 일하는 동안 늘리거나 줄이는 양은 빠져 있어요.</span>
+                  <span className="mute">{result.final.length > 1 ? '같이 켜 두면 대화를 시작할 때 Claude가 도구 설명을 이만큼 더 읽어요(하나씩 잰 값을 더한 참고값).' : '켜 두면 대화를 시작할 때 Claude가 도구 설명을 이만큼 더 읽어요.'} 훅이나 MCP 도구가 일하는 동안 늘리거나 줄이는 양은 빠져 있어요.</span>
                 </div>
               </div>
             )}
@@ -438,7 +489,7 @@ export default function GuidePage() {
                 <h3 className="result-h" style={{ marginTop: 0 }}>이 고민은 안 깔아도 돼요</h3>
                 <p className="mute" style={{ margin: 0, fontSize: 14 }}>같은 일을 직접 시켜 보니 Claude 기본 기능으로 해결됐어요.</p>
                 {result.enough.map(e => {
-                  const why = SKIP_WHY[e.id] || plainFact(e.basePick) || plainFact(e.base)
+                  const why = (SKIP_WHY[e.id] || plainFact(e.basePick) || plainFact(e.base)).replace(/([^.])$/, '$1.')
                   return (
                   <div key={e.id} className="skip-item">
                     <b>{e.label}</b>

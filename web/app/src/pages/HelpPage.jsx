@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { getTools, fmt, evidenceTotals } from '../api.js'
+import { getTools, fmt, evidenceTotals, aiNoneFixedCount } from '../api.js'
 
 export default function HelpPage() {
   const [toolCount, setToolCount] = useState(0)
@@ -37,6 +37,9 @@ export default function HelpPage() {
           <dt>MCP 도구</dt>
           <dd>MCP는 Claude를 바깥 프로그램(브라우저, DB, Figma 등)에 연결하는 방식이에요. MCP 도구는 그렇게 연결해서 Claude가 부를 수 있게 된 기능 하나하나예요.</dd>
 
+          <dt>PR</dt>
+          <dd>GitHub에서 코드를 바꾸자고 올리는 요청(Pull Request)이에요. 바뀐 부분을 다른 사람이나 도구가 검사한 뒤 합쳐요.</dd>
+
           <dt>훅</dt>
           <dd>정해진 순간(대화 시작, 명령 실행 전·후, 파일을 고친 뒤 등)이 오면 저절로 도는 작은 프로그램이에요. Claude가 고르지 않아도 그 순간마다 실행되고, 조건이 붙어 있으면 그 경우에만 돌아요.</dd>
 
@@ -57,6 +60,9 @@ export default function HelpPage() {
           <dt><span className="tag si">일부 겹쳐요</span></dt>
           <dd>기능이 일부 겹쳐요. 하는 일에 따라 하나를 골라 켜거나 둘 다 써요. 도구마다 고르는 법을 같이 적었어요.</dd>
 
+          <dt>겹침 기준</dt>
+          <dd>같은 일을 하는 두 도구라도 가벼운 쪽이 처음 읽는 양이 1,642토큰(빈 대화가 처음 읽는 양의 5%)보다 적으면, 같이 켜도 손해가 작아서 '겹쳐요' 대신 '일부 겹쳐요'로 봐요.</dd>
+
           <dt><span className="tag co">같이 쓰면 좋아요</span></dt>
           <dd>서로 다른 일을 해서 같이 쓰면 좋아요.</dd>
 
@@ -67,7 +73,7 @@ export default function HelpPage() {
           <dd>아직 판정하지 않은 쌍이에요. 안전하다는 뜻이 아니에요.</dd>
 
           <dt>직접 시험 / 사람 검토 / AI 추정</dt>
-          <dd>직접 시험은 같은 과제를 여러 번 돌려 잰 것, 사람 검토는 AI가 만든 판정을 팀원이 도구 문서와 대조해 확인한 것(화면에는 따로 표시하지 않아요), AI 추정은 AI가 도구 설명과 기능 목록을 읽고 판정한 것이에요. Claude와 Codex가 따로 판정하거나 Claude가 세 번 판정해서 모두 같은 답이 나온 것만 올렸어요. 같은 분야 도구끼리는 모두 팀원이 확인하거나 직접 써 봤고, AI 판정만으로 올린 건 분야가 다른 짝뿐이에요. 팀원이 다시 본 158쌍에서 겹치는 짝을 AI가 '안 겹쳐요'라고 한 적은 없었고, AI와 팀원이 다르게 본 짝은 모두 AI가 '일부 겹쳐요'라고 더 조심스럽게 본 경우였어요. AI 한 번 추정은 한 번만 판정한 것이라 근거가 더 약해요. 둘 다 아직 사람이 확인하지 않았어요. '새로 넣음 · 사람 검토 전' 표시가 붙은 도구는 최근에 넣어서, 판정과 한국어 소개를 팀원이 나중에 몰아서 확인할 예정이에요.
+          <dd>직접 시험은 같은 과제를 여러 번 돌려 잰 것, 사람 검토는 AI가 만든 판정을 팀원이 도구 문서와 대조해 확인한 것(화면에는 따로 표시하지 않아요), AI 추정은 AI가 도구 설명과 기능 목록을 읽고 판정한 것이에요. Claude와 Codex(OpenAI의 AI)가 따로 판정하거나 Claude가 세 번 판정해서 같은 답이 나온 것만 올렸어요. 같은 분야 도구끼리는 모두 팀원이 확인하거나 직접 써 봤고, AI 판정만으로 올린 건 분야가 다른 짝뿐이에요. 11/22에 팀원이 몰아서 다시 본 158쌍에서는 AI가 겹치는 짝을 '안 겹쳐요'라고 한 적이 없었어요. 하지만 그 뒤 새로 들어온 도구의 짝에서는 AI가 '안 겹쳐요'라고 했는데 팀원이 '일부 겹쳐요'로 고친 짝이 {aiNoneFixedCount()}쌍 있었어요. 그래서 AI 추정으로 '안 겹쳐요'인 짝은 덜 단단한 판정이에요. AI 한 번 추정은 한 번만 판정한 것이라 근거가 더 약해요. AI 추정과 AI 한 번 추정은 아직 사람이 확인하지 않은 판정이에요. '새로 넣음 · 사람 검토 전' 표시가 붙은 도구는 최근에 넣어서, 판정과 한국어 소개를 팀원이 나중에 몰아서 확인할 예정이에요.
             <br /><span className="n">지금 판정 {fmt(ev.total)}쌍 가운데 직접 시험 {fmt(ev.tested)} · 사람 검토 {fmt(ev.human_review)} · AI 추정 {fmt(ev.ai_estimate)}쌍이에요.</span></dd>
         </dl>
 

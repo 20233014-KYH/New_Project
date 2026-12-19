@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { getCategories, getStarters, fmt, plainFact, tokenRank } from '../api.js'
+import { josa } from '../josa.js'
 import AddButton from '../components/AddButton.jsx'
 import InstallSteps from '../components/InstallSteps.jsx'
 
@@ -10,7 +11,7 @@ function TokenLine({ n }) {
   return (
     <p className="sc-tok">
       <span className="mute">켜 두면 드는 토큰</span>
-      <b className="n">{n == null ? '못 잼' : `+${fmt(n)}`}</b>
+      <b className="n">{n == null ? '안 잼' : `+${fmt(n)}`}</b>
       {rank && <span className="mute">{rank}</span>}
     </p>
   )
@@ -31,7 +32,7 @@ function StarterRow({ t, uses, box, onToggle }) {
           <div key={u.key} className="use">
             <b>{u.head}</b>
             <div>{u.body}</div>
-            {u.cost && <div className="mute" style={{ fontSize: 13.5 }}>대신 {u.cost}</div>}
+            {u.cost && <div className="mute" style={{ fontSize: 13.5 }}>알아 둘 점: {u.cost}</div>}
           </div>
         ))}
       </div>
@@ -45,7 +46,8 @@ function StarterRow({ t, uses, box, onToggle }) {
 }
 const usesOf = t => t.uses.map(u => ({
   key: u.situation,
-  head: u.situation === 'tested' ? (u.label ? `이럴 때: ${u.label}` : '써 보니') : `써 본 일: ${u.label}`,
+  // 12/19 허준서 검수: caveman만 '이럴 때 / 시험:' 모양이라 다른 도구와 같은 '써 본 일' 모양으로 맞춤
+  head: u.label ? `써 본 일: ${u.label}${u.basis ? ` · ${josa(u.basis, '을')} 가장 중요하게 볼 때` : ''}` : '써 보니',
   body: u.result,
   cost: u.cost,
 }))
@@ -87,7 +89,7 @@ export default function StartPage() {
         <Link className="back" to="/home">← 처음으로</Link>
         <h1 tabIndex={-1}>처음이라면 이 도구부터</h1>
         <p className="lead">
-          우리가 직접 시험해서 빠르기·토큰·결과 중 하나라도 Claude 기본 기능보다 나았던 도구만 모았어요. 무엇이 나았고 대신 무엇을 내줘야 하는지 같이 보여 드려요.
+          우리가 직접 시험해서 결과는 Claude 기본 기능만큼 내면서 빠르기·토큰·결과 중 하나라도 더 나았던 도구만 모았어요. 무엇이 나았고 무엇을 알아 둬야 하는지 같이 보여 드려요.
           나머지 일은 직접 써 보니 기본 기능으로도 충분했어요.
         </p>
 

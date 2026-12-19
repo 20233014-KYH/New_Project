@@ -1,16 +1,18 @@
 [
-  {
-    "tool": "caveman",
-    "effect": "10/18 시험(caveman 4.0.1): superpowers 등 도구 3개를 켜 둔 상태에 더해 보니 출력 토큰 -38%, 시간 -27%, 입력 -14% (조건마다 9번 모두 성공). 11/21 최신판(4.1.0)을 superpowers와 같이 다시 시험했을 땐 출력 -18%, 시간 -17%",
-    "caution": "옛 버전(4.0.1)은 버그를 고칠 때 superpowers 디버깅 절차를 3번 중 3번 건너뛰었어요. 최신판(4.1.0)은 11/21 다시 시험했을 때 3번 모두 지켰어요",
-    "caution_work": "bugfix",
-    "date": "2026-10-18"
-  },
-  {
-    "tool": "rtk",
-    "effect": "바꾼 명령의 출력은 -69%였지만, 작은 과제 전체로는 -4%로 차이가 거의 없었어요",
-    "caution": "Windows에서 Claude가 PowerShell로 명령을 실행하면 작동하지 않아요",
-    "caution_shell": "powershell",
-    "date": "2026-10-18"
-  }
+ {
+  "tool": "caveman",
+  "effect": "10/18 시험(caveman 4.0.1): superpowers 등 도구 3개를 켠 상태에서 caveman을 더 켜니, 안 켰을 때보다 출력 토큰 -38%, 시간 -27%, 입력 -14% (조건마다 9번 모두 성공). 새 버전(4.1.0)을 superpowers와 같이 다시 시험했을 땐 출력 -18%, 시간 -17%",
+  "caution": "옛 버전(4.0.1)은 버그를 고칠 때 superpowers 디버깅 절차를 3번 중 3번 건너뛰었어요. 4.1.0은 11/21 다시 시험했을 때 3번 모두 지켰어요(지금 나온 5.x는 아직 시험 전이에요)",
+  "caution_work": "bugfix",
+  "date": "2026-10-18",
+  "use_ko": "답을 짧게 받아 토큰 줄이기",
+  "start_note": "큰 도구 결과(JSON)를 줄일 땐 중요한 값을 놓쳤어요 (3번 중 1번만 맞힘)"
+ },
+ {
+  "tool": "rtk",
+  "effect": "바꾼 명령의 출력은 -69%였지만, 작은 과제 전체로는 -4%로 차이가 거의 없었어요",
+  "caution": "Windows에서 Claude가 PowerShell로 명령을 실행하면 작동하지 않아요",
+  "caution_shell": "powershell",
+  "date": "2026-10-18"
+ }
 ]

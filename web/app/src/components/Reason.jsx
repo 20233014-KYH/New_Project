@@ -17,7 +17,7 @@ export const PLAIN = {
 const RS_FROM_LABEL = { '직접 시험': 'tested', '사람 검토': 'human_review', 'AI 추정': 'ai_estimate', 'AI 한 번 추정': 'ai_single' }
 export function evidenceWord(p) {
   const s = p?.review_state || RS_FROM_LABEL[p?.review] || ''
-  if (s === 'tested') return '직접 써 봄'
+  if (s === 'tested') return '직접 시험'   // 근거 세는 줄·낱말 풀이와 같은 말(12/19 다시 보기: 전엔 '직접 써 봄'과 섞임)
   if (s === 'ai_estimate' || s === 'ai_single') return 'AI 추정'
   return ''
 }
@@ -76,7 +76,7 @@ export default function Reason({ p }) {
   )
 }
 
-// 판정 한 줄(도구함·도구 상세 공통): 이름 · 쉬운 한 줄 · 근거(직접 써 봄/AI 추정) · 관계 태그
+// 판정 한 줄(도구함·도구 상세 공통): 이름 · 쉬운 한 줄 · 근거(직접 시험/AI 추정) · 관계 태그
 const TAG = { overlap: 'ov', situational: 'si', complement: 'co', none: 'no', no_info: 'no' }
 export const KO_LABEL = { overlap: '겹쳐요', situational: '일부 겹쳐요', complement: '같이 쓰면 좋아요', none: '안 겹쳐요', no_info: '확인된 정보 없음' }
 export function PairRow({ p, title, extra }) {
