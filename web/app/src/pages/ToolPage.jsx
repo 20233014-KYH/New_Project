@@ -110,9 +110,9 @@ export default function ToolPage() {
               ? <>
                   <p className="lead" style={{ marginTop: 'var(--s2)' }}>{tool.summary_ko}</p>
                   {/* 12/19 형원: '이럴 때 쓰세요'만으론 그냥 Claude와 뭐가 다른지 모름 → Claude만 쓸 때보다 나은 점 한 줄(data/vs_base.json) */}
-                  {tool.vs_base?.gain
-                    ? <p className="vs-gain"><b>Claude만 쓸 때보다</b> {tool.vs_base.gain}</p>
-                    : tool.when_ko && <p style={{ margin: 'var(--s1) 0 0' }}><b>이럴 때 쓰세요</b> · {tool.when_ko}</p>}
+                  {/* 12/20 3차 형원 "쓰는 사람은 뭘 잘하고 어떨 때 쓰면 좋은지만 알면 충분" → 둘 다 맨 위에 */}
+                  {tool.vs_base?.gain && <p className="vs-gain"><b>Claude만 쓸 때보다</b> {tool.vs_base.gain}</p>}
+                  {tool.when_ko && <p className="vs-gain"><b>이럴 때 쓰세요</b> {tool.when_ko}</p>}
                   <p className="mute" lang="en" style={{ fontSize: 13, margin: 'var(--s1) 0 0' }}>GitHub 원문: {tool.desc_en}</p>
                   <p className="mute" style={{ fontSize: 13, margin: 0 }}>
                     {tool.summary_draft ? '한국어 소개는 AI가 GitHub 원문을 읽고 쉽게 옮긴 거예요.' : '한국어 소개는 GitHub 원문을 바탕으로 쉬운 말로 다시 쓴 거예요.'}
@@ -220,24 +220,27 @@ export default function ToolPage() {
                   </>}
             </div>
 
-            <h2 style={{ fontSize: 16, marginBottom: 'var(--s1)' }}>깔면 생기는 기능 <Link to="/help" style={{ fontSize: 13, fontWeight: 400 }}>낱말 뜻</Link></h2>
-            {tool.scope && <p className="mute" style={{ fontSize: 13, margin: 0 }}>이 도구를 켜면 Claude Code에 더해지는 기능의 개수예요(직접 켜서 셈). 숫자가 크면 할 수 있는 일이 많다는 뜻이고, 다 외울 필요는 없어요.</p>}
+            {/* 12/20 3차 형원 "쓰는 입장에서 기능 개수까지 알아야 하나" → 무엇을 잘하고 언제 쓰는지는 맨 위에 두고, 개수는 궁금한 사람만 펼쳐 봄 */}
             {tool.scope
-              ? parts.map(([k, v, d]) => (
-                  <div key={k}>
-                    <div className="sb-row">
-                      <span>{k}</span>
-                      <div className="sb-track">
-                        <div className="sb-fill" style={{ width: `${(v || 0) / pm * 100}%` }} />
+              ? <details className="scope-more">
+                  <summary>들어 있는 기능 개수 보기</summary>
+                  <p className="mute" style={{ fontSize: 13, margin: 'var(--s1) 0 0' }}>이 도구를 켜면 Claude Code에 더해지는 기능의 개수예요(직접 켜서 셈). 쓰는 데 꼭 알아야 하는 건 아니에요. <Link to="/help">낱말 뜻</Link></p>
+                  {parts.map(([k, v, d]) => (
+                    <div key={k}>
+                      <div className="sb-row">
+                        <span>{k}</span>
+                        <div className="sb-track">
+                          <div className="sb-fill" style={{ width: `${(v || 0) / pm * 100}%` }} />
+                        </div>
+                        <span className="n">{v || 0}</span>
                       </div>
-                      <span className="n">{v || 0}</span>
+                      <div className="mute" style={{ fontSize: 12.5, marginTop: 2 }}>{d}</div>
                     </div>
-                    <div className="mute" style={{ fontSize: 12.5, marginTop: 2 }}>{d}</div>
-                  </div>
-                ))
+                  ))}
+                  {tool.scope_note && <p className="mute" style={{ fontSize: 13 }}>{tool.scope_note}</p>}
+                </details>
               : <p className="mute">켜 두면 불러오는 것도 재지 않았어요(이유는 위에 적었어요)</p>
             }
-            {tool.scope && tool.scope_note && <p className="mute" style={{ fontSize: 13 }}>{tool.scope_note}</p>}
 
             <dl style={{ marginTop: 'var(--s6)' }}>
               <dt>GitHub 주소</dt>
