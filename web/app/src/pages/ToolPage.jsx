@@ -73,12 +73,13 @@ export default function ToolPage() {
   const inBox = box.includes(tool.id)
   const scope = tool.scope || {}
   // 12/20 형원 "역할 범위가 무슨 말인지, 아래 것들도 무슨 말인지 모름" → 이름 아래에 한 줄 뜻(낱말 풀이와 같은 말)
+  // 2차 "들어 있어서 어떻게 쓰고 어떻게 이해하면 되는지 모름" → 뜻 + 누가 어떻게 부르는지까지
   const parts = [
-    ['스킬', scope.skills, '일하는 방법을 적어 둔 설명서'],
-    ['명령', scope.commands, '/로 부르는 단축 명령'],
-    ['에이전트', scope.agents, '일을 나눠 맡는 도우미 AI'],
-    ['MCP 도구', scope.mcp, 'Claude가 다른 프로그램(브라우저·DB 등)을 쓰게 해 주는 기능'],
-    ['훅', scope.hooks_total, '정해진 순간에 저절로 도는 작은 프로그램'],
+    ['스킬', scope.skills, '일하는 방법을 적은 설명서예요. 일에 맞으면 Claude가 알아서 꺼내 써요'],
+    ['명령', scope.commands, '입력창에 /를 치면 목록이 나와요. 골라서 직접 불러요'],
+    ['에이전트', scope.agents, '일을 나눠 맡는 도우미 AI예요. Claude가 알아서 맡기거나, 이름을 말해 부탁해요'],
+    ['MCP 도구', scope.mcp, 'Claude가 브라우저·DB 같은 다른 프로그램을 쓰게 해 줘요. 필요할 때 Claude가 불러요'],
+    ['훅', scope.hooks_total, '정해진 순간(예: 파일을 고친 뒤)에 저절로 도는 작은 프로그램이에요. 따로 부르지 않아요'],
   ]
   const pm = Math.max(1, ...parts.map(p => p[1] || 0))
   const ourVer = splitVer(tool.version), latestVer = splitVer(tool.latest_release)
@@ -219,8 +220,8 @@ export default function ToolPage() {
                   </>}
             </div>
 
-            <h2 style={{ fontSize: 16, marginBottom: 'var(--s1)' }}>이 도구에 들어 있는 것 <Link to="/help" style={{ fontSize: 13, fontWeight: 400 }}>낱말 뜻</Link></h2>
-            {tool.scope && <p className="mute" style={{ fontSize: 13, margin: 0 }}>켜 두면 Claude가 쓸 수 있게 되는 것의 개수예요. 직접 켜서 셌어요.</p>}
+            <h2 style={{ fontSize: 16, marginBottom: 'var(--s1)' }}>깔면 생기는 기능 <Link to="/help" style={{ fontSize: 13, fontWeight: 400 }}>낱말 뜻</Link></h2>
+            {tool.scope && <p className="mute" style={{ fontSize: 13, margin: 0 }}>이 도구를 켜면 Claude Code에 더해지는 기능의 개수예요(직접 켜서 셈). 숫자가 크면 할 수 있는 일이 많다는 뜻이고, 다 외울 필요는 없어요.</p>}
             {tool.scope
               ? parts.map(([k, v, d]) => (
                   <div key={k}>

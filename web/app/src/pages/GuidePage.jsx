@@ -273,21 +273,22 @@ export default function GuidePage() {
     // '중요한 것' 기준으로 따로 시험한 줄(situation_priority.csv)이 있는 상황 수 / 없어서 규칙의 결과로 고른 상황 수.
     // 결과 위 문장을 사실대로 쓰려고 센다(12/8 검수: '빨리 끝내기' 줄이 거의 없는데 "가장 중요하게 보고 골랐어요"라고 나왔음)
     let byPick = 0, byResult = 0
-    // 12/20 형원 "추천해 주고 안 깔아도 된다고 하면 이상하다": 고민마다 따로 본다는 걸 결과 첫 줄에 숫자로 말하려고 센다
-    let withTool = 0
+    // 12/20 형원 "추천해 주고 안 깔아도 된다고 하면 이상하다" → 2차 "고민 2개를 봤는데 어떤 고민에 어떤 도구인지 모름":
+    // 고른 고민마다 무엇을 하면 되는지(깔 도구 / 안 깔아도 돼요) 짝지어 결과 맨 위에 보여 주려고 순서대로 모은다
+    const concerns = []   // { id, label, toolId }  toolId가 없으면 안 깔아도 되는 고민
     for (const sid of picked) {
       const rec = await getRecommend(box, { ...ans, situation: sid, priority: pr })
       const c = rec.situation
       if (!c) continue
       if (c.pick) byPick++; else byResult++
       const tools = c.pick ? (c.pick.base ? [] : c.pick.tools) : (c.resultType === '추가' ? c.tools.slice(0, 1) : [])
+      concerns.push({ id: c.id, label: c.label, toolId: tools[0]?.id || '' })
       if (!tools.length) {
         const skipCost = c.resultType !== '기본충분' || !c.cost || c.cost.trim() === '-'
         enough.push({ id: c.id, label: c.label, base: c.base, better: c.resultType === '기본충분' ? c.better : '',
           cost: skipCost ? '' : c.cost, basePick: c.pick?.base ? c.pick.reason : '', alts: otherPicks(c.id, pr) })
         continue
       }
-      withTool++
       // '또는'으로 묶인 도구는 하나만. 대신 드는 것(규칙의 비용 칸)과 기본 기능과 비교 전인지도 같이 보여 준다.
       // 비용 칸은 규칙의 도구 목록 전체 이야기라, 중요한 것 기준으로 여러 도구 중 하나를 골랐을 때는 붙이지 않는다(엉뚱한 도구 비용이 붙지 않게)
       const costFits = !c.pick || c.tools.length === 1
@@ -310,8 +311,14 @@ export default function GuidePage() {
     const final = chosen.filter(c => !dropped.find(d => d.id === c.id)).map(c => ({ ...c, repo: tools.find(t => t.id === c.id)?.repo }))
     const nameOf = id => tools.find(t => t.id === id)?.name || id
     enough.forEach(e => { e.alts = e.alts.map(a => ({ ...a, names: a.tools.map(nameOf) })) })
+    // 겹쳐서 빠진 도구의 고민은 남긴 도구(같은 일을 하는 도구)로 잇는다
+    const map = concerns.map(x => {
+      if (!x.toolId) return x
+      const id = dropped.find(d => d.id === x.toolId)?.with || x.toolId
+      return { ...x, toolId: id, toolName: nameOf(id), inBox: box.includes(id) }
+    })
     const design = wantDesign ? await Promise.all(DESIGN_TOOLS.map(id => getTool(id))) : []
-    setResult({ final, dropped, enough, withTool, byPick, byResult, priority: pr, design: design.filter(Boolean), tokens: final.reduce((s, c) => s + (tok(c.id) || 0), 0) })
+    setResult({ final, dropped, enough, concerns: map, byPick, byResult, priority: pr, design: design.filter(Boolean), tokens: final.reduce((s, c) => s + (tok(c.id) || 0), 0) })
     setStep(5)
   }
 
@@ -363,20 +370,23 @@ export default function GuidePage() {
               ))}
             </div>
           )}
-          {ftNote && filledBy === 'ai' && (
-            <p role="status" style={{ margin: 'var(--s3) 0 0' }}>
-              <b>AI가 이렇게 이해했어요</b> · {ftNote}{' '}
-              {/* 12/20 형원: '틀리면 버튼으로'에서 버튼이 뭔지 모름 → 아래 질문에 ✓로 표시된 답이 AI가 고른 것이라고 바로 말함 */}
-              <span className="mute" style={{ fontSize: 14 }}>아래 질문에서 ✓ 표시된 답이 AI가 고른 거예요.{ftDefaults && ` ${ftDefaults}`} 틀리면 맞는 답을 눌러 바꿔 주세요.</span>
-            </p>
-          )}
-          {ftNote && filledBy === 'words' && (
-            <p role="status" style={{ margin: 'var(--s3) 0 0' }}>
-              <b>글에서 찾은 낱말로 골랐어요</b> · {ftNote}{' '}
-              <span className="mute" style={{ fontSize: 14 }}>
-                {fellBack ? 'AI가 답하지 못해서 ' : ''}글에 있는 낱말을 보고 골랐어요. 아래 질문에서 ✓ 표시된 답이 고른 거예요.{ftDefaults && ` ${ftDefaults}`} 틀리면 맞는 답을 눌러 바꿔 주세요.
-              </span>
-            </p>
+          {ftNote && (filledBy === 'ai' || filledBy === 'words') && (
+            <div role="status" style={{ margin: 'var(--s3) 0 0' }}>
+              <p style={{ margin: 0 }}>
+                <b>{filledBy === 'ai' ? 'AI가 이렇게 이해했어요' : '글에서 찾은 낱말로 골랐어요'}</b> · {ftNote}
+                {filledBy === 'words' && <span className="mute" style={{ fontSize: 14 }}> {fellBack ? 'AI가 답하지 못해서 ' : ''}글에 있는 낱말을 보고 골랐어요.</span>}
+              </p>
+              {/* 12/20 형원 2차: '아래 질문에서 ✓ 표시된 답'은 질문이 화면 아래에 있어서 무슨 말인지 모름 → 고른 답을 여기 바로 보여 줌 */}
+              <ul className="ft-answers">
+                <li><span className="k">1. 기간</span>{shortLabel(PERIODS.find(x => x.id === period)?.label) || '아직 안 골랐어요'}</li>
+                <li><span className="k">2. 도움받을 일</span>{fields.length ? fields.map(id => shortLabel(FIELD_LABEL[id] || cats.find(c => c.id === id)?.name)).join(' · ') : '아직 안 골랐어요'}</li>
+                <li><span className="k">3. 중요한 것</span>{shortLabel(TOKENS.find(x => x.id === token)?.label) || '아직 안 골랐어요'}</li>
+                <li><span className="k">4. 하려는 일</span>{picked.length ? picked.map(id => sits.find(s => s.id === id)?.label || id).join(' · ') : '아직 안 골랐어요'}</li>
+              </ul>
+              <p className="mute" style={{ margin: 'var(--s2) 0 0', fontSize: 14 }}>
+                아래 질문 네 개에도 이 답에 ✓를 해 뒀어요. 틀리면 그 질문에서 다른 답을 눌러 바꿔 주세요.{ftDefaults && ` ${ftDefaults}`}
+              </p>
+            </div>
           )}
           {(filledBy === 'ai' || filledBy === 'words') && !picked.length && (
             <p role="status" style={{ margin: 'var(--s2) 0 0', fontSize: 15 }}>
@@ -462,11 +472,23 @@ export default function GuidePage() {
               {filledBy === 'goal' && ` 질문의 답은 '${goals.find(g => g.id === goalParam)?.label || '고른 상황'}'에 맞춰 골라 뒀어요.`}
             </p>
             {tokenHint && <p style={{ fontSize: 15 }}>토큰을 아끼는 도구는 어디서 토큰이 많이 드는지에 따라 달라서 아직 고르지 않았어요. 위 4번에서 골라 주세요.</p>}
-            {/* 12/20 형원: 도구를 추천하면서 안 깔아도 된다고 하면 헷갈림 → 고른 고민마다 따로 봤다는 것을 먼저 말함 */}
-            {result.final.length > 0 && result.enough.length > 0 && (
-              <p style={{ fontSize: 16 }}>
-                고른 고민 {result.withTool + result.enough.length}개를 하나씩 봤어요. <b>{result.withTool}개</b>는 도구를 깔면 나아지고, <b>{result.enough.length}개</b>는 지금 상황에선 Claude만으로 충분해요.
-              </p>
+            {/* 12/20 형원: 도구를 추천하면서 안 깔아도 된다고 하면 헷갈림 → 2차: 개수만 말하지 말고 고민마다 무엇을 하면 되는지 짝지어 보여 줌 */}
+            {result.concerns.length > 1 && (
+              <div className="concern-map">
+                <p style={{ margin: '0 0 var(--s2)', fontSize: 16 }}>고른 고민 {result.concerns.length}개를 하나씩 봤어요.</p>
+                <ul>
+                  {result.concerns.map(x => (
+                    <li key={x.id}>
+                      <span className="concern">{x.label}</span>
+                      <span className="answer">
+                        {x.toolId
+                          ? <>→ <Link to={`/tool/${x.toolId}`}><b>{x.toolName}</b></Link>{x.inBox ? ' (이미 담겨 있어요)' : ' 깔기'}</>
+                          : <>→ <b>안 깔아도 돼요</b> (Claude만으로 충분)</>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
             {/* 12/16 가시성 검수: 깔 도구·토큰·안 깔아도 되는 일이 같은 회색 글로 섞여 있어서 세 덩어리로 나눔 */}
             {result.final.length === 0 && picked.length > 0 && (
@@ -480,8 +502,8 @@ export default function GuidePage() {
                   <div key={c.id} className="pair">
                     <div style={{ flex: 1 }}>
                       <Link to={`/tool/${c.id}`}><b>{c.name}</b></Link>
-                      {/* 12/20 형원: 고민 문장만 있으면 이 도구가 토큰을 빨리 줄인다는 말로 읽힘 → '이 고민에'를 붙임 */}
-                      <small><b>이 고민에</b> {c.why}{c.inBox ? ' · 이미 담겨 있어요' : ''}</small>
+                      {/* 12/20 형원: 고민 문장만 있으면 이 도구가 토큰을 빨리 줄인다는 말로 읽힘 → 2차: '이 고민에 연결한 도구가…'로 이어 읽혀서 '고른 고민'과 따옴표로 끊음 */}
+                      <small><b>고른 고민</b> ‘{c.why}’{c.inBox ? ' · 이미 담겨 있어요' : ''}</small>
                       {c.good && <small className="ev"><b>깔면 좋은 점</b> {c.good}</small>}
                       {c.cost && <small className="ev"><b>알아 둘 점</b> {c.cost}</small>}
                       {c.untested && <small className="ev">기본 기능과 비교한 시험은 아직 안 했어요.</small>}

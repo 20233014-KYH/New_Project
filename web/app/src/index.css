@@ -360,3 +360,16 @@ details p { margin: var(--s2) 0 0; color: var(--mute); font-size: 15px; }
 @media (max-width: 520px) { .skip-item small:has(> .k) { grid-template-columns: minmax(0, 1fr); margin-top: var(--s1); } .skip-item .k { font-size: 13px; } }
 .skip-alt { margin-top: var(--s2); padding: var(--s2) var(--s3); border-radius: var(--r-sm); background: var(--surface); }
 .skip-alt .skip-alt-h { color: var(--mute); margin-bottom: 2px; }
+/* 12/20 2차: 고민마다 무엇을 하면 되는지(깔 도구 / 안 깔아도 돼요) 결과 맨 위에 짝지어 보여 줌 */
+.concern-map { margin: var(--s2) 0 var(--s4); }
+.concern-map ul { list-style: none; margin: 0; padding: 0; }
+.concern-map li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s4); align-items: baseline; padding: var(--s2) 0; border-top: 1px solid var(--border); font-size: 15px; line-height: 1.55; }
+.concern-map li:last-child { border-bottom: 1px solid var(--border); }
+.concern-map .answer { white-space: nowrap; }
+.concern-map .answer a { text-decoration: none; }
+@media (max-width: 520px) { .concern-map li { grid-template-columns: minmax(0, 1fr); } .concern-map .answer { white-space: normal; } }
+/* 12/20 2차: 글을 읽고 고른 답을 질문까지 내려가지 않아도 보이게 */
+.ft-answers { list-style: none; margin: var(--s2) 0 0; padding: var(--s2) var(--s3); border-radius: var(--r-sm); background: var(--bg); border: 1px solid var(--border); font-size: 15px; line-height: 1.6; }
+.ft-answers li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); column-gap: var(--s2); }
+.ft-answers .k { color: var(--mute); }
+@media (max-width: 520px) { .ft-answers li { grid-template-columns: minmax(0, 1fr); } }

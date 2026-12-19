@@ -358,7 +358,7 @@
       "source": "https://github.com/addyosmani/agent-skills · data/features.json (addyosmani/agent-skills) · https://code.claude.com/docs/en/commands",
       "compare": {
         "base": "기본 기능으로도 /plan으로 계획부터 세우고, /code-review로 검토해요",
-        "adds": "깔면 명세·작업 쪼개기·테스트 먼저·성능·접근성 같은 단계별 스킬과 명령이 생겨요(개수는 역할 범위 칸)",
+        "adds": "깔면 명세·작업 쪼개기·테스트 먼저·성능·접근성 같은 단계별 스킬과 명령이 생겨요(개수는 '깔면 생기는 기능' 칸)",
         "cost": "켜 두면 대화마다 약 4,024토큰을 더 읽어요. 기본 명령과 이름이 같은 건 /agent-skills:review처럼 불러요"
       }
     },
