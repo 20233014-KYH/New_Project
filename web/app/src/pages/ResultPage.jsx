@@ -16,7 +16,7 @@ function getAns() {
 }
 
 // 상황 하나의 카드: (중요한 것으로 고른 도구) + 기본 기능으로도 / 이럴 땐 깔면 더 좋아요 / 대신
-function SituationCardView({ s, priority }) {
+function SituationCardView({ s, priority, byId }) {
   return (
     <>
     {s.pick && (
@@ -149,7 +149,7 @@ export default function ResultPage() {
         {situation && (
           <section className="panel" style={{ marginTop: 'var(--s8)' }} aria-labelledby="sit-h">
             <h2 id="sit-h" style={{ marginTop: 0 }}>이 상황이라면: {situation.label}</h2>
-            <SituationCardView s={situation} priority={answers.priority} />
+            <SituationCardView s={situation} priority={answers.priority} byId={byId} />
           </section>
         )}
 
@@ -183,7 +183,7 @@ export default function ResultPage() {
             {goal.situations.map(c => (
               <details key={c.id} style={{ marginBottom: 'var(--s3)' }}>
                 <summary><b>{c.label}</b>{c.pick ? ` → ${c.pick.base ? '기본 기능으로 충분' : c.pick.tools.map(t => t.name).join(' 또는 ')}` : ''}</summary>
-                <div style={{ padding: 'var(--s3) 0 0' }}><SituationCardView s={c} priority={answers.priority} /></div>
+                <div style={{ padding: 'var(--s3) 0 0' }}><SituationCardView s={c} priority={answers.priority} byId={byId} /></div>
               </details>
             ))}
             <p className="mute" style={{ fontSize: 13.5, marginBottom: 0 }}>목적별 상황 묶음은 우리 팀이 정한 것이고, 각 상황의 판단은 직접 시험 결과예요.</p>
