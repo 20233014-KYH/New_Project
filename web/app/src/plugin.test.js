@@ -52,7 +52,7 @@ describe('툴핏 플러그인', () => {
     expect(r.pairs.length + r.none).toBe(6)   // 켜 둔 4개 → 6쌍
     expect(r.link).toMatch(/^https:\/\/toolfit-kr\.vercel\.app\/box\?ids=/)
     const text = formatText(r)
-    expect(text).toContain('■ 겹침')
+    expect(text).toContain('■ 겹쳐요 · superpowers × ECC')
     expect(text).toContain('안전하다는 뜻은 아니에요')
   })
 

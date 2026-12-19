@@ -243,14 +243,14 @@ describe('12/8 검수 반영: 설치하는 법·토큰 기준·근거 수', () =
 })
 
 describe('12/8 상황따라 아랫줄: 고르는 법·켜 두는 토큰', () => {
-  it('고르는 법(picks)은 상황따라 판정이고 윗줄이 있는 쌍에만 있고, 윗줄에 "하나를 고르면 돼요" 같은 빈 문장이 남지 않는다', async () => {
+  it('고르는 법(picks)은 상황따라·겹침 판정(12/19부터 겹침도)이고 윗줄이 있는 쌍에만 있고, 윗줄에 "하나를 고르면 돼요" 같은 빈 문장이 남지 않는다', async () => {
     const easy = (await import('./data/reasons_easy.json')).default
     const { pairs } = _internal.getLocalData()
     const rel = Object.fromEntries(pairs.map(p => [[p.a, p.b].sort().join('|'), p.relation]))
     const keys = Object.keys(easy.picks)
     expect(keys.length).toBeGreaterThan(0)
     for (const k of keys) {
-      expect(rel[k], k).toBe('situational')
+      expect(['situational', 'overlap'], k).toContain(rel[k])
       expect(easy.reasons[k], k).toBeTruthy()
       expect(easy.reasons[k], k).not.toMatch(/하나(를)? 고르면 돼요|어느 쪽을 쓸지 하나/)
       expect(easy.picks[k].length, k).toBeLessThanOrEqual(80)
@@ -260,10 +260,109 @@ describe('12/8 상황따라 아랫줄: 고르는 법·켜 두는 토큰', () => 
   it('켜 두는 토큰 줄: 더 가벼운 쪽 / 둘 다 적음(빈 대화의 5% 아래) / 못 잰 도구는 안 보여 줌', async () => {
     const { weightLine } = await import('./api.js')
     expect(weightLine('ecc', 'impeccable')).toBe('처음 읽는 토큰은 impeccable(약 662토큰)이 ECC(약 17,491토큰)보다 적어요.')
-    expect(weightLine('rtk', 'headroom')).toMatch(/^처음 읽는 토큰은 둘 다 적어요/)
+    expect(weightLine('ecc', 'superpowers')).toMatch(/superpowers\(약 2,185토큰\)가 ECC/)   // 괄호 뒤 조사는 이름에 맞춤
+    expect(weightLine('rtk', 'headroom')).toMatch(/^처음 읽는 토큰이 둘 다 적어서\(각각 1,642토큰 아래/)
     expect(weightLine('superpowers', 'planning-with-files')).not.toContain('가벼워요')
     expect(weightLine('context-mode', 'claude-mem')).not.toContain('빠진 숫자')   // 단서는 목록마다 한 번만(줄마다 X)
     expect(weightLine('ecc', 'ccusage')).toBe('')   // ccusage는 실행형이라 못 잼
     expect(weightLine('ecc', 'no-such-tool')).toBe('')
+  })
+})
+
+describe('12/19 도구 상세: Claude만 쓸 때보다·기본 기능과 비교', () => {
+  it('모든 도구에 "Claude만 쓸 때보다" 한 줄이 있고, 시험 줄·특징이 없는 도구는 문서 비교가 있어 "아직 시험하지 않았어요"가 안 나온다', async () => {
+    const { tools } = _internal.getLocalData()
+    for (const t of tools) {
+      const tool = await getTool(t.id)
+      expect(tool.vs_base?.gain, t.id).toBeTruthy()
+      expect(tool.vs_base.gain, t.id).not.toMatch(/—/)
+      if ((tool.situations || []).length === 0 && !tool.traits) {
+        const c = tool.vs_base.compare
+        expect(c && c.base && c.adds && c.cost, `${t.id} 문서 비교`).toBeTruthy()
+      }
+    }
+  })
+})
+
+describe('12/19 허준서 검수: 라이선스·처음이에요·판정 모순', () => {
+  it('GitHub가 못 알아본 라이선스 값(NOASSERTION 등)을 화면에 그대로 내보내지 않고, 직접 확인한 값과 뜻을 쓴다', async () => {
+    const tools = await getTools()
+    expect(tools.filter(t => /NOASSERTION|^Other$|^NONE$/.test(t.license || '')).map(t => t.id)).toEqual([])
+    const byId = Object.fromEntries(tools.map(t => [t.id, t]))
+    expect(byId['context-mode'].license).toBe('Elastic-2.0')
+    expect(byId.serena.license).toMatch(/^GPL-3\.0/)
+    expect(byId['context-mode'].license_note && byId.serena.license_note).toBeTruthy()
+  })
+
+  it('처음이에요에는 결과가 기본 기능보다 낮았던 도구를 넣지 않고, 모든 줄이 같은 "써 본 일" 모양이다', async () => {
+    const { getStarters } = await import('./api.js')
+    const { tools } = await getStarters()
+    expect(tools.map(t => t.id)).not.toContain('pm-skills')
+    for (const t of tools) for (const u of t.uses) {
+      expect(u.result, t.id).not.toMatch(/낮았|^시험:|^\d+\/\d+/)
+      expect(u.label, t.id).toBeTruthy()
+    }
+  })
+
+  it('디자인 도구 판정의 쉬운 한 줄이 직접 시험한 다듬기 결과(tool_traits)와 반대로 말하지 않는다', async () => {
+    const pairs = await judgeBox(['ui-ux-pro-max-skill', 'unslop-ui', 'impeccable'])
+    const p = pairs.find(x => [x.a, x.b].sort().join('|') === 'ui-ux-pro-max-skill|unslop-ui')
+    expect(p.relation).toBe('situational')   // 둘 다 이미 만든 화면을 다듬음(시험 8: 6·6 / 6·5)
+    const { easyReason } = await import('./components/Reason.jsx')
+    const q = pairs.find(x => [x.a, x.b].sort().join('|') === 'impeccable|ui-ux-pro-max-skill')
+    expect(easyReason(q)).not.toMatch(/다듬을 땐 impeccable/)
+  })
+})
+
+describe('12/19 다시 보기: 허준서 검수와 비슷한 문제', () => {
+  it('규칙(결과가 먼저)과 어긋난 고르기를 고쳤다: 기획서 아끼기·빨리, 함수 찾기 빨리는 기본 기능', async () => {
+    const { otherPicks } = await import('./api.js')
+    expect(otherPicks('prd', 'accurate').flatMap(o => o.tools)).not.toContain('pm-skills')
+    expect(otherPicks('code-find', 'accurate').filter(o => o.priority === 'fast')).toEqual([])
+  })
+
+  it('처음이에요: 나은 점이 없는 줄(사이트 원인 찾기 결과 품질)은 빼고, caveman에는 큰 JSON 주의를 붙인다', async () => {
+    const { getStarters } = await import('./api.js')
+    const { tools } = await getStarters()
+    expect(tools.map(t => t.id)).not.toContain('chrome-devtools-mcp')
+    const cave = tools.find(t => t.id === 'caveman')
+    expect(cave.uses[0].cost).toMatch(/JSON/)
+  })
+
+  it('조사를 이름 받침에 맞춰 붙인다', async () => {
+    const { josa, joinJosa } = await import('./josa.js')
+    expect(josa('빨리 끝내기', '이')).toBe('빨리 끝내기가')
+    expect(josa('결과 품질', '이')).toBe('결과 품질이')
+    expect(josa('context7', '와')).toBe('context7과')
+    expect(josa('ECC', '와')).toBe('ECC와')
+    expect(josa('Understand-Anything', '와')).toBe('Understand-Anything과')
+    expect(josa('impeccable', '와')).toBe('impeccable과')
+    expect(josa('superpowers', '와')).toBe('superpowers와')
+    expect(joinJosa(['ECC', 'headroom'], '와')).toBe('ECC, headroom과')
+  })
+
+  it("'일부 겹쳐요' 쌍의 문장이 '같은 일을 해요'·'안 켜도 돼요'처럼 겹쳐요 판정처럼 말하지 않는다", async () => {
+    const easy = (await import('./data/reasons_easy.json')).default
+    const { pairs } = _internal.getLocalData()
+    const rel = Object.fromEntries(pairs.map(p => [[p.a, p.b].sort().join('|'), p.relation]))
+    for (const [k, v] of Object.entries(easy.picks)) if (rel[k] === 'situational') expect(v, k).not.toMatch(/안 켜도 돼요/)
+    for (const [k, v] of Object.entries(easy.reasons)) if (rel[k] === 'situational') expect(v, k).not.toMatch(/같은 일을 해요/)
+  })
+
+  it('토큰 순위는 아래쪽 절반이면 적은 쪽에서 센다', async () => {
+    const { tokenRank } = await import('./api.js')
+    expect(tokenRank(21)).toMatch(/적은 쪽에서/)
+    expect(tokenRank(17491)).toMatch(/가장 많아요|번째로 많아요/)
+  })
+
+  it("시험에서 차이가 거의 없던 rtk는 도구함 결과에서 '더해 보세요'라고 하지 않는다", async () => {
+    const rec = await getRecommend(['superpowers'], { work: '', shell: '', logs: '' })
+    const rtk = rec.add.find(x => x.tool === 'rtk')
+    expect(rtk.verdict).toBe('시험에서 차이가 거의 없었어요')
+  })
+
+  it("AI가 '안 겹쳐요'라고 했다가 팀원이 고친 쌍 수를 센다(158쌍 문장이 전부인 것처럼 말하지 않게)", async () => {
+    const { aiNoneFixedCount } = await import('./api.js')
+    expect(aiNoneFixedCount()).toBeGreaterThan(0)
   })
 })

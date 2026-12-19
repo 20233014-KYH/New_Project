@@ -13,10 +13,10 @@ const IMPORTANT = ['overlap', 'complement']
 // 12/13 형원 "겹침 1 · 보완 0 · 상황따라 2 · 관계 없음 0 이 뭘 뜻하는지 모르겠음": 판정마다 뜻을 붙이고, 0쌍인 판정은 뺀다.
 // 뜻은 낱말 풀이(HelpPage)와 같은 말
 const REL_MEANING = [
-  ['overlap', 'ov', '겹침', '비슷한 일을 해요. 같이 켜면 토큰만 늘 수 있어서 하나만 켜도 돼요'],
-  ['complement', 'co', '보완', '서로 다른 일을 해서 같이 쓰면 좋아요'],
-  ['situational', 'si', '상황따라', '기능이 일부 겹쳐요. 하는 일에 따라 둘 다 쓰거나 하나만 써요'],
-  ['none', 'no', '관계 없음', '하는 일이 겹치지 않아요'],
+  ['overlap', 'ov', '겹쳐요', '비슷한 일을 해요. 같이 켜면 토큰만 늘어서, 하는 일에 맞는 하나를 골라 켜면 돼요'],
+  ['complement', 'co', '같이 쓰면 좋아요', '서로 다른 일을 해서 같이 쓰면 좋아요'],
+  ['situational', 'si', '일부 겹쳐요', '기능이 일부 겹쳐요. 하는 일에 따라 둘 다 쓰거나 하나만 써요'],
+  ['none', 'no', '안 겹쳐요', '하는 일이 겹치지 않아요'],
   ['no_info', 'no', '확인된 정보 없음', '아직 판정하지 않았어요. 안전하다는 뜻은 아니에요'],
 ]
 const EV_FROM_LABEL = { '직접 시험': 'tested', '사람 검토': 'human_review', 'AI 추정': 'ai_estimate', 'AI 한 번 추정': 'ai_single' }
@@ -155,7 +155,7 @@ export default function BoxPage() {
             <div className="status">
               <span>도구함 <b className="n">{box.length}</b>개</span>
               <span className="n">같이 켜 두면 대화 시작에 최대 +{fmt(totalTokens)}토큰{unmeasured > 0 && <span className="mute"> (못 잰 도구 {unmeasured}개 빼고)</span>}</span>
-              {count('overlap') > 0 && <span style={{ color: 'var(--accent)', fontWeight: 600 }}>겹침 {count('overlap')}쌍</span>}
+              {count('overlap') > 0 && <span style={{ color: 'var(--accent)', fontWeight: 600 }}>겹쳐요 {count('overlap')}쌍</span>}
               {archived.length > 0 && <span className="mute">{archived.join(', ')}은(는) 목록에서 빠져서 도구함에서도 뺐어요</span>}
             </div>
             <details style={{ margin: '0 0 var(--s6)' }}>
@@ -180,7 +180,7 @@ export default function BoxPage() {
                                   <Link to={`/tool/${id}`}>{nameOf(id)}</Link>
                                   <span>
                                     <span className="n mute" style={{ fontSize: 14 }}>
-                                      {byId[id]?.tokens == null ? '토큰 못 잼' : `+${fmt(byId[id].tokens)}`}
+                                      {byId[id]?.tokens == null ? '토큰 안 잼' : `+${fmt(byId[id].tokens)}`}
                                     </span>{' '}
                                     <button className="add" aria-pressed="true" aria-label={`${nameOf(id)} 빼기`} onClick={() => toggleBox(id)}>빼기</button>
                                   </span>
@@ -221,14 +221,14 @@ export default function BoxPage() {
                         {main.map(p => <PairRow key={`${p.a}-${p.b}`} p={p} title={title(p)} />)}
                         {situ.length > 0 && (
                           <details style={{ marginTop: 'var(--s3)' }}>
-                            <summary>상황따라 {situ.length}쌍 · 기능이 일부 겹쳐요</summary>
+                            <summary>일부 겹쳐요 {situ.length}쌍 · 하는 일에 따라 둘 다 쓰거나 하나만 써요</summary>
                             <p className="note" style={{ margin: 'var(--s2) 0' }}>토큰 비교는 켜 두면 처음 읽는 양이에요. 훅이나 MCP 도구가 일하는 동안 늘리거나 줄이는 양은 빠져 있어요.</p>
                             {situ.map(p => <PairRow key={`${p.a}-${p.b}`} p={p} title={title(p)} />)}
                           </details>
                         )}
                         {rest.length > 0 && (
                           <details style={{ marginTop: 'var(--s3)' }}>
-                            <summary>관계 없음 {count('none')}쌍{count('no_info') > 0 && ` · 확인된 정보 없음 ${count('no_info')}쌍`}</summary>
+                            <summary>안 겹쳐요 {count('none')}쌍{count('no_info') > 0 && ` · 확인된 정보 없음 ${count('no_info')}쌍`}</summary>
                             {rest.map(p => <PairRow key={`${p.a}-${p.b}`} p={p} title={title(p)} />)}
                           </details>
                         )}
@@ -241,7 +241,7 @@ export default function BoxPage() {
             </div>
 
             <div className="row-actions">
-              <Link className="btn btn-p" to="/ask/situation">다음: 질문 세 가지 →</Link>
+              <Link className="btn btn-p" to="/ask/situation">다음: 질문 네 가지 →</Link>
               <button className="btn" onClick={clearBox}>도구함 비우기</button>
             </div>
           </>

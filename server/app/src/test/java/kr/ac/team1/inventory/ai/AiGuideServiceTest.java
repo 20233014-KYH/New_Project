@@ -56,6 +56,15 @@ class AiGuideServiceTest {
     }
 
     @Test
+    void 세_번째_답에_빨리_끝내기와_실수로_망가뜨리지_않기가_있다() {
+        // 12/18: 시험 결과는 있는데 고를 수 없던 기준 두 개를 3번 질문에 더함(화면 GuidePage.jsx TOKENS와 같은 값)
+        for (String t : List.of("fast", "safe")) {
+            var raw = new AiGuideService.Reading("", List.of(), t, List.of(), "이해했어요.", false);
+            assertThat(AiGuideService.clean(raw, toolService.categories(), judgeService.situations()).token()).isEqualTo(t);
+        }
+    }
+
+    @Test
     void 형식을_어긴_빈_값이_와도_멈추지_않는다() {
         var raw = new AiGuideService.Reading(null, null, null, null, null, false);
         var r = AiGuideService.clean(raw, toolService.categories(), judgeService.situations());

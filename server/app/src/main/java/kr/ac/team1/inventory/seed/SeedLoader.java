@@ -101,7 +101,7 @@ public class SeedLoader implements ApplicationRunner {
             JsonNode card = cards.path(id);
             Tool tool = new Tool(id, text(e, "name"), text(e, "repo"), e.path("category").asInt(),
                     text(desc, id), text(card, "summary_ko"), text(card, "when_ko"),
-                    text(e, "version"), text(auto, "license"),
+                    text(e, "version"), license(e, auto),
                     auto.hasNonNull("stars") ? auto.path("stars").asLong() : null,
                     pushed != null && pushed.length() >= 10 ? pushed.substring(0, 10) : pushed,
                     e.hasNonNull("always_on_tokens_est") ? e.path("always_on_tokens_est").asInt() : null,
@@ -233,6 +233,14 @@ public class SeedLoader implements ApplicationRunner {
     }
 
     /** 값이 없거나 null이면 null, 있으면 문자열 */
+    // 라이선스(12/19 허준서 검수): 직접 확인한 값(license_checked.id)을 먼저, GitHub가 못 알아본 값(NOASSERTION 등)은 비워 둔다. 화면 api.js와 같은 규칙
+    static String license(JsonNode e, JsonNode auto) {
+        String checked = text(e.path("license_checked"), "id");
+        if (checked != null) return checked;
+        String a = text(auto, "license");
+        return a == null || java.util.Set.of("NOASSERTION", "Other", "NONE").contains(a) ? null : a;
+    }
+
     static String text(JsonNode node, String field) {
         JsonNode v = node.path(field);
         return v.isMissingNode() || v.isNull() ? null : v.asString();

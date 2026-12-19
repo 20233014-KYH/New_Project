@@ -1,0 +1,242 @@
+[
+ {
+  "id": 21,
+  "run": 1,
+  "sec": 5.0,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    5
+   ],
+   "token": "safe",
+   "situations": [
+    "db-ask"
+   ],
+   "understood": "운영 중인 서비스 DB의 내용을 Claude로 확인하고 싶고, 데이터를 실수로 지우지 않아야 한다고 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 21,
+  "run": 2,
+  "sec": 1.4,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    5
+   ],
+   "token": "safe",
+   "situations": [
+    "db-ask"
+   ],
+   "understood": "운영 중인 서비스 DB에 뭐가 들었는지 확인하고 싶고, 데이터를 실수로 지우지 않는 게 중요하다고 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 22,
+  "run": 1,
+  "sec": 1.2,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    3
+   ],
+   "token": "fast",
+   "situations": [
+    "code-find"
+   ],
+   "understood": "남이 만든 큰 코드에서 결제 함수 위치를 빨리 찾고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 22,
+  "run": 2,
+  "sec": 1.9,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    3
+   ],
+   "token": "fast",
+   "situations": [
+    "code-find"
+   ],
+   "understood": "남이 만든 큰 코드에서 결제 함수 위치를 빨리 찾고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 23,
+  "run": 1,
+  "sec": 2.1,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    3
+   ],
+   "token": "fast",
+   "situations": [
+    "code-flow"
+   ],
+   "understood": "새 회사의 큰 코드에서 기능 흐름을 빨리 파악하고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 23,
+  "run": 2,
+  "sec": 2.0,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    3
+   ],
+   "token": "fast",
+   "situations": [
+    "code-flow"
+   ],
+   "understood": "새 회사의 큰 코드에서 기능 흐름을 빨리 파악하고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 24,
+  "run": 1,
+  "sec": 1.2,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    5
+   ],
+   "token": "safe",
+   "situations": [
+    "terraform"
+   ],
+   "understood": "실서버 인프라의 Terraform 설정을 고치는 작업이라 망가뜨리지 않는 게 가장 중요하다고 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 24,
+  "run": 2,
+  "sec": 1.2,
+  "err": null,
+  "answer": {
+   "period": "",
+   "fields": [
+    5
+   ],
+   "token": "safe",
+   "situations": [
+    "terraform"
+   ],
+   "understood": "실서버 인프라의 Terraform 설정을 고치면서 망가뜨리지 않도록 조심하고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 25,
+  "run": 1,
+  "sec": 1.2,
+  "err": null,
+  "answer": {
+   "period": "short",
+   "fields": [
+    6
+   ],
+   "token": "",
+   "situations": [
+    "e2e-test"
+   ],
+   "understood": "이틀짜리 해커톤에서 로그인 화면 테스트를 만들려는 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 25,
+  "run": 2,
+  "sec": 1.2,
+  "err": null,
+  "answer": {
+   "period": "short",
+   "fields": [
+    6
+   ],
+   "token": "",
+   "situations": [
+    "e2e-test"
+   ],
+   "understood": "이틀짜리 해커톤에서 로그인 화면 테스트를 만들려고 하시는 것으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 26,
+  "run": 1,
+  "sec": 1.1,
+  "err": null,
+  "answer": {
+   "period": "short",
+   "fields": [
+    1
+   ],
+   "token": "fast",
+   "situations": [
+    "prd"
+   ],
+   "understood": "급하게 제품 기획서를 빨리 끝내야 하는 상황으로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": 26,
+  "run": 2,
+  "sec": 1.2,
+  "err": null,
+  "answer": {
+   "period": "short",
+   "fields": [
+    1
+   ],
+   "token": "fast",
+   "situations": [
+    "prd"
+   ],
+   "understood": "급하게 제품 기획서(PRD)를 빨리 끝내고 싶은 거로 이해했어요.",
+   "offTopic": false
+  },
+  "ok": true,
+  "why": ""
+ }
+]

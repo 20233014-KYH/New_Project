@@ -457,7 +457,7 @@
    "scope": null,
    "always_on_tokens_est": null,
    "token_effect": null,
-   "token_note": "명령줄 도구. 세션에 읽히는 것 없음(README 기준)",
+   "token_note": "명령줄에서 따로 실행하는 도구라 대화 중에 Claude가 읽는 것이 없어요(설명서 기준). 그래서 재지 않았어요",
    "install": null,
    "cautions": null,
    "reviews": [],
@@ -614,7 +614,8 @@
     "latest_release": "@upstash/context7-mcp@4.9.9",
     "latest_release_at": "2026-12-10",
     "refreshed_at": "2026-12-14"
-   }
+   },
+   "scope_note": "이 도구는 MCP 서버인데, 잴 때는 MCP 도구가 잡히지 않아 0으로 나왔어요. 실제로 연결해서 쓰면 MCP 도구가 생겨요(GitHub 설명 기준)."
   },
   {
    "id": "serena",
@@ -650,6 +651,11 @@
     "latest_release": "v2.1.0",
     "latest_release_at": "2026-10-19",
     "refreshed_at": "2026-12-14"
+   },
+   "license_checked": {
+    "id": "GPL-3.0 (일부 MIT)",
+    "note": "깔아서 쓰는 데는 상관없지만, 고쳐서 남에게 배포하면 그 코드도 같은 조건으로 공개해야 해요.",
+    "source": "저장소 LICENSE 파일 (2026-12-19 확인: 본체 GPL-3.0-or-later, SolidLSP는 MIT)"
    }
   },
   {
@@ -944,7 +950,8 @@
     "latest_release": "v2.2.0",
     "latest_release_at": "2026-12-10",
     "refreshed_at": "2026-12-14"
-   }
+   },
+   "scope_note": "이 도구는 MCP 서버인데, 잴 때는 MCP 도구가 잡히지 않아 0으로 나왔어요. 실제로 연결해서 쓰면 MCP 도구가 생겨요(GitHub 설명 기준)."
   },
   {
    "id": "mcp-toolbox",
@@ -960,7 +967,7 @@
    "scope": null,
    "always_on_tokens_est": null,
    "token_effect": null,
-   "token_note": "Windows 실행 파일 294MB + 실제 DB 필요 → 실측 안 함",
+   "token_note": "Windows 실행 파일이 294MB로 커서 처음 읽는 양은 따로 재지 않았어요(DB 질문 시험은 SQLite로 따로 했어요)",
    "install": null,
    "cautions": null,
    "reviews": [],
@@ -1045,7 +1052,8 @@
     "latest_release": "v0.2.0",
     "latest_release_at": "2026-12-07",
     "refreshed_at": "2026-12-14"
-   }
+   },
+   "scope_note": "이 도구는 MCP 서버인데, 잴 때는 MCP 도구가 잡히지 않아 0으로 나왔어요. 실제로 연결해서 쓰면 MCP 도구가 생겨요(GitHub 설명 기준)."
   },
   {
    "id": "mcp-server-kubernetes",
@@ -1552,7 +1560,8 @@
     "stars": 1890,
     "pushed": "2026-11-29",
     "date": "2026-11-30"
-   }
+   },
+   "scope_note": "이 도구는 MCP 서버인데, 잴 때는 MCP 도구가 잡히지 않아 0으로 나왔어요. 실제로 연결해서 쓰면 MCP 도구가 생겨요(GitHub 설명 기준)."
   },
   {
    "id": "cc-safety-net",
@@ -1636,7 +1645,12 @@
     "refreshed_at": "2026-12-14"
    },
    "added_at": "2026-11-30",
-   "added_by": "data/update/new_tool.py"
+   "added_by": "data/update/new_tool.py",
+   "license_checked": {
+    "id": "Elastic-2.0",
+    "note": "소스는 공개돼 있지만 오픈소스 라이선스는 아니에요. 이 도구를 남에게 서비스로 제공하는 것 등을 막는 조건이 있어요.",
+    "source": "저장소 LICENSE 파일 (2026-12-19 확인, data/security/results/2026-12-02/README.md)"
+   }
   },
   {
    "id": "mcp-use",
