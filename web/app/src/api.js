@@ -588,7 +588,8 @@ export function aiNoneFixedCount() {
 // 설치하는 법(data/install_ko.json, 각 도구 README에서 옮김 12/8). 없는 도구는 null → 화면은 README 안내 한 줄만
 export function installOf(id) {
   const t = installRaw.tools?.[id]
-  return t ? { ...t, checked_at: installRaw.checked_at, docs: installRaw.docs?.[t.kind] || '' } : null
+  // 12/20: 나중에 더한 도구는 도구마다 확인한 날짜(checked_at)가 있음
+  return t ? { ...t, checked_at: t.checked_at || installRaw.checked_at, docs: installRaw.docs?.[t.kind] || '' } : null
 }
 
 // 상황따라 쌍에서 켜 두는 토큰이 어느 쪽이 적은지 결론부터 쉽게(12/8 형원: "끄면 덜 읽는 양(토큰): A 약 X · B 약 Y"는 어려움).
