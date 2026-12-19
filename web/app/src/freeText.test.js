@@ -68,6 +68,16 @@ describe('직접 적기 Vercel 함수', () => {
     expect(readingSchema(CATEGORIES, sits).properties.situations.items.enum).toEqual([...new Set(sits.map(s => s.id))])
   })
 
+  it('3번 답에 빨리 끝내기(fast)·실수로 망가뜨리지 않기(safe)가 있다(12/18)', () => {
+    const sys = buildSystem(CATEGORIES, sits)
+    expect(sys).toContain('- fast:')
+    expect(sys).toContain('- safe:')
+    expect(readingSchema(CATEGORIES, sits).properties.token.enum).toEqual(expect.arrayContaining(['fast', 'safe']))
+    for (const token of ['fast', 'safe']) {
+      expect(cleanReading({ period: '', fields: [], token, situations: [], understood_ko: '', off_topic: false }, CATEGORIES, sits).token).toBe(token)
+    }
+  })
+
   it('한 사람이 10분에 10번을 넘으면 막고, 10분이 지나면 다시 된다', () => {
     const t0 = 1_000_000
     for (let i = 0; i < 10; i++) expect(takeSlot('1.2.3.4', t0 + i)).toBe(true)

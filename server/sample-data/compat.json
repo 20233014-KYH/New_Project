@@ -1,5 +1,5 @@
 {
- "_note": "샘플 데이터. 김용현 1차 검수(PR #4) 반영. 겹침 기준 1,000토큰(임시). 다른 분야 540쌍은 2026-11-21 AI 추정(Claude·Codex 교차, judgment/2026-11-21-cross-ai/).",
+ "_note": "김용현 1차 검수(PR #4) 반영. 겹침 기준은 criteria.overlap_min_tokens(1,642토큰 고정값). 다른 분야 쌍은 AI 추정(Claude·Codex 교차 또는 Claude 3번)이고, 같은 분야 쌍은 모두 팀원이 확인하거나 직접 시험함.",
  "pairs": [
   {
    "a": "superpowers",
@@ -108,8 +108,8 @@
   {
    "a": "superpowers",
    "b": "pm-skills",
-   "relation": "none",
-   "reason_ko": "[AI 초안·김용현 확인 2026-10-19] pm-skills는 PRD·전략·로드맵 같은 제품 기획용(103개 스킬), superpowers는 개발 절차용이라 맡는 일이 다름. 같이 켜도 서로 영향 없음(기획→개발로 이어 쓰면 보완이 될 수 있음) (출처: phuryn/pm-skills, obra/superpowers README, 2026-10-19 확인)",
+   "relation": "situational",
+   "reason_ko": "[Claude 3번 같은 판정·노형원 확인 2026-12-19] 새 기능 구상(pm-skills brainstorm·brainstorm-ideas-new ↔ superpowers brainstorming, superpowers는 새로 만들기 전에 반드시 쓰라고 적혀 있음)과 코드 리뷰(pm-skills code-review ↔ superpowers requesting-code-review)가 겹침. ponytail·archify×pm-skills를 code-review 때문에 상황따라로 둔 것과 같은 기준. PRD·시장 분석은 pm-skills에만, 테스트 먼저 쓰기·디버깅 순서는 superpowers에만 있음 (data/features.json)",
    "evidence": [
     {
      "claim": "[AI 초안·김용현 확인 2026-10-19] pm-skills는 PRD·전략·로드맵 같은 제품 기획용(103개 스킬), superpowers는 개발 절차용이라 맡는 일이 다름. 같이 켜도 서로 영향 없음(기획→개발로 이어 쓰면 보완이 될 수 있음) (출처: phuryn/pm-skills, obra/superpowers README, 2026-10-19 확인)",
@@ -120,12 +120,24 @@
     {
      "claim": "둘 다 켜면 처음 읽는 양 최대 +10,066 (하나씩 잰 값의 합, 2026-11-21 Claude Code 2.1.318)",
      "type": "calc"
+    },
+    {
+     "claim": "다시 재기 AI 판정(이전 판정 none): 상황따라 3번(확신 높음 3). 새 기능 구상·코드 리뷰 겹침.",
+     "type": "ai",
+     "source": "judgment/review/2026-12-19-rejudge (판정지시문 그대로 Claude 3번 따로, 기능 목록 전체)",
+     "checked_at": "2026-12-19"
+    },
+    {
+     "claim": "[Claude 3번 같은 판정·노형원 확인 2026-12-19] 새 기능 구상(pm-skills brainstorm·brainstorm-ideas-new ↔ superpowers brainstorming, superpowers는 새로 만들기 전에 반드시 쓰라고 적혀 있음)과 코드 리뷰(pm-skills code-review ↔ superpowers requesting-code-review)가 겹침. ponytail·archify×pm-skills를 code-review 때문에 상황따라로 둔 것과 같은 기준. PRD·시장 분석은 pm-skills에만, 테스트 먼저 쓰기·디버깅 순서는 superpowers에만 있음 (data/features.json)",
+     "type": "review",
+     "source": "노형원 확인 2026-12-19 (PR #79에서 팀에 알림, 추천안 A)",
+     "checked_at": "2026-12-19"
     }
    ],
    "a_version": "v7.0.0",
    "b_version": "v2.2.0",
-   "judged_at": "2026-10-19",
-   "criteria_version": "v1-overlap-1000",
+   "judged_at": "2026-12-19",
+   "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "human_review",
    "needs_review": false
   },
@@ -205,8 +217,8 @@
   {
    "a": "ecc",
    "b": "pm-skills",
-   "relation": "none",
-   "reason_ko": "[AI 초안·김용현 확인 2026-10-19] ECC의 스킬 분야는 TDD·연구·보안·문서·프론트엔드·데이터·ML·운영이고 제품 기획(PRD·전략)은 없음. pm-skills와 맡는 일이 다름. 이름 유사만 있고 기능 겹침 근거 없음 (출처: affaan-m/ECC, phuryn/pm-skills README, 2026-10-19 확인)",
+   "relation": "situational",
+   "reason_ko": "[Claude 3번 같은 판정·노형원 확인 2026-12-19] PRD 쓰기(ECC plan-prd·prp-prd ↔ pm-skills create-prd·write-prd), 코드 리뷰(code-review ↔ code-review), 시장·경쟁 조사(ECC market-research ↔ pm-skills market-sizing·competitor-analysis)가 겹침. ECC는 코딩 규칙·리뷰·학습이, pm-skills는 고객 인터뷰·가정 검증·전략 틀 같은 제품 기획이 중심이라 도구 전체가 같은 일은 아님. 10/19 'ECC에는 제품 기획(PRD)이 없음'은 기능 목록과 달라 고침 (data/features.json)",
    "evidence": [
     {
      "claim": "[AI 초안·김용현 확인 2026-10-19] ECC의 스킬 분야는 TDD·연구·보안·문서·프론트엔드·데이터·ML·운영이고 제품 기획(PRD·전략)은 없음. pm-skills와 맡는 일이 다름. 이름 유사만 있고 기능 겹침 근거 없음 (출처: affaan-m/ECC, phuryn/pm-skills README, 2026-10-19 확인)",
@@ -217,12 +229,24 @@
     {
      "claim": "둘 다 켜면 처음 읽는 양 최대 +25,372 (하나씩 잰 값의 합, 2026-11-21 Claude Code 2.1.318)",
      "type": "calc"
+    },
+    {
+     "claim": "다시 재기 AI 판정(이전 판정 none): 상황따라 3번(확신 높음 3). PRD 쓰기·코드 리뷰·시장 조사 겹침, 중심 일은 다름.",
+     "type": "ai",
+     "source": "judgment/review/2026-12-19-rejudge (판정지시문 그대로 Claude 3번 따로, 기능 목록 전체)",
+     "checked_at": "2026-12-19"
+    },
+    {
+     "claim": "[Claude 3번 같은 판정·노형원 확인 2026-12-19] PRD 쓰기(ECC plan-prd·prp-prd ↔ pm-skills create-prd·write-prd), 코드 리뷰(code-review ↔ code-review), 시장·경쟁 조사(ECC market-research ↔ pm-skills market-sizing·competitor-analysis)가 겹침. ECC는 코딩 규칙·리뷰·학습이, pm-skills는 고객 인터뷰·가정 검증·전략 틀 같은 제품 기획이 중심이라 도구 전체가 같은 일은 아님. 10/19 'ECC에는 제품 기획(PRD)이 없음'은 기능 목록과 달라 고침 (data/features.json)",
+     "type": "review",
+     "source": "노형원 확인 2026-12-19 (PR #79에서 팀에 알림, 추천안 A)",
+     "checked_at": "2026-12-19"
     }
    ],
    "a_version": "v2.2.3",
    "b_version": "v2.2.0",
-   "judged_at": "2026-10-19",
-   "criteria_version": "v1-overlap-1000",
+   "judged_at": "2026-12-19",
+   "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "human_review",
    "needs_review": false
   },
@@ -1872,8 +1896,8 @@
   {
    "a": "playwright-mcp",
    "b": "trailofbits-skills",
-   "relation": "situational",
-   "reason_ko": "[AI 초안·김용현 확인 2026-10-19] 초안은 '판정 못 함'이라 README로 새로 판정함. Trail of Bits skills는 보안 분석·테스트 워크플로 스킬 모음(44개 플러그인)이라 playwright와 겹치는 플러그인이 있는지는 개별 확인 못 함. 낮은 확신 (출처: trailofbits/skills, microsoft/playwright-mcp README, 2026-10-19 확인)",
+   "relation": "none",
+   "reason_ko": "[Claude 3번 같은 판정·노형원 확인 2026-12-19] trailofbits-skills 기능 93개 중 브라우저를 열고 누르는 기능이 없어 playwright-mcp와 같은 일을 하는 기능이 없음. 이름에 chrome이 든 chrome-mcp-troubleshooting은 다른 브라우저 도구(Claude in Chrome)의 연결 고장을 고치는 기능이고, burp 기능은 저장해 둔 통신 기록 파일을 뒤짐. 10/19엔 개별 기능을 확인 못 해 낮은 확신으로 상황따라였음 (data/features.json)",
    "evidence": [
     {
      "claim": "[AI 초안·김용현 확인 2026-10-19] 초안은 '판정 못 함'이라 README로 새로 판정함. Trail of Bits skills는 보안 분석·테스트 워크플로 스킬 모음(44개 플러그인)이라 playwright와 겹치는 플러그인이 있는지는 개별 확인 못 함. 낮은 확신 (출처: trailofbits/skills, microsoft/playwright-mcp README, 2026-10-19 확인)",
@@ -1884,12 +1908,24 @@
     {
      "claim": "둘 다 켜면 처음 읽는 양 최대 +12,182 (하나씩 잰 값의 합, 2026-11-21 Claude Code 2.1.318)",
      "type": "calc"
+    },
+    {
+     "claim": "다시 재기 AI 판정(이전 판정 situational): 관계 없음 3번(확신 높음 3). 같은 일을 하는 기능 없음.",
+     "type": "ai",
+     "source": "judgment/review/2026-12-19-rejudge (판정지시문 그대로 Claude 3번 따로, 기능 목록 전체)",
+     "checked_at": "2026-12-19"
+    },
+    {
+     "claim": "[Claude 3번 같은 판정·노형원 확인 2026-12-19] trailofbits-skills 기능 93개 중 브라우저를 열고 누르는 기능이 없어 playwright-mcp와 같은 일을 하는 기능이 없음. 이름에 chrome이 든 chrome-mcp-troubleshooting은 다른 브라우저 도구(Claude in Chrome)의 연결 고장을 고치는 기능이고, burp 기능은 저장해 둔 통신 기록 파일을 뒤짐. 10/19엔 개별 기능을 확인 못 해 낮은 확신으로 상황따라였음 (data/features.json)",
+     "type": "review",
+     "source": "노형원 확인 2026-12-19 (PR #79에서 팀에 알림, 추천안 A)",
+     "checked_at": "2026-12-19"
     }
    ],
    "a_version": "v0.0.83",
    "b_version": null,
-   "judged_at": "2026-10-19",
-   "criteria_version": "v1-overlap-1000",
+   "judged_at": "2026-12-19",
+   "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "human_review",
    "needs_review": false
   },
@@ -5674,6 +5710,12 @@
      "type": "review",
      "source": "judgment/review/2026-11-22-cross-ai-review/검수표_v0.csv (김용현 검수, PR #30)",
      "checked_at": "2026-11-22"
+    },
+    {
+     "claim": "[12/19 재검수] 겹침 기준이 1,642토큰 고정값으로 바뀐 뒤에도 chrome-devtools-mcp(1,417토큰)가 기준 아래라 상황따라 그대로. 위 \"1,000 미만\"은 옛 기준 때 문구",
+     "type": "review",
+     "source": "12/19 허준서 검수 뒤 비슷한 문제 다시 보기",
+     "checked_at": "2026-12-19"
     }
    ],
    "a_version": "v2.2.3",
@@ -12146,6 +12188,12 @@
      "type": "tested",
      "source": "judgment/experiments/2026-10-18-statusline-caveman-rtk",
      "checked_at": "2026-10-18"
+    },
+    {
+     "claim": "버전 칸(a_version v7.0.0·b_version v4.0.1)은 토큰을 잰 버전. 같이 켜기 시험(11/21)은 superpowers 7.0.2 + caveman 4.1.0. 같은 날 옛 버전·최신판 토큰은 거의 같음(caveman 3,770↔3,864, superpowers 2,183↔2,179, judgment/review/2026-11-21-remeasure/versions4.csv)",
+     "type": "review",
+     "source": "노형원 확인 2026-12-19 (PR #79, 추천안 A)",
+     "checked_at": "2026-12-19"
     }
    ],
    "a_version": "v7.0.0",
@@ -15712,8 +15760,8 @@
   {
    "a": "unslop-ui",
    "b": "ui-ux-pro-max-skill",
-   "relation": "none",
-   "reason_ko": "[AI 초안·김용현 확인 2026-12-12] unslop-ui는 이미 있는 화면의 AI 티 나는 장식을 걷어내고, ui-ux-pro-max(ui-styling·design·banner 등)는 화면·디자인을 새로 만듦. 다듬기·정리 기능이 없어 같은 일을 하는 기능이 없음(12줄 unslop-ui×ecc는 make-interfaces-feel-better가 있어 상황따라) (data/features.json)",
+   "relation": "situational",
+   "reason_ko": "[허준서 지적·노형원 확인 2026-12-19] 시험 8의 '이미 만든 화면 다듬기'(숨겨 둔 결함 7개)에서 ui-ux-pro-max는 6·6개, unslop-ui는 6·5개를 고쳐 둘 다 이미 있는 화면을 다듬음 → 같은 일을 함. 기능 목록만 보고 내린 '다듬기 기능 없음'은 시험 결과와 맞지 않아 상황따라로 고침 (web/app/src/data/tool_traits.json)",
    "evidence": [
     {
      "claim": "[AI 추정·Claude 3번 다수결(상황따라 2 / 관계 없음 1) 2026-11-30] ui-ux-pro-max-skill의 ui-styling·design(화면 스타일 만들기)과 unslop-ui의 장식 제거가 화면 모양을 다룬다는 점에서 일부 겹칩니다. 앞의 것은 새로 만들고, unslop-ui는 AI 티 나는 요소를 걷어냅니다.",
@@ -15732,11 +15780,17 @@
      "type": "review",
      "source": "김용현·허준서 검수(PR #53·#50)",
      "checked_at": "2026-12-12"
+    },
+    {
+     "claim": "[허준서 지적·노형원 확인 2026-12-19] 시험 8의 '이미 만든 화면 다듬기'(숨겨 둔 결함 7개)에서 ui-ux-pro-max는 6·6개, unslop-ui는 6·5개를 고쳐 둘 다 이미 있는 화면을 다듬음 → 같은 일을 함. 기능 목록만 보고 내린 '다듬기 기능 없음'은 시험 결과와 맞지 않아 상황따라로 고침 (web/app/src/data/tool_traits.json)",
+     "type": "review",
+     "source": "허준서 사이트 검수(2026-12-19) · 시험 8 결과(tool_traits.json)",
+     "checked_at": "2026-12-19"
     }
    ],
    "a_version": "v1.0.2",
    "b_version": "v2.15.0",
-   "judged_at": "2026-12-12",
+   "judged_at": "2026-12-19",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "human_review"
   },
@@ -21180,6 +21234,12 @@
      "type": "review",
      "source": "judgment/review/검토대기.csv (김용현 2026-12-13, PR #63)",
      "checked_at": "2026-12-13"
+    },
+    {
+     "claim": "[12/19 재검수] 위에서 견준 ui-ux-pro-max-skill×unslop-ui는 시험 8 결과로 상황따라로 바뀜. 이 쌍의 근거(agent-skills 화면 지침의 AI 티 피하기 절)는 그대로라 판정은 그대로",
+     "type": "review",
+     "source": "12/19 허준서 검수 뒤 비슷한 문제 다시 보기",
+     "checked_at": "2026-12-19"
     }
    ],
    "a_version": "0.6.19",
@@ -23141,7 +23201,7 @@
    "a": "diagram-design",
    "b": "unslop-ui",
    "relation": "none",
-   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] unslop-ui는 화면 문구와 차트의 군더더기를 지우는 도구이고 다이어그램을 만들지 않아서 겹치는 기능이 없어요. / 사람 검토: [AI 초안·김용현 확인 2026-12-13] unslop-ui는 이미 있는 화면·차트의 군더더기를 지우고 diagram-design은 다이어그램을 새로 그려서 하는 일이 다름. ui-ux-pro-max-skill×unslop-ui와 같은 기준 (data/features.json)",
+   "reason_ko": "[AI 추정·Claude 3번 같은 판정 2026-12-07] unslop-ui는 화면 문구와 차트의 군더더기를 지우는 도구이고 다이어그램을 만들지 않아서 겹치는 기능이 없어요. / 사람 검토: [Claude 3번 같은 판정·노형원 확인 2026-12-19] diagram-design은 다이어그램·차트를 새로 그리고, unslop-ui는 이미 있는 화면·차트에서 제목·범례·격자선 같은 군더더기를 지워서 같은 일을 하는 기능이 없음. 둘 다 차트를 다루지만 하나는 만들고 하나는 지움 (data/features.json)",
    "evidence": [
     {
      "claim": "[AI 추정·Claude 3번 같은 판정 2026-12-07] unslop-ui는 화면 문구와 차트의 군더더기를 지우는 도구이고 다이어그램을 만들지 않아서 겹치는 기능이 없어요.",
@@ -23154,11 +23214,29 @@
      "type": "review",
      "source": "judgment/review/검토대기.csv (김용현 2026-12-13, PR #63)",
      "checked_at": "2026-12-13"
+    },
+    {
+     "claim": "[12/19 재검수] 위에서 견준 ui-ux-pro-max-skill×unslop-ui는 시험 8 결과로 상황따라로 바뀜(ui-ux-pro-max도 이미 있는 화면을 다듬음). diagram-design은 다이어그램을 그리는 도구라 이 쌍은 관계 없음 그대로 둠(김용현 확인 필요)",
+     "type": "review",
+     "source": "12/19 허준서 검수 뒤 비슷한 문제 다시 보기",
+     "checked_at": "2026-12-19"
+    },
+    {
+     "claim": "AI 판정(다시 재기): 관계 없음 3번(확신 높음 1·낮음 2). 하나는 차트를 새로 그리고 하나는 있는 차트의 군더더기를 지움. 같이 켜서 부딪히는지는 시험 안 함.",
+     "type": "ai",
+     "source": "judgment/review/2026-12-19-rejudge (판정지시문 그대로 Claude 3번 따로, 기능 목록 전체)",
+     "checked_at": "2026-12-19"
+    },
+    {
+     "claim": "관계 없음 그대로(노형원 확인 2026-12-19, 추천안 A). 12/13 이유의 'ui-ux-pro-max-skill×unslop-ui와 같은 기준'은 그 쌍이 12/19 상황따라로 바뀌어 이유에서 뺌",
+     "type": "review",
+     "source": "노형원 확인 2026-12-19 (PR #79)",
+     "checked_at": "2026-12-19"
     }
    ],
    "a_version": "커밋 795eec4",
    "b_version": "v1.0.2",
-   "judged_at": "2026-12-13",
+   "judged_at": "2026-12-19",
    "criteria_version": "v3-overlap-5pct-1642",
    "review_state": "human_review"
   },

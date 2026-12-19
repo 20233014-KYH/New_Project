@@ -216,7 +216,7 @@ class JudgeServiceTest {
         assertThat(card.base()).contains("11/12");
         assertThat(card.tools()).extracting(t -> t.id()).containsExactly("playwright-mcp");
         assertThat(card.tools().get(0).inBox()).isFalse();
-        assertThat(card.cost()).startsWith("추가 비용 없음");
+        assertThat(card.cost()).startsWith("과제 전체 토큰은 기본 기능과 비슷하거나 적었어요");   // 12/19 재검수: '추가 비용 없음'은 무엇과 비교했는지 없어서 바꿈
         assertThat(card.resultType()).isEqualTo("기본충분");   // 규칙 v1: 11/12 vs 12/12라 기본 기능으로 충분
         assertThat(card.evidence()).isEqualTo("직접 시험");
     }

@@ -271,6 +271,8 @@ def add(repo, cat, tid=None, run_hooks=False, write=False, keep_pairs=None, extr
                       "archived": info.get("archived"), "latest_release": m.get("version"),
                       "latest_release_at": m.get("release_at"), "refreshed_at": TODAY},
              "added_at": TODAY, "added_by": "data/update/new_tool.py", **(extra or {})}
+    if entry["auto"]["license"] in ("NOASSERTION", "Other"):   # 12/19 허준서 검수: 이 값이 화면에 그대로 나왔음
+        say(f"[라이선스] {tid}: GitHub가 종류를 못 알아봤어요({entry['auto']['license']}). LICENSE 파일을 읽고 entries.json license_checked에 적어 주세요")
     if queue:   # 사람이 볼 줄이 있을 때만 '사람 검토 전'(돌아온 도구가 이미 다 검토된 경우는 안 붙음)
         entry["review_pending"] = True
     save(os.path.join(out, "judge.json"), {"judged_at": TODAY, "judges": [f"Claude {JUDGE_MODEL}"] * len(ok),

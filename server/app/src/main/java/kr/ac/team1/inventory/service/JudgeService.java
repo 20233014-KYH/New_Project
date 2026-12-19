@@ -181,8 +181,10 @@ public class JudgeService {
             if (notFit) {
                 warnings.add(t.getCaution());
             }
+            // 시험에서 차이가 거의 없던 도구(rtk)는 '더해 보세요'라고 하지 않는다(웹 api.js와 같음, 12/19 다시 보기)
+            boolean little = t.getEffect() != null && t.getEffect().contains("거의 없");
             String verdict = blocked != null ? "겹침이 있어 추천하지 않아요"
-                    : notFit ? "지금 환경에서는 효과가 없어요" : "조건을 확인하고 더해 보세요";
+                    : notFit ? "지금 환경에서는 효과가 없어요" : little ? "시험에서 차이가 거의 없었어요" : "조건을 확인하고 더해 보세요";
             add.add(new AddItem(t.getTool(), t.getEffect(), t.getCaution(), warnings, unknown, blocked, verdict, t.getTestedOn()));
         }
         int unknownCount = (int) js.stream().filter(p -> "no_info".equals(p.state())).count();
@@ -202,6 +204,29 @@ public class JudgeService {
      * 꺼도 되는 것: 토큰·속도·간단함이 중요한데 시험에서 '기본 기능으로 충분'이었던 상황의 추천 도구가 도구함에 있음.
      * 중요한 것을 안 골랐으면 상황 카드만 준다(고를 근거가 없어서).
      */
+    private static String nameOf(Map<String, Tool> byId, String id) {
+        Tool t = byId.get(id);
+        return t != null && t.getName() != null ? t.getName() : id;
+    }
+
+    /** 이름 뒤 '와/과'(웹 josa.js와 같은 규칙, 12/19 다시 보기). 영어 이름은 한국어로 읽을 때의 끝소리를 어림한다 */
+    static String withWa(String name) {
+        return name + (hasBatchim(name) ? "과" : "와");
+    }
+
+    static boolean hasBatchim(String word) {
+        String w = word == null ? "" : word.trim().replaceAll("[)\\]'\".\\s]+$", "");
+        if (w.isEmpty()) return false;
+        char ch = w.charAt(w.length() - 1);
+        if (ch >= 0xAC00 && ch <= 0xD7A3) return (ch - 0xAC00) % 28 != 0;
+        if (Character.isDigit(ch)) return "01678".indexOf(ch) >= 0;
+        String[] parts = w.toLowerCase().split("[^a-z]+");
+        String last = parts.length == 0 ? "" : parts[parts.length - 1];
+        if (last.isEmpty()) return false;
+        if (last.length() <= 4 && !last.matches(".*[aeiou].*")) return "lmnr".indexOf(last.charAt(last.length() - 1)) >= 0;
+        return last.matches(".*(ng|m|n|l|le|ck)$");
+    }
+
     private GoalPlan goalPlan(Answers ans, List<String> ids, Map<String, Tool> byId, Map<String, ToolPair> pairMap) {
         if (ans.goal() == null || ans.goal().isBlank()) {
             return null;
@@ -233,8 +258,8 @@ public class JudgeService {
                         continue;
                     }
                     List<String> warnings = new ArrayList<>();
-                    t.overlapWith().forEach(o -> warnings.add("도구함의 " + o + "와 겹쳐요"));
-                    t.similarTo().forEach(o -> warnings.add("도구함의 " + o + "와 비슷한 역할이에요(상황따라)"));
+                    t.overlapWith().forEach(o -> warnings.add("도구함의 " + withWa(nameOf(byId, o)) + " 겹쳐요"));
+                    t.similarTo().forEach(o -> warnings.add("도구함의 " + withWa(nameOf(byId, o)) + " 기능이 일부 겹쳐요"));
                     TestedTool tt = testedMap.get(t.id());
                     if (tt != null && ((tt.getCautionWork() != null && tt.getCautionWork().equals(ans.work()))
                             || (tt.getCautionShell() != null && tt.getCautionShell().equals(ans.shell())))) {

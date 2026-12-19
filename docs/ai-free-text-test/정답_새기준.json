@@ -1,0 +1,8 @@
+[
+ {"id":21,"text":"운영 중인 서비스 DB에 뭐가 들었는지 Claude로 보고 싶은데, 실수로 데이터를 지우면 큰일 나요.","period":[""],"token":["safe"],"fields_must":[5],"fields_ok":[],"sits_must":["db-ask"],"sits_ok":[],"off":false},
+ {"id":22,"text":"남이 만든 큰 코드에서 결제 함수가 어디 있는지 빨리 찾아야 해요. 정확도보다 속도가 중요해요.","period":[""],"token":["fast"],"fields_must":[3],"fields_ok":[],"sits_must":["code-find"],"sits_ok":["code-flow"],"off":false},
+ {"id":23,"text":"새로 들어간 회사 코드가 커서 기능 흐름을 파악하는 데 너무 오래 걸려요. 빨리 끝내고 싶어요.","period":[""],"token":["fast"],"fields_must":[3],"fields_ok":[],"sits_must":["code-flow"],"sits_ok":["code-find"],"off":false},
+ {"id":24,"text":"실서버 인프라라서 조심해야 해요. Terraform 설정을 고치다가 망가뜨리면 안 돼요.","period":[""],"token":["safe"],"fields_must":[5],"fields_ok":[],"sits_must":["terraform"],"sits_ok":[],"off":false},
+ {"id":25,"text":"해커톤이라 이틀 안에 끝내야 해요. 로그인 화면 테스트를 만들어요.","period":["short"],"token":[""],"fields_must":[6],"fields_ok":[4],"sits_must":["e2e-test"],"sits_ok":[],"off":false},
+ {"id":26,"text":"기획서(PRD)를 급하게 써야 돼요. 빨리 끝내는 게 제일 중요해요.","period":["","short"],"token":["fast"],"fields_must":[1],"fields_ok":[],"sits_must":["prd"],"sits_ok":[],"off":false}
+]

@@ -43,6 +43,9 @@ def main():
                   "latest_release": tag, "latest_release_at": published, "refreshed_at": TODAY})
         if info.get("archived"):
             report.append((e["id"], "보관됨(더 이상 관리 안 함)", "", ""))
+        # 12/19 허준서 검수: GitHub가 라이선스 종류를 못 알아본 값(NOASSERTION 등)이 화면에 그대로 나왔음 → 사람이 LICENSE 파일을 읽고 license_checked에 적게 알림
+        if a.get("license") in ("NOASSERTION", "Other") and not e.get("license_checked"):
+            report.append((e["id"], "라이선스를 GitHub가 못 알아봄 → LICENSE 파일을 읽고 license_checked에 적을 것", "", a.get("license")))
         if tag and e.get("version") and norm(tag) != norm(e["version"]):
             shape = lambda v: re.sub(r"[0-9.]", "", v.lower().lstrip("v"))
             if shape(tag) != shape(e["version"]):   # 여러 패키지를 한 저장소에서 내는 경우(태그 앞 이름이 다름)

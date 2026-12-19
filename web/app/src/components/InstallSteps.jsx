@@ -54,8 +54,7 @@ export default function InstallSteps({ id, name, repo, folded = true }) {
         </li>
       </ol>
       <p className="mute" style={{ fontSize: 13, margin: 'var(--s2) 0 0' }}>
-        명령은 <a href={ins.source} target="_blank" rel="noopener noreferrer">{name}의 GitHub 설치 안내</a>에서 그대로 옮겼어요({shortDate(ins.checked_at)} 확인, 우리가 직접 깔아 보지는 않았어요).
-        {ins.docs && <> README에 없는 {ins.off_source ? '켜졌는지 보기' : '켜졌는지 보기·끄기'}는 <a href={ins.docs} target="_blank" rel="noopener noreferrer">Claude Code 공식 안내</a>를 따랐어요.</>}
+        명령은 <a href={ins.source} target="_blank" rel="noopener noreferrer">{name}의 GitHub 설치 안내</a>에서 글자 그대로 옮겼어요({shortDate(ins.checked_at)} 확인).{ins.docs && <> README에 없는 {ins.off_source ? '켜졌는지 보기' : '켜졌는지 보기·끄기'}는 <a href={ins.docs} target="_blank" rel="noopener noreferrer">Claude Code 공식 안내</a>를 따랐어요.</>}
         {ins.off_source && <> 끄기는 <a href={ins.off_source.url} target="_blank" rel="noopener noreferrer">{ins.off_source.name}</a>를 따랐어요.</>}
       </p>
     </>

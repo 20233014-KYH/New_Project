@@ -5,7 +5,7 @@ import { weightLine } from '../api.js'
 
 // 관계마다 한눈에 보는 한 줄. 도구함(BoxPage)·용어 풀이(HelpPage)·플러그인(check.mjs)과 같은 말(12/13 김용현 #62 리뷰 3번, 12/15 AI 사용자 검수)
 export const PLAIN = {
-  overlap: '비슷한 일을 해요. 같이 켜면 토큰만 늘 수 있어서 하나만 켜도 돼요.',
+  overlap: '비슷한 일을 해요. 같이 켜면 토큰만 늘어서, 하는 일에 맞는 하나를 골라 켜면 돼요.',
   situational: '기능이 일부 겹쳐요. 하는 일에 따라 둘 다 쓰거나 하나만 써요.',
   complement: '같이 쓰면 서로 빈 곳을 채워 줘요.',
   none: '하는 일이 겹치지 않아요.',
@@ -17,7 +17,7 @@ export const PLAIN = {
 const RS_FROM_LABEL = { '직접 시험': 'tested', '사람 검토': 'human_review', 'AI 추정': 'ai_estimate', 'AI 한 번 추정': 'ai_single' }
 export function evidenceWord(p) {
   const s = p?.review_state || RS_FROM_LABEL[p?.review] || ''
-  if (s === 'tested') return '직접 써 봄'
+  if (s === 'tested') return '직접 시험'   // 근거 세는 줄·낱말 풀이와 같은 말(12/19 다시 보기: 전엔 '직접 써 봄'과 섞임)
   if (s === 'ai_estimate' || s === 'ai_single') return 'AI 추정'
   return ''
 }
@@ -31,10 +31,10 @@ export function easyReason(p) {
   return easyRaw.reasons?.[pairKey(p)] || ''
 }
 
-// 상황따라 쌍의 '어느 쪽을 켜면 되는지' 한 줄(data/reasons_easy.json picks, 12/8).
-// 윗줄(겹치는 이유)만으로 고르는 법을 알 수 없는 쌍에만 있다. 판정이 상황따라가 아니면 그리지 않는다
+// 겹쳐요·일부 겹쳐요 쌍의 '어떤 일엔 무엇을 켜면 되는지' 한 줄(data/reasons_easy.json picks, 12/8 상황따라, 12/19 겹쳐요 7쌍).
+// 윗줄(겹치는 이유)만으로 고르는 법을 알 수 없는 쌍에만 있다. 다른 판정이면 그리지 않는다
 export function easyPick(p) {
-  if (!p || p.state === 'no_info' || p.relation !== 'situational') return ''
+  if (!p || p.state === 'no_info' || !['situational', 'overlap'].includes(p.relation)) return ''
   return easyRaw.picks?.[pairKey(p)] || ''
 }
 
@@ -76,15 +76,15 @@ export default function Reason({ p }) {
   )
 }
 
-// 판정 한 줄(도구함·도구 상세 공통): 이름 · 쉬운 한 줄 · 근거(직접 써 봄/AI 추정) · 관계 태그
+// 판정 한 줄(도구함·도구 상세 공통): 이름 · 쉬운 한 줄 · 근거(직접 시험/AI 추정) · 관계 태그
 const TAG = { overlap: 'ov', situational: 'si', complement: 'co', none: 'no', no_info: 'no' }
-export const KO_LABEL = { overlap: '겹침', situational: '상황따라', complement: '보완', none: '관계 없음', no_info: '확인된 정보 없음' }
+export const KO_LABEL = { overlap: '겹쳐요', situational: '일부 겹쳐요', complement: '같이 쓰면 좋아요', none: '안 겹쳐요', no_info: '확인된 정보 없음' }
 export function PairRow({ p, title, extra }) {
   const rel = p.state === 'no_info' ? 'no_info' : p.relation
   const ev = evidenceWord(p)
-  // 상황따라는 하나를 골라 켜는 판정이라, 고르는 법과 켜 두는 토큰을 아랫줄에 따로 보여 준다(12/8 형원: 한 줄에 몰면 길고 어려움)
+  // 겹쳐요·일부 겹쳐요는 하나를 골라 켜는 판정이라, 고르는 법과 켜 두는 토큰을 아랫줄에 따로 보여 준다(12/8 형원: 한 줄에 몰면 길고 어려움, 12/19 겹쳐요에도)
   const pick = easyPick(p)
-  const weight = rel === 'situational' ? weightLine(p.a, p.b) : ''
+  const weight = rel === 'situational' || rel === 'overlap' ? weightLine(p.a, p.b) : ''
   return (
     <div className="pair">
       <div>

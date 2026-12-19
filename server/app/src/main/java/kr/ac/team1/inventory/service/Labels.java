@@ -6,7 +6,7 @@ import java.util.Map;
 final class Labels {
 
     static final Map<String, String> RELATION = Map.of(
-            "overlap", "겹침", "situational", "상황따라", "complement", "보완", "none", "관계 없음");
+            "overlap", "겹쳐요", "situational", "일부 겹쳐요", "complement", "같이 쓰면 좋아요", "none", "안 겹쳐요");
     static final Map<String, String> REVIEW = Map.of(
             "tested", "직접 시험", "human_review", "사람 검토", "ai_estimate", "AI 추정", "ai_single", "AI 한 번 추정");
     static final Map<String, String> PRIORITY = Map.of(

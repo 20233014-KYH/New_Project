@@ -8,14 +8,25 @@ import testedRaw from './data/tested.json'
 import descRaw from './data/desc_en.json'
 import cardsRaw from './data/cards_ko.json'
 import traitsRaw from './data/tool_traits.json'
+import vsBaseRaw from './data/vs_base.json'
 import installRaw from './data/install_ko.json'
 import situationCsv from './data/situation_rules.csv?raw'
 import priorityCsv from './data/situation_priority.csv?raw'
 import goalsCsv from './data/situation_goals.csv?raw'
 import { CATEGORIES, hiddenRule, splitCsv, parseRules, mainRulesOf, situationOptions } from './rules.js'
+import { josa } from './josa.js'
 
 // 서버 모드: VITE_API_BASE=http://localhost:8080/api (server/app, Spring). 같은 데이터·같은 규칙이라 결과 모양이 같다.
 const BASE = import.meta.env.VITE_API_BASE || ''
+
+// 라이선스(12/19 허준서 검수): GitHub가 종류를 못 알아보면 'NOASSERTION'·'Other'를 주는데 그 값을 그대로 보여 주지 않는다.
+// 우리가 저장소의 LICENSE 파일을 직접 읽고 적은 값(entries.json license_checked)이 있으면 그걸 먼저 쓴다
+const UNKNOWN_LICENSE = new Set(['NOASSERTION', 'Other', 'NONE'])
+// 고쳐서 나눠 줄 때 조건이 붙는 라이선스는 한 줄 풀이를 붙인다(12/19 다시 보기: CC BY-SA·MPL이 풀이 없이 이름만 나옴)
+const LICENSE_NOTE = {
+  'MPL-2.0': '깔아서 쓰는 데는 상관없지만, 이 도구의 파일을 고쳐서 배포하면 고친 파일은 공개해야 해요.',
+  'CC-BY-SA-4.0': '깔아서 쓰는 데는 상관없지만, 고쳐서 다시 나눠 주면 만든 사람을 밝히고 같은 라이선스로 공개해야 해요.',
+}
 
 // entries.json → 와이어프레임 tools 형식으로 변환
 function normalizeEntry(e) {
@@ -28,11 +39,14 @@ function normalizeEntry(e) {
     summary_ko: cardsRaw.cards?.[e.id]?.summary_ko || null,
     when_ko: cardsRaw.cards?.[e.id]?.when_ko || null,
     version: e.version || null,
-    license: e.auto?.license || null,
+    license: e.license_checked?.id || (UNKNOWN_LICENSE.has(e.auto?.license) ? null : e.auto?.license) || null,
+    license_note: e.license_checked?.note || LICENSE_NOTE[e.auto?.license] || null,
+    license_unknown: !e.license_checked && UNKNOWN_LICENSE.has(e.auto?.license),
     stars: e.auto?.stars || null,
     pushed_at: e.auto?.pushed_at ? e.auto.pushed_at.slice(0, 10) : null,
     tokens: e.always_on_tokens_est ?? null,
     scope: e.scope || null,
+    scope_note: e.scope_note || null,
     token_note: e.token_note || null,
     checked_at: e.checked_at || null,
     latest_release: e.auto?.latest_release || null,
@@ -74,7 +88,8 @@ function getLocalData() {
 
 // --- 로컬 판정·추천 로직 (logic.js 포팅) ---
 
-const KO = { overlap: '겹침', situational: '상황따라', complement: '보완', none: '관계 없음' }
+// 12/19 형원 '겹침·상황따라가 읽는 사람에게 애매함' → 하는 일 기준의 쉬운 말로(데이터 값 overlap·situational 등은 그대로)
+const KO = { overlap: '겹쳐요', situational: '일부 겹쳐요', complement: '같이 쓰면 좋아요', none: '안 겹쳐요' }
 // ai_single = 서버 AI가 한 번만 판정(두 AI 교차 전). 로컬 파일 판정에는 없고 서버 DB에만 생긴다
 const RS = { tested: '직접 시험', human_review: '사람 검토', ai_estimate: 'AI 추정', ai_single: 'AI 한 번 추정' }
 
@@ -170,10 +185,12 @@ function recommendLocal(ids, answers, byId, pairMap, testedMap) {
     if (t.caution_work && answers.work === t.caution_work) warnings.push(t.caution)
     if (t.caution_shell && answers.shell === t.caution_shell) warnings.push(t.caution)
     const notFit = t.caution_shell && answers.shell === t.caution_shell
+    // 시험에서 차이가 거의 없던 도구(rtk)는 '더해 보세요'라고 하지 않는다(처음이에요와 같은 기준, 12/19 다시 보기)
+    const little = /거의 없/.test(t.effect || '')
     add.push({
       tool: t.tool, effect: t.effect, caution: t.caution, warnings, unknown,
       blocked: blocked ? blocked.id : null,
-      verdict: blocked ? '겹침이 있어 추천하지 않아요' : notFit ? '지금 환경에서는 효과가 없어요' : '조건을 확인하고 더해 보세요',
+      verdict: blocked ? '겹침이 있어 추천하지 않아요' : notFit ? '지금 환경에서는 효과가 없어요' : little ? '시험에서 차이가 거의 없었어요' : '조건을 확인하고 더해 보세요',
       date: t.date,
     })
   })
@@ -234,9 +251,14 @@ export async function getTools({ categoryId, q } = {}) {
 
 // 3. 도구 상세
 export async function getTool(id) {
+  // 12/19 형원: 도구마다 'Claude만 쓸 때보다' 한 줄과, 시험 줄이 없는 도구의 문서 비교(data/vs_base.json, 서버 모드도 화면 문구라 여기서 붙임)
+  const vsBase = vsBaseRaw.tools?.[id] || null
   if (BASE) {
     const res = await apiFetch(`${BASE}/tools/${id}`)
-    return res.json()
+    if (!res.ok) return null   // 없는 도구(404)면 '찾는 도구가 없어요'(12/19 다시 보기: 전엔 '불러오는 중…'에서 멈춤)
+    const t = await res.json()
+    const local = entriesRaw.entries.find(e => e.id === id)
+    return t ? { ...t, vs_base: vsBase, scope_note: t.scope_note || local?.scope_note || null } : t
   }
   const { tools, pairs } = getLocalData()
   const tool = tools.find(t => t.id === id)
@@ -247,7 +269,7 @@ export async function getTool(id) {
     label: KO[p.relation],
     review: RS[p.review_state],
   }))
-  return { ...tool, pairs: relatedPairs, situations: toolSituations(id, tools), traits: traitsRaw.traits?.[id] || null }
+  return { ...tool, pairs: relatedPairs, situations: toolSituations(id, tools), traits: traitsRaw.traits?.[id] || null, vs_base: vsBase }
 }
 
 // 4. 도구함 쌍 판정 (저장된 판정만, no_info 포함)
@@ -300,7 +322,7 @@ function getPicks() {
     const lines = priorityCsv.replace(/\uFEFF/g, '').split(/\r?\n/).filter(l => l.trim())
     _picks = Object.fromEntries(lines.slice(1).map(l => {
       const c = splitCsv(l)
-      return [`${c[0]}|${c[1]}`, { tools: c[2], reason: c[3] }]
+      return [`${c[0]}|${c[1]}`, { tools: c[2], reason: c[3], memo: c[5] || '' }]
     }))
   }
   return _picks
@@ -339,18 +361,40 @@ function toolSituations(id, tools) {
     }),
   }))
 }
-// 처음이에요(입문용 목록, 11/30): 우리가 직접 시험해서 기본 기능보다 나았던 도구만 고른다.
+// 추천받기 '안 깔아도 되는 일'(12/18 형원 "안 깔아도 돼요가 자주 보이면 의미 없어 보임"): 지금 기준으로는 기본 기능이면 충분해도
+// 다른 기준에서는 시험에서 도구가 나았던 줄(situation_priority.csv)을 돌려준다. 같은 도구는 먼저 오는 기준으로 한 번만.
+// 실수로 망가뜨리지 않기(safe)를 맨 앞에: 기본 기능이 지워 달라고 하면 실제로 지웠던 DB처럼 위험을 막는 줄이라서
+const ALT_ORDER = ['safe', 'accurate', 'quality', 'fast', 'save', 'simple']
+export function otherPicks(situationId, priority) {
+  const picks = getPicks()
+  const out = []
+  for (const pr of ALT_ORDER) {
+    const p = picks[`${situationId}|${pr}`]
+    if (pr === priority || !p || p.tools === 'base') continue
+    const tools = splitTools(p.tools)
+    if (out.some(o => o.tools[0] === tools[0])) continue
+    out.push({ priority: pr, label: PRIORITY_LABEL[pr], tools, reason: p.reason })
+  }
+  return out
+}
+// 처음이에요(입문용 목록, 11/30): 우리가 직접 시험해서 결과는 기본 기능만큼 내면서 빠르기·토큰·결과 중 하나라도 나았던 도구만 고른다.
 // ① 상황+중요한 것 고르기(situation_priority.csv)에서 기본 기능 대신 뽑힌 도구('또는'은 첫 번째만)
 // ② 직접 시험 효과가 확인된 도구(tested.json, 차이가 거의 없던 rtk는 뺌) ③ 디자인은 취향이라 직접 써 본 특징(tool_traits.json)만
 // 사용 예시 = 그 도구를 직접 써 본 상황과 결과. 괄호 속 시험 숫자(9/9, 3번 중 2번 등)는 처음 보는 사람에게 뜻이 없어 뺀다
 const dropNums = s => (s || '').replace(/\s*\([^)]*\d[^)]*\)/g, '').replace(/\s*\d+\/\d+로?(?=\s)/g, '').replace(/\s{2,}/g, ' ').trim()
 export const plainFact = dropNums
+// 12/19 허준서 검수: 결과(점수)가 기본 기능보다 낮았던 고르기(기획서 쓰기의 '토큰 아끼기'·'빨리 끝내기'에서 pm-skills, 지금은 기본 기능으로 고침)는 넣지 않는다.
+// 메모 칸에 '처음이에요 제외'가 있는 줄도 뺀다(12/19 다시 보기: 사이트 원인 찾기의 '결과 품질'은 맞힌 수가 같고 시간·토큰만 2배라 나은 점이 없음)
+// 우리 규칙 '결과가 먼저라 점수가 낮은 쪽은 추천 안 함'(situation_rules.csv S1-03 메모)과 맞춘 것. 시험 기록 문구에 '낮았'이 있으면 결과가 낮았던 줄
+const LOWER_RESULT = /낮았/
+// tested.json 효과 문구 앞의 '10/18 시험(caveman 4.0.1):'(날짜·버전)는 처음 보는 사람에게 뜻이 없어 뺀다. dropNums가 날짜를 점수로 알고 '시험:'만 남기던 것도 이걸로 막음
+const dropTestHead = s => (s || '').replace(/^\d+\/\d+\s*시험(\([^)]*\))?:\s*/, '')
 export async function getStarters() {
   const { tools, tested } = getLocalData()
   const byId = Object.fromEntries(tools.map(t => [t.id, t]))
   const picked = new Map()
   for (const [k, p] of Object.entries(getPicks())) {
-    if (p.tools === 'base') continue
+    if (p.tools === 'base' || LOWER_RESULT.test(p.reason) || /처음이에요 제외/.test(p.memo)) continue
     const sid = k.split('|')[0]
     const id = splitTools(p.tools)[0]
     if (!byId[id]) continue
@@ -358,13 +402,14 @@ export async function getStarters() {
     const e = picked.get(id) || { ...byId[id], uses: [] }
     const result = dropNums(p.reason)
     if (!e.uses.find(u => u.situation === sid)) {
-      e.uses.push({ situation: sid, label: rule?.label || sid, result, cost: /대신|비용/.test(result) ? '' : dropNums(rule?.cost) })
+      // 12/19 재검수: 처음이에요는 '결과 품질' 같은 기준에서 나았던 줄인데, 추천받기 기본 답('딱히 없어요')에선 같은 일이 '안 깔아도 돼요'라 반대로 보였음 → 기준을 같이 적는다
+      e.uses.push({ situation: sid, label: rule?.label || sid, basis: PRIORITY_LABEL[k.split('|')[1]] || '', result, cost: /대신|비용/.test(result) ? '' : dropNums(rule?.cost) })
     }
     picked.set(id, e)
   }
   for (const t of tested || []) {
     if (!byId[t.tool] || picked.has(t.tool) || /거의 없/.test(t.effect || '')) continue
-    picked.set(t.tool, { ...byId[t.tool], uses: [{ situation: 'tested', label: byId[t.tool].when_ko || '', result: dropNums(t.effect), cost: '' }] })
+    picked.set(t.tool, { ...byId[t.tool], uses: [{ situation: 'tested', label: t.use_ko || byId[t.tool].when_ko || '', result: dropNums(dropTestHead(t.effect)), cost: t.start_note || '' }] })
   }
   const design = Object.entries(traitsRaw.traits || {}).filter(([id]) => byId[id]).map(([id, tr]) => ({ ...byId[id], traits: tr }))
   return { tools: [...picked.values()].sort((a, b) => a.category - b.category), design }
@@ -429,7 +474,7 @@ function goalPlan(ans, ids, byId, pairMap, testedMap) {
     const inBoxPick = p.tools.filter(t => t.inBox)
     for (const t of (inBoxPick.length ? inBoxPick : p.tools.slice(0, 1))) {
       if (t.inBox) { mergePlan(keep, t, c.label, p.reason, []); continue }
-      const warnings = [...t.overlapWith.map(o => `도구함의 ${o}와 겹쳐요`), ...t.similarTo.map(o => `도구함의 ${o}와 비슷한 역할이에요(상황따라)`)]
+      const warnings = [...t.overlapWith.map(o => `도구함의 ${josa(byId[o]?.name || o, '와')} 겹쳐요`), ...t.similarTo.map(o => `도구함의 ${josa(byId[o]?.name || o, '와')} 기능이 일부 겹쳐요`)]
       const tt = testedMap[t.id]
       if (tt && ((tt.caution_work && tt.caution_work === ans.work) || (tt.caution_shell && tt.caution_shell === ans.shell))) warnings.push(tt.caution)
       mergePlan(add, t, c.label, p.reason, warnings)
@@ -495,7 +540,10 @@ export function tokenRank(n) {
   if (n == null || n <= 0) return ''
   const measured = getLocalData().tools.map(t => t.tokens).filter(x => x != null)
   const rank = measured.filter(x => x > n).length + 1
-  return rank === 1 ? `잰 도구 ${measured.length}개 중 가장 많아요` : `잰 도구 ${measured.length}개 중 ${rank}번째로 많아요`
+  if (rank === 1) return `잰 도구 ${measured.length}개 중 가장 많아요`
+  // 아래쪽 절반이면 '43번째로 많아요'보다 적은 쪽에서 세는 게 바로 읽혀서(12/19 다시 보기)
+  const fromBottom = measured.filter(x => x < n).length + 1
+  return rank <= measured.length / 2 ? `잰 도구 ${measured.length}개 중 ${rank}번째로 많아요` : `잰 도구 ${measured.length}개 중 적은 쪽에서 ${fromBottom}번째예요`
 }
 
 // 켜 두면 드는 토큰은 처음 읽는 양뿐이라, 일하는 동안 더 드는 양이 있는 도구에는 한 줄을 붙인다(12/13 #57 리뷰 3번:
@@ -530,6 +578,13 @@ export function evidenceTotals() {
   return out
 }
 
+// AI가 '안 겹쳐요'라고 했는데 팀원이 다시 보고 겹침·일부 겹침으로 고친 쌍 수(12/19 다시 보기: '158쌍에서 AI가 안 겹쳐요라고 한 적 없음'은
+// 11/22 검수 묶음에만 맞고, 그 뒤 새 도구 짝에선 이런 쌍이 있었음). 판정 기록의 'AI 판정(고치기 전 none)'으로 센다
+export function aiNoneFixedCount() {
+  return (compatRaw.pairs || []).filter(p => p.relation !== 'none' &&
+    (p.evidence || []).some(e => /고치기 전 none/.test(String(e.claim || '')))).length
+}
+
 // 설치하는 법(data/install_ko.json, 각 도구 README에서 옮김 12/8). 없는 도구는 null → 화면은 README 안내 한 줄만
 export function installOf(id) {
   const t = installRaw.tools?.[id]
@@ -548,9 +603,9 @@ export function weightLine(a, b) {
   if (!ta || !tb || ta.tokens == null || tb.tokens == null) return ''
   const [light, heavy] = ta.tokens <= tb.tokens ? [ta, tb] : [tb, ta]
   const num = n => (n === 0 ? '0' : `약 ${fmt(n)}`)
-  if (heavy.tokens < OVERLAP_MIN) return `처음 읽는 토큰은 둘 다 적어요(${light.name} ${num(light.tokens)} · ${heavy.name} ${num(heavy.tokens)}토큰).`
+  if (heavy.tokens < OVERLAP_MIN) return `처음 읽는 토큰이 둘 다 적어서(각각 ${comma(OVERLAP_MIN)}토큰 아래: ${light.name} ${num(light.tokens)} · ${heavy.name} ${num(heavy.tokens)}토큰) 같이 켜도 토큰 손해는 작아요.`
   if (heavy.tokens <= light.tokens * 1.2) return `처음 읽는 토큰은 둘이 비슷해요(${light.name} ${num(light.tokens)} · ${heavy.name} ${num(heavy.tokens)}토큰).`
-  return `처음 읽는 토큰은 ${light.name}(${num(light.tokens)}토큰)이 ${heavy.name}(${num(heavy.tokens)}토큰)보다 적어요.`
+  return `처음 읽는 토큰은 ${light.name}(${num(light.tokens)}토큰)${josa(light.name, '이').slice(light.name.length)} ${heavy.name}(${num(heavy.tokens)}토큰)보다 적어요.`
 }
 
 // 시험용: 카탈로그에 없는 경우(안 잰 새 도구 등)를 만들어 로컬 규칙을 직접 확인할 때만 쓴다
