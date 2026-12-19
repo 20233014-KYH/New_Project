@@ -163,6 +163,8 @@ describe('낱말 읽기', () => {
   it('12/19 재검수: "토큰이 빨리 줄어요"도 아끼고 싶은 것으로 읽고, 찾은 낱말은 쓴 그대로 보여 준다', async () => {
     const sits = await getSituations(), cats = await getCategories()
     expect(readWords('로그 때문에 토큰이 빨리 줄어요', sits, cats).token).toBe('tight')
+    expect(readWords('토큰이 부족하지 않아요. 결과가 좋은 게 중요해요', sits, cats).token).not.toBe('tight')   // 부정은 아끼기로 읽지 않음
+    expect(readWords('토큰이 모자라서 일을 못 해요', sits, cats).token).toBe('tight')   // '못 해요'는 부족을 부정하는 말이 아님
     expect(readWords('회사 DB에 어떤 테이블이 있는지 물어보고 싶어요', sits, cats).understood).toContain("'DB'")
   })
 })

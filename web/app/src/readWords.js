@@ -21,7 +21,7 @@ const TOKEN_NOUNS = ['토큰', '사용량', '컨텍스트', '요금', '한도']
 // to는 3번 버튼 글(GuidePage TOKENS label에서 괄호 뺀 것)과 같게 쓴다(12/19 재검수: 이유 한 줄과 버튼 글이 달랐음)
 const TOKEN = [
   // negNear: 토큰 말 가까이의 넉넉·여유가 부정되면 아끼기로 읽는다(12/19 재검수: "토큰은 넉넉하지 않아요"를 넉넉하다고 읽었음)
-  { id: 'tight', to: '토큰을 아끼고 싶어요', words: ['바닥'], near: ['부족', '모자라', '아끼', '아껴', '절약', '비싸', '초과', '많이 들', '많이 써', '많이 먹', '줄이', '줄여', '덜 쓰', '낭비', '빨리 줄', '금방 줄', '닳'], negNear: ['넉넉', '여유'] },
+  { id: 'tight', to: '토큰을 아끼고 싶어요', words: ['바닥'], near: ['부족', '모자라', '아끼', '아껴', '절약', '비싸', '초과', '많이 들', '많이 써', '많이 먹', '줄이', '줄여', '덜 쓰', '낭비', '빨리 줄', '금방 줄', '닳'], skipNeg: true, negRe: /지 않(?!게|도록)/, negNear: ['넉넉', '여유'] },
   { id: 'safe', to: '실수로 망가뜨리면 안 돼요', words: ['망가뜨', '망가지', '망가질', '지우면 안', '지워지면 안', '삭제되면 안', '날아가면 안', '실수로', '운영 db', '운영 디비'] },
   // 12/19 재검수: "기획서를 빨리 쓰고 싶어요"를 못 읽었음. '빠르게'도 "토큰이 빠르게 줄어요"가 걸리지 않게 일하는 말과 붙은 것만 본다
   { id: 'fast', to: '빨리 끝내는 게 중요해요', words: ['빨리 끝', '빨리 찾', '빨리 만들', '빨리 쓰', '빨리 하', '빠르게 끝', '빠르게 찾', '빠르게 만들', '빠르게 쓰', '빠르게 하', '서둘러', '오래 걸', '급하게'] },
@@ -103,13 +103,13 @@ function found(t, words = [], noNeg = false) {
 }
 // 같은 문장 안에서 w 바로 앞 10글자나 바로 뒤 6글자 안에 토큰을 뜻하는 말이 있으면 '토큰·부족'처럼 둘을 같이 돌려준다
 // neg를 안 주면 부정을 보지 않고, false면 부정된 곳은 빼고, true면 부정된 곳만("넉넉하지 않아요") 돌려준다(12/19 재검수)
-function foundNear(t, words = [], neg) {
+function foundNear(t, words = [], neg, negRe = NEG_PLENTY) {
   const out = []
   for (const w of words) {
     for (const [i, end] of spots(t, w)) {
       const around = t.slice(0, i).split(SENT).pop().slice(-10) + ' ' + t.slice(end).split(SENT)[0].slice(0, 6)
       const noun = TOKEN_NOUNS.find(n => around.includes(n))
-      const span = neg === undefined ? null : negSpan(t, i, end, NEG_PLENTY)
+      const span = neg === undefined ? null : negSpan(t, i, end, negRe)
       if (!noun || (neg !== undefined && Boolean(span) !== neg)) continue
       out.push(noun, span ? t.slice(...span) : phrase(t, i, end))
       break
@@ -135,7 +135,7 @@ export function readWords(text, sits, cats) {
     return ''
   }
   const period = first(PERIOD, x => found(t, x.strong)) || first(PERIOD, x => found(t, x.mid)) || first(PERIOD, x => found(t, x.words))
-  const lookToken = x => [...found(t, x.words), ...foundNear(t, x.near, x.skipNeg ? false : undefined), ...foundNear(t, x.negNear, true)]
+  const lookToken = x => [...found(t, x.words), ...foundNear(t, x.near, x.skipNeg ? false : undefined, x.negRe), ...foundNear(t, x.negNear, true)]
   const token = first(TOKEN, lookToken)
 
   const catName = Object.fromEntries((cats || []).map(c => [c.id, c.name]))
