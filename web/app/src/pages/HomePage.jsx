@@ -73,7 +73,7 @@ export default function HomePage() {
           <Link className="door door-main" to="/start">
             <span className="door-who">Claude Code 도구가 처음이면</span>
             <b>처음이에요</b>
-            <span className="door-what">직접 시험해서 결과는 기본 기능만큼 내면서 빠르기·토큰·결과 중 하나라도 더 나았던 도구만 모았어요.</span>
+            <span className="door-what">직접 시험해서 기본 기능만큼 해내면서 더 빠르거나, 토큰이 적거나, 결과가 더 좋았던 도구만 모았어요.</span>
             <span className="door-go">처음 쓸 도구 보기 →</span>
           </Link>
           <Link className="door" to="/guide">
@@ -170,7 +170,7 @@ export default function HomePage() {
             <h2 id="upd" style={{ marginTop: 0 }}>도구 목록은 매주 새로 고쳐져요</h2>
             <ol className="flow">
               <li><b>새 도구 찾기</b> 매주 월요일, GitHub에서 Claude Code 도구 중 별이 500개 넘고 최근 3달 안에 고쳐진 것을 찾아요.</li>
-              <li><b>분야마다 많아야 10개</b> AI가 어느 분야 도구인지 가르고, 분야마다 별이 많은 쪽부터 많아야 10개까지 남겨요. 우리가 직접 써 본 도구는 빠지지 않아요.</li>
+              <li><b>분야마다 최대 10개</b> AI가 어느 분야 도구인지 가르고, 분야마다 별이 많은 쪽부터 최대 10개까지 남겨요. 우리가 직접 써 본 도구는 빠지지 않아요.</li>
               <li><b>토큰 재기</b> 새 도구도 다른 도구와 똑같은 방법으로 켜 두면 드는 토큰을 재요.</li>
               <li><b>겹치는지 보기</b> 다른 도구와 같이 켜면 겹치는지 AI가 세 번 따로 봐요. 답이 갈리거나 같은 분야 도구끼리면 팀원이 다시 확인하고, 그 전까지는 'AI 추정'으로 표시해요.</li>
               <li><b>확인하고 올리기</b> 팀원이 결과를 확인한 뒤 사이트에 올려요.</li>

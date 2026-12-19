@@ -1,11 +1,12 @@
 {
-  "_note": "도구마다 \"Claude만 쓸 때보다 뭐가 좋아요?\"에 답하는 한 줄(gain)과, 기본 기능과 비교한 시험 줄이 화면에 없는 도구의 비교(compare)예요. 2026-12-19 작성. basis=tested는 팀 직접 시험(situation_rules.csv, tested.json, tool_traits.json, prototype/tool-tests-2026-11)에 있는 사실만 썼고, 시험에서 기본 기능으로 충분했던 도구는 시험에서 본 좁은 차이만 적었어요. basis=doc는 시험 줄이 없거나 화면에서 숨긴 도구로, 기능 사실(data/features.json, 각 GitHub README)과 Claude Code 공식 문서(code.claude.com/docs/en/commands, memory, permissions, checkpointing, mcp, llm-gateway, tools-reference)만 썼고 성능 주장은 넣지 않았어요. 토큰 수는 entries.json의 always_on_tokens_est(켜 두면 대화마다 처음 읽는 양)예요. check는 사람이 확인할 점이에요. 12/19 다른 Claude가 출처와 하나씩 대조해 16곳을 고침(숫자·설치 조건·기본 명령 빠짐 등). 2026-12-19 오후: 형원 \"처음 보는 사람에겐 어렵다\" → gain 36줄을 낱말만 풀어 다시 씀(사실·숫자는 그대로, ECC 에이전트 수는 README 72개·우리가 확인한 v2.2.3 기능 목록 71개라 70여 개로 씀). 바꾸기 전 = scratchpad vs_base.before_plain.json 같은 날 다른 Claude가 옛 문장·출처와 대조해 7줄 고침(시험 맥락 살리기, 과장 빼기).",
+  "_note": "도구마다 \"Claude만 쓸 때보다 뭐가 좋아요?\"에 답하는 한 줄(gain)과, 기본 기능과 비교한 시험 줄이 화면에 없는 도구의 비교(compare)예요. 2026-12-19 작성. basis=tested는 팀 직접 시험(situation_rules.csv, tested.json, tool_traits.json, prototype/tool-tests-2026-11)에 있는 사실만 썼고, 시험에서 기본 기능으로 충분했던 도구는 시험에서 본 좁은 차이만 적었어요. basis=doc는 시험 줄이 없거나 화면에서 숨긴 도구로, 기능 사실(data/features.json, 각 GitHub README)과 Claude Code 공식 문서(code.claude.com/docs/en/commands, memory, permissions, checkpointing, mcp, llm-gateway, tools-reference)만 썼고 성능 주장은 넣지 않았어요. 토큰 수는 entries.json의 always_on_tokens_est(켜 두면 대화마다 처음 읽는 양)예요. check는 사람이 확인할 점이에요. 12/19 다른 Claude가 출처와 하나씩 대조해 16곳을 고침(숫자·설치 조건·기본 명령 빠짐 등). 2026-12-19 오후: 형원 \"처음 보는 사람에겐 어렵다\" → gain 36줄을 낱말만 풀어 다시 씀(사실·숫자는 그대로, ECC 에이전트 수는 README 72개·우리가 확인한 v2.2.3 기능 목록 71개라 70여 개로 씀). 바꾸기 전 = scratchpad vs_base.before_plain.json 같은 날 다른 Claude가 옛 문장·출처와 대조해 7줄 고침(시험 맥락 살리기, 과장 빼기). 2026-12-19 밤: 첫 줄은 나은 점만 두고, 시험 결과 문장(기본과 같았어요 등)은 같은 화면 아래 시험 칸에 이미 있어서 gain_test로 옮김(화면에는 안 씀). rtk는 토큰을 줄인다는 말이 부풀려지지 않게 전체 토큰 문장을 남김.",
   "tools": {
     "superpowers": {
       "basis": "tested",
-      "gain": "질문으로 할 일을 먼저 정리하고 계획→테스트 순서를 지키게 해요. 여러 날 작업 시험은 기본과 비슷했어요",
+      "gain": "질문으로 할 일을 먼저 정리하고 계획→테스트 순서를 지키게 해요",
       "source": "web/app/src/data/situation_rules.csv (S1-05) · prototype/tool-tests-2026-11/시험5_재설계/결과.md (R5) · https://github.com/obra/superpowers",
-      "check": "앞 문장(질문→계획→테스트 순서)은 제작자 README 설명, 시험한 건 뒤 문장뿐"
+      "check": "앞 문장(질문→계획→테스트 순서)은 제작자 README 설명, 시험한 건 뒤 문장뿐",
+      "gain_test": "여러 날 작업 시험은 기본과 비슷했어요"
     },
     "ecc": {
       "basis": "doc",
@@ -31,18 +32,21 @@
     },
     "gsd-core": {
       "basis": "tested",
-      "gain": "대화를 새로 열어도 계획 파일을 보고 다음 단계를 바로 말해요. 이어 하기 시험 결과는 기본과 같았어요",
-      "source": "web/app/src/data/situation_rules.csv (S1-04) · prototype/tool-tests-2026-11/시험3_기획/결과_v4_남은도구.md (3절)"
+      "gain": "대화를 새로 열어도 계획 파일을 보고 다음 단계를 바로 말해요",
+      "source": "web/app/src/data/situation_rules.csv (S1-04) · prototype/tool-tests-2026-11/시험3_기획/결과_v4_남은도구.md (3절)",
+      "gain_test": "이어 하기 시험 결과는 기본과 같았어요"
     },
     "planning-with-files": {
       "basis": "tested",
-      "gain": "대화를 새로 열어도 계획 파일을 보고 다음 단계를 바로 이어요. 이어 하기 시험 결과는 기본과 같았어요. 기억 시험에서는 3번 중 1번 오히려 낮았어요(10점, 기본 16점)",
-      "source": "web/app/src/data/situation_rules.csv (S1-04, S2-04) · prototype/tool-tests-2026-11/시험3_기획/결과_v4_남은도구.md (3절)"
+      "gain": "대화를 새로 열어도 계획 파일을 보고 다음 단계를 바로 이어요",
+      "source": "web/app/src/data/situation_rules.csv (S1-04, S2-04) · prototype/tool-tests-2026-11/시험3_기획/결과_v4_남은도구.md (3절)",
+      "gain_test": "이어 하기 시험 결과는 기본과 같았어요. 기억 시험에서는 3번 중 1번 오히려 낮았어요(10점, 기본 16점)"
     },
     "pm-skills": {
       "basis": "tested",
-      "gain": "기획서(PRD)를 정해진 양식으로 빨리 써요(44초, 기본 101초). 꼼꼼함은 기본이 조금 나았어요",
-      "source": "web/app/src/data/situation_rules.csv (S1-03) · prototype/tool-tests-2026-11/시험3_기획/결과_v4_남은도구.md (2절)"
+      "gain": "기획서(PRD)를 정해진 양식으로 빨리 써요(44초, 기본 101초)",
+      "source": "web/app/src/data/situation_rules.csv (S1-03) · prototype/tool-tests-2026-11/시험3_기획/결과_v4_남은도구.md (2절)",
+      "gain_test": "꼼꼼함은 기본이 조금 나았어요"
     },
     "caveman": {
       "basis": "tested",
@@ -61,8 +65,9 @@
     },
     "claude-mem": {
       "basis": "tested",
-      "gain": "지난 대화에서 한 일을 요약해 다음 대화에 넣어 줘요. 시험 결과는 기본과 같았어요",
-      "source": "web/app/src/data/situation_rules.csv (S2-04) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-5) · web/app/src/data/desc_en.json"
+      "gain": "지난 대화에서 한 일을 요약해 다음 대화에 넣어 줘요",
+      "source": "web/app/src/data/situation_rules.csv (S2-04) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-5) · web/app/src/data/desc_en.json",
+      "gain_test": "시험 결과는 기본과 같았어요"
     },
     "claude-hud": {
       "basis": "tested",
@@ -88,8 +93,9 @@
     },
     "graphify": {
       "basis": "tested",
-      "gain": "코드에 설계 문서·PDF까지 엮어 물어볼 수 있어요. 코드 찾기 시험 결과는 기본과 같았어요",
-      "source": "web/app/src/data/situation_rules.csv (S3-02) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-3) · web/app/src/data/desc_en.json"
+      "gain": "코드에 설계 문서·PDF까지 엮어 물어볼 수 있어요",
+      "source": "web/app/src/data/situation_rules.csv (S3-02) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-3) · web/app/src/data/desc_en.json",
+      "gain_test": "코드 찾기 시험 결과는 기본과 같았어요"
     },
     "codegraph": {
       "basis": "tested",
@@ -98,23 +104,26 @@
     },
     "claude-context": {
       "basis": "doc",
-      "gain": "코드를 미리 뜻으로 정리해 두고, 이름을 몰라도 설명으로 찾게 해요. 다만 우리 시험(35만 줄)에선 기본 검색도 다 맞혔어요",
+      "gain": "코드를 미리 뜻으로 정리해 두고, 이름을 몰라도 설명으로 찾게 해요",
       "source": "https://github.com/zilliztech/claude-context · data/features.json (zilliztech/claude-context) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-3) · https://code.claude.com/docs/en/tools-reference",
       "compare": {
         "base": "기본 검색으로도 35만 줄 코드에서 이름 없이 뜻으로 묻는 질문까지 다 맞혔어요(우리 시험)",
         "adds": "깔면 코드를 벡터 DB에 색인해 두고, 뜻이 비슷한 코드를 검색 한 번으로 돌려줘요",
         "cost": "OpenAI 같은 임베딩 키와 벡터 DB(Zilliz·Milvus)가 따로 필요해요. 켜 두면 약 77토큰"
-      }
+      },
+      "gain_test": "다만 우리 시험(35만 줄)에선 기본 검색도 다 맞혔어요"
     },
     "context7": {
       "basis": "tested",
-      "gain": "라이브러리 최신 문서를 찾아 봐요. 시험한 라이브러리는 기본으로도 다 맞혔어요",
-      "source": "web/app/src/data/situation_rules.csv (S3-01) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-2·6-2b)"
+      "gain": "라이브러리 최신 문서를 찾아 봐요",
+      "source": "web/app/src/data/situation_rules.csv (S3-01) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-2·6-2b)",
+      "gain_test": "시험한 라이브러리는 기본으로도 다 맞혔어요"
     },
     "serena": {
       "basis": "tested",
-      "gain": "코드 구조를 알고 찾고 고치는 도구를 더해요. 이름 바꾸기 시험 결과는 기본과 같았어요",
-      "source": "web/app/src/data/situation_rules.csv (S3-02) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-3b) · web/app/src/data/desc_en.json"
+      "gain": "코드 구조를 알고 찾고 고치는 도구를 더해요",
+      "source": "web/app/src/data/situation_rules.csv (S3-02) · prototype/tool-tests-2026-11/시험6_남은분야/진행기록.md (6-3b) · web/app/src/data/desc_en.json",
+      "gain_test": "이름 바꾸기 시험 결과는 기본과 같았어요"
     },
     "understand-anything": {
       "basis": "doc",
@@ -229,8 +238,9 @@
     },
     "chrome-devtools-mcp": {
       "basis": "tested",
-      "gain": "사이트를 실제로 눌러 보며 원인을 확인해요(기본 기능은 사이트 코드를 받아 읽어요). 맞힌 수는 기본과 같았어요",
-      "source": "web/app/src/data/situation_rules.csv (S6-01) · prototype/tool-tests-2026-11/시험4_보안리뷰/결과.md (4-2)"
+      "gain": "사이트를 실제로 눌러 보며 원인을 확인해요(기본 기능은 사이트 코드를 받아 읽어요)",
+      "source": "web/app/src/data/situation_rules.csv (S6-01) · prototype/tool-tests-2026-11/시험4_보안리뷰/결과.md (4-2)",
+      "gain_test": "맞힌 수는 기본과 같았어요"
     },
     "open-code-review": {
       "basis": "doc",
@@ -254,15 +264,17 @@
     },
     "trailofbits-skills": {
       "basis": "tested",
-      "gain": "스마트 계약·C/C++ 같은 분야별 보안 점검 순서를 더해요. 같은 버그 찾기 시험은 기본과 같았어요",
+      "gain": "스마트 계약·C/C++ 같은 분야별 보안 점검 순서를 더해요",
       "source": "web/app/src/data/situation_rules.csv (S6-04) · prototype/tool-tests-2026-11/시험5_재설계/결과.md (R1) · data/features.json (trailofbits)",
-      "check": "앞 문장(분야별 감사 절차)은 제작자 설명(S6-04b, 화면에 안 올림). 시험한 건 뒤 문장뿐"
+      "check": "앞 문장(분야별 감사 절차)은 제작자 설명(S6-04b, 화면에 안 올림). 시험한 건 뒤 문장뿐",
+      "gain_test": "같은 버그 찾기 시험은 기본과 같았어요"
     },
     "claude-code-security-review": {
       "basis": "tested",
-      "gain": "코드 변경 요청(PR)이 올라올 때마다 GitHub에서 보안 검사를 자동으로 돌려요. 검사 명령의 내용은 기본 /security-review와 같았어요",
+      "gain": "코드 변경 요청(PR)이 올라올 때마다 GitHub에서 보안 검사를 자동으로 돌려요",
       "source": "web/app/src/data/situation_rules.csv (S6-03) · prototype/tool-tests-2026-11/시험4_보안리뷰/결과.md (4-1) · https://code.claude.com/docs/en/commands",
-      "check": "GitHub 자동 검사(Action)는 제작자 설명(S6-03b, 화면에 안 올림). 시험한 건 명령 파일이 기본과 같다는 것뿐"
+      "check": "GitHub 자동 검사(Action)는 제작자 설명(S6-03b, 화면에 안 올림). 시험한 건 명령 파일이 기본과 같다는 것뿐",
+      "gain_test": "검사 명령의 내용은 기본 /security-review와 같았어요"
     },
     "ponytail": {
       "basis": "doc",

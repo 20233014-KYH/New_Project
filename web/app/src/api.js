@@ -603,7 +603,7 @@ export function weightLine(a, b) {
   if (!ta || !tb || ta.tokens == null || tb.tokens == null) return ''
   const [light, heavy] = ta.tokens <= tb.tokens ? [ta, tb] : [tb, ta]
   const num = n => (n === 0 ? '0' : `약 ${fmt(n)}`)
-  if (heavy.tokens < OVERLAP_MIN) return `처음 읽는 토큰은 둘 다 겹침 기준(${comma(OVERLAP_MIN)}토큰)보다 적어요(${light.name} ${num(light.tokens)} · ${heavy.name} ${num(heavy.tokens)}토큰).`
+  if (heavy.tokens < OVERLAP_MIN) return `처음 읽는 토큰이 둘 다 적어서(각각 ${comma(OVERLAP_MIN)}토큰 아래: ${light.name} ${num(light.tokens)} · ${heavy.name} ${num(heavy.tokens)}토큰) 같이 켜도 토큰 손해는 작아요.`
   if (heavy.tokens <= light.tokens * 1.2) return `처음 읽는 토큰은 둘이 비슷해요(${light.name} ${num(light.tokens)} · ${heavy.name} ${num(heavy.tokens)}토큰).`
   return `처음 읽는 토큰은 ${light.name}(${num(light.tokens)}토큰)${josa(light.name, '이').slice(light.name.length)} ${heavy.name}(${num(heavy.tokens)}토큰)보다 적어요.`
 }

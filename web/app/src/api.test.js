@@ -261,7 +261,7 @@ describe('12/8 상황따라 아랫줄: 고르는 법·켜 두는 토큰', () => 
     const { weightLine } = await import('./api.js')
     expect(weightLine('ecc', 'impeccable')).toBe('처음 읽는 토큰은 impeccable(약 662토큰)이 ECC(약 17,491토큰)보다 적어요.')
     expect(weightLine('ecc', 'superpowers')).toMatch(/superpowers\(약 2,185토큰\)가 ECC/)   // 괄호 뒤 조사는 이름에 맞춤
-    expect(weightLine('rtk', 'headroom')).toMatch(/^처음 읽는 토큰은 둘 다 겹침 기준\(1,642토큰\)보다 적어요/)
+    expect(weightLine('rtk', 'headroom')).toMatch(/^처음 읽는 토큰이 둘 다 적어서\(각각 1,642토큰 아래/)
     expect(weightLine('superpowers', 'planning-with-files')).not.toContain('가벼워요')
     expect(weightLine('context-mode', 'claude-mem')).not.toContain('빠진 숫자')   // 단서는 목록마다 한 번만(줄마다 X)
     expect(weightLine('ecc', 'ccusage')).toBe('')   // ccusage는 실행형이라 못 잼

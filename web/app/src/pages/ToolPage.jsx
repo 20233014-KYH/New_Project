@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getTool, getTools, getCategories, fmt, tokenRank, workCostNote, aiNoneFixedCount } from '../api.js'
+import { getTool, getTools, getCategories, fmt, tokenRank, workCostNote } from '../api.js'
 import InstallSteps from '../components/InstallSteps.jsx'
 import { PairRow, evidenceWord } from '../components/Reason.jsx'
 import { owner, githubUrl } from '../components/ToolItem.jsx'
@@ -193,7 +193,7 @@ export default function ToolPage() {
             ))}
             {otherNone > 0 && <p className="mute">{otherPairs.some(p => p.relation !== 'none') ? '나머지 ' : ''}다른 분야 도구 {otherNone}개와는 하는 일이 겹치지 않아요{otherNoneAi > 0 && (otherNoneAi === otherNone ? ' (모두 AI 추정)' : ` (그중 ${otherNoneAi}개는 AI 추정)`)}.</p>}
             <p className="note">
-              'AI 추정'은 Claude와 Codex가 따로(새 도구는 Claude가 세 번) 도구 문서를 읽고 모두 같은 답을 낸 판정이에요. 같은 분야 도구끼리는 모두 팀원이 확인하거나 직접 써 봤고, AI 판정만으로 올린 건 분야가 다른 짝뿐이에요. 다만 팀원이 다시 본 짝 중 {aiNoneFixedCount()}쌍은 AI가 '안 겹쳐요'라고 한 것을 팀원이 '일부 겹쳐요'로 고쳤어요. AI 추정인 '안 겹쳐요'는 덜 단단한 판정이에요.
+              'AI 추정'은 Claude와 Codex가 따로(새 도구는 Claude가 세 번) 도구 문서를 읽고 모두 같은 답을 낸 판정이에요. 같은 분야 도구끼리는 모두 팀원이 확인하거나 직접 써 봤고, AI 판정만으로 올린 건 분야가 다른 짝뿐이에요. 팀원이 다시 보고 고친 짝이 몇 쌍인지는 낱말 풀이에 적어 두었어요.
               토큰 비교는 켜 두면 처음 읽는 양이에요. 훅이나 MCP 도구가 일하는 동안 늘리거나 줄이는 양은 빠져 있어요.{' '}
               <Link to="/help">판정 낱말 풀이</Link>
             </p>
@@ -212,7 +212,7 @@ export default function ToolPage() {
                 : <>
                     대화를 시작하면 Claude가 이 도구 설명을 먼저 읽느라 늘어나는 양이에요(이 도구 하나만 켜고 첫 응답에서 직접 잼).
                     {tokenRank(tool.tokens) && ` ${tokenRank(tool.tokens)}.`} 빈 대화 크기는 Claude 앱·터미널마다 달라서, 여기엔 이 도구가 더하는 양만 적었어요.
-                    {zeroNote && ` 재 보니 늘지 않았어요(도구 없을 때보다 오히려 ${zeroNote[1]}토큰 적게 나왔지만 왜 줄었는지는 확인하지 못해 0으로 적었어요).`}
+                    {zeroNote && ' 재 보니 늘지 않아서 0으로 적었어요.'}
                     {measuredOn(tool.token_note) && ` 잰 때: ${measuredOn(tool.token_note)}.`}
                     {workCostNote(tool) && ` ${workCostNote(tool)}`}
                   </>}

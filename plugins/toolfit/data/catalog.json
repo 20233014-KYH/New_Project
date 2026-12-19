@@ -398,7 +398,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "PR을 살필 때 archify의 PR 설명 그림과 agent-skills의 코드 리뷰가 일부 겹쳐요.",
-   "pick": ""
+   "pick": "PR 변경을 그림으로 설명하려면 archify, 합치기 전에 여러 면으로 리뷰받으려면 agent-skills예요."
   },
   {
    "a": "agent-skills",
@@ -406,7 +406,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 코드 리뷰 기능이 있어서 리뷰할 때 겹쳐요.",
-   "pick": ""
+   "pick": "여러 면을 두루 보는 리뷰는 agent-skills, 한 줄짜리 짧은 리뷰와 짧은 답은 caveman이에요."
   },
   {
    "a": "agent-skills",
@@ -422,7 +422,7 @@
    "relation": "situational",
    "state": "ai_estimate",
    "easy": "둘 다 바뀐 코드의 보안을 점검해서 그 부분이 겹쳐요.",
-   "pick": ""
+   "pick": "agent-skills를 켜 뒀다면 GitHub PR 자동 검사가 필요할 때만 claude-code-security-review를 켜요."
   },
   {
    "a": "agent-skills",
@@ -430,7 +430,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 계획을 세우고 실행하는 흐름이 있어서 겹쳐요. claude-mem은 지난 대화를 기억하는 기능도 있어요.",
-   "pick": ""
+   "pick": "명세·테스트·리뷰까지 개발 단계를 명령으로 차례로 밟으려면 agent-skills, 지난 대화 기억은 claude-mem이에요."
   },
   {
    "a": "agent-skills",
@@ -438,7 +438,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "긴 도구 출력을 덜어내고 대화를 넘기기 전에 저장해 두는 기능이 일부 겹쳐요.",
-   "pick": ""
+   "pick": "긴 도구 결과를 따로 보관해 필요한 줄만 넣으려면 context-mode, 규칙 파일 같은 대화 준비 지침은 agent-skills예요."
   },
   {
    "a": "agent-skills",
@@ -446,7 +446,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "agent-skills에도 공식 문서를 가져와 근거로 쓰는 절차가 있어서, 최신 문서를 가져오는 context7과 일부 겹쳐요.",
-   "pick": ""
+   "pick": "라이브러리 최신 문서만 가져오려면 context7, 구현할 때마다 공식 문서 출처를 달며 짜게 하려면 agent-skills예요."
   },
   {
    "a": "agent-skills",
@@ -478,7 +478,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "agent-skills의 화면 만들기·접근성 점검이 impeccable의 화면 점검·다듬기와 겹쳐요.",
-   "pick": ""
+   "pick": "간격·AI 티 같은 디자인 다듬기는 impeccable, 접근성 기준(WCAG)을 검사 도구로 맞춰 보려면 agent-skills예요."
   },
   {
    "a": "agent-skills",
@@ -486,7 +486,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 코드 변경을 리뷰해서 리뷰할 때 겹쳐요.",
-   "pick": ""
+   "pick": "agent-skills를 켜 뒀다면 먼저 그 리뷰로 해 보고, 큰 PR에서 파일을 빼먹을 때 open-code-review를 켜요."
   },
   {
    "a": "agent-skills",
@@ -494,7 +494,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "데이터베이스 구조를 바꾸는(마이그레이션) 계획을 세울 때 겹쳐요.",
-   "pick": ""
+   "pick": "Postgres 표 설계·마이그레이션을 깊게 다루려면 pg-aiguide, 옛 기능·API를 걷어내고 옮기는 계획은 agent-skills예요."
   },
   {
    "a": "agent-skills",
@@ -502,7 +502,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 작업 계획을 세워 줘서 겹쳐요. planning-with-files는 계획을 파일로 남겨 대화를 지운 뒤에도 이어 가요.",
-   "pick": ""
+   "pick": "대화를 지워도 계획을 이어 가려면 planning-with-files, 계획 뒤 구현·테스트를 명령으로 밟으려면 agent-skills예요."
   },
   {
    "a": "agent-skills",
@@ -518,7 +518,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 코드 리뷰 기능이 있어서 리뷰할 때 겹쳐요.",
-   "pick": ""
+   "pick": "명세부터 테스트·배포까지 단계별 명령으로 밟으려면 agent-skills, 작게 고치고 리뷰받으려면 ponytail이에요."
   },
   {
    "a": "agent-skills",
@@ -534,7 +534,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 프론트엔드 화면 만들기 지침이 있어서 그 부분이 겹쳐요.",
-   "pick": ""
+   "pick": "새 화면을 남다른 분위기로 만들려면 taste-skill, 접근성·반응형을 지킨 화면 구현은 agent-skills예요."
   },
   {
    "a": "agent-skills",
@@ -542,7 +542,7 @@
    "relation": "situational",
    "state": "ai_estimate",
    "easy": "둘 다 테스트를 먼저 쓰는 개발을 다뤄서 겹쳐요. agent-skills는 절차로 안내하고, tdd-guard는 테스트 먼저 규칙을 어기면 자동으로 막아요.",
-   "pick": ""
+   "pick": "테스트 먼저 쓰라는 안내만 받으면 agent-skills로 되고, 어길 때 실제로 막으려면 tdd-guard를 더해요."
   },
   {
    "a": "agent-skills",
@@ -550,7 +550,7 @@
    "relation": "situational",
    "state": "ai_estimate",
    "easy": "코드 변경 리뷰와 보안 점검에서 일부 겹쳐요.",
-   "pick": ""
+   "pick": "평소 리뷰·보안 점검은 agent-skills, 스마트 계약·C/C++ 같은 분야별 깊은 보안 감사는 trailofbits-skills예요."
   },
   {
    "a": "agent-skills",
@@ -558,7 +558,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 화면(UI)을 만드는 지침이 있어서 화면을 만들 때 겹쳐요.",
-   "pick": ""
+   "pick": "색·글꼴 정하기는 ui-ux-pro-max-skill, 접근성 기준(WCAG)을 검사 도구로 맞춰 보며 만들려면 agent-skills예요."
   },
   {
    "a": "agent-skills",
@@ -566,7 +566,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "PR을 살필 때 agent-skills의 코드 리뷰와 understand-anything의 변경 분석이 일부 겹쳐요.",
-   "pick": ""
+   "pick": "PR이 어디에 영향을 주는지 알려면 Understand-Anything, 합치기 전에 여러 면으로 리뷰받으려면 agent-skills예요."
   },
   {
    "a": "agent-skills",
@@ -574,7 +574,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "agent-skills의 화면 지침에 'AI 티 나는 디자인 피하기'가 있어서, AI 티를 걷어내는 unslop-ui와 일부 겹쳐요.",
-   "pick": ""
+   "pick": "새 화면을 만들 땐 agent-skills의 화면 지침, 이미 만든 화면의 AI 티 나는 문구·장식을 걷어낼 땐 unslop-ui예요."
   },
   {
    "a": "archify",
@@ -582,7 +582,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "PR을 살필 때 archify의 PR 설명 그림과 caveman의 코드 리뷰가 일부 겹쳐요.",
-   "pick": ""
+   "pick": "PR 변경을 그림으로 설명하려면 archify, 한 줄짜리 짧은 리뷰와 짧은 답은 caveman이에요."
   },
   {
    "a": "archify",
@@ -590,7 +590,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "바뀐 코드를 분석할 때 일부 겹쳐요. claude-code-security-review는 보안만 봐서 겹침은 약해요.",
-   "pick": ""
+   "pick": "겹치는 부분이 작아서 같이 켜도 돼요."
   },
   {
    "a": "archify",
@@ -598,7 +598,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "claude-mem도 코드를 기능별 순서도로 그려 줘서 archify의 구조 그림과 일부 겹쳐요.",
-   "pick": ""
+   "pick": "공유할 구조 그림이 필요하면 archify, 지난 대화 기억은 claude-mem이에요."
   },
   {
    "a": "diagram-design",
@@ -614,7 +614,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "ECC에도 코드를 읽어 구조 지도를 만드는 기능이 있어서, archify의 구조 그림과 일부 겹쳐요.",
-   "pick": ""
+   "pick": "구조를 공유할 그림·한 장짜리 페이지로 만들려면 archify, 구조 안내서와 시작용 CLAUDE.md를 글로 받으려면 ECC예요."
   },
   {
    "a": "archify",
@@ -630,7 +630,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 저장소 구조를 그림 지도로 보여 줘서 구조를 파악할 때 겹쳐요.",
-   "pick": ""
+   "pick": "공유할 그림이나 PR 변경 그림을 만들려면 archify, 코드에 문서·PDF까지 엮어 물어보려면 graphify예요."
   },
   {
    "a": "archify",
@@ -638,7 +638,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "바뀐 코드를 살필 때 archify의 PR 설명 그림과 gsd-core의 변경 리뷰가 일부 겹쳐요.",
-   "pick": ""
+   "pick": "PR 변경을 그림으로 설명하려면 archify, 단계 중 바뀐 파일의 버그·보안 문제를 찾으려면 gsd-core예요."
   },
   {
    "a": "archify",
@@ -646,7 +646,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 설명이나 Mermaid로 다이어그램을 그려 줘서 그 부분이 겹쳐요.",
-   "pick": ""
+   "pick": "눌러 보는 그림 페이지나 PR 변경 그림은 archify, 직접 손볼 수 있는 Excalidraw 그림 파일이 필요하면 gstack이에요."
   },
   {
    "a": "archify",
@@ -654,7 +654,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "PR을 살필 때 archify의 PR 설명 그림과 open-code-review의 코드 리뷰가 일부 겹쳐요.",
-   "pick": ""
+   "pick": "PR 변경을 그림으로 설명하려면 archify, 줄마다 리뷰 의견을 받으려면 open-code-review예요."
   },
   {
    "a": "archify",
@@ -662,7 +662,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "PR을 살필 때 archify의 PR 설명 그림과 pm-skills의 코드 리뷰가 일부 겹쳐요.",
-   "pick": ""
+   "pick": "PR 변경을 그림으로 설명하려면 archify, 바뀐 코드의 결함을 찾으려면 pm-skills예요."
   },
   {
    "a": "archify",
@@ -670,7 +670,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "PR을 살필 때 archify의 PR 설명 그림과 ponytail의 코드 리뷰가 일부 겹쳐요.",
-   "pick": ""
+   "pick": "PR 변경을 그림으로 설명하려면 archify, 바뀐 코드에 군더더기·위험이 없는지 리뷰받으려면 ponytail이에요."
   },
   {
    "a": "archify",
@@ -678,7 +678,7 @@
    "relation": "situational",
    "state": "ai_estimate",
    "easy": "둘 다 코드 구조 다이어그램을 그리고 변경 내용을 설명해 줘서 일부 겹쳐요.",
-   "pick": ""
+   "pick": "공유할 구조 그림은 archify, 보안 감사 중 호출 관계 그림은 trailofbits-skills예요."
   },
   {
    "a": "archify",
@@ -686,7 +686,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 PR 변경을 설명하고 코드 구조를 그림으로 보여 줘서 겹쳐요.",
-   "pick": ""
+   "pick": "남에게 보여 줄 그림·한 장짜리 페이지는 archify, 지도에 질문하며 처음 맡은 코드를 익히려면 Understand-Anything이에요."
   },
   {
    "a": "caveman",
@@ -718,7 +718,7 @@
    "relation": "situational",
    "state": "tested",
    "easy": "상태줄 자리가 하나라서 claude-hud를 켜면 caveman의 상태줄 표시는 안 보여요.",
-   "pick": ""
+   "pick": "같이 켜면 상태줄은 claude-hud가 쓰고 caveman 표시만 빠져서, 같이 켜도 돼요."
   },
   {
    "a": "caveman",
@@ -742,7 +742,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 저장소 구조를 파악하는 기능이 있어 일부 겹쳐요.",
-   "pick": ""
+   "pick": "앱 구조 지도는 floorplan, 짧은 답은 caveman이에요."
   },
   {
    "a": "caveman",
@@ -750,7 +750,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "caveman의 코드 탐색 기능이 graphify와 일부 겹쳐요. 문서·설정까지 엮으려면 graphify가 맞아요.",
-   "pick": ""
+   "pick": "문서·PDF까지 엮은 코드 구조 질문은 graphify, 짧은 답은 caveman이에요."
   },
   {
    "a": "gsd-core",
@@ -798,7 +798,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "caveman의 파일 압축 기능으로 계획 파일을 줄이면 planning-with-files의 계획 내용이 바뀔 수 있어요.",
-   "pick": ""
+   "pick": "caveman의 파일 줄이기 기능을 계획 파일에 쓰지만 않으면 같이 켜도 돼요."
   },
   {
    "a": "ponytail",
@@ -814,7 +814,7 @@
    "relation": "situational",
    "state": "tested",
    "easy": "caveman을 플러그인으로만 깔면 말만 줄여서 rtk와 겹치지 않아요. CLI로 전부 깔면 명령 출력 줄이기가 켜져서 그 부분이 rtk와 겹쳐요.",
-   "pick": ""
+   "pick": "짧은 답은 caveman, 큰 명령 출력 줄이기는 rtk예요(caveman을 CLI로 전부 깔면 이것도 겹쳐요)."
   },
   {
    "a": "caveman",
@@ -830,7 +830,7 @@
    "relation": "situational",
    "state": "tested",
    "easy": "옛 버전 caveman(4.0.1)은 같이 켜면 superpowers의 디버깅 순서를 3번 모두 건너뛰었어요. 4.1.0은 순서를 지켰고 토큰은 줄었어요. 이 시험은 caveman 4.1.0·superpowers 7.0.2로 했고, 버그 한 종류로만 써 봤어요.",
-   "pick": ""
+   "pick": "같이 켤 땐 caveman 4.0.1은 피하세요. 시험한 4.1.0은 순서를 지켰어요."
   },
   {
    "a": "caveman",
@@ -862,7 +862,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 rm -rf나 강제 푸시 같은 위험한 명령을 실행 전에 막는 기능이 있어 일부 겹쳐요.",
-   "pick": ""
+   "pick": "위험 명령을 확인받는 정도면 ECC의 안전 모드로 되고, .env·SSH 키 같은 비밀 파일까지 막으려면 cc-safety-net을 더해요."
   },
   {
    "a": "cc-safety-net",
@@ -870,7 +870,7 @@
    "relation": "situational",
    "state": "ai_estimate",
    "easy": "둘 다 위험한 작업을 조심시키는 기능이 있어 일부 겹쳐요. 실행 전에 자동으로 막는 건 cc-safety-net 쪽이에요.",
-   "pick": ""
+   "pick": "위험 명령을 늘 자동으로 막으려면 cc-safety-net, 작업 중 한 폴더만 고치게 묶으려면 gstack이에요."
   },
   {
    "a": "claude-hud",
@@ -885,7 +885,7 @@
    "b": "ccusage",
    "relation": "complement",
    "state": "human_review",
-   "easy": "context-mode는 토큰을 아끼고, ccusage는 날짜·세션별 비용을 보여 줘서 얼마나 아꼈는지 확인할 수 있어요.",
+   "easy": "context-mode는 토큰을 아끼고, ccusage는 날짜·대화별 비용을 보여 줘서 얼마나 아꼈는지 확인할 수 있어요.",
    "pick": ""
   },
   {
@@ -934,7 +934,7 @@
    "relation": "situational",
    "state": "ai_estimate",
    "easy": "둘 다 브라우저를 조작해 확인하는 기능이 있어 겹쳐요. 성능·메모리 분석까지 하려면 chrome-devtools-mcp가 맞아요.",
-   "pick": ""
+   "pick": "브라우저로 버그를 찾아 바로 고치려면 gstack, 느린 원인·메모리·실패한 요청을 깊게 보려면 chrome-devtools-mcp예요."
   },
   {
    "a": "impeccable",
@@ -942,7 +942,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 화면 접근성(글자 대비·포커스 등)을 점검하는 기능이 있어 겹쳐요. 느린 원인·실패한 요청 분석은 chrome-devtools-mcp만 해요.",
-   "pick": ""
+   "pick": "간격·AI 티 같은 화면 다듬기는 impeccable, 페이지가 느린 원인·실패한 요청 찾기는 chrome-devtools-mcp예요."
   },
   {
    "a": "playwright-mcp",
@@ -982,7 +982,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 바뀐 코드를 AI가 검토해요. open-code-review는 일반 리뷰, claude-code-security-review는 보안 중심이라 보안 부분이 겹쳐요.",
-   "pick": ""
+   "pick": "줄마다 리뷰는 open-code-review, PR마다 자동 보안 검사는 claude-code-security-review예요."
   },
   {
    "a": "pm-skills",
@@ -998,7 +998,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "ponytail의 리뷰에도 보안 점검이 들어 있어 일부 겹쳐요. 보안만 전문으로 검사하는 건 claude-code-security-review예요.",
-   "pick": ""
+   "pick": "바뀐 코드를 두루 리뷰받으려면 ponytail, PR마다 보안 검사를 자동으로 돌리려면 claude-code-security-review예요."
   },
   {
    "a": "trailofbits-skills",
@@ -1021,8 +1021,8 @@
    "b": "claude-context",
    "relation": "situational",
    "state": "human_review",
-   "easy": "claude-mem에도 코드를 찾는 기능이 있어 claude-context의 코드 찾기와 겹쳐요. 지난 세션 기억은 claude-mem만 해요.",
-   "pick": ""
+   "easy": "claude-mem에도 코드를 찾는 기능이 있어 claude-context의 코드 찾기와 겹쳐요. 지난 대화 기억은 claude-mem만 해요.",
+   "pick": "뜻으로 코드를 찾으려면 claude-context, 지난 대화 기억은 claude-mem이에요."
   },
   {
    "a": "codegraph",
@@ -1062,7 +1062,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "claude-context와 serena 둘 다 코드를 찾아 줘요. 같이 켜면 코드를 찾을 때 Claude가 둘 중 하나를 골라 써요. 코드를 고치는 일까지 하려면 serena예요.",
-   "pick": ""
+   "pick": "함수 이름을 몰라 뜻으로 찾으려면 claude-context, 여러 파일에 걸친 이름 바꾸기·옮기기까지 하려면 serena예요."
   },
   {
    "a": "claude-context",
@@ -1093,8 +1093,8 @@
    "b": "claude-mem",
    "relation": "situational",
    "state": "human_review",
-   "easy": "둘 다 지난 세션 내용을 다음 세션에 이어 주는 기능이 있어 겹쳐요. ECC는 언어별 규칙·보안 검사까지 해서 범위가 더 넓어요.",
-   "pick": ""
+   "easy": "둘 다 지난 대화 내용을 다음 대화에 이어 주는 기능이 있어 겹쳐요. ECC는 언어별 규칙·보안 검사까지 해서 범위가 더 넓어요.",
+   "pick": "지난 대화 기억만 필요하면 claude-mem, 언어별 규칙·리뷰·보안 검사까지 갖추려면 ECC예요."
   },
   {
    "a": "floorplan",
@@ -1110,15 +1110,15 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "claude-mem에도 코드를 기능별 흐름도로 그리는 기능이 있어 graphify와 겹쳐요. 문서·PDF까지 엮는 건 graphify만 해요.",
-   "pick": ""
+   "pick": "문서·PDF까지 엮은 코드 구조 질문은 graphify, 지난 대화 기억은 claude-mem이에요."
   },
   {
    "a": "gsd-core",
    "b": "claude-mem",
    "relation": "situational",
    "state": "human_review",
-   "easy": "둘 다 계획대로 실행하고 다음 세션에 작업을 이어 주는 기능이 겹쳐요. gsd-core는 진행 관리, claude-mem은 자동 기록이 중심이에요.",
-   "pick": ""
+   "easy": "둘 다 계획대로 실행하고 다음 대화에 작업을 이어 주는 기능이 겹쳐요. gsd-core는 진행 관리, claude-mem은 자동 기록이 중심이에요.",
+   "pick": "큰 프로젝트를 단계로 나눠 진행 상황을 관리하려면 gsd-core, 따로 적지 않아도 지난 대화를 기억하게 하려면 claude-mem이에요."
   },
   {
    "a": "gstack",
@@ -1150,14 +1150,14 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 /clear나 압축 뒤에 이전 작업을 다시 넣어 줘서 겹쳐요. planning-with-files는 계획 파일, claude-mem은 자동 기록이 중심이에요.",
-   "pick": ""
+   "pick": "정한 계획대로 긴 작업을 이어 가려면 planning-with-files, 적지 않아도 지난 대화를 기억하려면 claude-mem이에요."
   },
   {
    "a": "claude-mem",
    "b": "serena",
    "relation": "situational",
    "state": "human_review",
-   "easy": "claude-mem에도 코드를 찾는 기능이 있어 serena의 코드 찾기와 겹쳐요. 코드 고치기는 serena, 세션 기억은 claude-mem이 해요.",
+   "easy": "claude-mem에도 코드를 찾는 기능이 있어 serena의 코드 찾기와 겹쳐요. 코드 고치기는 serena, 대화 기억은 claude-mem이 해요.",
    "pick": ""
   },
   {
@@ -1165,8 +1165,8 @@
    "b": "claude-mem",
    "relation": "situational",
    "state": "ai_estimate",
-   "easy": "둘 다 계획을 세워 실행하는 흐름과 세션 시작 때 내용을 넣는 기능이 있어 겹쳐요. 지난 일 기억은 claude-mem에만 있어요.",
-   "pick": ""
+   "easy": "둘 다 계획을 세워 실행하는 흐름과 대화 시작 때 내용을 넣는 기능이 있어 겹쳐요. 지난 일 기억은 claude-mem에만 있어요.",
+   "pick": "질문→계획→테스트 순서를 지키게 하려면 superpowers, 지난 대화 기억은 claude-mem이에요."
   },
   {
    "a": "claude-mem",
@@ -1181,8 +1181,8 @@
    "b": "trailofbits-skills",
    "relation": "situational",
    "state": "human_review",
-   "easy": "claude-mem의 PR 리뷰 기능과 trailofbits-skills의 리뷰·감사가 일부 겹치고, 둘 다 세션 시작과 답변을 마칠 때 자동으로 움직여요.",
-   "pick": ""
+   "easy": "claude-mem의 PR 리뷰 기능과 trailofbits-skills의 리뷰·감사가 일부 겹치고, 둘 다 대화 시작과 답변을 마칠 때 자동으로 움직여요.",
+   "pick": "깊은 보안 감사는 trailofbits-skills, 지난 대화 기억은 claude-mem이에요."
   },
   {
    "a": "claude-mem",
@@ -1190,7 +1190,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 발표 슬라이드를 만들 수 있어 겹쳐요. claude-mem은 NotebookLM으로, ui-ux-pro-max-skill은 HTML로 만들어요.",
-   "pick": ""
+   "pick": "겹치는 건 슬라이드 만들기와 화면 디자인 점검 정도라 같이 켜도 돼요."
   },
   {
    "a": "claude-mem",
@@ -1198,7 +1198,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 코드에 대해 물으면 답해 주는 기능이 있어 겹쳐요. 코드 지도를 눌러 보는 건 Understand-Anything만 해요.",
-   "pick": ""
+   "pick": "처음 맡은 코드를 그래프로 둘러보며 익히려면 Understand-Anything, 지난 대화 기억은 claude-mem이에요."
   },
   {
    "a": "codegraph",
@@ -1238,7 +1238,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "codegraph와 serena 둘 다 코드를 함수·클래스 단위로 찾아 줘서 겹쳐요. 코드를 고치는 일까지 하려면 serena가 맞아요.",
-   "pick": ""
+   "pick": "구조 질문에 답만 받으려면 codegraph, 여러 파일에 걸친 이름 바꾸기·옮기기까지 하려면 serena예요."
   },
   {
    "a": "codegraph",
@@ -1254,14 +1254,14 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "codegraph와 Understand-Anything 둘 다 코드를 지도로 만들어요. 그림으로 둘러보려면 Understand-Anything이에요.",
-   "pick": ""
+   "pick": "Claude가 구조 질문에 바로 답하게 하려면 codegraph, 그래프를 눌러 보며 익히려면 Understand-Anything이에요."
   },
   {
    "a": "context-mode",
    "b": "ecc",
    "relation": "situational",
    "state": "human_review",
-   "easy": "둘 다 지난 세션을 이어 쓰는 기능이 있어서, 그 작업에서만 겹쳐요.",
+   "easy": "둘 다 지난 대화를 이어 쓰는 기능이 있어서, 그 작업에서만 겹쳐요.",
    "pick": "긴 결과 줄이기는 context-mode, 리뷰·보안 검사는 ECC예요."
   },
   {
@@ -1301,8 +1301,8 @@
    "b": "planning-with-files",
    "relation": "situational",
    "state": "human_review",
-   "easy": "둘 다 끊긴 세션을 이어 가게 해 줘서 겹쳐요. planning-with-files는 계획 파일로 /clear·압축 뒤에도 이어 가요.",
-   "pick": ""
+   "easy": "둘 다 끊긴 대화를 이어 가게 해 줘서 겹쳐요. planning-with-files는 계획 파일로 /clear·압축 뒤에도 이어 가요.",
+   "pick": "계획을 파일로 지키며 이어 가려면 planning-with-files, 긴 명령·파일·웹 결과로 대화가 빨리 찰 땐 context-mode예요."
   },
   {
    "a": "context-mode",
@@ -1342,7 +1342,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 최신 문서를 가져다줘요. shadcn/ui 질문에서만 겹치고, 다른 라이브러리는 context7만 다뤄요.",
-   "pick": ""
+   "pick": "shadcn/ui 부품의 코드·예시를 가져오려면 shadcn-ui-mcp-server, 그 밖의 라이브러리 문서는 context7이에요."
   },
   {
    "a": "context7",
@@ -1350,7 +1350,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "supabase-mcp에도 Supabase 문서 찾기가 있어 그 부분만 context7과 겹쳐요. DB 조회·함수 배포는 supabase-mcp만 해요.",
-   "pick": ""
+   "pick": "겹치는 건 Supabase 문서 찾기뿐이라 같이 켜도 돼요."
   },
   {
    "a": "context7",
@@ -1374,7 +1374,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "Figma-Context-MCP와 cursor-talk-to-figma-mcp 둘 다 Figma 디자인을 읽어요. 직접 고치려면 cursor-talk-to-figma-mcp예요.",
-   "pick": ""
+   "pick": "시안을 코드로 옮기려면 Figma-Context-MCP, Figma 글자·부품까지 고치려면 cursor-talk-to-figma-mcp예요."
   },
   {
    "a": "understand-anything",
@@ -1382,7 +1382,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 Figma 디자인을 읽는 부분이 겹쳐요. 디자인을 직접 고치는 건 cursor-talk-to-figma-mcp만 해요.",
-   "pick": ""
+   "pick": "Figma를 고치려면 cursor-talk-to-figma-mcp, 디자인 구조를 그래프로 보려면 Understand-Anything이에요."
   },
   {
    "a": "dbhub",
@@ -1406,7 +1406,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "Supabase DB도 Postgres라 dbhub와 supabase-mcp 둘 다 조회할 수 있어 겹쳐요. 함수 배포까지 하려면 supabase-mcp가 맞아요.",
-   "pick": ""
+   "pick": "Supabase 프로젝트면 표 조회부터 함수 배포·로그까지 supabase-mcp, 그 밖의 Postgres·MySQL DB는 dbhub예요."
   },
   {
    "a": "diagram-design",
@@ -1414,7 +1414,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 설명이나 Mermaid로 다이어그램을 그려 줘서 그 부분이 겹쳐요.",
-   "pick": ""
+   "pick": "내 사이트 색·글꼴에 맞춘 도표는 diagram-design, 직접 손볼 수 있는 Excalidraw 그림 파일이 필요하면 gstack이에요."
   },
   {
    "a": "floorplan",
@@ -1422,7 +1422,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "ECC에도 낯선 코드의 구조 지도와 시작점을 정리해 주는 기능이 있어서, 새 코드를 파악할 때 floorplan과 겹쳐요.",
-   "pick": ""
+   "pick": "눌러 보는 앱 지도를 원하면 floorplan, 구조 안내서와 시작용 CLAUDE.md를 글로 받으려면 ECC예요."
   },
   {
    "a": "ecc",
@@ -1534,7 +1534,7 @@
    "relation": "situational",
    "state": "ai_estimate",
    "easy": "둘 다 테스트를 먼저 쓰게 해요. ECC는 지시로 안내하고, tdd-guard는 자동으로 막아요.",
-   "pick": ""
+   "pick": "테스트 먼저 쓰라는 안내만 받으면 ECC로 되고, 어길 때 실제로 막으려면 tdd-guard를 더해요."
   },
   {
    "a": "ecc",
@@ -1558,7 +1558,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 처음 보는 코드를 익히게 돕는 기능이 있어 겹쳐요. 코드 지도로 둘러보는 건 Understand-Anything만 해요.",
-   "pick": ""
+   "pick": "그래프를 눌러 보며 코드를 익히려면 Understand-Anything, 시작용 CLAUDE.md까지 받으려면 ECC예요."
   },
   {
    "a": "unslop-ui",
@@ -1566,7 +1566,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "ECC에도 화면을 다듬고 디자인 일관성을 점검하는 기능이 있어서, 화면을 정리할 때 unslop-ui와 일부 겹쳐요.",
-   "pick": ""
+   "pick": "AI 티 나는 문구·장식만 지우려면 unslop-ui, 리뷰·보안까지 갖추려면 ECC예요."
   },
   {
    "a": "understand-anything",
@@ -1582,7 +1582,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 코드 구조를 그래프로 정리해 물어보게 해 줘요. 문서·PDF까지 엮으려면 graphify가 맞아요.",
-   "pick": ""
+   "pick": "앱의 부분·파일·웹 요청을 쉬운 이름의 지도로 보려면 floorplan, 코드에 문서·PDF까지 엮어 물어보려면 graphify예요."
   },
   {
    "a": "floorplan",
@@ -1598,7 +1598,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "trailofbits-skills에도 코드끼리 어떻게 연결되고 서로 부르는지를 그림으로 그려 주는 기능이 있어 겹쳐요. 다만 그쪽은 보안 감사용이라 쓰는 상황이 달라요.",
-   "pick": ""
+   "pick": "평소 앱 구조 지도는 floorplan, 보안 감사 중 호출 관계 그림은 trailofbits-skills예요."
   },
   {
    "a": "floorplan",
@@ -1638,7 +1638,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "graphify와 Understand-Anything 둘 다 코드를 지도로 만들어요. 눌러 보며 둘러보려면 Understand-Anything이에요.",
-   "pick": ""
+   "pick": "설계 문서·PDF까지 엮어 물어보려면 graphify, 지도를 눌러 보며 코드를 익히려면 Understand-Anything이에요."
   },
   {
    "a": "gstack",
@@ -1646,7 +1646,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "gstack과 gsd-core 둘 다 작업 절차를 정해서 겹치기 쉬워요. 다만 gstack은 명령을 직접 부르고, gsd-core는 단계를 반복해서 쓰는 방식이 달라요.",
-   "pick": ""
+   "pick": "큰 프로젝트를 단계로 나눠 여러 날 파일로 이어 가려면 gsd-core, 실제 브라우저로 눌러 보며 버그를 찾아 고치려면 gstack이에요."
   },
   {
    "a": "gsd-core",
@@ -1678,7 +1678,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "gsd-core는 개발, pm-skills는 제품 기획의 단계를 다뤄서 계획 부분만 일부 겹쳐요.",
-   "pick": ""
+   "pick": "무엇을 만들지 기획서·우선순위로 정하려면 pm-skills, 정한 것을 단계로 나눠 여러 날 개발하려면 gsd-core예요."
   },
   {
    "a": "ponytail",
@@ -1726,7 +1726,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 코드를 파악하고 처음 익히게 돕는 기능이 있어 겹쳐요. 코드 지도로 보여 주는 건 Understand-Anything만 해요.",
-   "pick": ""
+   "pick": "그래프로 둘러보며 코드를 익히려면 Understand-Anything, 파악한 걸 단계별 계획으로 이어 가려면 gsd-core예요."
   },
   {
    "a": "unslop-ui",
@@ -1750,14 +1750,14 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 코드 변경을 리뷰해서 겹쳐요. 제품 기획·디자인·배포는 gstack만 해요.",
-   "pick": ""
+   "pick": "gstack을 켜 뒀다면 먼저 그 리뷰로 해 보고, 큰 PR에서 파일을 빼먹을 때 open-code-review를 켜요."
   },
   {
    "a": "gstack",
    "b": "planning-with-files",
    "relation": "situational",
    "state": "human_review",
-   "easy": "gstack에도 맥락을 저장·복원하는 기능이 있어서, 세션이 끝나도 계획을 이어 가는 planning-with-files와 그 부분이 겹쳐요.",
+   "easy": "gstack에도 맥락을 저장·복원하는 기능이 있어서, 대화가 끝나도 계획을 이어 가는 planning-with-files와 그 부분이 겹쳐요.",
    "pick": "계획을 자동으로 이어 가려면 planning-with-files, 직접 저장해도 되면 gstack으로 돼요."
   },
   {
@@ -1766,7 +1766,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 실제 브라우저를 눌러 보고 확인하는 기능이 있어 겹쳐요. 제품 기획·배포 명령은 gstack만 있어요.",
-   "pick": ""
+   "pick": "버그를 찾아 고치기까지 맡기려면 gstack, 로그인·결제 흐름을 Claude가 직접 눌러 보며 확인하려면 playwright-mcp예요."
   },
   {
    "a": "gstack",
@@ -1774,7 +1774,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "gstack의 제품 검토가 pm-skills의 아이디어 검증·PRD 작성과 일부 겹쳐요. 제품 기획을 깊게 하려면 pm-skills가 맞아요.",
-   "pick": ""
+   "pick": "시장 크기 계산·인터뷰 질문지까지 깊게 기획하려면 pm-skills, 아이디어를 따져 묻고 바로 개발·PR로 이어 가려면 gstack이에요."
   },
   {
    "a": "ponytail",
@@ -1790,7 +1790,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "superpowers와 gstack 둘 다 계획·디버깅·코드 리뷰를 다뤄요. gstack은 명령을 직접 부를 때만 써서 그때 겹쳐요.",
-   "pick": ""
+   "pick": "명령 없이 질문→계획→테스트 순서를 따르려면 superpowers, 아이디어 따져 묻기·브라우저 버그 찾기를 골라 쓰려면 gstack이에요."
   },
   {
    "a": "gstack",
@@ -1838,7 +1838,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 Claude에게 넘기기 전 내용을 줄여서 겹쳐요. OmniRoute는 요청을, headroom은 로그·도구 결과를 줄여요.",
-   "pick": ""
+   "pick": "여러 AI를 한 주소로 묶어 쓰면 OmniRoute(압축 기능도 있어요), Claude만 쓰며 긴 도구 결과를 줄이려면 headroom이에요."
   },
   {
    "a": "rtk",
@@ -1853,16 +1853,16 @@
    "b": "impeccable",
    "relation": "situational",
    "state": "human_review",
-   "easy": "둘 다 화면의 AI 티를 줄이는 지침이라 섞일 수 있어요. taste-skill은 새 화면 만들기용, impeccable은 이미 만든 화면 점검용이에요. 다듬기 시험에선 둘 다 결과가 들쭉날쭉했어요.",
-   "pick": ""
+   "easy": "둘 다 화면의 AI 티를 줄이는 지침이라 일부 겹쳐요. taste-skill은 새 화면 만들기용, impeccable은 이미 만든 화면 점검용이에요.",
+   "pick": "새 화면을 만들 땐 taste-skill, 이미 만든 화면을 점검할 땐 impeccable이에요."
   },
   {
    "a": "ui-ux-pro-max-skill",
    "b": "impeccable",
    "relation": "situational",
    "state": "human_review",
-   "easy": "둘 다 화면 디자인 지침이라 결과가 섞일 수 있어요. 이미 만든 화면 다듬기 시험에서는 ui-ux-pro-max-skill이 더 고르게 고쳤어요(두 번 모두 6개, impeccable은 6개·4개).",
-   "pick": ""
+   "easy": "둘 다 화면 디자인 지침이라 일부 겹쳐요. 이미 만든 화면 다듬기 시험에서는 ui-ux-pro-max-skill이 더 고르게 고쳤어요(두 번 모두 6개, impeccable은 6개·4개).",
+   "pick": "이미 만든 화면 다듬기는 ui-ux-pro-max-skill, 아이콘·그림을 정확히 그려야 하면 impeccable이에요."
   },
   {
    "a": "unslop-ui",
@@ -1870,7 +1870,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 화면의 AI 티 나는 부분을 찾아 고쳐서 겹쳐요. 간격·접근성까지 보려면 impeccable이에요.",
-   "pick": ""
+   "pick": "AI 티 나는 문구·장식만 걷어내려면 unslop-ui, 간격·접근성까지 두루 보거나 새 화면을 만들려면 impeccable이에요."
   },
   {
    "a": "kubernetes-mcp-server",
@@ -1901,8 +1901,8 @@
    "b": "ponytail",
    "relation": "situational",
    "state": "human_review",
-   "easy": "OmniRoute 안에 ponytail이 들어 있어 같은 스킬이 두 번 잡혀요. 둘 다 켜면 ponytail 설명을 두 번 읽지만, 그 양(약 1,103토큰)이 겹침 기준(1,642토큰)보다 적어서 '일부 겹쳐요'로 뒀어요.",
-   "pick": ""
+   "easy": "OmniRoute 안에 ponytail이 들어 있어 같은 스킬이 두 번 잡혀요. 둘 다 켜면 ponytail 설명을 두 번 읽지만, 그 양이 약 1,103토큰으로 적어서 '일부 겹쳐요'로 뒀어요.",
+   "pick": "작게 고치기 규칙만 필요하면 OmniRoute에 든 ponytail로 되고, 감사·리뷰 명령까지 쓰려면 ponytail을 따로 켜요."
   },
   {
    "a": "omniroute",
@@ -1910,7 +1910,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "OmniRoute 안에 rtk와 같은 출력 압축이 들어 있어요. 같이 켜면 같은 출력을 두 번 줄이게 될 수 있어요.",
-   "pick": ""
+   "pick": "OmniRoute 안의 rtk 압축을 켜 뒀다면 rtk는 빼고, OmniRoute를 여러 AI 연결용으로만 쓰면 rtk를 켜요."
   },
   {
    "a": "pm-skills",
@@ -1974,7 +1974,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "pm-skills에도 코드 결함을 찾는 코드 리뷰 기능이 있어서, 코드를 리뷰할 때 ponytail과 겹쳐요.",
-   "pick": ""
+   "pick": "작게 고치고 리뷰받으려면 ponytail, 기획이 주된 일이면 pm-skills예요."
   },
   {
    "a": "superpowers",
@@ -1998,7 +1998,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 제품·브랜드 메시지를 쓰는 기능이 있어 겹쳐요. 그 밖엔 제품 기획과 화면 디자인으로 나뉘어요.",
-   "pick": ""
+   "pick": "제품 가치에서 마케팅·영업 문구를 뽑으려면 pm-skills, 브랜드 말투를 화면 디자인과 맞추려면 ui-ux-pro-max-skill이에요."
   },
   {
    "a": "pm-skills",
@@ -2006,7 +2006,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "PR을 살필 때 Understand-Anything의 변경 분석과 pm-skills의 코드 리뷰가 일부 겹쳐요.",
-   "pick": ""
+   "pick": "PR이 어디에 영향을 주는지 알려면 Understand-Anything, 바뀐 코드의 결함을 찾으려면 pm-skills예요."
   },
   {
    "a": "ponytail",
@@ -2030,7 +2030,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "PR을 살필 때 Understand-Anything의 변경 분석과 ponytail의 코드 리뷰가 일부 겹쳐요.",
-   "pick": ""
+   "pick": "PR이 어디에 영향을 주는지 알려면 Understand-Anything, 바뀐 코드에 군더더기·위험이 없는지 리뷰받으려면 ponytail이에요."
   },
   {
    "a": "superpowers",
@@ -2038,14 +2038,14 @@
    "relation": "situational",
    "state": "ai_estimate",
    "easy": "둘 다 테스트를 먼저 쓰게 해서 겹쳐요. superpowers는 그렇게 하라고 안내하고, tdd-guard는 안 지키면 막아요.",
-   "pick": ""
+   "pick": "테스트 먼저 쓰라는 안내만 받으면 superpowers로 되고, 어길 때 실제로 막으려면 tdd-guard를 더해요."
   },
   {
    "a": "ui-ux-pro-max-skill",
    "b": "taste-skill",
    "relation": "situational",
    "state": "human_review",
-   "easy": "ui-ux-pro-max-skill과 taste-skill 둘 다 화면 디자인을 높이는 지침이라, 지침이 다르면 결과가 섞일 수 있어요.",
+   "easy": "ui-ux-pro-max-skill과 taste-skill 둘 다 화면 디자인을 높이는 지침이라 일부 겹쳐요.",
    "pick": "색·글꼴을 빨리 정하려면 ui-ux-pro-max-skill, 남다른 분위기는 taste-skill이에요."
   },
   {
@@ -2054,7 +2054,7 @@
    "relation": "situational",
    "state": "human_review",
    "easy": "둘 다 화면에서 AI 티를 빼 줘서 겹쳐요. taste-skill은 분위기·이미지 중심이라 일부만 겹쳐요.",
-   "pick": ""
+   "pick": "이미 만든 화면의 AI 티 나는 문구·장식만 지우려면 unslop-ui, 새 화면을 남다른 분위기로 만들려면 taste-skill이에요."
   },
   {
    "a": "understand-anything",

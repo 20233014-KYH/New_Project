@@ -348,7 +348,7 @@ export default function GuidePage() {
           {ftError && <p role="alert" style={{ margin: 'var(--s3) 0 0' }}>{ftError}</p>}
           {beginner && !ftBusy && (
             <p role="note" style={{ margin: 'var(--s3) 0 0' }}>
-              Claude Code 도구가 처음이면 <Link to="/start"><b>처음이에요</b></Link> 화면부터 보세요. 직접 시험해서 결과는 기본 기능만큼 내면서 빠르기·토큰·결과 중 하나라도 나았던 도구만 모아 뒀어요.
+              Claude Code 도구가 처음이면 <Link to="/start"><b>처음이에요</b></Link> 화면부터 보세요. 직접 시험해서 기본 기능만큼 해내면서 더 빠르거나, 토큰이 적거나, 결과가 더 좋았던  도구만 모아 뒀어요.
             </p>
           )}
           {ftHint && !ftBusy && (
@@ -370,13 +370,13 @@ export default function GuidePage() {
             <p role="status" style={{ margin: 'var(--s3) 0 0' }}>
               <b>글에서 찾은 낱말로 골랐어요</b> · {ftNote}{' '}
               <span className="mute" style={{ fontSize: 14 }}>
-                {fellBack ? 'AI가 답하지 못해서 ' : '지금은 AI 대신 '}정해 둔 낱말로 골랐어요.{ftDefaults && ` ${ftDefaults}`} 틀리면 아래 버튼으로 고쳐 주세요.
+                {fellBack ? 'AI가 답하지 못해서 ' : ''}글에 있는 낱말을 보고 골랐어요.{ftDefaults && ` ${ftDefaults}`} 틀리면 아래 버튼으로 고쳐 주세요.
               </span>
             </p>
           )}
           {(filledBy === 'ai' || filledBy === 'words') && !picked.length && (
             <p role="status" style={{ margin: 'var(--s2) 0 0', fontSize: 15 }}>
-              글에서 하려는 일을 딱 집어내지 못해서 {wantDesign ? '디자인 말고 다른 도구는 ' : ''}아직 고르지 못했어요. 아래 <b>{fields.length ? '4번' : '2번'}</b>에서 하려는 일{tokenHint ? '이나 토큰이 많이 드는 곳(긴 명령 출력, 연결한 도구의 큰 결과, 사용량 보기 등)' : ''}을 골라 주세요.
+              {wantDesign ? '디자인 말고 다른 도구는 ' : ''}아래 <b>{fields.length ? '4번' : '2번'}</b>에서 하려는 일{tokenHint ? '이나 토큰이 많이 드는 곳(긴 명령 출력, 연결한 도구의 큰 결과, 사용량 보기 등)' : ''}을 하나 골라 주시면 맞는 도구를 골라 드려요.
             </p>
           )}
         </div>
