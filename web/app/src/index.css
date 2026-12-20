@@ -325,7 +325,7 @@ details p { margin: var(--s2) 0 0; color: var(--mute); font-size: 15px; }
 .install .mute { font-size: 13.5px; }
 .cmd-where { font-size: 12.5px; color: var(--mute); margin-top: var(--s1); }
 .cmd { display: flex; align-items: flex-start; gap: var(--s2); margin: 2px 0; }
-.cmd code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 13px; padding: 4px 8px; border-radius: var(--r-sm); background: var(--bg); border: 1px solid var(--border); }
+.cmd code { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; padding: 4px 8px; border-radius: var(--r-sm); background: var(--bg); border: 1px solid var(--border); }
 .cmd .linkbtn { font-size: 13px; white-space: nowrap; padding-top: 4px; }
 
 /* 12/8 상황따라 아랫줄: 고르는 법(윗줄과 같은 크기, 왼쪽 선으로 구분)·켜 두는 토큰(흐리게) */
@@ -343,7 +343,6 @@ details p { margin: var(--s2) 0 0; color: var(--mute); font-size: 15px; }
 .result-tok { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); margin-top: var(--s4); padding-top: var(--s4); }
 .result-tok-n { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
 .result-tok .mute { font-size: 14px; flex: 1 1 260px; }
-.result-skip { margin-top: var(--s6); padding: var(--s4); border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--bg); }
 /* 안 깔아도 되는 일 한 줄씩: 기본 기능으로 / 깔아 보니 / 깔면 / 이럴 땐 깔아 보세요 (12/18 형원 "안 깔아도 돼요만 보이면 의미 없어 보임") */
 .skip-item { padding: var(--s3) 0 0; margin-top: var(--s3); border-top: 1px solid var(--border); }
 .skip-item > b { display: block; font-size: 15.5px; margin-bottom: var(--s1); }
@@ -357,6 +356,26 @@ details p { margin: var(--s2) 0 0; color: var(--mute); font-size: 15px; }
 .vs-gain b { color: var(--primary-ink); margin-right: 0.4em; }
 .skip-more > summary { cursor: pointer; font-size: 13.5px; color: var(--mute); }
 .skip-more > summary:focus-visible { outline: 2px solid var(--primary-ink); outline-offset: 2px; }
+/* 12/20 3차: 도구 화면의 기능 개수는 접어 둠 */
+.scope-more { margin-top: var(--s2); }
+.scope-more > summary { cursor: pointer; font-size: 14px; color: var(--mute); }
+.scope-more > summary:focus-visible { outline: 2px solid var(--primary-ink); outline-offset: 2px; }
 @media (max-width: 520px) { .skip-item small:has(> .k) { grid-template-columns: minmax(0, 1fr); margin-top: var(--s1); } .skip-item .k { font-size: 13px; } }
 .skip-alt { margin-top: var(--s2); padding: var(--s2) var(--s3); border-radius: var(--r-sm); background: var(--surface); }
 .skip-alt .skip-alt-h { color: var(--mute); margin-bottom: 2px; }
+/* 12/20 2차: 고민마다 무엇을 하면 되는지(깔 도구 / 안 깔아도 돼요) 결과 맨 위에 짝지어 보여 줌 */
+.concern-map { margin: var(--s2) 0 var(--s4); }
+.concern-map ul { list-style: none; margin: 0; padding: 0; }
+.concern-map li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s4); align-items: baseline; padding: var(--s2) 0; border-top: 1px solid var(--border); font-size: 15px; line-height: 1.55; }
+.concern-map li:last-child { border-bottom: 1px solid var(--border); }
+.concern-map .answer { white-space: nowrap; }
+.concern-map .answer a { text-decoration: none; }
+@media (max-width: 520px) { .concern-map li { grid-template-columns: minmax(0, 1fr); } .concern-map .answer { white-space: normal; } }
+/* 12/20 3차: 안 깔아도 되는 고민은 그 고민 바로 밑에 이유를 붙임(따로 있던 덩어리를 합침) */
+.concern-map .concern-why { grid-column: 1 / -1; margin: 0; padding: 0; border-top: 0; }
+.concern-map .concern-why .skip-why strong { margin-right: 0.4em; }
+/* 12/20 2차: 글을 읽고 고른 답을 질문까지 내려가지 않아도 보이게 */
+.ft-answers { list-style: none; margin: var(--s2) 0 0; padding: var(--s2) var(--s3); border-radius: var(--r-sm); background: var(--bg); border: 1px solid var(--border); font-size: 15px; line-height: 1.6; }
+.ft-answers li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); column-gap: var(--s2); }
+.ft-answers .k { color: var(--mute); }
+@media (max-width: 520px) { .ft-answers li { grid-template-columns: minmax(0, 1fr); } }

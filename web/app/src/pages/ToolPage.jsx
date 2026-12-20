@@ -72,12 +72,14 @@ export default function ToolPage() {
 
   const inBox = box.includes(tool.id)
   const scope = tool.scope || {}
+  // 12/20 형원 "역할 범위가 무슨 말인지, 아래 것들도 무슨 말인지 모름" → 이름 아래에 한 줄 뜻(낱말 풀이와 같은 말)
+  // 2차 "들어 있어서 어떻게 쓰고 어떻게 이해하면 되는지 모름" → 뜻 + 누가 어떻게 부르는지까지
   const parts = [
-    ['스킬', scope.skills],
-    ['명령', scope.commands],
-    ['에이전트', scope.agents],
-    ['MCP 도구', scope.mcp],
-    ['훅', scope.hooks_total],
+    ['스킬', scope.skills, '일하는 방법을 적은 설명서예요. 일에 맞으면 Claude가 알아서 꺼내 써요'],
+    ['명령', scope.commands, '입력창에 /를 치면 목록이 나와요. 골라서 직접 불러요'],
+    ['에이전트', scope.agents, '일을 나눠 맡는 도우미 AI예요. Claude가 알아서 맡기거나, 이름을 말해 부탁해요'],
+    ['MCP 도구', scope.mcp, 'Claude가 브라우저·DB 같은 다른 프로그램을 쓰게 해 줘요. 필요할 때 Claude가 불러요'],
+    ['훅', scope.hooks_total, '정해진 순간(예: 파일을 고친 뒤)에 저절로 도는 작은 프로그램이에요. 따로 부르지 않아요'],
   ]
   const pm = Math.max(1, ...parts.map(p => p[1] || 0))
   const ourVer = splitVer(tool.version), latestVer = splitVer(tool.latest_release)
@@ -108,9 +110,9 @@ export default function ToolPage() {
               ? <>
                   <p className="lead" style={{ marginTop: 'var(--s2)' }}>{tool.summary_ko}</p>
                   {/* 12/19 형원: '이럴 때 쓰세요'만으론 그냥 Claude와 뭐가 다른지 모름 → Claude만 쓸 때보다 나은 점 한 줄(data/vs_base.json) */}
-                  {tool.vs_base?.gain
-                    ? <p className="vs-gain"><b>Claude만 쓸 때보다</b> {tool.vs_base.gain}</p>
-                    : tool.when_ko && <p style={{ margin: 'var(--s1) 0 0' }}><b>이럴 때 쓰세요</b> · {tool.when_ko}</p>}
+                  {/* 12/20 3차 형원 "쓰는 사람은 뭘 잘하고 어떨 때 쓰면 좋은지만 알면 충분" → 둘 다 맨 위에 */}
+                  {tool.vs_base?.gain && <p className="vs-gain"><b>Claude만 쓸 때보다</b> {tool.vs_base.gain}</p>}
+                  {tool.when_ko && <p className="vs-gain"><b>이럴 때 쓰세요</b> {tool.when_ko}</p>}
                   <p className="mute" lang="en" style={{ fontSize: 13, margin: 'var(--s1) 0 0' }}>GitHub 원문: {tool.desc_en}</p>
                   <p className="mute" style={{ fontSize: 13, margin: 0 }}>
                     {tool.summary_draft ? '한국어 소개는 AI가 GitHub 원문을 읽고 쉽게 옮긴 거예요.' : '한국어 소개는 GitHub 원문을 바탕으로 쉬운 말로 다시 쓴 거예요.'}
@@ -218,20 +220,27 @@ export default function ToolPage() {
                   </>}
             </div>
 
-            <h2 style={{ fontSize: 16 }}>역할 범위 <Link to="/help" style={{ fontSize: 13, fontWeight: 400 }}>낱말 뜻</Link></h2>
+            {/* 12/20 3차 형원 "쓰는 입장에서 기능 개수까지 알아야 하나" → 무엇을 잘하고 언제 쓰는지는 맨 위에 두고, 개수는 궁금한 사람만 펼쳐 봄 */}
             {tool.scope
-              ? parts.map(([k, v]) => (
-                  <div key={k} className="sb-row">
-                    <span>{k}</span>
-                    <div className="sb-track">
-                      <div className="sb-fill" style={{ width: `${(v || 0) / pm * 100}%` }} />
+              ? <details className="scope-more">
+                  <summary>들어 있는 기능 개수 보기</summary>
+                  <p className="mute" style={{ fontSize: 13, margin: 'var(--s1) 0 0' }}>이 도구를 켜면 Claude Code에 더해지는 기능의 개수예요(직접 켜서 셈). 쓰는 데 꼭 알아야 하는 건 아니에요. <Link to="/help">낱말 뜻</Link></p>
+                  {parts.map(([k, v, d]) => (
+                    <div key={k}>
+                      <div className="sb-row">
+                        <span>{k}</span>
+                        <div className="sb-track">
+                          <div className="sb-fill" style={{ width: `${(v || 0) / pm * 100}%` }} />
+                        </div>
+                        <span className="n">{v || 0}</span>
+                      </div>
+                      <div className="mute" style={{ fontSize: 12.5, marginTop: 2 }}>{d}</div>
                     </div>
-                    <span className="n">{v || 0}</span>
-                  </div>
-                ))
+                  ))}
+                  {tool.scope_note && <p className="mute" style={{ fontSize: 13 }}>{tool.scope_note}</p>}
+                </details>
               : <p className="mute">켜 두면 불러오는 것도 재지 않았어요(이유는 위에 적었어요)</p>
             }
-            {tool.scope && tool.scope_note && <p className="mute" style={{ fontSize: 13 }}>{tool.scope_note}</p>}
 
             <dl style={{ marginTop: 'var(--s6)' }}>
               <dt>GitHub 주소</dt>
@@ -247,6 +256,7 @@ export default function ToolPage() {
               <dt>라이선스</dt>
               <dd>
                 {tool.license || (tool.license_unknown ? 'GitHub가 종류를 알아보지 못했어요. 저장소의 LICENSE 파일을 확인해 주세요' : '확인 안 됨')}
+                {tool.license && <span className="mute" style={{ fontSize: 12.5 }}> (이 도구를 쓰고 고쳐도 되는 조건)</span>}
                 {tool.license_note && <div className="mute" style={{ fontSize: 12.5 }}>{tool.license_note}</div>}
               </dd>
               <dt>GitHub 별</dt><dd className="n">{fmt(tool.stars)} <span className="mute" style={{ fontSize: 12.5 }}>(관심 있는 사람 수)</span></dd>

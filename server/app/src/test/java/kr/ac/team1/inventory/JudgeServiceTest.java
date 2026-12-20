@@ -244,10 +244,12 @@ class JudgeServiceTest {
         assertThat(lp.turnOff()).extracting(x -> x.tool()).containsExactly("graphify");
         assertThat(lp.turnOff().get(0).situations()).containsExactly("큰 코드에서 함수나 기능이 어디 있는지 찾고 싶어요");
 
-        // 규칙 v1: 토큰 아끼기에서 큰 결과 줄이기는 caveman이 아니라 headroom, rtk는 기본 기능으로 충분
+        // 규칙 v1: 토큰 아끼기에서 큰 결과 줄이기는 caveman이 아니라 headroom.
+        // 12/20 형원: 긴 명령 출력도 토큰 고민이라 rtk를 보여 줌(전에는 기본 기능으로 충분). PowerShell이면 rtk가 안 돈다는 주의가 붙는다
         var save = judge.recommend(List.of("caveman"), new Answers("", "powershell", "", null, "save", "save-limit")).goal();
         assertThat(save.keep()).isEmpty();
-        assertThat(save.add()).extracting(x -> x.tool()).containsExactly("headroom");
+        assertThat(save.add()).extracting(x -> x.tool()).containsExactly("rtk", "headroom");
+        assertThat(save.add().get(0).warnings()).anyMatch(w -> w.contains("PowerShell"));
 
         // 중요한 것을 안 고르면 상황 카드만
         var none = judge.recommend(List.of("caveman"), new Answers("", "", "", null, null, "hackathon")).goal();

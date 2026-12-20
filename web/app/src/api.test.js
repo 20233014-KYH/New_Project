@@ -205,6 +205,19 @@ describe('12/8 검수 반영: 설치하는 법·토큰 기준·근거 수', () =
     }
   })
 
+  it('설치하는 법이 있는 도구는 모두 원문 주소가 그 도구 저장소이고, 명령마다 입력할 곳이 있다(12/20 28개 추가)', async () => {
+    const { installOf } = await import('./api.js')
+    const tools = await getTools()
+    const withIns = tools.filter(t => installOf(t.id))
+    expect(withIns.length).toBeGreaterThanOrEqual(43)
+    for (const t of withIns) {
+      const ins = installOf(t.id)
+      expect(ins.source.toLowerCase().startsWith(`https://github.com/${t.repo}`.toLowerCase()), t.id).toBe(true)
+      expect(ins.install.every(c => ['claude', 'terminal'].includes(c.where) && c.cmd), t.id).toBe(true)
+      expect(ins.checked_at, t.id).toMatch(/^2026-\d\d-\d\d$/)
+    }
+  })
+
   it('토큰 숫자는 빈 대화의 %가 아니라 잰 도구들 사이의 순서로 보여 준다(빈 대화 크기는 앱·터미널마다 달라서, 12/13)', async () => {
     const { tokenRank } = await import('./api.js')
     const measured = (await getTools()).map(t => t.tokens).filter(x => x != null)

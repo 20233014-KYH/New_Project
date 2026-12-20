@@ -830,7 +830,7 @@
    "relation": "situational",
    "state": "tested",
    "easy": "옛 버전 caveman(4.0.1)은 같이 켜면 superpowers의 디버깅 순서를 3번 모두 건너뛰었어요. 4.1.0은 순서를 지켰고 토큰은 줄었어요. 이 시험은 caveman 4.1.0·superpowers 7.0.2로 했고, 버그 한 종류로만 써 봤어요.",
-   "pick": "같이 켤 땐 caveman 4.0.1은 피하세요. 시험한 4.1.0은 순서를 지켰어요."
+   "pick": "디버깅 단계를 지키게 하려면 superpowers, 짧은 답은 caveman이에요. 옛 caveman 4.0.1은 그 단계를 건너뛰게 해요."
   },
   {
    "a": "caveman",

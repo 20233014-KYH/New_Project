@@ -71,6 +71,39 @@ function saveBox(ids) {
   try { sessionStorage.setItem('inv-box', JSON.stringify(ids)) } catch {}
 }
 
+// 안 깔아도 되는 고민의 이유. 12/20 3차 형원 "내 고민이 뭔데 왜 안 써도 되는지 모름, 이어지면 합쳐 줘야지" →
+// 결과 맨 위 고민 목록에서 그 고민 바로 밑에 붙인다(예전엔 결과 아래 '지금 상황에선 안 깔아도 되는 고민' 덩어리)
+function SkipWhy({ e, priority, canSwitch, switchPriority }) {
+  const why = (SKIP_WHY[e.id] || plainFact(e.basePick) || plainFact(e.base)).replace(/([^.])$/, '$1.')
+  return (
+    <div className="skip-item concern-why">
+      <p className="skip-why"><strong>이유</strong> {why}</p>
+      {(e.base || e.better || e.cost) && (
+        <details className="skip-more">
+          <summary>시험 결과 자세히</summary>
+          {e.base && <small><span className="k">기본 기능으로</span>{plainFact(e.base)}</small>}
+          {e.better && <small><span className="k">깔아 보니</span>{plainFact(e.better)}</small>}
+          {e.basePick && SKIP_WHY[e.id] && <small><span className="k">이번 기준</span><span><b>{PRIORITY_LABEL[priority]}</b>: {plainFact(e.basePick)}</span></small>}
+          {e.cost && <small><span className="k">깔면</span>{plainFact(e.cost)}</small>}
+        </details>
+      )}
+      {e.alts.length > 0 && (
+        <div className="skip-alt">
+          <small className="skip-alt-h">이럴 땐 깔아 보세요</small>
+          {e.alts.map(a => (
+            <small key={a.priority}>
+              <b>{a.label}</b> 기준이면{' '}
+              {a.tools.map((id, i) => <span key={id}>{i > 0 && ' 또는 '}<Link to={`/tool/${id}`}>{a.names[i]}</Link></span>)}
+              {': '}{plainFact(a.reason)}
+              {canSwitch(a.priority) && <>{' '}<button type="button" className="linkbtn" onClick={() => switchPriority(a.priority)}>이 기준으로 다시 보기</button></>}
+            </small>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 export default function GuidePage() {
   const [params] = useSearchParams()
   const [goals, setGoals] = useState([])
@@ -273,12 +306,16 @@ export default function GuidePage() {
     // '중요한 것' 기준으로 따로 시험한 줄(situation_priority.csv)이 있는 상황 수 / 없어서 규칙의 결과로 고른 상황 수.
     // 결과 위 문장을 사실대로 쓰려고 센다(12/8 검수: '빨리 끝내기' 줄이 거의 없는데 "가장 중요하게 보고 골랐어요"라고 나왔음)
     let byPick = 0, byResult = 0
+    // 12/20 형원 "추천해 주고 안 깔아도 된다고 하면 이상하다" → 2차 "고민 2개를 봤는데 어떤 고민에 어떤 도구인지 모름":
+    // 고른 고민마다 무엇을 하면 되는지(깔 도구 / 안 깔아도 돼요) 짝지어 결과 맨 위에 보여 주려고 순서대로 모은다
+    const concerns = []   // { id, label, toolId }  toolId가 없으면 안 깔아도 되는 고민
     for (const sid of picked) {
       const rec = await getRecommend(box, { ...ans, situation: sid, priority: pr })
       const c = rec.situation
       if (!c) continue
       if (c.pick) byPick++; else byResult++
       const tools = c.pick ? (c.pick.base ? [] : c.pick.tools) : (c.resultType === '추가' ? c.tools.slice(0, 1) : [])
+      concerns.push({ id: c.id, label: c.label, toolId: tools[0]?.id || '' })
       if (!tools.length) {
         const skipCost = c.resultType !== '기본충분' || !c.cost || c.cost.trim() === '-'
         enough.push({ id: c.id, label: c.label, base: c.base, better: c.resultType === '기본충분' ? c.better : '',
@@ -307,8 +344,14 @@ export default function GuidePage() {
     const final = chosen.filter(c => !dropped.find(d => d.id === c.id)).map(c => ({ ...c, repo: tools.find(t => t.id === c.id)?.repo }))
     const nameOf = id => tools.find(t => t.id === id)?.name || id
     enough.forEach(e => { e.alts = e.alts.map(a => ({ ...a, names: a.tools.map(nameOf) })) })
+    // 겹쳐서 빠진 도구의 고민은 남긴 도구(같은 일을 하는 도구)로 잇는다
+    const map = concerns.map(x => {
+      if (!x.toolId) return x
+      const id = dropped.find(d => d.id === x.toolId)?.with || x.toolId
+      return { ...x, toolId: id, toolName: nameOf(id), inBox: box.includes(id) }
+    })
     const design = wantDesign ? await Promise.all(DESIGN_TOOLS.map(id => getTool(id))) : []
-    setResult({ final, dropped, enough, byPick, byResult, priority: pr, design: design.filter(Boolean), tokens: final.reduce((s, c) => s + (tok(c.id) || 0), 0) })
+    setResult({ final, dropped, enough, concerns: map, byPick, byResult, priority: pr, design: design.filter(Boolean), tokens: final.reduce((s, c) => s + (tok(c.id) || 0), 0) })
     setStep(5)
   }
 
@@ -360,23 +403,31 @@ export default function GuidePage() {
               ))}
             </div>
           )}
-          {ftNote && filledBy === 'ai' && (
-            <p role="status" style={{ margin: 'var(--s3) 0 0' }}>
-              <b>AI가 이렇게 이해했어요</b> · {ftNote}{' '}
-              <span className="mute" style={{ fontSize: 14 }}>아래 답을 AI가 골라 뒀어요.{ftDefaults && ` ${ftDefaults}`} 틀리면 버튼으로 고쳐 주세요.</span>
-            </p>
-          )}
-          {ftNote && filledBy === 'words' && (
-            <p role="status" style={{ margin: 'var(--s3) 0 0' }}>
-              <b>글에서 찾은 낱말로 골랐어요</b> · {ftNote}{' '}
-              <span className="mute" style={{ fontSize: 14 }}>
-                {fellBack ? 'AI가 답하지 못해서 ' : ''}글에 있는 낱말을 보고 골랐어요.{ftDefaults && ` ${ftDefaults}`} 틀리면 아래 버튼으로 고쳐 주세요.
-              </span>
-            </p>
+          {ftNote && (filledBy === 'ai' || filledBy === 'words') && (
+            <div role="status" style={{ margin: 'var(--s3) 0 0' }}>
+              <p style={{ margin: 0 }}>
+                <b>{filledBy === 'ai' ? 'AI가 이렇게 이해했어요' : '글에서 찾은 낱말로 골랐어요'}</b> · {ftNote}
+                {filledBy === 'words' && <span className="mute" style={{ fontSize: 14 }}> {fellBack ? 'AI가 답하지 못해서 ' : ''}글에 있는 낱말을 보고 골랐어요.</span>}
+              </p>
+              {/* 12/20 형원 2차: '아래 질문에서 ✓ 표시된 답'은 질문이 화면 아래에 있어서 무슨 말인지 모름 → 고른 답을 여기 바로 보여 줌 */}
+              <ul className="ft-answers">
+                <li><span className="k">1. 기간</span>{shortLabel(PERIODS.find(x => x.id === period)?.label) || '아직 안 골랐어요'}</li>
+                <li><span className="k">2. 도움받을 일</span>{fields.length ? fields.map(id => shortLabel(FIELD_LABEL[id] || cats.find(c => c.id === id)?.name)).join(' · ') : '아직 안 골랐어요'}</li>
+                <li><span className="k">3. 중요한 것</span>{shortLabel(TOKENS.find(x => x.id === token)?.label) || '아직 안 골랐어요'}</li>
+                <li><span className="k">4. 하려는 일</span>{picked.length ? picked.map(id => sits.find(s => s.id === id)?.label || id).join(' · ') : '아직 안 골랐어요'}</li>
+              </ul>
+              <p className="mute" style={{ margin: 'var(--s2) 0 0', fontSize: 14 }}>
+                아래 질문 네 개에도 이 답에 ✓를 해 뒀어요. 틀리면 그 질문에서 다른 답을 눌러 바꿔 주세요.{ftDefaults && ` ${ftDefaults}`}
+              </p>
+            </div>
           )}
           {(filledBy === 'ai' || filledBy === 'words') && !picked.length && (
             <p role="status" style={{ margin: 'var(--s2) 0 0', fontSize: 15 }}>
-              {wantDesign ? '디자인 말고 다른 도구는 ' : ''}아래 <b>{fields.length ? '4번' : '2번'}</b>에서 하려는 일{tokenHint ? '이나 토큰이 많이 드는 곳(긴 명령 출력, 연결한 도구의 큰 결과, 사용량 보기 등)' : ''}을 하나 골라 주시면 맞는 도구를 골라 드려요.
+              {/* 12/20 형원: 이 줄이 어렵다 → 할 일 하나만 말함. 디자인은 따로 보여 준다는 것, 토큰 도구는 어디서 토큰이 드는지에 따라 다르다는 것만 */}
+              {wantDesign ? '디자인 도구는 결과 아래에 따로 보여 드려요. ' : ''}
+              {tokenHint
+                ? <>토큰을 아끼는 도구는 토큰이 어디서 많이 드는지에 따라 달라요. 아래 <b>{fields.length ? '4번' : '2번'}</b>에서 그곳을 눌러 주세요.</>
+                : <>아래 <b>{fields.length ? '4번' : '2번'}</b>에서 하려는 일을 눌러 주시면 맞는 도구를 골라 드려요.</>}
             </p>
           )}
         </div>
@@ -454,10 +505,28 @@ export default function GuidePage() {
               {filledBy === 'goal' && ` 질문의 답은 '${goals.find(g => g.id === goalParam)?.label || '고른 상황'}'에 맞춰 골라 뒀어요.`}
             </p>
             {tokenHint && <p style={{ fontSize: 15 }}>토큰을 아끼는 도구는 어디서 토큰이 많이 드는지에 따라 달라서 아직 고르지 않았어요. 위 4번에서 골라 주세요.</p>}
-            {/* 12/16 가시성 검수: 깔 도구·토큰·안 깔아도 되는 일이 같은 회색 글로 섞여 있어서 세 덩어리로 나눔 */}
-            {result.final.length === 0 && picked.length > 0 && (
-              <p>고른 일은 Claude 기본 기능으로도 충분했어요. 따로 깔지 않아도 돼요.
-                {result.enough.some(e => e.alts.length) && ' 기준을 바꾸면 깔 만한 도구는 아래에 적어 뒀어요.'}</p>
+            {/* 12/20 형원: 도구를 추천하면서 안 깔아도 된다고 하면 헷갈림 → 2차: 개수만 말하지 말고 고민마다 무엇을 하면 되는지 짝지어 보여 줌 */}
+            {/* 3차: 아래에 따로 있던 '지금 상황에선 안 깔아도 되는 고민'이 어느 고민 얘기인지 몰랐음 → 그 고민 바로 밑에 이유를 붙여 한 곳에 합침 */}
+            {(result.concerns.length > 1 || result.enough.length > 0) && (
+              <div className="concern-map">
+                {result.concerns.length > 1 && <p style={{ margin: '0 0 var(--s2)', fontSize: 16 }}>고른 고민 {result.concerns.length}개를 하나씩 봤어요.</p>}
+                <ul>
+                  {result.concerns.map(x => {
+                    const e = !x.toolId && result.enough.find(en => en.id === x.id)
+                    return (
+                      <li key={x.id}>
+                        <span className="concern">{x.label}</span>
+                        <span className="answer">
+                          {x.toolId
+                            ? <>→ <Link to={`/tool/${x.toolId}`}><b>{x.toolName}</b></Link>{x.inBox ? ' (이미 담겨 있어요)' : ' 깔기'}</>
+                            : <>→ <b>안 깔아도 돼요</b> (Claude만으로 충분)</>}
+                        </span>
+                        {e && <SkipWhy e={e} priority={result.priority} canSwitch={canSwitch} switchPriority={switchPriority} />}
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
             )}
             {result.final.length > 0 && (
               <div className="result-block">
@@ -466,8 +535,9 @@ export default function GuidePage() {
                   <div key={c.id} className="pair">
                     <div style={{ flex: 1 }}>
                       <Link to={`/tool/${c.id}`}><b>{c.name}</b></Link>
-                      <small>{c.why}{c.inBox ? ' · 이미 담겨 있어요' : ''}</small>
-                      {c.good && <small className="ev"><b>좋은 점</b> {c.good}</small>}
+                      {/* 12/20 형원: 고민 문장만 있으면 이 도구가 토큰을 빨리 줄인다는 말로 읽힘 → 2차: '이 고민에 연결한 도구가…'로 이어 읽혀서 '고른 고민'과 따옴표로 끊음 */}
+                      <small><b>고른 고민</b> ‘{c.why}’{c.inBox ? ' · 이미 담겨 있어요' : ''}</small>
+                      {c.good && <small className="ev"><b>깔면 좋은 점</b> {c.good}</small>}
                       {c.cost && <small className="ev"><b>알아 둘 점</b> {c.cost}</small>}
                       {c.untested && <small className="ev">기본 기능과 비교한 시험은 아직 안 했어요.</small>}
                       <InstallSteps id={c.id} name={c.name} repo={c.repo} />
@@ -481,44 +551,6 @@ export default function GuidePage() {
                   <span className="result-tok-n n">+{fmt(result.tokens)}토큰</span>
                   <span className="mute">{result.final.length > 1 ? '같이 켜 두면 대화를 시작할 때 Claude가 도구 설명을 이만큼 더 읽어요(하나씩 잰 값을 더한 참고값).' : '켜 두면 대화를 시작할 때 Claude가 도구 설명을 이만큼 더 읽어요.'} 훅이나 MCP 도구가 일하는 동안 늘리거나 줄이는 양은 빠져 있어요.</span>
                 </div>
-              </div>
-            )}
-            {result.enough.length > 0 && (
-              <div className="result-skip">
-                {/* 12/19 형원: '토큰이 빨리 줄어요'만 보이면 왜 안 깔아도 되는지 모름 → 고민 + "안 깔아도 돼요" 결론 한 줄을 먼저, 시험 숫자는 접어 둠 */}
-                <h3 className="result-h" style={{ marginTop: 0 }}>이 고민은 안 깔아도 돼요</h3>
-                <p className="mute" style={{ margin: 0, fontSize: 14 }}>같은 일을 직접 시켜 보니 Claude 기본 기능으로 해결됐어요.</p>
-                {result.enough.map(e => {
-                  const why = (SKIP_WHY[e.id] || plainFact(e.basePick) || plainFact(e.base)).replace(/([^.])$/, '$1.')
-                  return (
-                  <div key={e.id} className="skip-item">
-                    <b>{e.label}</b>
-                    <p className="skip-why"><strong>안 깔아도 돼요.</strong> {why}</p>
-                    {(e.base || e.better || e.cost) && (
-                      <details className="skip-more">
-                        <summary>시험 결과 자세히</summary>
-                        {e.base && <small><span className="k">기본 기능으로</span>{plainFact(e.base)}</small>}
-                        {e.better && <small><span className="k">깔아 보니</span>{plainFact(e.better)}</small>}
-                        {e.basePick && SKIP_WHY[e.id] && <small><span className="k">이번 기준</span><span><b>{PRIORITY_LABEL[result.priority]}</b>: {plainFact(e.basePick)}</span></small>}
-                        {e.cost && <small><span className="k">깔면</span>{plainFact(e.cost)}</small>}
-                      </details>
-                    )}
-                    {e.alts.length > 0 && (
-                      <div className="skip-alt">
-                        <small className="skip-alt-h">이럴 땐 깔아 보세요</small>
-                        {e.alts.map(a => (
-                          <small key={a.priority}>
-                            <b>{a.label}</b> 기준이면{' '}
-                            {a.tools.map((id, i) => <span key={id}>{i > 0 && ' 또는 '}<Link to={`/tool/${id}`}>{a.names[i]}</Link></span>)}
-                            {': '}{plainFact(a.reason)}
-                            {canSwitch(a.priority) && <>{' '}<button type="button" className="linkbtn" onClick={() => switchPriority(a.priority)}>이 기준으로 다시 보기</button></>}
-                          </small>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  )
-                })}
               </div>
             )}
             {result.design.length > 0 && (
