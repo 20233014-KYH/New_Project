@@ -6,7 +6,7 @@
 
 직접 써 본 결과로 골라 주고, 판정마다 근거를 밝히는 한국어 사이트예요.
 
-[**사이트 열기**](https://toolfit-kr.vercel.app) · [Claude Code 플러그인](#claude-code-안에서-바로-점검하기) · [사용 매뉴얼(PDF)](docs/툴핏_매뉴얼.pdf) · [판정 기준](docs/judgment-criteria.md) · [진행 기록](docs/진행-기록.md)
+[**사이트 열기**](https://toolfit-kr.vercel.app) · [Claude Code 플러그인](#claude-code-안에서-바로-점검하기) · [사용 매뉴얼(PDF)](툴핏_매뉴얼.pdf) · [판정 기준](docs/judgment-criteria.md) · [진행 기록](docs/진행-기록.md)
 
 [![site](https://img.shields.io/badge/site-toolfit--kr.vercel.app-0a7d5a)](https://toolfit-kr.vercel.app)
 [![release](https://img.shields.io/badge/release-v1.0.0-2b547a)](../../releases/tag/v1.0.0)
@@ -14,6 +14,12 @@
 [![data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-6e7781)](LICENSE-DATA.md)
 
 </div>
+
+> [!NOTE]
+> ### 📄 [프로젝트 매뉴얼 PDF 바로 보기](툴핏_매뉴얼.pdf)
+> 설치 방법과 화면별 사용법을 그림과 함께 30쪽으로 정리했어요. 팀 소개, 기존 서비스 문제, 기대 효과도 들어 있어요.
+>
+> [<img src="docs/images/readme-manual.png" width="760" alt="매뉴얼 미리보기: 표지, 추천받기 사용법, 둘러보기·도구함 사용법 쪽">](툴핏_매뉴얼.pdf)
 
 ![툴핏 첫 화면: 처음이에요, 추천받기, 내 도구 점검 중 하나를 골라 시작해요](docs/images/readme-home.png)
 
@@ -167,7 +173,7 @@ npm test         # 자동 시험
 
 | 문서 | 내용 |
 |---|---|
-| [docs/툴핏_매뉴얼.pdf](docs/툴핏_매뉴얼.pdf) | 프로젝트 매뉴얼 30쪽 (팀 소개, 기존 서비스 문제, 화면별 사용법과 설치 방법, 기대 효과, GitHub 주소) |
+| [툴핏_매뉴얼.pdf](툴핏_매뉴얼.pdf) | 프로젝트 매뉴얼 30쪽 (팀 소개, 기존 서비스 문제, 화면별 사용법과 설치 방법, 기대 효과, GitHub 주소) |
 | [docs/진행-기록.md](docs/진행-기록.md) | 단계별 진행 기록 (9월 기획 → 12월 공개, PR마다 누가 무엇을 했는지) |
 | [docs/리뷰로-바뀐-것.md](docs/리뷰로-바뀐-것.md) | 팀원 리뷰에서 누가 무엇을 짚었고 그래서 무엇이 바뀌었는지 |
 | [docs/proposal-ROH.md](docs/proposal-ROH.md) | 상세 기획안 (왜 이 주제인지, 기존 서비스와 차이, 내부 동작, 위험) |
