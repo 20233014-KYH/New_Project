@@ -29,14 +29,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 337601,
-    "pushed_at": "2026-12-12T00:33:23Z",
+    "stars": 344630,
+    "pushed_at": "2026-12-25T21:18:50Z",
     "license": "MIT",
-    "open_issues": 237,
+    "open_issues": 255,
     "archived": false,
     "latest_release": "v7.1.0",
     "latest_release_at": "2026-12-12",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -74,14 +74,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 322680,
-    "pushed_at": "2026-12-14T04:56:25Z",
+    "stars": 330532,
+    "pushed_at": "2026-12-23T12:51:01Z",
     "license": "MIT",
-    "open_issues": 320,
+    "open_issues": 304,
     "archived": false,
     "latest_release": "v2.2.3",
     "latest_release_at": "2026-10-01",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -110,14 +110,14 @@
    "cautions": "setup 스크립트가 하는 스킬 등록을 프로젝트 범위로 재현(브라우저 바이너리 빌드는 안 함)",
    "reviews": [],
    "auto": {
-    "stars": 143964,
-    "pushed_at": "2026-12-14T12:25:34Z",
+    "stars": 146099,
+    "pushed_at": "2026-12-28T01:06:46Z",
     "license": "MIT",
-    "open_issues": 48,
+    "open_issues": 76,
     "archived": false,
-    "latest_release": "v1.111.2.0",
-    "latest_release_at": "2026-12-13",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v1.116.0.0",
+    "latest_release_at": "2026-12-27",
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -154,14 +154,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 12247,
-    "pushed_at": "2026-12-14T08:08:54Z",
+    "stars": 12664,
+    "pushed_at": "2026-12-27T07:52:16Z",
     "license": "MIT",
-    "open_issues": 465,
+    "open_issues": 628,
     "archived": false,
-    "latest_release": "v1.25.0",
-    "latest_release_at": "2026-12-12",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v1.26.0",
+    "latest_release_at": "2026-12-26",
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -197,14 +197,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 28566,
-    "pushed_at": "2026-12-13T10:26:35Z",
+    "stars": 28837,
+    "pushed_at": "2026-12-27T21:07:44Z",
     "license": "MIT",
-    "open_issues": 11,
+    "open_issues": 8,
     "archived": false,
-    "latest_release": "v3.32.1",
-    "latest_release_at": "2026-12-12",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v3.37.0",
+    "latest_release_at": "2026-12-27",
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -233,14 +233,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 28752,
+    "stars": 29031,
     "pushed_at": "2026-11-08T23:10:04Z",
     "license": "MIT",
-    "open_issues": 55,
+    "open_issues": 54,
     "archived": false,
     "latest_release": "v2.3.0",
     "latest_release_at": "2026-11-08",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -274,14 +274,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 126672,
-    "pushed_at": "2026-12-08T21:35:11Z",
+    "stars": 129072,
+    "pushed_at": "2026-12-23T03:28:39Z",
     "license": "Apache-2.0",
-    "open_issues": 156,
+    "open_issues": 219,
     "archived": false,
     "latest_release": "v5.1.0",
     "latest_release_at": "2026-11-30",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -312,14 +312,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 89837,
-    "pushed_at": "2026-12-14T12:08:44Z",
+    "stars": 91411,
+    "pushed_at": "2026-12-26T12:18:29Z",
     "license": "Apache-2.0",
-    "open_issues": 1736,
+    "open_issues": 1806,
     "archived": false,
-    "latest_release": "v1.3.0",
-    "latest_release_at": "2026-11-30",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v1.4.0",
+    "latest_release_at": "2026-12-16",
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -351,14 +351,14 @@
    "cautions": "주 기능은 프록시(세션 밖). 여기서는 플러그인 2개만 잼",
    "reviews": [],
    "auto": {
-    "stars": 82056,
-    "pushed_at": "2026-12-14T00:14:34Z",
+    "stars": 82678,
+    "pushed_at": "2026-12-26T22:08:24Z",
     "license": "Apache-2.0",
-    "open_issues": 348,
+    "open_issues": 438,
     "archived": false,
     "latest_release": "v0.46.0",
     "latest_release_at": "2026-12-09",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -397,14 +397,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 122865,
-    "pushed_at": "2026-12-14T11:52:42Z",
+    "stars": 124354,
+    "pushed_at": "2026-12-28T04:44:41Z",
     "license": "Apache-2.0",
-    "open_issues": 106,
+    "open_issues": 135,
     "archived": false,
-    "latest_release": "v17.4.1",
-    "latest_release_at": "2026-12-13",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v18.0.0",
+    "latest_release_at": "2026-12-28",
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -433,14 +433,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 29382,
-    "pushed_at": "2026-12-08T23:16:42Z",
+    "stars": 29453,
+    "pushed_at": "2026-12-17T14:23:40Z",
     "license": "MIT",
-    "open_issues": 15,
+    "open_issues": 19,
     "archived": false,
     "latest_release": "v0.15.0",
     "latest_release_at": "2026-11-02",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -462,14 +462,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 19876,
-    "pushed_at": "2026-12-14T03:22:41Z",
+    "stars": 20072,
+    "pushed_at": "2026-12-28T03:13:27Z",
     "license": "MIT",
-    "open_issues": 30,
+    "open_issues": 11,
     "archived": false,
-    "latest_release": "v20.1.3",
-    "latest_release_at": "2026-12-09",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v20.1.4",
+    "latest_release_at": "2026-12-20",
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -498,14 +498,14 @@
    "cautions": "graphify install --project 결과로 잼",
    "reviews": [],
    "auto": {
-    "stars": 160784,
-    "pushed_at": "2026-12-13T21:58:48Z",
+    "stars": 165659,
+    "pushed_at": "2026-12-27T21:42:18Z",
     "license": "Apache-2.0",
-    "open_issues": 1972,
+    "open_issues": 2096,
     "archived": false,
-    "latest_release": "v0.9.130",
-    "latest_release_at": "2026-12-13",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v0.9.136",
+    "latest_release_at": "2026-12-27",
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -534,14 +534,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 80170,
-    "pushed_at": "2026-12-13T02:27:45Z",
+    "stars": 81318,
+    "pushed_at": "2026-12-28T04:40:02Z",
     "license": "MIT",
-    "open_issues": 360,
+    "open_issues": 445,
     "archived": false,
     "latest_release": "v1.6.7",
     "latest_release_at": "2026-11-30",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -570,14 +570,14 @@
    "cautions": "키 가짜 값",
    "reviews": [],
    "auto": {
-    "stars": 12776,
+    "stars": 12801,
     "pushed_at": "2026-11-24T09:49:54Z",
     "license": "MIT",
-    "open_issues": 148,
+    "open_issues": 151,
     "archived": false,
     "latest_release": "v0.1.17-rc.0",
     "latest_release_at": null,
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -606,14 +606,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 66386,
-    "pushed_at": "2026-12-14T11:45:44Z",
+    "stars": 67044,
+    "pushed_at": "2026-12-25T16:15:26Z",
     "license": "MIT",
-    "open_issues": 123,
+    "open_issues": 106,
     "archived": false,
-    "latest_release": "@upstash/context7-mcp@4.9.9",
-    "latest_release_at": "2026-12-10",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "@upstash/context7-mcp@4.9.20",
+    "latest_release_at": "2026-12-25",
+    "refreshed_at": "2026-12-28"
    },
    "scope_note": "이 도구는 MCP 서버인데, 잴 때는 MCP 도구가 잡히지 않아 0으로 나왔어요. 실제로 연결해서 쓰면 MCP 도구가 생겨요(GitHub 설명 기준)."
   },
@@ -643,14 +643,14 @@
    "cautions": "MCP 리소스 읽기 도구 3개가 함께 붙음",
    "reviews": [],
    "auto": {
-    "stars": 32227,
-    "pushed_at": "2026-12-14T11:18:05Z",
+    "stars": 32574,
+    "pushed_at": "2026-12-27T16:48:30Z",
     "license": "NOASSERTION",
-    "open_issues": 186,
+    "open_issues": 182,
     "archived": false,
     "latest_release": "v2.1.0",
     "latest_release_at": "2026-10-19",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    },
    "license_checked": {
     "id": "GPL-3.0 (일부 MIT)",
@@ -687,14 +687,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 96376,
-    "pushed_at": "2026-12-13T19:53:50Z",
+    "stars": 97963,
+    "pushed_at": "2026-12-27T10:13:40Z",
     "license": "MIT",
-    "open_issues": 390,
+    "open_issues": 345,
     "archived": false,
-    "latest_release": "v2.9.8",
-    "latest_release_at": "2026-11-15",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v2.10.6",
+    "latest_release_at": "2026-12-17",
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -723,14 +723,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 163577,
-    "pushed_at": "2026-12-13T13:04:24Z",
+    "stars": 173989,
+    "pushed_at": "2026-12-27T22:07:15Z",
     "license": "MIT",
-    "open_issues": 90,
+    "open_issues": 229,
     "archived": false,
     "latest_release": "v2.15.0",
     "latest_release_at": "2026-08-13",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -759,14 +759,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 129149,
-    "pushed_at": "2026-12-14T11:33:54Z",
+    "stars": 134311,
+    "pushed_at": "2026-12-28T03:40:43Z",
     "license": "MIT",
-    "open_issues": 39,
+    "open_issues": 71,
     "archived": false,
-    "latest_release": "v2.5.1",
-    "latest_release_at": "2026-11-07",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v2.6.0",
+    "latest_release_at": "2026-12-17",
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -798,14 +798,14 @@
    "cautions": "이 컴퓨터에 설치된 4.0.4",
    "reviews": [],
    "auto": {
-    "stars": 126362,
-    "pushed_at": "2026-12-14T12:23:05Z",
+    "stars": 131799,
+    "pushed_at": "2026-12-28T01:33:25Z",
     "license": "Apache-2.0",
-    "open_issues": 147,
+    "open_issues": 69,
     "archived": false,
-    "latest_release": "engine-v0.1.50",
-    "latest_release_at": "2026-12-14",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "engine-v0.1.57",
+    "latest_release_at": "2026-12-27",
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -834,14 +834,14 @@
    "cautions": "키 가짜 값",
    "reviews": [],
    "auto": {
-    "stars": 16443,
-    "pushed_at": "2026-12-08T06:30:42Z",
+    "stars": 16503,
+    "pushed_at": "2026-12-20T06:26:13Z",
     "license": "MIT",
-    "open_issues": 35,
+    "open_issues": 4,
     "archived": false,
-    "latest_release": "v0.13.2",
-    "latest_release_at": "2026-06-18",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v0.13.3",
+    "latest_release_at": "2026-12-17",
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -870,14 +870,14 @@
    "cautions": "bun 대신 node로 실행",
    "reviews": [],
    "auto": {
-    "stars": 7165,
+    "stars": 7186,
     "pushed_at": "2026-07-26T07:14:26Z",
     "license": "MIT",
-    "open_issues": 102,
+    "open_issues": 104,
     "archived": false,
     "latest_release": null,
     "latest_release_at": null,
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -906,14 +906,14 @@
    "cautions": "MCP 리소스 읽기 도구 3개가 함께 붙음",
    "reviews": [],
    "auto": {
-    "stars": 3122,
+    "stars": 3137,
     "pushed_at": "2026-10-03T15:17:41Z",
     "license": "MIT",
-    "open_issues": 6,
+    "open_issues": 7,
     "archived": false,
     "latest_release": "v3.0.0",
     "latest_release_at": "2026-10-03",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -942,14 +942,14 @@
    "cautions": "DSN 없음",
    "reviews": [],
    "auto": {
-    "stars": 4133,
-    "pushed_at": "2026-12-10T16:24:31Z",
+    "stars": 4208,
+    "pushed_at": "2026-12-27T17:05:21Z",
     "license": "MIT",
-    "open_issues": 15,
+    "open_issues": 9,
     "archived": false,
-    "latest_release": "v2.2.0",
-    "latest_release_at": "2026-12-10",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v2.9.0",
+    "latest_release_at": "2026-12-27",
+    "refreshed_at": "2026-12-28"
    },
    "scope_note": "이 도구는 MCP 서버인데, 잴 때는 MCP 도구가 잡히지 않아 0으로 나왔어요. 실제로 연결해서 쓰면 MCP 도구가 생겨요(GitHub 설명 기준)."
   },
@@ -972,14 +972,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 17238,
-    "pushed_at": "2026-12-14T09:56:31Z",
+    "stars": 17371,
+    "pushed_at": "2026-12-25T14:59:35Z",
     "license": "Apache-2.0",
-    "open_issues": 496,
+    "open_issues": 510,
     "archived": false,
-    "latest_release": "v1.20.0",
-    "latest_release_at": "2026-12-11",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v1.21.0",
+    "latest_release_at": "2026-12-18",
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -1008,14 +1008,14 @@
    "cautions": "토큰 가짜 값",
    "reviews": [],
    "auto": {
-    "stars": 3056,
-    "pushed_at": "2026-12-14T06:53:22Z",
+    "stars": 3076,
+    "pushed_at": "2026-12-24T06:03:36Z",
     "license": "Apache-2.0",
-    "open_issues": 142,
+    "open_issues": 134,
     "archived": false,
-    "latest_release": "mcp-server-supabase-v0.21.0",
-    "latest_release_at": "2026-11-26",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "mcp-server-supabase-v0.23.0",
+    "latest_release_at": "2026-12-23",
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -1044,14 +1044,14 @@
    "cautions": "kubeconfig 없음",
    "reviews": [],
    "auto": {
-    "stars": 2322,
-    "pushed_at": "2026-12-14T11:49:41Z",
+    "stars": 2359,
+    "pushed_at": "2026-12-28T01:09:45Z",
     "license": "Apache-2.0",
-    "open_issues": 131,
+    "open_issues": 147,
     "archived": false,
     "latest_release": "v0.2.0",
     "latest_release_at": "2026-12-07",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    },
    "scope_note": "이 도구는 MCP 서버인데, 잴 때는 MCP 도구가 잡히지 않아 0으로 나왔어요. 실제로 연결해서 쓰면 MCP 도구가 생겨요(GitHub 설명 기준)."
   },
@@ -1081,14 +1081,14 @@
    "cautions": "kubeconfig 없음; MCP 리소스 읽기 도구 3개가 함께 붙음; 1·2회차 차이 큼",
    "reviews": [],
    "auto": {
-    "stars": 1621,
-    "pushed_at": "2026-12-07T05:14:25Z",
+    "stars": 1622,
+    "pushed_at": "2026-12-24T07:18:31Z",
     "license": "MIT",
-    "open_issues": 13,
+    "open_issues": 18,
     "archived": false,
     "latest_release": "v4.2.5",
     "latest_release_at": "2026-12-07",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -1117,14 +1117,14 @@
    "cautions": "MCP 리소스 읽기 도구 3개가 함께 붙음",
    "reviews": [],
    "auto": {
-    "stars": 1565,
-    "pushed_at": "2026-12-11T20:57:28Z",
+    "stars": 1577,
+    "pushed_at": "2026-12-21T19:11:13Z",
     "license": "MPL-2.0",
-    "open_issues": 34,
+    "open_issues": 38,
     "archived": false,
     "latest_release": "v1.4.1",
     "latest_release_at": "2026-10-23",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -1153,14 +1153,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 41014,
-    "pushed_at": "2026-12-14T10:34:50Z",
+    "stars": 41557,
+    "pushed_at": "2026-12-26T00:58:04Z",
     "license": "Apache-2.0",
-    "open_issues": 2,
+    "open_issues": 1,
     "archived": false,
-    "latest_release": "v0.0.87",
-    "latest_release_at": "2026-12-10",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v0.0.88",
+    "latest_release_at": "2026-12-17",
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -1189,14 +1189,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 63608,
-    "pushed_at": "2026-12-14T10:00:19Z",
+    "stars": 64872,
+    "pushed_at": "2026-12-27T16:27:02Z",
     "license": "BSD-3-Clause",
     "open_issues": 0,
     "archived": false,
-    "latest_release": "chrome-devtools-mcp-v1.16.0",
-    "latest_release_at": "2026-12-09",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "chrome-devtools-mcp-v1.17.0",
+    "latest_release_at": "2026-12-17",
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -1225,14 +1225,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 59407,
-    "pushed_at": "2026-12-14T11:52:27Z",
+    "stars": 62162,
+    "pushed_at": "2026-12-28T04:46:16Z",
     "license": "Apache-2.0",
-    "open_issues": 326,
+    "open_issues": 347,
     "archived": false,
-    "latest_release": "v1.14.13",
-    "latest_release_at": "2026-12-14",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v1.15.3",
+    "latest_release_at": "2026-12-27",
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -1265,14 +1265,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 2403,
+    "stars": 2409,
     "pushed_at": "2026-12-06T17:14:39Z",
     "license": "MIT",
     "open_issues": 23,
     "archived": false,
     "latest_release": "v1.7.0",
     "latest_release_at": "2026-06-23",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -1307,14 +1307,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 8815,
-    "pushed_at": "2026-12-10T13:01:06Z",
+    "stars": 9195,
+    "pushed_at": "2026-12-23T13:44:49Z",
     "license": "CC-BY-SA-4.0",
-    "open_issues": 187,
+    "open_issues": 194,
     "archived": false,
     "latest_release": null,
     "latest_release_at": null,
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -1343,14 +1343,14 @@
    "cautions": "주 기능은 GitHub Action. 여기서는 명령 파일만 잼",
    "reviews": [],
    "auto": {
-    "stars": 7347,
-    "pushed_at": "2026-02-11T18:01:23Z",
+    "stars": 7516,
+    "pushed_at": "2026-12-22T21:01:12Z",
     "license": "MIT",
-    "open_issues": 100,
+    "open_issues": 120,
     "archived": false,
     "latest_release": null,
     "latest_release_at": null,
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    }
   },
   {
@@ -1379,14 +1379,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 212840,
-    "pushed_at": "2026-12-14T12:20:47Z",
+    "stars": 220659,
+    "pushed_at": "2026-12-14T17:44:57Z",
     "license": "MIT",
-    "open_issues": 368,
+    "open_issues": 488,
     "archived": false,
     "latest_release": "v5.4.0",
     "latest_release_at": "2026-12-12",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    },
    "added_at": "2026-11-30",
    "added_by": "data/update/new_tool.py",
@@ -1423,14 +1423,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 8210,
+    "stars": 8729,
     "pushed_at": "2026-11-16T16:57:59Z",
     "license": "MIT",
-    "open_issues": 129,
+    "open_issues": 150,
     "archived": false,
     "latest_release": "floorplan--v0.11.0",
     "latest_release_at": "2026-11-18",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    },
    "added_at": "2026-11-30",
    "added_by": "data/update/new_tool.py"
@@ -1461,14 +1461,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 1205,
-    "pushed_at": "2026-11-25T10:30:01Z",
+    "stars": 1355,
+    "pushed_at": "2026-12-23T09:43:49Z",
     "license": "MIT",
     "open_issues": 1,
     "archived": false,
-    "latest_release": "v1.0.2",
-    "latest_release_at": "2026-11-25",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v2.0.0",
+    "latest_release_at": "2026-12-23",
+    "refreshed_at": "2026-12-28"
    },
    "added_at": "2026-11-30",
    "added_by": "data/update/new_tool.py",
@@ -1500,14 +1500,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 94000,
-    "pushed_at": "2026-12-14T12:19:55Z",
+    "stars": 97064,
+    "pushed_at": "2026-12-28T04:36:43Z",
     "license": "MIT",
-    "open_issues": 1265,
+    "open_issues": 506,
     "archived": false,
-    "latest_release": "v3.8.55",
-    "latest_release_at": "2026-12-06",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v3.8.56",
+    "latest_release_at": "2026-12-24",
+    "refreshed_at": "2026-12-28"
    },
    "added_at": "2026-11-30",
    "added_by": "data/update/new_tool.py",
@@ -1544,14 +1544,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 1894,
-    "pushed_at": "2026-12-12T23:06:39Z",
+    "stars": 1901,
+    "pushed_at": "2026-12-27T10:06:13Z",
     "license": "Apache-2.0",
-    "open_issues": 28,
+    "open_issues": 33,
     "archived": false,
     "latest_release": "v0.6.1",
     "latest_release_at": "2026-09-04",
-    "refreshed_at": "2026-12-14"
+    "refreshed_at": "2026-12-28"
    },
    "added_at": "2026-11-30",
    "added_by": "data/update/new_tool.py",
@@ -1591,14 +1591,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 2229,
-    "pushed_at": "2026-12-14T11:47:59Z",
+    "stars": 2307,
+    "pushed_at": "2026-12-27T16:37:22Z",
     "license": "MIT",
-    "open_issues": 12,
+    "open_issues": 7,
     "archived": false,
-    "latest_release": "v2.9.6",
-    "latest_release_at": "2026-12-12",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v2.12.5",
+    "latest_release_at": "2026-12-27",
+    "refreshed_at": "2026-12-28"
    },
    "added_at": "2026-11-30",
    "added_by": "data/update/new_tool.py"
@@ -1635,14 +1635,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 39892,
-    "pushed_at": "2026-12-14T11:57:34Z",
+    "stars": 44901,
+    "pushed_at": "2026-12-28T03:29:00Z",
     "license": "NOASSERTION",
-    "open_issues": 28,
+    "open_issues": 51,
     "archived": false,
-    "latest_release": "v2.2.20",
-    "latest_release_at": "2026-12-13",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "v2.2.25",
+    "latest_release_at": "2026-12-25",
+    "refreshed_at": "2026-12-28"
    },
    "added_at": "2026-11-30",
    "added_by": "data/update/new_tool.py",
@@ -1678,14 +1678,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 11074,
-    "pushed_at": "2026-12-11T21:47:34Z",
+    "stars": 11112,
+    "pushed_at": "2026-12-23T07:00:29Z",
     "license": "MIT",
-    "open_issues": 148,
+    "open_issues": 168,
     "archived": false,
-    "latest_release": "mcp-use@2.13.3",
-    "latest_release_at": "2026-12-11",
-    "refreshed_at": "2026-12-14"
+    "latest_release": "mcp-use@2.14.0",
+    "latest_release_at": "2026-12-18",
+    "refreshed_at": "2026-12-28"
    },
    "added_at": "2026-11-30",
    "added_by": "data/update/new_tool.py"
@@ -1716,14 +1716,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 123168,
-    "pushed_at": "2026-12-03T05:46:19Z",
+    "stars": 127045,
+    "pushed_at": "2026-12-23T22:32:00Z",
     "license": "MIT",
-    "open_issues": 106,
+    "open_issues": 146,
     "archived": false,
-    "latest_release": "0.6.19",
-    "latest_release_at": "2026-12-03",
-    "refreshed_at": "2026-12-07"
+    "latest_release": "0.6.21",
+    "latest_release_at": "2026-12-22",
+    "refreshed_at": "2026-12-28"
    },
    "added_at": "2026-12-07",
    "added_by": "data/update/new_tool.py",
@@ -1760,14 +1760,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 104778,
-    "pushed_at": "2026-12-07T05:21:32Z",
+    "stars": 114734,
+    "pushed_at": "2026-12-28T04:37:57Z",
     "license": "Apache-2.0",
-    "open_issues": 379,
+    "open_issues": 403,
     "archived": false,
-    "latest_release": "v3.3.5",
-    "latest_release_at": "2026-12-06",
-    "refreshed_at": "2026-12-07"
+    "latest_release": "v3.5.0",
+    "latest_release_at": "2026-12-27",
+    "refreshed_at": "2026-12-28"
    },
    "added_at": "2026-12-07",
    "added_by": "data/update/new_tool.py",
@@ -1804,14 +1804,14 @@
    "cautions": null,
    "reviews": [],
    "auto": {
-    "stars": 80098,
-    "pushed_at": "2026-12-06T17:35:54Z",
+    "stars": 84376,
+    "pushed_at": "2026-12-26T19:29:46Z",
     "license": "MIT",
-    "open_issues": 47,
+    "open_issues": 39,
     "archived": false,
-    "latest_release": "커밋 795eec4",
-    "latest_release_at": null,
-    "refreshed_at": "2026-12-07"
+    "latest_release": "v2.6.286",
+    "latest_release_at": "2026-12-26",
+    "refreshed_at": "2026-12-28"
    },
    "added_at": "2026-12-07",
    "added_by": "data/update/new_tool.py",
